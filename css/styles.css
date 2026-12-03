@@ -1021,3 +1021,13 @@ summary.iso-chapter-title:hover, details[open] > summary.iso-chapter-title { bac
 @media (max-width: 360px) {
   .home-header:lang(ko) .header-inner { width: calc(100% - 1rem); }
 }
+
+/* Management strategy case on the Korean and English learning paths. */
+.strategy-practice { margin: 1rem 0; padding: clamp(1rem, 2vw, 1.5rem); border-left: 3px solid var(--navy-2); background: #f2f6f8; }
+.strategy-practice > :is(h3, h4) { margin: 0 0 .5rem; font-size: 1.12rem; line-height: 1.45; }
+.strategy-practice details { border-top: 1px solid var(--line); }
+.strategy-practice details:first-of-type { margin-top: .9rem; }
+.strategy-practice summary { padding: .65rem 0; font-weight: 700; color: var(--navy); cursor: pointer; }
+.strategy-practice details p, .strategy-practice ul { margin: 0 0 .8rem; }
+.strategy-practice ul { padding-inline-start: 1.35rem; }
+.strategy-practice li + li { margin-top: .4rem; }
