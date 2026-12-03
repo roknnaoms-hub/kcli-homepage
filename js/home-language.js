@@ -8,7 +8,7 @@ const topicPages = {
   'iso-9001-concession': 'audit-practice', 'iso-9001-performance': 'audit-practice',
   'quality-management': 'audit-practice', 'swot-analysis': 'audit-practice',
   'lean-six-sigma-tools': 'audit-practice', 'ai-management': 'audit-practice', 'iso-19011-guide': 'audit-practice',
-  'auditor-competence': 'audit-practice', 'audit-sampling': 'audit-practice',
+  'auditor-competence': 'audit-practice', 'auditor-cpd': 'audit-practice', 'audit-sampling': 'audit-practice',
   'iso-clauses': 'clauses', 'auditor-registration': 'iqcs-auditor-registration'
 };
 const homeSections = { 'quality-goals': 'quality-goals', 'learning-hub': 'learning', contact: 'contact', education: 'course-options', approach: 'approach' };
