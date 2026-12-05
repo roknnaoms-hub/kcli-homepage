@@ -1,0 +1,12 @@
+#audit-time { scroll-margin-top: 6rem; }
+#audit-time h4 { margin: 1.5rem 0 .5rem; }
+.audit-time-standard { border-bottom: 1px solid var(--line); }
+.audit-time-standard summary { padding: .8rem .25rem; color: var(--navy); font-weight: 700; cursor: pointer; }
+.audit-time-scroll { max-width: 100%; overflow-x: auto; margin: .5rem 0 1rem; }
+.audit-time-scroll table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.audit-time-scroll caption { text-align: left; padding: .5rem 0; font-weight: 600; }
+.audit-time-scroll th, .audit-time-scroll td { padding: .55rem .7rem; text-align: right; border-bottom: 1px solid var(--line); }
+.audit-time-scroll thead { background: var(--navy-2); color: var(--white); }
+.audit-time-scroll tbody th { white-space: nowrap; }
+.audit-time-scroll tbody tr:nth-child(even) { background: #f2f6f8; }
+.audit-time-scroll tbody td { white-space: nowrap; }
