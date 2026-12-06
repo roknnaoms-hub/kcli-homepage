@@ -75,3 +75,13 @@ for (const lesson of qualityLessons) {
     }
   }
 }
+
+if (!englishHome) {
+  for (const cpd of document.querySelectorAll('a[href="#auditor-cpd"]')) {
+    const link = document.createElement('a');
+    link.href = './audit-value/';
+    link.className = cpd.className;
+    link.textContent = '가치분석·가치제안·가치전달';
+    cpd.after(link);
+  }
+}
