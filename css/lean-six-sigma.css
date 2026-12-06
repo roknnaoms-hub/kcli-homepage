@@ -1,0 +1,22 @@
+.quality-lesson { padding: 7rem 0 4rem; background: #fafbfc; overflow-wrap: anywhere; }
+.quality-lesson .container { max-width: 62rem; }
+.quality-lesson h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.18; }
+.quality-lesson h2 { margin: 2.5rem 0 .8rem; line-height: 1.35; font-size: clamp(1.35rem, 3vw, 1.85rem); }
+.quality-lesson h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.quality-lesson .introduction { max-width: 75ch; }
+.quality-lesson table { width: 100%; border-collapse: collapse; background: white; }
+.quality-lesson th, .quality-lesson td { padding: .75rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.quality-lesson thead { color: white; background: var(--navy-2); }
+.quality-lesson tbody th { width: 31%; }
+.quality-lesson td:nth-child(2) { width: 19%; font-weight: 650; }
+.quality-lesson .case-note { padding: 1rem 1.25rem; background: #edf4f8; border-inline-start: 3px solid var(--navy-2); }
+.quality-lesson .dmaic { padding: 0; margin: 0; list-style: none; }
+.quality-lesson .dmaic li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.quality-lesson .dmaic p { margin: 0; }
+@media (max-width: 40rem) {
+  .quality-lesson table, .quality-lesson tbody, .quality-lesson tr, .quality-lesson tbody th, .quality-lesson td { display: block; }
+  .quality-lesson thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .quality-lesson tbody tr { border-block-start: 2px solid var(--navy-2); padding: .8rem; }
+  .quality-lesson tbody th, .quality-lesson td, .quality-lesson td:nth-child(2) { width: auto; padding: .2rem 0; border: 0; }
+  .quality-lesson td:nth-child(2) { color: var(--navy-2); }
+}

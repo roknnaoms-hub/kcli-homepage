@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quality tools and Lean Six Sigma | KCLI</title>
+  <meta name="description" content="A queue has formed at inspection, and machined parts keep exceeding the diameter limit. Where would you start? Waiting time and diameter variation describe different problems. Use the same process to investigate both and choose evidence that can show whether a change worked.">
+  <link rel="icon" href="../../assets/kcli-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/lean-six-sigma.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../"><img class="brand-mark" src="../../assets/kcli-mark.svg" width="40" height="30" alt=""><span><strong>KCLI</strong><small>Korea Cyber Literacy Institute</small></span></a>
+    <a class="language-switch" href="../../lean-six-sigma/" lang="ko" hreflang="ko">한국어</a>
+  </div></header>
+  <main id="main" class="quality-lesson">
+    <div class="container">
+      <h1>Quality tools and Lean Six Sigma</h1>
+      <p class="introduction">A queue has formed at inspection, and machined parts keep exceeding the diameter limit. Where would you start? Waiting time and diameter variation describe different problems. Use the same process to investigate both and choose evidence that can show whether a change worked.</p>
+      <a class="auditor-inline-link" href="../audit-practice/#lean-six-sigma-tools">Charts and calculations for the seven tools</a>
+      <section>
+        <h2>Two ways to examine the machining process</h2>
+        <div class="audit-grid">
+          <article class="audit-panel"><h3>Lean · Flow and waste</h3><p>Map the steps from order through machining and inspection to delivery. Record start and finish times to separate processing from waiting. If the inspection queue gets shorter, check total lead time and rework as well.</p></article>
+          <article class="audit-panel"><h3>Six Sigma · Variation and defects</h3><p>Start with the diameter limits on the customer’s drawing. Check the gauge, measurement method and sampling conditions. Compare the centre and spread of diameter measurements across lines, shifts and hours of tool use.</p></article>
+        </div>
+      </section>
+      <section>
+        <h2>Choose a tool for the question</h2>
+        <table><thead><tr><th scope="col">Question</th><th scope="col">Tool</th><th scope="col">Evidence to examine</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Can we reproduce the defect count?</th><td>Check sheet</td><td>Trace original inspection records to the totals. Check classification, duplicate handling and the number inspected.</td></tr>
+            <tr><th scope="row">Which defects merit investigation first?</th><td>Pareto chart</td><td>Recalculate frequencies and cumulative percentages. Consider the impact of rare but consequential defects.</td></tr>
+            <tr><th scope="row">Does volume explain the difference between lines?</th><td>Stratification</td><td>Divide defective parts by parts inspected on each line. Check product mix and shift conditions.</td></tr>
+            <tr><th scope="row">How are diameters distributed?</th><td>Histogram</td><td>Check units, bin boundaries and the sampling period. Compare the distribution with the drawing limits.</td></tr>
+            <tr><th scope="row">What might explain oversized diameters?</th><td>Cause-and-effect diagram</td><td>Identify records or comparison tests for each hypothesis, such as tool wear or gauge zero error.</td></tr>
+            <tr><th scope="row">Do tool hours and diameter change together?</th><td>Scatter diagram</td><td>Check that each pair refers to the same part. Test the hypothesis while accounting for material and machine temperature.</td></tr>
+            <tr><th scope="row">Has the process changed over time?</th><td>Control chart</td><td>Examine subgroup selection, the basis for control limits and actions recorded when a signal occurred. Use drawing specifications to decide product acceptance.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>Exercise · Counts and rates answer different questions</h2>
+        <p class="case-note">In the existing fictional dataset, line A has 30 defective parts out of 200 inspected (15.0%). Line B has 50 out of 400 (12.5%). B may face more rework, while A has a defective-part rate 2.5 percentage points higher. Oversized diameter accounts for 32 of 80 recorded primary defects (40%). To determine whether oversize explains A’s higher rate, break down defect types by line.</p>
+      </section>
+      <section>
+        <h2>Trace improvement evidence through DMAIC</h2>
+        <ol class="dmaic">
+          <li><h3>D · Define</h3><p>Identify the diameter requirement in the customer drawing. Name the product, process boundary, problem and customer impact in the project charter.</p></li>
+          <li><h3>M · Measure</h3><p>Define the numerator, denominator, sampling method and period for the defective-part rate. Check gauge condition and agreement between inspectors, then record the baseline.</p></li>
+          <li><h3>A · Analyze</h3><p>Stratify by line and shift. Compare tool-use history with diameter measurements to test the wear hypothesis. Check whether the difference recurs for the same product under comparable measurement conditions.</p></li>
+          <li><h3>I · Improve</h3><p>Pilot the organization’s chosen change. For example, trial a revised tool replacement interval and compare oversize rate, tooling cost and inspection wait using consistent definitions.</p></li>
+          <li><h3>C · Control</h3><p>Record the indicator, owner, review interval and response to a signal. Examine subsequent production, control charts and action records for evidence that the improvement lasted.</p></li>
+        </ol>
+      </section>
+      <section>
+        <h2>Audit question</h2>
+        <p class="case-note">“Were the product mix and inspection criteria comparable before and after the change? What records show the gain carried over to the next shift?” Evaluate the organization’s chosen method and its effectiveness against applicable requirements and objective evidence. The pilot described here is a teaching example.</p>
+      </section>
+      <nav class="quality-links" aria-label="Further reading">
+        <a class="auditor-inline-link" href="https://asq.org/quality-resources/seven-basic-quality-tools">ASQ · Seven basic quality tools</a>
+        <a class="auditor-inline-link" href="https://asq.org/quality-resources/dmaic">ASQ · DMAIC</a>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>

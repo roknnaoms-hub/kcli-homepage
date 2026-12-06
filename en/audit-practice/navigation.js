@@ -12,3 +12,12 @@ function updateKoreanSection() {
 }
 updateKoreanSection();
 window.addEventListener('hashchange', updateKoreanSection);
+
+const toolCase = document.querySelector('#lean-six-sigma-tools .quality-tool-case p');
+if (toolCase) {
+  const lesson = document.createElement('a');
+  lesson.className = 'auditor-inline-link';
+  lesson.href = '../lean-six-sigma/';
+  lesson.textContent = 'Audit exercise · Choosing quality tools and applying Lean Six Sigma DMAIC';
+  toolCase.append(document.createElement('br'), lesson);
+}

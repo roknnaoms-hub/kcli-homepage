@@ -85,3 +85,12 @@ if (!englishHome) {
     cpd.after(link);
   }
 }
+
+const toolCase = document.querySelector('#lean-six-sigma-tools .quality-tool-case p');
+if (toolCase) {
+  const lesson = document.createElement('a');
+  lesson.className = 'auditor-inline-link';
+  lesson.href = './lean-six-sigma/';
+  lesson.textContent = '심사 실습 · 품질관리도구 선택과 린 6시그마 DMAIC';
+  toolCase.append(document.createElement('br'), lesson);
+}

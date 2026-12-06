@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>품질관리도구와 린 6시그마 | KCLI</title>
+  <meta name="description" content="검사 대기열이 길고 가공 부품의 외경 초과가 반복된다면 무엇부터 살펴봐야 할까요? 대기시간과 치수 변동은 서로 다른 현상입니다. 이 실습에서는 하나의 가공 공정을 두 관점으로 살펴보고 개선 효과를 확인할 증거를 고릅니다.">
+  <link rel="icon" href="../assets/kcli-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/lean-six-sigma.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../"><img class="brand-mark" src="../assets/kcli-mark.svg" width="40" height="30" alt=""><span><strong>KCLI</strong><small>한국사이버리터러시연구원</small></span></a>
+    <a class="language-switch" href="../en/lean-six-sigma/" lang="en" hreflang="en">English</a>
+  </div></header>
+  <main id="main" class="quality-lesson">
+    <div class="container">
+      <h1>품질관리도구와 린 6시그마</h1>
+      <p class="introduction">검사 대기열이 길고 가공 부품의 외경 초과가 반복된다면 무엇부터 살펴봐야 할까요? 대기시간과 치수 변동은 서로 다른 현상입니다. 이 실습에서는 하나의 가공 공정을 두 관점으로 살펴보고 개선 효과를 확인할 증거를 고릅니다.</p>
+      <a class="auditor-inline-link" href="../#lean-six-sigma-tools">7가지 도구의 도표·계산식</a>
+      <section>
+        <h2>같은 공정을 보는 두 가지 관점</h2>
+        <div class="audit-grid">
+          <article class="audit-panel"><h3>린(Lean) · 흐름과 낭비</h3><p>주문에서 가공·검사·인도까지 가치흐름도를 그립니다. 각 단계의 시작·종료 시각을 기록해 실제 작업시간과 대기시간을 구분합니다. 검사 대기를 줄였을 때 전체 소요시간과 재작업량도 함께 확인합니다.</p></article>
+          <article class="audit-panel"><h3>식스시그마(Six Sigma) · 변동과 결함</h3><p>고객 도면의 외경 허용범위를 확인한 뒤 측정기, 측정방법, 표본 조건을 맞춥니다. 평균 외경과 산포가 라인·교대조·공구 사용시간에 따라 어떻게 달라지는지 조사합니다.</p></article>
+        </div>
+      </section>
+      <section>
+        <h2>질문에 맞는 품질관리도구 선택</h2>
+        <table><thead><tr><th scope="col">확인하려는 질문</th><th scope="col">도구</th><th scope="col">심사원이 대조할 증거</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">결함 기록을 다시 집계할 수 있는가?</th><td>체크시트</td><td>원검사표를 골라 결함 분류, 중복 처리, 검사 수량을 집계표와 대조합니다.</td></tr>
+            <tr><th scope="row">어떤 결함을 먼저 조사할까?</th><td>파레토 차트</td><td>유형별 빈도와 누적비율을 재계산합니다. 빈도가 낮아도 영향이 큰 결함은 따로 검토합니다.</td></tr>
+            <tr><th scope="row">라인별 차이가 검사 물량 차이 때문인가?</th><td>층별 분석</td><td>라인별 결함 부품 수를 각 라인의 검사 부품 수로 나눕니다. 제품 구성과 교대 조건도 확인합니다.</td></tr>
+            <tr><th scope="row">외경의 분포와 퍼짐은 어떠한가?</th><td>히스토그램</td><td>측정 단위, 구간 경계, 표본 기간을 확인하고 고객 도면의 규격한계와 비교합니다.</td></tr>
+            <tr><th scope="row">외경 초과를 설명할 원인 후보는 무엇인가?</th><td>특성요인도</td><td>공구 마모·측정기 영점 등의 가설마다 확인할 기록이나 비교시험을 지정합니다.</td></tr>
+            <tr><th scope="row">공구 사용시간과 외경이 함께 변하는가?</th><td>산점도</td><td>같은 부품에서 짝지은 관측값인지 확인합니다. 소재나 설비 온도의 영향을 분리해 원인 가설을 검증합니다.</td></tr>
+            <tr><th scope="row">시간이 지나면서 공정이 달라졌는가?</th><td>관리도</td><td>부분군 구성과 관리한계 산출 근거, 이상 신호가 발생한 시점의 조치 기록을 확인합니다. 제품 합격 여부는 도면의 규격한계로 판단합니다.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>실습 · 건수와 비율이 다른 결론을 줄 때</h2>
+        <p class="case-note">기존 교육용 가상 데이터에서 A라인은 검사 200개 중 30개(15.0%), B라인은 400개 중 50개(12.5%)가 결함 부품입니다. 재작업 물량은 B라인이 더 클 수 있고, 검사 부품당 결함 발생 비율은 A라인이 2.5%p 높습니다. 전체 결함 유형 중 외경 상한 초과는 32/80건(40%)입니다. A라인의 높은 결함률을 외경 초과가 설명하는지는 라인별·유형별 교차 집계로 확인해야 합니다.</p>
+      </section>
+      <section>
+        <h2>DMAIC로 개선 효과 검증하기</h2>
+        <ol class="dmaic">
+          <li><h3>D · 정의(Define)</h3><p>고객 도면에서 외경 요구사항을 확인하고 대상 제품과 공정 범위를 정합니다. 고객에게 미치는 영향과 줄이려는 문제를 과제서에 명시합니다.</p></li>
+          <li><h3>M · 측정(Measure)</h3><p>결함 부품률의 분자·분모, 측정 기간, 표본 선정 방법을 정합니다. 측정기 상태와 측정자 간 일치 여부를 확인하고 개선 전 기준값을 남깁니다.</p></li>
+          <li><h3>A · 분석(Analyze)</h3><p>라인·교대별 데이터를 나누고, 마모 가설을 공구 사용 이력과 외경 측정값으로 검토합니다. 같은 품종과 측정 조건에서 차이가 반복되는지 확인합니다.</p></li>
+          <li><h3>I · 개선(Improve)</h3><p>조직이 선정한 개선안을 제한된 범위에서 시험합니다. 예를 들어 공구 교체 시점을 조정한 뒤 같은 기준으로 외경 초과율, 공구 비용, 검사 대기를 함께 비교합니다.</p></li>
+          <li><h3>C · 관리(Control)</h3><p>감시 지표, 담당자, 점검 주기와 이상 시 대응을 관리계획에 남깁니다. 후속 생산분에서도 효과가 유지되는지 관리도와 조치 기록으로 확인합니다.</p></li>
+        </ol>
+      </section>
+      <section>
+        <h2>심사 질문</h2>
+        <p class="case-note">“개선 전후의 제품 구성과 검사 기준이 같았습니까? 다음 교대에서도 효과가 유지됐다는 기록을 보여주실 수 있습니까?” 심사원은 조직이 선택한 방법의 적절성과 효과를 적용 요구사항과 객관적 증거로 판단합니다. 위 사례의 개선안은 교육용 예시입니다.</p>
+      </section>
+      <nav class="quality-links" aria-label="참고자료">
+        <a class="auditor-inline-link" href="https://asq.org/quality-resources/seven-basic-quality-tools">ASQ · 7가지 품질관리도구</a>
+        <a class="auditor-inline-link" href="https://asq.org/quality-resources/dmaic">ASQ · DMAIC</a>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>
