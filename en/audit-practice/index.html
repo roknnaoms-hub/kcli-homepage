@@ -25,6 +25,7 @@
     .section[id], main [id] { scroll-margin-top:6.5rem; }
   </style>
   <link rel="stylesheet" href="../../css/audit-time.css">
+  <link rel="stylesheet" href="../../css/audit-sampling.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1147,6 +1148,58 @@
             <div><dt>Report</dt><dd>Record the period, source list, method, counts, note identifiers, results and any inaccessible evidence. Log targeted follow-up cases separately from the random draw. State the limits of the conclusion even when every sampled dispatch has an approval.</dd></div>
           </dl>
           <p><strong>Example finding</strong> · The dispatch procedure requires prior approval. Fictional note N-07 records dispatch at 22:10. The approval log shows first approval at 22:24 and no applicable exception. This dispatch did not meet the prior approval requirement.</p>
+        </div>
+        <div class="sampling-lab">
+          <h4>Two ways to sample the same dispatch register</h4>
+          <p>In this fictional exercise, choose an audit question to see which of the month’s 80 dispatch notes were examined and what the auditor found.</p>
+          <fieldset><legend>Which question are you auditing?</legend>
+          <input type="radio" name="sample-method" id="sample-target" checked><label for="sample-target">Did the new procedure work from the start?</label>
+          <input type="radio" name="sample-method" id="sample-random"><label for="sample-random">Was prior approval recorded across both shifts?</label>
+          <article class="sample-case case-target" aria-labelledby="sample-target-title">
+            <h5 id="sample-target-title">Judgement-based · After the change</h5>
+            <p>The night shift introduced a new procedure at N-06. To see whether it worked from the start, inspect the first three notes under it, N-06 through N-08.</p>
+            <figure class="sample-map">
+              <figcaption>Dispatch register · One cell per note</figcaption>
+              <span class="map-label">Day · 0 of 60 selected</span>
+              <div class="map-grid" aria-hidden="true"><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i></div>
+              <span class="map-label">Night · 3 of 20 selected</span>
+              <div class="map-grid" aria-hidden="true"><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell prior">✓</i><i class="map-cell late">×</i><i class="map-cell late">×</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i></div>
+              <div class="map-key"><span><i aria-hidden="true" class="key-icon unselected"></i> Unselected</span><span><i aria-hidden="true" class="key-icon prior">✓</i> Prior approval</span><span><i aria-hidden="true" class="key-icon late">×</i> Late approval</span></div>
+            </figure>
+            <p class="sample-result">3 selected · 1 approved before dispatch · 2 approved late</p>
+            <p>Two dispatches failed the prior approval requirement. Check approval authority at handover and the exception log. These three targeted cases cannot establish the frequency across the night shift.</p>
+            <details><summary>Inspect the selected notes and evidence</summary>
+              <ul><li>Prior approval · N-06. The approval log precedes dispatch for each note.</li>
+                <li>N-07 · Dispatched at 22:10, first approved at 22:24 (14 minutes late).</li>
+                <li>N-08 · Dispatched at 22:35, first approved at 22:41 (6 minutes late).</li></ul>
+              <p>The late approvals in this fictional register have no applicable exception.</p>
+            </details>
+          </article>
+          <article class="sample-case case-random" aria-labelledby="sample-random-title">
+            <h5 id="sample-random-title">Stratified random · By shift</h5>
+            <p>To cover both shifts, draw six of the 60 day notes and two of the 20 night notes at random, without replacement within each shift. Both sampling fractions are 10%.</p>
+            <figure class="sample-map">
+              <figcaption>Dispatch register · One cell per note</figcaption>
+              <span class="map-label">Day · 6 of 60 selected</span>
+              <div class="map-grid" aria-hidden="true"><i class="map-cell prior">✓</i><i class="map-cell"></i><i class="map-cell prior">✓</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell prior">✓</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell prior">✓</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell prior">✓</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell prior">✓</i></div>
+              <span class="map-label">Night · 2 of 20 selected</span>
+              <div class="map-grid" aria-hidden="true"><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell late">×</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell prior">✓</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i></div>
+              <div class="map-key"><span><i aria-hidden="true" class="key-icon unselected"></i> Unselected</span><span><i aria-hidden="true" class="key-icon prior">✓</i> Prior approval</span><span><i aria-hidden="true" class="key-icon late">×</i> Late approval</span></div>
+            </figure>
+            <p class="sample-result">8 selected · 7 approved before dispatch · 1 approved late</p>
+            <p>Late approval was observed in 1 of 8 sampled notes (12.5%). With this small sample, the population rate remains uncertain. Record any further notes selected because of N-07 as a separate investigation.</p>
+            <details><summary>Inspect the selected notes and evidence</summary>
+              <ul><li>Prior approval · D-01, D-03, D-28, D-31, D-37, D-60, N-15. The approval log precedes dispatch for each note.</li>
+                <li>N-07 · Dispatched at 22:10, first approved at 22:24 (14 minutes late).</li></ul>
+              <p>The late approvals in this fictional register have no applicable exception.</p>
+            </details>
+          </article>
+          </fieldset>
+          <p>N-07 appears in both selections. Pooling these results would count it twice and mix two different selection designs.</p>
+          <details><summary>How would simple random or systematic sampling work?</summary>
+            <ul><li><strong>Simple random sampling</strong> · Number all 80 notes and draw eight distinct numbers at random. Every note has the same chance of selection, but a night-shift note is not guaranteed.</li>
+            <li><strong>Systematic sampling</strong> · For eight notes out of 80, use an interval of ten. If a random start from 1 to 10 yields 3, inspect positions 3, 13, 23, 33, 43, 53, 63 and 73. Check the ordering first because a task recurring every tenth note could skew the selection.</li></ul>
+          </details>
         </div>
         <p class="audit-guide-links"><a class="auditor-inline-link" href="https://www.iso.org/standard/19011">ISO 19011:2026 publication details</a> · <a class="auditor-inline-link" href="https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm">Statistics Canada guide to probability sampling</a></p>
       </section>

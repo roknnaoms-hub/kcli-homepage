@@ -88,6 +88,7 @@
   }
   </script>
   <link rel="stylesheet" href="./css/audit-time.css">
+  <link rel="stylesheet" href="./css/audit-sampling.css">
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -1689,6 +1690,58 @@
             <div><dt>보고</dt><dd>대상 기간·목록, 선정 방법과 건수, 전표 식별번호, 확인 결과와 접근하지 못한 자료를 남깁니다. 추가로 지정한 건은 무작위 표본과 따로 기록합니다. 표본에서 누락을 발견하지 못한 경우에도 결론의 범위는 명시합니다.</dd></div>
           </dl>
           <p><strong>발견사항 작성 예시</strong> · 출하 절차는 사전 승인을 요구합니다. 가상 전표 N-07의 출하 시각은 22시 10분, 최초 승인 시각은 22시 24분이었고 적용할 예외 승인은 없었습니다. 따라서 이 출하 건은 사전 승인 요건을 충족하지 못했습니다.</p>
+        </div>
+        <div class="sampling-lab">
+          <h4>같은 출하대장, 다른 표본</h4>
+          <p>교육용 가상 사례입니다. 확인할 질문에 따라 방법을 선택하면, 한 달 출하 전표 80건 중 어떤 전표를 검토했고 무엇을 발견했는지 볼 수 있습니다.</p>
+          <fieldset><legend>어떤 질문을 확인하시겠습니까?</legend>
+          <input type="radio" name="sample-method" id="sample-target" checked><label for="sample-target">변경 직후 절차가 작동했는가?</label>
+          <input type="radio" name="sample-method" id="sample-random"><label for="sample-random">두 교대조에서 사전 승인이 이루어졌는가?</label>
+          <article class="sample-case case-target" aria-labelledby="sample-target-title">
+            <h5 id="sample-target-title">판단 기반 · 변경 직후 지정</h5>
+            <p>야간 절차가 N-06부터 바뀌었습니다. 새 절차가 처음부터 작동했는지 확인하기 위해 변경 직후 연속된 세 전표 N-06, N-07, N-08을 지정합니다.</p>
+            <figure class="sample-map">
+              <figcaption>출하대장 표본 지도 · 한 칸은 전표 한 건</figcaption>
+              <span class="map-label">주간 · 60건 중 0건 선정</span>
+              <div class="map-grid" aria-hidden="true"><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i></div>
+              <span class="map-label">야간 · 20건 중 3건 선정</span>
+              <div class="map-grid" aria-hidden="true"><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell prior">✓</i><i class="map-cell late">×</i><i class="map-cell late">×</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i></div>
+              <div class="map-key"><span><i aria-hidden="true" class="key-icon unselected"></i> 미선정</span><span><i aria-hidden="true" class="key-icon prior">✓</i> 사전 승인</span><span><i aria-hidden="true" class="key-icon late">×</i> 사후 승인</span></div>
+            </figure>
+            <p class="sample-result">선정 3건 · 사전 승인 1건 · 사후 승인 2건</p>
+            <p>두 건 모두 사전 승인 요건을 충족하지 못했습니다. 심사원은 야간 인수인계 시점의 승인 권한과 예외 처리 이력을 추가로 확인합니다. 이 세 건의 결과로 야간 전체의 발생률을 추정할 수 없습니다.</p>
+            <details><summary>선정 전표와 판정 근거 보기</summary>
+              <ul><li>사전 승인 · N-06. 승인 로그의 시각이 출하 시각보다 앞섭니다.</li>
+                <li>N-07 · 22:10 출하, 22:24 최초 승인. 14분 지연.</li>
+                <li>N-08 · 22:35 출하, 22:41 최초 승인. 6분 지연.</li></ul>
+              <p>가상 대장의 사후 승인 건에는 적용 가능한 예외 승인이 없습니다.</p>
+            </details>
+          </article>
+          <article class="sample-case case-random" aria-labelledby="sample-random-title">
+            <h5 id="sample-random-title">층화무작위 · 교대조별 추출</h5>
+            <p>두 교대조를 모두 포함하도록 주간 60건에서 6건, 야간 20건에서 2건을 각 목록 안에서 무작위로 비복원 추출했습니다. 두 조의 추출률은 각각 10%입니다.</p>
+            <figure class="sample-map">
+              <figcaption>출하대장 표본 지도 · 한 칸은 전표 한 건</figcaption>
+              <span class="map-label">주간 · 60건 중 6건 선정</span>
+              <div class="map-grid" aria-hidden="true"><i class="map-cell prior">✓</i><i class="map-cell"></i><i class="map-cell prior">✓</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell prior">✓</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell prior">✓</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell prior">✓</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell prior">✓</i></div>
+              <span class="map-label">야간 · 20건 중 2건 선정</span>
+              <div class="map-grid" aria-hidden="true"><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell late">×</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell prior">✓</i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i><i class="map-cell"></i></div>
+              <div class="map-key"><span><i aria-hidden="true" class="key-icon unselected"></i> 미선정</span><span><i aria-hidden="true" class="key-icon prior">✓</i> 사전 승인</span><span><i aria-hidden="true" class="key-icon late">×</i> 사후 승인</span></div>
+            </figure>
+            <p class="sample-result">선정 8건 · 사전 승인 7건 · 사후 승인 1건</p>
+            <p>표본에서 사후 승인은 1/8(12.5%)입니다. 표본이 작아 모집단의 실제 비율에는 불확실성이 큽니다. N-07을 단서로 더 살펴보는 전표는 별도 조사로 기록합니다.</p>
+            <details><summary>선정 전표와 판정 근거 보기</summary>
+              <ul><li>사전 승인 · D-01, D-03, D-28, D-31, D-37, D-60, N-15. 승인 로그의 시각이 출하 시각보다 앞섭니다.</li>
+                <li>N-07 · 22:10 출하, 22:24 최초 승인. 14분 지연.</li></ul>
+              <p>가상 대장의 사후 승인 건에는 적용 가능한 예외 승인이 없습니다.</p>
+            </details>
+          </article>
+          </fieldset>
+          <p>두 방법에서 N-07이 공통으로 뽑혔습니다. 목적과 선정 방식이 다르고 같은 전표가 겹치므로 두 결과를 합산해 전체 부적합률을 계산하지 않습니다.</p>
+          <details><summary>단순무작위·계통추출은 어떻게 적용할까요?</summary>
+            <ul><li><strong>단순무작위추출</strong> · 전체 80건에 1~80번을 부여한 뒤 난수로 서로 다른 번호 8개를 뽑습니다. 각 전표의 선정 확률은 같지만 야간 전표가 반드시 포함되지는 않습니다.</li>
+            <li><strong>계통추출</strong> · 80건에서 8건을 뽑으려면 간격은 10입니다. 시작점을 1~10에서 무작위로 골라 3이 나오면 3, 13, 23, 33, 43, 53, 63, 73번을 확인합니다. 정렬된 목록에서 특정 업무가 10건마다 반복되면 같은 유형에 치우칠 수 있어 배열 순서를 먼저 확인합니다.</li></ul>
+          </details>
         </div>
         <p class="audit-guide-links"><a class="auditor-inline-link" href="https://www.iso.org/standard/19011">ISO 19011:2026 발행 정보</a> · <a class="auditor-inline-link" href="https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm">캐나다 통계청 확률표집 해설</a></p>
       </section>
