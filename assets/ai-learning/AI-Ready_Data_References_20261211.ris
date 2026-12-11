@@ -1,0 +1,621 @@
+TY  - JOUR
+ID  - AIRD01
+TI  - From AI-ready to Agent-ready: Towards New Paradigm of Scientific Data Sharing in Agentic AI Era
+AU  - Zhou, Yuanchun
+AU  - Zhu, Hengshu
+AU  - Wang, Hao
+AU  - Long, Qingqing
+PY  - 2026
+JO  - Bulletin of Chinese Academy of Sciences
+VL  - 41
+IS  - 11
+SP  - 2305
+EP  - 2313
+DO  - 10.3724/j.issn.1000-3045.20260718001
+UR  - https://arxiv.org/abs/2612.14701
+L1  - https://arxiv.org/pdf/2612.14701
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 학술지 영문본
+N1  - [01] 과학 데이터의 목적, 실행 방법, 결합 조건과 신뢰 근거를 PACT 원칙으로 제안합니다. 12월 9일은 영문본 등록일입니다. 중국어 원 논문의 서지와 DOI를 사용했습니다. (확인 위치 영문 본문 2.1절)
+ER  - 
+
+TY  - RPRT
+ID  - AIRD02
+TI  - Measuring the AI readiness of the geosciences: technical report, data and toolkit
+AU  - Denolle, Marine
+PY  - 2026
+DA  - 2026/12/09
+PB  - Zenodo
+ET  - v0.5.0
+DO  - 10.5281/zenodo.24990507
+UR  - https://zenodo.org/records/24990507
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 기술보고서·도구
+N1  - [02] 평가할 과업을 먼저 정한 뒤 판정에 사용한 데이터와 계산 근거를 함께 보존합니다. 자료 등록 설명과 저장소의 검증 현황을 확인했습니다. 일부 자동 분류는 사람의 검토가 남아 있습니다. (확인 위치 배포 설명과 저장소 README)
+ER  - 
+
+TY  - UNPB
+ID  - AIRD03
+TI  - A Framework for AI-Ready Data in Earth and Environmental Science
+AU  - Weigel, Tobias
+AU  - Bumberger, Jan
+AU  - Caus, Danu
+AU  - Chwala, Christian
+AU  - Fösig, Romy
+AU  - Hänzelmann, Sonja
+AU  - Hassler, Sibylle K.
+AU  - Hetenyi, Beate
+AU  - Kunkel, Ralf
+AU  - Loewe, Katharina
+AU  - Loup, Ulrich
+AU  - Ma, Yueling
+AU  - Neuhaus, Stefan
+AU  - Phipps, Kaleb
+AU  - Polen, Tino
+AU  - Rebke, Maren
+AU  - Saß, Björn L.
+AU  - Schäfer, David
+AU  - Schoening, Timm
+AU  - Söding, Emanuel
+AU  - Stock, Paula
+PY  - 2026
+DA  - 2026/11/20
+T2  - arXiv
+M3  - Preprint
+AN  - arXiv 2611.27313
+UR  - https://arxiv.org/abs/2611.27313
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 사전공개본
+N1  - [03] 준비·품질·문서화·접근·지도학습 목표에 걸친 25개 기준을 제안합니다. 논문 초록과 11월 3일 관련 발표의 설명을 확인했습니다. 두 자료는 한 연구로 집계했습니다. (확인 위치 초록과 관련 발표 설명)
+ER  - 
+
+TY  - UNPB
+ID  - AIRD04
+TI  - From FAIR to AI-FAIR: Metadata-First Infrastructure for AI-Enabled Science
+AU  - Campolongo, Elizabeth G.
+AU  - Sokol, Eric R.
+AU  - Downs, Marty
+AU  - Glenne, Gina
+AU  - Maurer, Gregory E.
+AU  - Record, Sydne
+AU  - Rubenstein, Dustin R.
+AU  - Thompson, Matthew J.
+AU  - Laney, Christine
+AU  - Lapp, Hilmar
+AU  - Tarjan, Max
+AU  - Berger-Wolf, Tanya
+PY  - 2026
+DA  - 2026/11/02
+T2  - arXiv
+M3  - Preprint
+AN  - arXiv 2611.03327
+DO  - 10.48550/arXiv.2611.03327
+UR  - https://arxiv.org/abs/2611.03327
+L1  - https://arxiv.org/pdf/2611.03327
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 사전공개본
+N1  - [04] 데이터 설명에서 관측 맥락과 계보를 구분하고 오류를 생산자에게 알리는 절차를 제안합니다. 생태·생물다양성 연구에서 출발한 제안으로, 다른 산업의 수용 기준은 별도로 정해야 합니다. (확인 위치 본문 4-5쪽)
+ER  - 
+
+TY  - RPRT
+ID  - AIRD05
+TI  - Rubric for review of AI-readiness evaluation criteria
+AU  - Clark, Timothy
+AU  - Muñoz Torres, Mónica
+PY  - 2026
+DA  - 2026/10/24
+PB  - Zenodo
+ET  - v2.1
+DO  - 10.5281/zenodo.23609901
+UR  - https://zenodo.org/records/23609901
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 평가표
+N1  - [05] 7개 영역을 0~2점으로 평가하고 출처·윤리 등 필수 기준을 별도로 판정합니다. 생명의학 분야 평가표의 공개 설명을 확인했습니다. 다른 분야의 공인 합격 기준으로 해석할 수 없습니다. (확인 위치 배포본 설명)
+ER  - 
+
+TY  - UNPB
+ID  - AIRD06
+TI  - Toward FAIR and AI-Ready Data: An Assessment of the GlueX Experiment’s Data Ecosystem at Jefferson Lab
+AU  - Panta, Anil
+AU  - Sawatzky, Brad
+AU  - Morean, Casey
+AU  - Romanov, Dmitry
+AU  - Higinbotham, Douglas
+PY  - 2026
+DA  - 2026/09/28
+T2  - arXiv
+M3  - Preprint
+AN  - arXiv 2609.34987
+UR  - https://arxiv.org/abs/2609.34987
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 사전공개본
+N1  - [06] 실험 결과의 식별자와 생성 이력, 불확실성이 유효한 조건을 데이터로 기록할 필요를 보입니다. 단일 실험시설 사례입니다. 논문에서 후속 과제로 분류한 개선안의 구현 여부는 확인하지 않았습니다. (확인 위치 7.1-7.2절, 발견 사항 1·3·5·6)
+ER  - 
+
+TY  - UNPB
+ID  - AIRD07
+TI  - Scientific Data Skills: Enabling Agent-Ready Scientific Data Services at Scale
+AU  - Huang, Xiaohan
+AU  - Long, Qingqing
+AU  - Du, Xiaolei
+AU  - Pu, Siyu
+AU  - Xu, Jiawen
+AU  - Chen, Haotian
+AU  - Zhao, Chenyang
+AU  - Liu, Jinbiao
+AU  - Wang, Xuezhi
+AU  - Wang, Hao
+AU  - Zhu, Hengshu
+AU  - Zhou, Yuanchun
+PY  - 2026
+DA  - 2026/08/20
+T2  - arXiv
+M3  - Preprint
+AN  - arXiv 2608.19625
+UR  - https://arxiv.org/abs/2608.19625
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 사전공개본
+N1  - [07] 104개 시험 질의에서 데이터 사용 절차를 연결한 에이전트의 첫 번째 검색 결과를 평가합니다. 각 질의에 정답 데이터셋이 하나인 실험입니다. 검색 방식과 도구 호출 절차도 함께 달라졌습니다. (확인 위치 5.1절, 6절 표 2-3)
+ER  - 
+
+TY  - UNPB
+ID  - AIRD08
+TI  - SetGo: Metadata Readiness for Scientific AI Datasets
+AU  - Wilkinson, Sean R.
+AU  - Shpilker, Polina
+AU  - Brewer, Wesley
+PY  - 2026
+DA  - 2026/07/10
+T2  - arXiv
+M3  - Preprint
+AN  - arXiv 2607.22677
+UR  - https://arxiv.org/abs/2607.22677
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 사전공개본
+N1  - [08] 공개 전 메타데이터를 보완했을 때 네 분야에서 FAIR 점수가 어떻게 변했는지 비교합니다. 보완 전후의 메타데이터 시험 기록을 비교했습니다. 전체 데이터를 재학습한 성능 실험은 포함하지 않습니다. (확인 위치 4절, 표 1, 4.2절)
+ER  - 
+
+TY  - JOUR
+ID  - AIRD09
+TI  - AI Ready Data의 개념 정립과 표준화 방향 연구
+AU  - 김학래
+PY  - 2026
+JO  - 디지털콘텐츠학회논문지
+VL  - 27
+IS  - 9
+SP  - 2695
+EP  - 2710
+UR  - https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003382926
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국내 학술지
+N1  - [09] 공통 품질과 목적별 준비 상태를 구분하고 판정 근거를 AIRD Pack에 담는 방법을 제안합니다. KCI 초록에서 모형의 구성과 공공데이터 적용 결과를 확인했습니다. 개별 판정식은 검토 범위에서 제외했습니다. (확인 위치 KCI 초록과 서지)
+ER  - 
+
+TY  - JOUR
+ID  - AIRD10
+TI  - AI Ready Data의 개념적 구조와 한국의 AI Ready 공공데이터 정책 분석
+AU  - 이정윤
+AU  - 김학래
+PY  - 2026
+DA  - 2026/06/30
+JO  - 정보화정책
+VL  - 33
+IS  - 2
+SP  - 67
+EP  - 86
+DO  - 10.22693/NIAIP.2026.33.2.067
+UR  - https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003351613
+L1  - https://koreascience.or.kr/article/JAKO202620454156684.pdf
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국내 학술지
+N1  - [10] 원천, 기관 내부 가공, 개방의 세 단계에서 품질과 책임을 연속적으로 관리하도록 제안합니다. 문헌·정책 분석에서 도출한 연구자 모형입니다. 날짜는 발행기관의 게시일입니다. (확인 위치 논문 67쪽 및 NIA 게시일)
+ER  - 
+
+TY  - JOUR
+ID  - AIRD11
+TI  - 소형가전 제조기업의 AI-Ready 데이터 관리 및 자동화 연구 설계를 위한 기초연구
+AU  - 윤봉식
+AU  - 유소월
+PY  - 2026
+JO  - 스마트미디어저널
+VL  - 15
+IS  - 9
+SP  - 80
+EP  - 90
+DO  - 10.30693/SMJ.2026.15.9.80
+UR  - https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003386347
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국내 학술지
+N1  - [11] 제조·품질·설비·검사 자료를 공통 식별자로 연결해 준비도를 평가하는 설계를 제시합니다. 공개 데이터와 가상 메타데이터를 사용한 시연입니다. 제안된 산업별 수치는 실증이 필요한 가설입니다. (확인 위치 KCI 초록과 서지)
+ER  - 
+
+TY  - JOUR
+ID  - AIRD12
+TI  - 인공지능 활용 관점의 시도교육청 공공데이터 개방 실태 분석과 개선
+AU  - 이수안
+AU  - 김진호
+PY  - 2026
+JO  - 데이타베이스연구
+VL  - 42
+IS  - 2
+SP  - 122
+EP  - 142
+UR  - https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003373496
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국내 학술지
+N1  - [12] 6개 교육청의 목록 344건과 주요 스키마를 분석해 기관 간 항목 차이와 갱신 편차를 확인했습니다. 모든 목록의 원자료를 전수 검사한 결과로 확대할 수 없습니다. 식별자와 과거판 접근 결과는 검사 표본에 한정됩니다. (확인 위치 KCI 초록과 서지)
+ER  - 
+
+TY  - CPAPER
+ID  - AIRD13
+TI  - AI 레디(AI-Ready) 표준 생태계 조성 추진 현황
+AU  - 김선태
+PY  - 2026
+DA  - 2026/11/02
+T2  - GISC 2026
+UR  - https://gisc.or.kr/materials/2026/2026-11-02/GISC2026_1102_%EA%B9%80%EC%84%A0%ED%83%9C.pdf
+L1  - https://gisc.or.kr/materials/2026/2026-11-02/GISC2026_1102_%EA%B9%80%EC%84%A0%ED%83%9C.pdf
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 발표자료
+N1  - [13] 단위·코드·계보·이용 제약을 기계가 읽을 수 있도록 표준 부속서에 담는 사례입니다. 발표에서 제시한 실증과 개정안의 범위입니다. 확정된 공통 의무로 취급하지 않았습니다. (확인 위치 발표 03·06 및 개정안)
+ER  - 
+
+TY  - RPRT
+ID  - AIRD14
+TI  - TOP 100 공공데이터로 AI 민주정부 뒷받침, 공공데이터전략위 개최
+AU  - 행정안전부
+PY  - 2026
+DA  - 2026/01/06
+PB  - 행정안전부
+UR  - https://www.aigov.go.kr/promotion/notice/59
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 정부 발표
+N1  - [14] 정형 데이터와 활용도가 높은 비정형 데이터를 원천부터 개방까지 관리하는 방향을 제시합니다. 1월 6일 온라인 보도 기준이며 해당 웹페이지 등록은 6월 5일입니다. 발표 당시 안내서 배포와 지침 개정은 계획입니다. (확인 위치 AI-Ready 공공데이터 관리 방안)
+ER  - 
+
+TY  - RPRT
+ID  - AIRD15
+TI  - Guidelines and best practices for making government datasets ready for AI
+AU  - Department for Science, Innovation & Technology
+PY  - 2026
+DA  - 2026/01
+PB  - 영국 DSIT
+UR  - https://assets.publishing.service.gov.uk/media/696e43965a37ab534a9e23ac/Building_AI-Ready_Datasets_for_the_UK.pdf
+L1  - https://assets.publishing.service.gov.uk/media/696e43965a37ab534a9e23ac/Building_AI-Ready_Datasets_for_the_UK.pdf
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 정부 지침
+N1  - [15] 기술, 데이터와 메타데이터, 조직과 인프라, 법·보안·윤리를 목적별로 검토합니다. 영국 공공부문용 실무 지침입니다. 자가점검 문항과 척도는 적용 예시로 제시됐습니다. (확인 위치 9-22쪽 및 27쪽부터 자가점검표)
+ER  - 
+
+TY  - RPRT
+ID  - AIRD16
+TI  - A framework for AI-ready enterprise data
+AU  - Majithia, Neil
+AU  - Carey-Wilson, Thomas
+AU  - Inverarity, Calum
+AU  - Lee, Tara
+AU  - Simperl, Elena
+AU  - Coleman, Stuart
+PY  - 2026
+DA  - 2026/06/25
+PB  - Open Data Institute
+DO  - 10.61557/RCVZ5097
+UR  - https://theodi.org/insights/reports/a-framework-for-ai-ready-enterprise-data/
+L1  - https://theodi.hacdn.io/media/documents/A_framework_for_AI-ready_enterprise_data.pdf
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 기관 보고서
+N1  - [16] 기업 데이터 속성, 메타데이터, 인프라, 거버넌스를 21개 기준으로 정리합니다. 문헌 23건과 전문가 8명 면담 등을 토대로 작성한 실무 권고입니다. 성능을 보증하는 인증 규격은 아닙니다. (확인 위치 보고서 7쪽, 10-11쪽)
+ER  - 
+
+TY  - JOUR
+ID  - AIRD17
+TI  - Data Readiness for AI: A 360-Degree Survey
+AU  - Hiniduma, Kaveen
+AU  - Byna, Suren
+AU  - Bez, Jean Luca
+PY  - 2025
+DA  - 2025/09/30
+JO  - ACM Computing Surveys
+VL  - 57
+IS  - 9
+DO  - 10.1145/3722214
+UR  - https://escholarship.org/content/qt5wq744k8/qt5wq744k8.pdf
+L1  - https://escholarship.org/content/qt5wq744k8/qt5wq744k8.pdf
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국제 학술지
+N1  - [17] 140편이 넘는 논문 등에서 정형·비정형 데이터의 AI 준비도 지표를 분류했습니다. 저자 공개본의 서지일을 사용했습니다. 연구마다 측정 대상과 계산법이 다릅니다. (확인 위치 저자 공개본 초록 및 방법론)
+ER  - 
+
+TY  - JOUR
+ID  - AIRD18
+TI  - An actionable framework for AI-ready data
+AU  - Majithia, Neil
+AU  - Carey-Wilson, Thomas
+AU  - Simperl, Elena
+AU  - Shadbolt, Nigel
+PY  - 2026
+DA  - 2026/02/21
+JO  - AI Magazine
+VL  - 47
+IS  - 1
+SP  - e70054
+DO  - 10.1002/aaai.70054
+UR  - https://onlinelibrary.wiley.com/doi/full/10.1002/aaai.70054
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국제 학술지
+N1  - [18] 공개 데이터셋 3종의 속성·설명·인프라를 평가해 접근성이 좋아도 준비 수준이 달라짐을 보입니다. 저자들이 세 사례에 내린 판단입니다. 6월에 공개된 ODI 기업용 21개 기준과 구분해야 합니다. (확인 위치 본문 사례 분석, 표 2)
+ER  - 
+
+TY  - JOUR
+ID  - AIRD19
+TI  - The metadata ecosystem and AI: Enabling FAIR and AI-ready data
+AU  - Greenberg, Jane
+AU  - Pepper, Joel
+AU  - Zhao, Xintong
+AU  - Marciano, Richard
+AU  - Breen, David
+AU  - An, Yuan
+PY  - 2026
+DA  - 2026/05/20
+JO  - AI Magazine
+VL  - 47
+IS  - 2
+SP  - e70060
+DO  - 10.1002/aaai.70060
+UR  - https://onlinelibrary.wiley.com/doi/full/10.1002/aaai.70060
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국제 학술지
+N1  - [19] 4개 사례를 통해 데이터와 모델, 처리 과정의 메타데이터가 재현성을 어떻게 지원하는지 설명합니다. 개념 및 사례 연구입니다. 메타데이터를 추가할 때의 보편적 성능 향상률은 제시하지 않습니다. (확인 위치 초록과 개념 설명)
+ER  - 
+
+TY  - JOUR
+ID  - AIRD20
+TI  - Data readiness pipeline patterns for scientific AI at scale: Insights from climate, fusion, life sciences, and materials
+AU  - Brewer, Wesley
+AU  - Widener, Patrick
+AU  - Anantharaj, Valentine
+AU  - Wang, Feiyi
+AU  - Beck, Tom
+AU  - Shankar, Arjun
+AU  - Oral, Sarp
+PY  - 2026
+DA  - 2026/03/07
+JO  - AI Magazine
+VL  - 47
+IS  - 1
+SP  - e70056
+DO  - 10.1002/aaai.70056
+UR  - https://onlinelibrary.wiley.com/doi/full/10.1002/aaai.70056
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국제 학술지
+N1  - [20] 과학 분야 4종의 전처리 유형과 운영 준비 수준 5단계를 조합해 성숙도를 설명합니다. 고성능 컴퓨팅을 전제로 한 개념 모형입니다. 공개일은 출판사가 제시한 온라인 최초 발행일입니다. (확인 위치 초록 및 전처리 사례)
+ER  - 
+
+TY  - CPAPER
+ID  - AIRD21
+TI  - UniDoc-Bench: A Unified Benchmark for Document-Centric Multimodal RAG
+AU  - Peng, Xiangyu
+AU  - Qin, Can
+AU  - Chen, Zeyuan
+AU  - Xu, Ran
+AU  - Xiong, Caiming
+AU  - Wu, Chien-Sheng
+PY  - 2026
+DA  - 2026/10
+T2  - Findings of EMNLP 2026
+SP  - 11198
+EP  - 11239
+DO  - 10.18653/2026.findings-emnlp.534
+UR  - https://aclanthology.org/2026.findings-emnlp.534/
+L1  - https://aclanthology.org/2026.findings-emnlp.534.pdf
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국제 학회
+N1  - [21] 8개 분야 1,600문항에서 검색 방식별 근거 회수와 답변 완전성을 따로 비교했습니다. 문서와 평가자 구성이 고정된 벤치마크입니다. 전체 문항 중 20%를 복수 검토자와 전문가가 검증했습니다. (확인 위치 표 3-4, 본문 6-8쪽)
+ER  - 
+
+TY  - CPAPER
+ID  - AIRD22
+TI  - When Good OCR Is Not Enough: Benchmarking OCR Robustness for Retrieval-Augmented Generation
+AU  - Sun, Lin
+AU  - Wangdexian
+AU  - Huang, Jingang
+AU  - Zhang, Linglin
+AU  - Jia, Change
+AU  - Cheng, Zhengwei
+AU  - Zhang, Xiangzheng
+PY  - 2026
+DA  - 2026/07
+T2  - ACL 2026 Industry Track
+SP  - 884
+EP  - 894
+DO  - 10.18653/v1/2026.acl-industry.60
+UR  - https://aclanthology.org/2026.acl-industry.60/
+L1  - https://aclanthology.org/2026.acl-industry.60.pdf
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국제 학회
+N1  - [22] 산업 문서 11가지 유형에서 서식 손실이 검색과 답변을 왜곡하는 사례를 분석했습니다. 글자 인식과 최종 답변은 다른 지표입니다. 두 값의 차이를 특정 오류의 순수 인과효과로 해석할 수 없습니다. (확인 위치 3.4절 및 그림 1·3)
+ER  - 
+
+TY  - CPAPER
+ID  - AIRD23
+TI  - Same Evidence, Different Decisions: Document Segmentation Bias in Retrieval-Augmented Generation
+AU  - Hui, Jiang
+AU  - Deng, Dichun
+AU  - Zhou, Chenyang
+AU  - Zhang, Zhenrui
+AU  - Wu, Chenghui
+PY  - 2026
+DA  - 2026/10
+T2  - Findings of EMNLP 2026
+SP  - 50364
+EP  - 50386
+DO  - 10.18653/2026.findings-emnlp.2343
+UR  - https://aclanthology.org/2026.findings-emnlp.2343/
+L1  - https://aclanthology.org/2026.findings-emnlp.2343.pdf
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국제 학회
+N1  - [23] 동일한 근거의 분할 방식이 경계선상의 선택형 판단을 바꿀 수 있음을 보였습니다. 주요 질의 9개와 언어모델 6종을 사용했습니다. 자유서술형 요약으로의 일반화는 후속 과제입니다. (확인 위치 초록과 서론의 연구 범위)
+ER  - 
+
+TY  - UNPB
+ID  - AIRD24
+TI  - Cell-level random splits leak group-owned answers in single-cell benchmarks
+AU  - Cang, Hu
+AU  - Sun, Sha
+PY  - 2026
+DA  - 2026/09/15
+T2  - bioRxiv
+M3  - Preprint
+AN  - bioRxiv 2026.09.09.750484
+DO  - 10.64898/2026.09.09.750484
+UR  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13596545/pdf/
+L1  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13596545/pdf/
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 사전공개본
+N1  - [24] 동일 집단에 속하는 관측치를 행 단위로 나누면 시험 성능이 부풀려질 수 있음을 분석했습니다. 단일세포 데이터 연구입니다. 모의시험에 대한 적용은 본 자료집의 방법론적 제안입니다. (확인 위치 초록 및 서론)
+ER  - 
+
+TY  - RPRT
+ID  - AIRD25
+TI  - AI-Ready Data Pilot Project Report
+AU  - Sheridan, S. A.
+AU  - Schneider, J. M.
+AU  - Klein, M.
+PY  - 2025
+PB  - Pacific Northwest National Laboratory
+M1  - PNNL-38797
+UR  - https://www.pnnl.gov/publications/ai-ready-data-pilot-project-report
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 기관 보고서
+N1  - [25] 데이터 과학자 3명이 CSV 데이터셋 3종을 평가한 뒤 준비 과정에서 겪는 어려움을 면담했습니다. 기관의 인용 예시는 2025년, 웹 공개일은 2026년 2월 27일입니다. 소규모 탐색 연구입니다. (확인 위치 기관 초록, 발행 정보 및 인용 예시)
+ER  - 
+
+TY  - STAND
+ID  - AIRD26
+TI  - Croissant Format Specification
+AU  - MLCommons
+PY  - 2026
+DA  - 2026/01/29
+PB  - MLCommons
+ET  - v1.1
+UR  - https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 공개 규격
+N1  - [26] 원천 데이터, 변환 활동, 담당 주체를 연결하는 PROV-O 어휘의 적용 예를 제공합니다. 규격에 맞게 작성한 메타데이터의 사실 여부와 실제 접근권한은 별도 증거가 필요합니다. (확인 위치 Provenance Representation 절)
+ER  - 
+
+TY  - STAND
+ID  - AIRD27
+TI  - ISO/IEC 5259-1:2024 — Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 1: Overview, terminology, and examples
+AU  - ISO/IEC
+PY  - 2024
+DA  - 2024/07
+PB  - ISO/IEC
+M1  - ISO/IEC 5259-1:2024
+UR  - https://www.iso.org/standard/81088.html
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국제표준
+N1  - [27] 데이터 품질에 관한 공통 용어와 적용 예시를 다룹니다. 공개된 개요와 판본 정보를 확인했습니다. 유료 본문의 세부 조항을 인용하지 않았습니다. (확인 위치 ISO 공개 개요 및 발행 정보)
+ER  - 
+
+TY  - STAND
+ID  - AIRD28
+TI  - ISO/IEC 5259-2:2024 — Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 2: Data quality measures
+AU  - ISO/IEC
+PY  - 2024
+DA  - 2024/11
+PB  - ISO/IEC
+M1  - ISO/IEC 5259-2:2024
+UR  - https://www.iso.org/standard/81860.html
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국제표준
+N1  - [28] 분석과 기계학습에 사용할 데이터 품질 특성과 측정 방법을 다룹니다. 공개된 개요와 판본 정보를 확인했습니다. 유료 본문의 세부 조항을 인용하지 않았습니다. (확인 위치 ISO 공개 개요 및 발행 정보)
+ER  - 
+
+TY  - STAND
+ID  - AIRD29
+TI  - ISO/IEC 5259-3:2024 — Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 3: Data quality management requirements and guidelines
+AU  - ISO/IEC
+PY  - 2024
+DA  - 2024/07
+PB  - ISO/IEC
+M1  - ISO/IEC 5259-3:2024
+UR  - https://www.iso.org/standard/81092.html
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국제표준
+N1  - [29] 분석·기계학습용 데이터의 품질관리 요구사항과 지침을 다룹니다. 공개된 개요와 판본 정보를 확인했습니다. 유료 본문의 세부 조항을 인용하지 않았습니다. (확인 위치 ISO 공개 개요 및 발행 정보)
+ER  - 
+
+TY  - STAND
+ID  - AIRD30
+TI  - ISO/IEC 5259-4:2024 — Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 4: Data quality process framework
+AU  - ISO/IEC
+PY  - 2024
+DA  - 2024/07
+PB  - ISO/IEC
+M1  - ISO/IEC 5259-4:2024
+UR  - https://www.iso.org/standard/81093.html
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국제표준
+N1  - [30] 라벨링과 평가를 포함한 생애주기별 데이터 품질관리 절차를 다룹니다. 공개된 개요와 판본 정보를 확인했습니다. 유료 본문의 세부 조항을 인용하지 않았습니다. (확인 위치 ISO 공개 개요 및 발행 정보)
+ER  - 
+
+TY  - STAND
+ID  - AIRD31
+TI  - ISO/IEC 5259-5:2025 — Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 5: Data quality governance framework
+AU  - ISO/IEC
+PY  - 2025
+DA  - 2025/02
+PB  - ISO/IEC
+M1  - ISO/IEC 5259-5:2025
+UR  - https://www.iso.org/standard/5259-5
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - 국제표준
+N1  - [31] 조직이 데이터 품질을 감독하고 지휘하는 거버넌스 체계를 다룹니다. 공개된 개요와 판본 정보를 확인했습니다. 유료 본문의 세부 조항을 인용하지 않았습니다. (확인 위치 ISO 공개 개요 및 발행 정보)
+ER  - 
+
+TY  - STAND
+ID  - AIRD32
+TI  - ISO/IEC TR 5259-6:2026 — Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 6: Visualization framework for data quality
+AU  - ISO/IEC
+PY  - 2026
+DA  - 2026/05
+PB  - ISO/IEC
+M1  - ISO/IEC TR 5259-6:2026
+UR  - https://www.iso.org/standard/5259-6
+Y2  - 2026/12/11
+KW  - AI-Ready Data
+KW  - ISO 기술보고서
+N1  - [32] 이해관계자가 측정 결과를 해석할 수 있도록 데이터 품질 시각화 체계를 설명합니다. 제1판 기술보고서의 공개 개요를 확인했습니다. 인증 합격선을 정하는 문서로 해석하지 않았습니다. (확인 위치 ISO 공개 개요 및 발행 단계)
+ER  - 

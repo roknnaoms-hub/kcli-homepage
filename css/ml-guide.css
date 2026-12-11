@@ -103,3 +103,20 @@
   .concept-route li + li { border-inline-start: 0; border-top: 1px solid var(--line); }
   .milestones li { gap: .7rem; }
 }
+
+.briefs-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; }
+.briefs-heading h2 { margin: 0; }
+.briefs-heading time { color: #405b71; font-size: .9rem; font-variant-numeric: tabular-nums; }
+@media (min-width: 761px) {
+  .brief-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+  @supports (grid-template-rows: subgrid) {
+    .brief-grid article { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+    .brief-grid .brief-links { align-self: start; margin-top: 0; }
+  }
+}
+.brief-grid article { border-top: 3px solid #08746c; }
+.brief-grid .brief-series { color: #086a63; font-size: .9rem; font-weight: 750; }
+.brief-grid h3 { color: var(--navy); font-size: clamp(1.12rem, 2vw, 1.32rem); line-height: 1.4; letter-spacing: -.02em; text-wrap: balance; }
+.brief-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; margin-top: auto; padding-top: 12px; }
+.brief-links .auditor-inline-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--navy-2); font-size: .9rem; }
+.brief-links a:focus-visible { outline: 3px solid #08746c; outline-offset: 3px; }
