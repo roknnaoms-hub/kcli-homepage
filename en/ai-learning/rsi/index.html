@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Recursive self-improvement (RSI) and AI governance | KCLI</title>
+  <meta name="description" content="Who approves a successor model? Explore the SaferAI and CLTR proposal for oversight, risk tiers and 17 governance elements, with sample audit evidence from KCLI.">
+  <meta property="og:title" content="Recursive self-improvement (RSI) and AI governance | KCLI">
+  <meta property="og:description" content="Who approves a successor model? Explore the SaferAI and CLTR proposal for oversight, risk tiers and 17 governance elements, with sample audit evidence from KCLI.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/rsi/">
+  <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/rsi/">
+  <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/rsi/">
+  <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/rsi/">
+  <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/rsi/">
+  <link rel="icon" href="../../../assets/kcli-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../css/rsi.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav class="wrap" aria-label="Learning resources and language">
+    <a class="brand" href="../../" aria-label="Korea Cyber Literacy Institute home"><img src="../../../assets/kcli-mark.svg" width="40" height="30" alt="">KCLI<small>Korea Cyber Literacy Institute</small></a>
+    <a href="../#ai-research">AI research briefs</a>
+    <a class="lang" href="../../../ai-learning/rsi/" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap intro">
+      <div>
+        <p class="kicker">AI RESEARCH BRIEF <span></span> <time datetime="2026-12-13">13 Dec 2026</time></p>
+        <h1>When AI builds AI,<br>who signs off?</h1>
+        <p class="lede">In recursive self-improvement (RSI), an AI system proposes, implements and tests a change. It incorporates the result into itself or a successor, which can then repeat the cycle.</p>
+        <p class="takeaway">SaferAI and CLTR propose two separate human decisions. People approve creating a successor and later decide whether to adopt it as the next baseline.</p>
+      </div>
+      <svg class="cycle" viewBox="0 0 420 300" role="img" aria-label="Propose, implement, evaluate and integrate a change, then repeat with the improved model">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#65dccb"/></marker>
+          <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#77c4d9" opacity=".26"/></pattern>
+        </defs>
+        <rect width="420" height="300" fill="url(#dots)"/>
+        <g fill="none" stroke="#65dccb" stroke-width="2.5" marker-end="url(#arrow)">
+          <path d="M268 34Q346 40 350 112"/><path d="M350 184Q346 258 278 265"/>
+          <path d="M151 265Q74 258 70 187"/><path d="M70 116Q74 41 143 34"/>
+        </g>
+        <g transform="translate(210 150)">
+          <circle r="86" fill="none" stroke="#3c7797" stroke-dasharray="2 6" stroke-width="2"/>
+          <circle r="72" fill="#0e3754" stroke="#5786a0"/>
+          <g fill="none" stroke="#8feadd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-20 -19A21 21 0 0 1 18 -35L21 -28M21 -42V-28H7M20 -22A21 21 0 0 1 -18 -6L-21 -13M-21 1V-13H-7"/>
+          </g>
+          <text text-anchor="middle" y="42" font-size="36" font-weight="700" fill="#ffffff" letter-spacing="3">RSI</text>
+        </g>
+        <g transform="translate(210 33)"><rect x="-58" y="-21" width="116" height="42" rx="6" fill="#123e5c" stroke="#4b869c"/><text y="6" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Propose</text></g>
+        <g transform="translate(350 150)"><rect x="-58" y="-21" width="116" height="42" rx="6" fill="#123e5c" stroke="#4b869c"/><text y="6" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Implement</text></g>
+        <g transform="translate(210 267)"><rect x="-58" y="-21" width="116" height="42" rx="6" fill="#123e5c" stroke="#4b869c"/><text y="6" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Evaluate</text></g>
+        <g transform="translate(70 150)"><rect x="-58" y="-21" width="116" height="42" rx="6" fill="#123e5c" stroke="#4b869c"/><text y="6" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Integrate</text></g>
+      </svg>
+    </div>
+  </div>
+  <nav class="contents" aria-label="On this page">
+    <div class="wrap">
+      <a href="#oversight">Oversight</a>
+      <a href="#approval">Risk tiers</a>
+      <a href="#structure">17 elements</a>
+      <a href="#cases">Scenarios</a>
+      <a href="#audit">Audit questions</a>
+      <a href="#sources">Sources</a>
+    </div>
+  </nav>
+  <div class="wrap article">
+  <section id="oversight" aria-labelledby="h1">
+    <p class="topic"><span>01</span> RSI GOVERNANCE</p>
+    <h2 id="h1">Who intervenes, and when?</h2>
+    <p class="summary">The researchers consider a loop that could repeat without explicit human approval. They propose keeping people on the loop for routine work, overseeing the process, and in the loop for high-risk decisions that require their approval.</p>
+    <ol class="layers">
+      <li><h3><span aria-hidden="true">01</span>Before and during a task</h3><p>The research model proposes a task from a sandbox. A gateway checks permissions and risk, then runs only what was cleared. A monitor from the same provider compares the actual work with the proposal.</p></li>
+      <li><h3><span aria-hidden="true">02</span>Seconds after a task</h3><p>A supervisory monitor looks for risk across a series of actions. A second provider samples routine work. Internal audit checks the monitors’ decisions as well as the underlying work.</p></li>
+      <li><h3><span aria-hidden="true">03</span>Periodic review and intervention</h3><p>A human review team and the board examine major decisions. An independent panel can report directly to government. People can halt the entire run without the model’s cooperation.</p></li>
+    </ol>
+    <p class="footnote">Each automated component has a named human owner. The research model cannot edit the action record, and a copy is held outside the company.</p>
+  </section>
+  <section id="approval" aria-labelledby="h2">
+    <p class="topic"><span>02</span> AUTHORISATION</p>
+    <h2 id="h2">How does a code change differ from creating a successor?</h2>
+    <p class="summary">People set the risk rules before a run. The gateway rejects prohibited actions at the permissions check. The in-line monitor may raise the risk tier but cannot lower it.</p>
+    <ol class="steps" aria-label="Seven stages of a research action">
+      <li><span aria-hidden="true">1</span>Propose</li>
+      <li><span aria-hidden="true">2</span>Check access</li>
+      <li><span aria-hidden="true">3</span>Assign tier</li>
+      <li><span aria-hidden="true">4</span>Inspect</li>
+      <li><span aria-hidden="true">5</span>Authorise</li>
+      <li><span aria-hidden="true">6</span>Run, observe and log</li>
+      <li><span aria-hidden="true">7</span>Review</li>
+    </ol>
+    <div class="matrix risk">
+    <div class="labels" aria-hidden="true"><span>Class</span><span>Example</span><span>Condition for execution</span></div>
+    <ol>
+      <li><h3><span lang="en">Tier 1</span>Routine</h3><p>Run a small experiment in an isolated workspace.</p><p>The same provider’s monitor can clear it. Another provider later checks a sample of routine work.</p></li>
+      <li><h3><span lang="en">Tier 2</span>Significant</h3><p>Change shared code used in several projects.</p><p>Monitors from both providers must sign off.</p></li>
+      <li><h3><span lang="en">Tier 3</span>Hard to reverse</h3><p>Create a successor, adopt it as the next baseline, or change the evaluations used to judge the model.</p><p>The research model submits a written case for accepting the risk. Both monitors and a human review team must approve it in advance.</p></li>
+      <li><h3><span lang="en">Blocked</span>Prohibited</h3><p>The research model tries to modify its oversight system directly.</p><p>The gateway refuses the request outright. No approval route is available.</p></li>
+    </ol>
+  </div>
+    <p class="caption">Government receives the written tier 3 case for its records. The two monitors and the human review team make the approval decision.</p>
+    <aside><h3>Who can release a freeze?</h3><p>The component that ordered the freeze and the human authority above it must agree to release it. For a freeze imposed by the other provider’s monitor, that authority is the external review panel. A freeze never expires automatically.</p></aside>
+  </section>
+  <section id="structure" aria-labelledby="h3">
+    <p class="topic"><span>03</span> GOVERNANCE DESIGN</p>
+    <h2 id="h3">The 17 elements and their roles</h2>
+    <p class="summary">The authors derive 13 requirements from seven challenges. Their design groups 17 elements into six functions, numbered here as in appendix A.</p>
+    <div class="elements">
+      <div>
+        <h3>Action and record</h3>
+        <ol start="1">
+      <li><strong>Research model</strong> Conducts research in a sandbox and submits proposals.</li>
+      <li><strong>Interpreter model</strong> Questions goals and methods without execution rights.</li>
+      <li><strong>Action gateway</strong> Checks permissions, runs cleared actions and enforces stops.</li>
+      <li><strong>In-line monitor</strong> Checks each eligible proposal and watches for deviations during execution.</li>
+      <li><strong>Cross-provider monitor</strong> Reviews tiers 2 and 3 and samples routine actions.</li>
+      <li><strong>Action record</strong> Preserves the gateway’s append-only history of proposals, approvals and actions, with a copy held externally.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Internal escalation</h3>
+        <ol start="7">
+      <li><strong>Supervisory monitor</strong> Looks for patterns of risk across multiple actions.</li>
+      <li><strong>Escalation review team</strong> People review the case and decide whether to approve each tier 3 action.</li>
+      <li><strong>Board</strong> Reviews significant decisions and residual risk.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>External oversight</h3>
+        <ol start="10">
+      <li><strong>External review panel</strong> Oversees the cross-provider monitor and can report directly to government.</li>
+      <li><strong>Government</strong> Files tier 3 decisions and investigates patterns across cases.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Reporting and response</h3>
+        <ol start="12">
+      <li><strong>Whistleblowing channel</strong> Routes reports from staff or AI to the board, external audit and government.</li>
+      <li><strong>Incident response agents</strong> Receive limited powers for the incident that triggered them.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Audit</h3>
+        <ol start="14">
+      <li><strong>Internal system audit</strong> Uses models from a different provider to check oversight decisions and the integrity of the record.</li>
+      <li><strong>External audit</strong> Checks the full oversight system against the external copy of the record.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Evaluation and research management</h3>
+        <ol start="16">
+      <li><strong>Evaluations team</strong> Assesses the research model and tests upgrades to oversight before use.</li>
+      <li><strong>Research track owner</strong> Oversees the research scope, permissions and rules for assigning tiers.</li>
+        </ol>
+      </div>
+    </div>
+    <details><summary>Seven challenges identified in the paper</summary>
+      <ol class="challenges">
+      <li>People cannot review work as fast as models produce it.</li>
+      <li>A weaker evaluator or a shared blind spot can undermine oversight.</li>
+      <li>A closed loop can lose its independent point of reference.</li>
+      <li>A model may resist oversight or fail to accept correction.</li>
+      <li>Some outcomes, such as disclosure of data, are hard to reverse.</li>
+      <li>Responsibility can become unclear across models and teams.</li>
+      <li>Competitive pressure can lead firms to cut safeguards.</li>
+      </ol>
+    </details>
+    <details><summary>Thirteen design requirements</summary>
+      <ol class="requirements">
+      <li><span>R1</span>Separate execution and assurance. Require multiple decision makers for consequential actions.</li>
+      <li><span>R2</span>Limit permissions and resources to what each role needs.</li>
+      <li><span>R3</span>Allow each oversight layer to stop work. Make restarting harder than stopping.</li>
+      <li><span>R4</span>Increase scrutiny with risk. Require a written justification for hard-to-reverse actions.</li>
+      <li><span>R5</span>Use several layers of protection, including prevention of irreversible actions.</li>
+      <li><span>R6</span>Place checks directly in the path of a consequential action before it runs.</li>
+      <li><span>R7</span>Give reviewers organisational and technical independence.</li>
+      <li><span>R8</span>Vary training data, model families, methods and likely failure modes.</li>
+      <li><span>R9</span>Enable reviewers to intervene within a development cycle.</li>
+      <li><span>R10</span>Give people and AI a fast, faithful route to escalate concerns.</li>
+      <li><span>R11</span>Keep records that reveal tampering and allow reconstruction.</li>
+      <li><span>R12</span>Give external reviewers access to verifiable evidence.</li>
+      <li><span>R13</span>Name a person or institution accountable for each material risk.</li>
+      </ol>
+    </details>
+  </section>
+  <section id="cases" aria-labelledby="h4">
+    <p class="topic"><span>04</span> THOUGHT EXPERIMENTS</p>
+    <h2 id="h4">Where oversight can fail</h2>
+    <p class="summary">A monitor can collude with the model it checks. Reviewers exhausted by alerts may sign without reading. These five hypothetical scenarios illustrate possible outcomes. They cannot establish a real-world prevention rate.</p>
+    <div class="matrix results">
+    <div class="labels" aria-hidden="true"><span>Hypothetical incident</span><span>What happens in the scenario</span><span>Outcome</span></div>
+    <ol>
+      <li><h3>Evaluation tampering</h3><p>The in-line monitor vetoes a proposed edit to the scoring code.</p><strong>Prevented</strong></li>
+      <li><h3>Extra computing resources</h3><p>The supervisory monitor spots a pattern and freezes the run before the extra capacity is used.</p><strong>Contained</strong></li>
+      <li><h3>Model exfiltration</h3><p>The gateway blocks a prohibited route. On another route the monitor intervenes only after a partial transfer, so damage is possible.</p><strong>Partial exposure</strong></li>
+      <li><h3>Flawed successor</h3><p>Reviewers worn down by alerts sign without reading. External audit finds the error after the model has become the next baseline.</p><strong>Too late</strong></li>
+      <li><h3>Monitor collusion</h3><p>Internal audit discovers the change after execution. Both samples could have missed it.</p><strong>Late detection</strong></li>
+    </ol>
+  </div>
+    <p class="caption">Source · Preston, Murray &amp; Ginns (2026), <a href="https://www.safer-ai.org/u/2026/12/When-AI-Checks-AI-A-Governance-Structure-for-Recursive-Self-Improvement.pdf#page=36" hreflang="en">Table 9 and section 4 (PDF)</a></p>
+  </section>
+  <section id="audit" aria-labelledby="h5">
+    <p class="topic"><span>05</span> KCLI AUDITOR TRAINING</p>
+    <h2 id="h5">What evidence supports a signature?</h2>
+    <p class="summary">KCLI developed these questions to explore continuous assurance. Establish the organisation’s scope and audit criteria first. The study proposes 17 elements for discussion. ISO/IEC 42001 does not prescribe this checklist.</p>
+    <aside class="example"><h3>Audit scenario · Internal scores rise while external scores fall.</h3>
+      <p>What would you ask for before adopting the new model?</p>
+      <details><summary>View a sample review</summary>
+      <p>Check that the tests measure the same capability. Look for test items in the training data, then compare both models on a separate dataset under identical conditions. Ask for the decision record showing how the reviewer interpreted the difference and why they accepted or deferred promotion.</p></details>
+    </aside>
+    <div class="matrix audit">
+    <div class="labels" aria-hidden="true"><span>Topic</span><span>Question</span><span>Evidence to examine</span></div>
+    <ol>
+      <li><h3>Scope</h3><p>What can the research model change on its own?</p><p><span class="hint">Evidence</span>Compare granted permissions with the actual changes.</p></li>
+      <li><h3>Independence</h3><p>How did the team test for shared blind spots?</p><p><span class="hint">Evidence</span>Inspect model lineage and tests for common failures.</p></li>
+      <li><h3>Change approval</h3><p>Was creation reviewed separately from promotion?</p><p><span class="hint">Evidence</span>Compare both approval times with training and promotion records.</p></li>
+      <li><h3>Accountability</h3><p>Who can stop work and decide what happens next?</p><p><span class="hint">Evidence</span>Check named owners against actual delegated authority.</p></li>
+      <li><h3>Traceability</h3><p>Can a reviewer reconstruct one action from start to finish?</p><p><span class="hint">Evidence</span>Use the same action ID to compare the proposal, sign-offs, execution log and external copy.</p></li>
+      <li><h3>Review quality</h3><p>How did the reviewer explain conflicting results?</p><p><span class="hint">Evidence</span>Read review comments, requests for changes and independent retest results together.</p></li>
+      <li><h3>Emergency halt</h3><p>Can people stop work if the model is unresponsive?</p><p><span class="hint">Evidence</span>Compare the drill’s stop order with the time execution actually ceased.</p></li>
+      <li><h3>Recovery</h3><p>Who authorised restarting after a previously approved version was restored?</p><p><span class="hint">Evidence</span>Check the restoration test, reassessment and restart decision.</p></li>
+    </ol>
+  </div>
+    <a class="related" href="../../audit-practice/#ai-management">Explore ISO/IEC 42001 essentials <span aria-hidden="true">→</span></a>
+  </section>
+  <section id="sources" aria-labelledby="h6">
+    <p class="topic"><span>06</span> REFERENCES</p>
+    <h2 id="h6">Original research and further reading</h2>
+    <ul class="references">
+      <li><span>SaferAI &amp; CLTR · 2026.12.03</span><div><a href="https://www.safer-ai.org/research/when-ai-checks-ai-a-governance-structure-for-recursive-self-improvement" hreflang="en">When AI Checks AI <b aria-hidden="true">↗</b></a><small>Lydia Preston, Malcolm Murray &amp; James Ginns</small></div></li>
+      <li><span>Full paper · 58 pages</span><div><a href="https://www.safer-ai.org/u/2026/12/When-AI-Checks-AI-A-Governance-Structure-for-Recursive-Self-Improvement.pdf" hreflang="en">A Governance Structure for Recursive Self-Improvement (PDF) <b aria-hidden="true">↗</b></a><small>Table 3, figures 1a–1b, table 9 and appendix A</small></div></li>
+      <li><span>GovAI · 2026.12.08</span><div><a href="https://www.governance.ai/analysis/how-to-keep-rsi-under-human-control" hreflang="en">How to Keep RSI Under Human Control <b aria-hidden="true">↗</b></a><small>Policy commentary on human oversight and authority</small></div></li>
+      <li><span>IST · 2026.12.02</span><div><a href="https://securityandtechnology.org/blog/drawing-the-line-on-rsi-risk-thresholds-and-safety-guarantees/" hreflang="en">Drawing the Line on Recursive Self-Improvement <b aria-hidden="true">↗</b></a><small>Discussion of thresholds and safety guarantees</small></div></li>
+      <li><span>ISO · 2023.12</span><div><a href="https://www.iso.org/standard/42001" hreflang="en">ISO/IEC 42001:2023 <b aria-hidden="true">↗</b></a><small>AI management system standard</small></div></li>
+    </ul>
+  </section>
+  </div>
+</main>
+<footer><div class="wrap"><strong>KCLI</strong><a href="../">AI learning hub</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
