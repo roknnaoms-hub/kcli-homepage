@@ -171,3 +171,9 @@ footer a:last-child { margin-left: auto; }
   details::details-content { content-visibility: visible; }
   summary::after { display: none; }
 }
+
+.rsi-poster { max-width: 880px; margin: 0 auto 2rem; text-align: center; }
+.rsi-poster a { display: block; cursor: zoom-in; }
+.rsi-poster img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.rsi-poster span { display: inline-block; padding: .75rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+@media print { .rsi-poster { display: none; } }
