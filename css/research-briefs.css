@@ -1,0 +1,95 @@
+/* Article-specific components, sharing the existing KCLI research brief layout. */
+h1 span {color:var(--mint);font-size:.85em;letter-spacing:-.02em}
+.original {display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;color:white;font-size:.95rem}
+.hero :focus-visible {outline-color:var(--gold)}
+dl,dd,figure {margin:0}
+.exhibit {font-variant-numeric:tabular-nums;min-width:0;background:#10344f;border:1px solid #45627b;padding:clamp(18px,2.5vw,32px);border-radius:9px}
+.exhibit figcaption {font-size:1.12rem;color:white;line-height:1.45;font-weight:700;text-wrap:balance}
+.exhibit p,.decision small {color:#d0e1ea;font-size:.9rem;line-height:1.55;display:block;margin-top:14px}
+.plot>div,.decision>div {display:grid;align-items:baseline;grid-template-columns:1fr 1.15fr;gap:4px;margin-top:18px}
+.plot dd,.decision dd {display:contents}
+.plot>div {grid-template-columns:1fr auto auto;column-gap:15px}
+.exhibit dt {font-weight:700;color:#fff}
+.exhibit b {text-align:right;font-size:1.27rem;color:var(--mint)}
+.plot b {min-width:4.4rem}
+.plot span {color:#c9dce7;font-size:.92rem}
+.bar {width:100%;height:9px;display:block;grid-column:1/-1}
+.exhibit .track {fill:#2e526e}
+.exhibit .fill {fill:var(--mint)}
+.decision>div {border-top:1px solid #476579;padding-top:14px}
+.decision small {grid-column:1/-1;margin-top:0}
+.decision>div:nth-child(2) b {color:#ffdb85}
+.decision>div:nth-child(3) b {color:#b9d6ff}
+.layers h3 {display:block}
+.layers h3 span {display:block;font-size:.92rem;margin-bottom:8px}
+.years {margin-top:28px;border-top:2px solid var(--navy)}
+.years li,.lines>div {display:grid;grid-template-columns:6rem 1fr;gap:20px;align-items:baseline;border-bottom:1px solid var(--line);padding:18px 0}
+.years a {font-size:1.13rem;font-variant-numeric:tabular-nums}
+.years p {margin-top:5px}
+.lines {margin:15px 0 0}
+.lines>div {grid-template-columns:minmax(185px,23%) 1fr}
+.lines div:last-child {border-bottom:0}
+.lines dt {font-weight:700;color:var(--navy)}
+.stats {display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.stats>div {background:#eef5fa;padding:clamp(16px,2.8vw,30px);border-top:3px solid var(--blue)}
+.stats>div+div {background:#ebf7f3;border-color:var(--teal)}
+.stats dt {color:var(--navy);font-weight:700}
+.stats dd {font-size:clamp(1.75rem,3.6vw,2.6rem);font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.stats>div+div dd {color:var(--teal)}
+.stats small {display:block;font-size:1rem;line-height:1.6;font-weight:400;color:var(--body)}
+.minor {font-size:1.28rem;margin:36px 0 12px}
+.table-wrap {margin:15px 0 20px;overflow:auto}
+table {width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+caption {font-weight:700;text-align:left;padding:0 0 10px;color:var(--navy)}
+th,td {padding:13px 18px;border-bottom:1px solid var(--line)}
+thead {background:#eef4f8;border-top:2px solid var(--navy);color:var(--navy)}
+tr th:first-child {text-align:left}
+.rag {table-layout:fixed}
+.rag th:first-child {width:24%}
+.rag tr:last-child {background:#ecf7f4;color:var(--teal);font-weight:700}
+.rag .track {fill:#dbe6ed}
+.rag .fill {fill:#316693}
+.rag td:last-child .fill {fill:var(--teal)}
+.rag .bar {margin-top:7px}
+.catalogue,.catalogue li {margin:0}
+.catalogue li {grid-template-columns:6.5rem 1fr;padding:12px 0}
+.catalogue li span {font-variant-numeric:tabular-nums}
+.catalogue li a {font-weight:600}
+.catalogue li a:lang(en) {word-break:normal}
+details {margin-top:20px}
+details+details {margin-top:0}
+.downloads,.more {display:flex;gap:4px 28px;align-items:center;flex-wrap:wrap}
+.downloads a,.more a {display:inline-flex;align-items:center;min-height:44px}
+.more {border-top:1px solid var(--line);padding:20px 0 36px}
+@media(max-width:960px) {
+  .plot>div {column-gap:8px}
+  .decision>div {grid-template-columns:auto auto}
+  .contents .wrap {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px) {
+  .lines>div,.catalogue li {grid-template-columns:1fr;gap:4px}
+  .years li {grid-template-columns:4.4rem 1fr;gap:8px}
+  .years a {font-size:1rem}
+  th,td {padding:12px 8px}
+  table {font-size:.92rem}
+  .contents .wrap {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .more {flex-direction:column;align-items:start}
+}
+@media(max-width:540px) {
+  .stats {grid-template-columns:1fr;gap:14px}
+  .exhibit b {font-size:1.1rem}
+  .plot>div {margin-top:12px}
+  .plot b {min-width:3.6rem}
+  .table-wrap {font-size:.93rem}
+  th,td {padding:10px 5px}
+  .scores th {font-size:.85rem}
+  .rag th:first-child {width:28%}
+}
+@media print {
+  .exhibit {background:white;color:var(--navy);break-inside:avoid;margin-top:10px}
+  .exhibit .track {fill:#ddd}
+  .exhibit .fill {fill:#126354}
+  .more,.downloads,.original {display:none}
+  .table-wrap {overflow:visible}
+  .lines>div,tr {break-inside:avoid}
+}

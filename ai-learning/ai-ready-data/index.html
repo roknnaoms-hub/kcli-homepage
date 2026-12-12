@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>AI-Ready Data · AI 활용 준비도 검증 | KCLI</title>
+  <meta name="description" content="검색·학습·평가 목적별 데이터 준비도, 문서 검색과 답변 비교, PACT 원칙, ISO/IEC 5259와 참고문헌 32건을 살펴봅니다.">
+  <meta property="og:title" content="AI-Ready Data · AI 활용 준비도 검증 | KCLI">
+  <meta property="og:description" content="검색·학습·평가 목적별 데이터 준비도, 문서 검색과 답변 비교, PACT 원칙, ISO/IEC 5259와 참고문헌 32건을 살펴봅니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-ready-data/">
+  <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-ready-data/">
+  <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-ready-data/">
+  <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/ai-ready-data/">
+  <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-ready-data/">
+  <link rel="icon" href="../../assets/kcli-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/rsi.css">
+  <link rel="stylesheet" href="../../css/research-briefs.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">본문 바로가기</a>
+<header>
+  <nav class="wrap" aria-label="학습자료와 언어">
+    <a class="brand" href="../../" aria-label="한국사이버리터러시연구원 홈"><img src="../../assets/kcli-mark.svg" width="40" height="30" alt="">KCLI<small>한국사이버리터러시연구원</small></a>
+    <a href="../#ai-research">AI 연구 브리프</a>
+    <a class="lang" href="../../en/ai-learning/ai-ready-data/" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap intro">
+      <div>
+        <p class="kicker">AI 연구 브리프 <span></span> <time datetime="2026-12-13">2026. 12. 13.</time></p>
+        <h1>AI-Ready Data</h1>
+        <p class="lede">검색에 쓸 수 있는 문서라면 모델 학습에도 사용할 수 있을까요? 같은 자료도 사용 목적에 따라 필요한 권한과 품질 검증 방법이 달라집니다.</p>
+        <p class="takeaway">데이터 버전과 사용 목적을 한 쌍으로 기록하고, 그 용도에 맞는 시험 결과를 근거로 활용 여부를 판단합니다.</p>
+        <a class="original" href="../../assets/ai-learning/AI-Ready_Data_Research_20261211.pdf" hreflang="ko" type="application/pdf">한국어 PDF · 11쪽 <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="exhibit"><figcaption>판정 예시 · 같은 기준서, 세 가지 용도</figcaption><dl class="decision"><div><dt>문서 검색</dt><dd><b>시범 허용</b><small>현행 조항과 예외를 확인했습니다.</small></dd></div><div><dt>모델 학습</dt><dd><b>보류</b><small>학습에 쓸 권한을 확인해야 합니다.</small></dd></div><div><dt>성능 평가</dt><dd><b>준비 중</b><small>전문가가 정답 근거를 검토 중입니다.</small></dd></div></dl></figure>
+    </div>
+  </div>
+  <nav class="contents" aria-label="본문 목차">
+    <div class="wrap">
+    <a href="#purpose">용도별 판정</a>
+    <a href="#retrieval">검색과 답변</a>
+    <a href="#agents">에이전트와 PACT</a>
+    <a href="#standards">데이터 품질 표준</a>
+    <a href="#review">준비도 점검</a>
+    <a href="#sources">참고자료 32건</a>
+    </div>
+  </nav>
+  <div class="wrap article">
+<section id="purpose" aria-labelledby="title-purpose">
+  <p class="topic"><span>01</span> 용도별 판정</p>
+  <h2 id="title-purpose">데이터 품질을 확인한 다음에는 무엇을 볼까요?</h2>
+  <p class="summary">AI-Ready Data는 특정 AI 과업에 필요한 품질, 의미, 이용 조건과 처리 이력을 갖춘 데이터입니다. 누락·중복·단위 오류 같은 공통 품질과 용도별 적합성을 구분해서 평가합니다.</p>
+  <ol class="layers">
+  <li><h3><span>01</span>문서 검색</h3><p>현행 조항과 표의 단위, 각주, 적용 예외를 함께 찾을 수 있는지 시험합니다.</p></li>
+  <li><h3><span>02</span>모델 학습</h3><p>학습에 사용할 권한이 있는지 확인하고 대상 집단을 대표하는 자료와 검수한 라벨을 준비합니다.</p></li>
+  <li><h3><span>03</span>성능 평가</h3><p>학습에 쓰인 시험과 평가에 쓰일 시험이 겹치지 않는지 확인합니다. 별도로 검토한 정답과 비교합니다.</p></li>
+</ol><aside><h3>판정 기록 예시 · 기준서 A 현행판</h3><p>검색 시범은 허용합니다. 학습 이용 조건은 확인되지 않아 보류합니다. 평가용으로는 전문가가 검토한 문항과 근거표가 필요합니다. 개정판이 발행되면 바뀐 조항과 연결된 문항을 다시 시험합니다.</p></aside><p class="caption">김학래의 연구는 공통 품질(Q-Tier)과 목적별 준비도(P-Tier)를 구분합니다. <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003382926">국내 연구 초록 [09]</a></p><details><summary>메타데이터를 보완하면 무엇이 나아질까요?</summary>
+<p class="caption">SetGo 연구진이 식별자, 이용 조건, 출처 정보를 보완한 뒤 기후 자료의 FAIR 점수는 57%에서 91%로 올랐습니다. FAIR는 자료의 검색·접근·연계·재사용 가능성을 다룹니다. 이 실험은 메타데이터를 평가했으므로 모델 학습 성능의 변화는 알 수 없습니다. <a href="https://arxiv.org/abs/2607.22677">사전공개 논문 [08]</a></p>
+</details>
+</section>
+<section id="retrieval" aria-labelledby="title-retrieval">
+  <p class="topic"><span>02</span> 검색과 답변</p>
+  <h2 id="title-retrieval">근거를 더 많이 찾으면 답변도 더 완전할까요?</h2>
+  <p class="summary">UniDoc-Bench 연구진은 8개 분야의 질문·답변 1,600쌍을 평가했습니다. 아래 세 조건은 모두 GPT-4.1로 답변했습니다. 결합 검색은 텍스트와 이미지에서 각각 5개씩 선택했습니다.</p>
+  <div class="table-wrap" role="region" tabindex="0" aria-label="UniDoc-Bench · 검색 방식별 평균값(0~1)">
+  <table class="rag">
+    <caption>UniDoc-Bench · 검색 방식별 평균값(0~1)</caption>
+    <thead><tr><th scope="col">검색 방식</th><th scope="col">상위 10개 근거 회수율</th><th scope="col">답변 완전성</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">텍스트</th><td><span class="value">0.790</span><svg aria-hidden="true" class="bar" viewBox="0 0 1000 10" preserveAspectRatio="none"><rect width="1000" height="10" class="track"/><rect width="790.00" height="10" class="fill"/></svg></td><td><span class="value">0.619</span><svg aria-hidden="true" class="bar" viewBox="0 0 1000 10" preserveAspectRatio="none"><rect width="1000" height="10" class="track"/><rect width="619.00" height="10" class="fill"/></svg></td></tr>
+    <tr><th scope="row">이미지</th><td><span class="value">0.821</span><svg aria-hidden="true" class="bar" viewBox="0 0 1000 10" preserveAspectRatio="none"><rect width="1000" height="10" class="track"/><rect width="821.00" height="10" class="fill"/></svg></td><td><span class="value">0.527</span><svg aria-hidden="true" class="bar" viewBox="0 0 1000 10" preserveAspectRatio="none"><rect width="1000" height="10" class="track"/><rect width="527.00" height="10" class="fill"/></svg></td></tr>
+    <tr><th scope="row">텍스트와 이미지</th><td><span class="value">0.864</span><svg aria-hidden="true" class="bar" viewBox="0 0 1000 10" preserveAspectRatio="none"><rect width="1000" height="10" class="track"/><rect width="864.00" height="10" class="fill"/></svg></td><td><span class="value">0.654</span><svg aria-hidden="true" class="bar" viewBox="0 0 1000 10" preserveAspectRatio="none"><rect width="1000" height="10" class="track"/><rect width="654.00" height="10" class="fill"/></svg></td></tr>
+    </tbody>
+  </table>
+</div><dl class="lines">
+  <div><dt>근거 회수율</dt><dd>정답에 필요한 근거 중 상위 10개 검색 결과에서 찾은 비율입니다. 이미지 검색은 텍스트 검색보다 더 많은 근거를 찾았습니다.</dd></div>
+  <div><dt>답변 완전성</dt><dd>기준 답변에 필요한 사실을 얼마나 포함했는지 평가합니다. 이미지 검색에서는 이 값이 오히려 낮아졌습니다.</dd></div>
+</dl><p class="caption">결합 검색은 텍스트 단독보다 근거 회수율이 0.074, 답변 완전성이 0.035 높았습니다. 이 연구의 반올림된 평균값으로 계산했습니다. <a href="https://aclanthology.org/2026.findings-emnlp.534/">논문 표 3·4 [21]</a></p>
+</section>
+<section id="agents" aria-labelledby="title-agents">
+  <p class="topic"><span>03</span> 에이전트와 PACT</p>
+  <h2 id="title-agents">에이전트가 데이터를 선택하려면 어떤 설명이 필요할까요?</h2>
+  <p class="summary">Zhou 등이 제안한 PACT 원칙을 데이터 설명서에 적용한 예입니다. 자동화된 도구가 데이터셋을 고를 때 그 선택의 적절성을 사람이 다시 확인할 수 있도록 기록합니다.</p>
+  <dl class="lines">
+  <div><dt>P · Purpose-aware</dt><dd>어떤 과업에 적합합니까? 권장 용도, 제한 용도와 적용 기간을 명시합니다.</dd></div>
+  <div><dt>A · Actionable</dt><dd>어떻게 처리합니까? 파일 선택 기준과 필수 입력, 출력 예시를 제공합니다.</dd></div>
+  <div><dt>C · Composable</dt><dd>다른 자료와 결합할 수 있습니까? 연결 키, 단위, 시간 기준과 용어 대응표를 제공합니다.</dd></div>
+  <div><dt>T · Trustworthy</dt><dd>결과를 다시 확인할 수 있습니까? 출처, 허용 범위와 검증 기록을 연결합니다.</dd></div>
+</dl><p class="caption"><a href="https://arxiv.org/abs/2612.14701">PACT 제안 논문 2.1절 [01]</a> · 연구자가 제안한 원칙입니다.</p><details><summary>데이터셋 검색 실험 · 첫 번째 결과가 정답인 비율</summary>
+<p class="caption">Huang 등의 질의 104건에서 사용 설명을 텍스트로 검색한 조건은 70.19%, 사용 절차까지 연결한 조건은 80.77%였습니다. 분야 선택과 검색 절차도 달라졌으므로 10.58%p 차이 전체를 메타데이터의 효과로 해석하기는 어렵습니다. <a href="https://arxiv.org/abs/2608.19625">사전공개 논문 [07]</a></p>
+</details>
+</section>
+<section id="standards" aria-labelledby="title-standards">
+  <p class="topic"><span>04</span> 데이터 품질 표준</p>
+  <h2 id="title-standards">ISO/IEC 5259를 어떤 기록과 연결할까요?</h2>
+  <p class="summary">각 문서의 공개 개요에 맞춰 현장에서 확인할 자료를 예시로 제시합니다. 제6부는 기술보고서(TR)입니다. 프로젝트별 양식은 사용 목적과 적용 기준에 따라 정합니다.</p>
+  <dl class="lines specs">
+  <div><dt><a href="https://www.iso.org/standard/81088.html">ISO/IEC 5259-1:2024</a></dt><dd><strong>개요와 용어</strong><br>품질 특성 정의표와 용어집</dd></div>
+  <div><dt><a href="https://www.iso.org/standard/81860.html">ISO/IEC 5259-2:2024</a></dt><dd><strong>품질 측정</strong><br>지표의 분자·분모, 측정 단위와 시점</dd></div>
+  <div><dt><a href="https://www.iso.org/standard/81092.html">ISO/IEC 5259-3:2024</a></dt><dd><strong>품질관리 요구사항과 지침</strong><br>품질관리 계획, 검토와 시정 기록</dd></div>
+  <div><dt><a href="https://www.iso.org/standard/81093.html">ISO/IEC 5259-4:2024</a></dt><dd><strong>품질관리 프로세스</strong><br>전처리·라벨 검수·재검사 절차</dd></div>
+  <div><dt><a href="https://www.iso.org/standard/5259-5">ISO/IEC 5259-5:2025</a></dt><dd><strong>품질 거버넌스</strong><br>관리 책임자, 예외 승인권자와 보고 경로</dd></div>
+  <div><dt><a href="https://www.iso.org/standard/5259-6">ISO/IEC TR 5259-6:2026</a></dt><dd><strong>품질 측정 결과 시각화</strong><br>자료의 출처와 버전에 따른 오류율 비교표</dd></div>
+</dl><aside><h3>기계가 읽을 수 있는 출처 기록</h3><p>Croissant 1.1에서는 원천 데이터와 버전, 변환 작업, 책임 주체를 서로 연결할 수 있습니다. 예를 들어 온도 단위를 바꾸었다면 원본 파일과 변환 절차, 처리 담당자를 결과에서 추적할 수 있게 합니다. <a href="https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html">Croissant 1.1 [26]</a></p></aside>
+</section>
+<section id="review" aria-labelledby="title-review">
+  <p class="topic"><span>05</span> 준비도 점검</p>
+  <h2 id="title-review">활용 여부를 판단하는 세 가지 지표</h2>
+  <p class="summary">KCLI 실무 예시입니다. 각 비율에 100을 곱해 백분율로 표시합니다. 분모가 0이면 산출 불가로 기록합니다. 허용 기준은 오류가 미칠 영향을 고려해 목적별로 정합니다.</p>
+  <dl class="lines">
+  <div><dt>집단 중복률</dt><dd>학습 자료에도 포함된 평가 집단 수 ÷ 전체 평가 집단 수. 새 시험의 예측이 목적이라면 동일 시험에서 나온 관측값이 양쪽에 걸쳐 있는지 점검합니다.</dd></div>
+  <div><dt>근거 검색 성공률</dt><dd>상위 k개 결과에 필수 근거가 모두 포함된 질문 수 ÷ 정답 근거가 있는 전체 질문 수. 시험 전에 필수 근거와 k를 고정합니다.</dd></div>
+  <div><dt>답변 근거 일치율</dt><dd>유효한 판본으로 뒷받침되는 사실 진술 수 ÷ 검토한 사실 진술 수. 무응답과 필수 사실 누락은 따로 집계합니다.</dd></div>
+</dl><details><summary>시험·모의자료와 설계기준서 점검 사례</summary>
+<dl class="lines">
+  <div><dt>시험·모의자료</dt><dd>실측·모의·파생 자료를 구분하고 실행 ID, 단위, 시각 기준과 모형 버전을 남깁니다. 같은 시험의 연속 관측값은 하나의 집단으로 관리합니다.</dd></div>
+  <div><dt>설계기준서</dt><dd>시행일과 폐지일을 확인하고 정답표에 조항, 쪽, 표의 행·열, 단위와 각주를 기록합니다. 문서 변환에서 취소선이 사라져 폐지 문구가 검색되는지도 시험합니다.</dd></div>
+  <div><dt>변경 후 확인</dt><dd>원천 자료나 전처리 방식이 바뀌면 변경 전후의 차이와 영향받은 문항을 기록하고 재시험 결과를 남깁니다.</dd></div>
+</dl>
+</details>
+</section>
+<section id="sources" aria-labelledby="title-sources">
+  <p class="topic"><span>06</span> 참고자료 32건</p>
+  <h2 id="title-sources">연구·정책·표준 자료 목록</h2>
+  <p class="summary">2026년 12월 11일 기준으로 선별한 32건입니다. 2026년 자료 25건, 국내 자료 6건, 사전공개본 6건을 포함합니다. 서로 겹치는 분류이며, 번호는 한국어 보고서 8~11쪽의 서지 순서입니다.</p>
+  <div class="downloads"><a href="../../assets/ai-learning/AI-Ready_Data_Research_20261211.pdf" download>한국어 보고서 저장 · PDF 11쪽</a><a href="../../assets/ai-learning/AI-Ready_Data_References_20261211.ris" download>참고문헌 32건 저장 · RIS</a></div><details><summary>01–08 · 최근 연구와 공개 평가 도구</summary>
+<ol class="references catalogue" start="1">
+<li><span>01 · 2026</span><div><a lang="en" href="https://arxiv.org/abs/2612.14701">From AI-ready to Agent-ready: Towards New Paradigm of Scientific Data Sharing in Agentic AI Era</a></div></li>
+<li><span>02 · 2026</span><div><a lang="en" href="https://zenodo.org/records/24990507">Measuring the AI readiness of the geosciences: technical report, data and toolkit</a></div></li>
+<li><span>03 · 2026</span><div><a lang="en" href="https://arxiv.org/abs/2611.27313">A Framework for AI-Ready Data in Earth and Environmental Science</a></div></li>
+<li><span>04 · 2026</span><div><a lang="en" href="https://arxiv.org/abs/2611.03327">From FAIR to AI-FAIR: Metadata-First Infrastructure for AI-Enabled Science</a></div></li>
+<li><span>05 · 2026</span><div><a lang="en" href="https://zenodo.org/records/23609901">Rubric for review of AI-readiness evaluation criteria</a></div></li>
+<li><span>06 · 2026</span><div><a lang="en" href="https://arxiv.org/abs/2609.34987">Toward FAIR and AI-Ready Data: An Assessment of the GlueX Experiment’s Data Ecosystem at Jefferson Lab</a></div></li>
+<li><span>07 · 2026</span><div><a lang="en" href="https://arxiv.org/abs/2608.19625">Scientific Data Skills: Enabling Agent-Ready Scientific Data Services at Scale</a></div></li>
+<li><span>08 · 2026</span><div><a lang="en" href="https://arxiv.org/abs/2607.22677">SetGo: Metadata Readiness for Scientific AI Datasets</a></div></li>
+</ol>
+</details><details><summary>09–16 · 한국의 연구·정책과 해외 지침</summary>
+<ol class="references catalogue" start="9">
+<li><span>09 · 2026</span><div><a lang="ko" href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003382926">AI Ready Data의 개념 정립과 표준화 방향 연구</a></div></li>
+<li><span>10 · 2026</span><div><a lang="ko" href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003351613">AI Ready Data의 개념적 구조와 한국의 AI Ready 공공데이터 정책 분석</a></div></li>
+<li><span>11 · 2026</span><div><a lang="ko" href="https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003386347">소형가전 제조기업의 AI-Ready 데이터 관리 및 자동화 연구 설계를 위한 기초연구</a></div></li>
+<li><span>12 · 2026</span><div><a lang="ko" href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003373496">인공지능 활용 관점의 시도교육청 공공데이터 개방 실태 분석과 개선</a></div></li>
+<li><span>13 · 2026</span><div><a lang="ko" href="https://gisc.or.kr/materials/2026/2026-11-02/GISC2026_1102_%EA%B9%80%EC%84%A0%ED%83%9C.pdf">AI 레디(AI-Ready) 표준 생태계 조성 추진 현황</a></div></li>
+<li><span>14 · 2026</span><div><a lang="ko" href="https://www.aigov.go.kr/promotion/notice/59">TOP 100 공공데이터로 AI 민주정부 뒷받침, 공공데이터전략위 개최</a></div></li>
+<li><span>15 · 2026</span><div><a lang="en" href="https://assets.publishing.service.gov.uk/media/696e43965a37ab534a9e23ac/Building_AI-Ready_Datasets_for_the_UK.pdf">Guidelines and best practices for making government datasets ready for AI</a></div></li>
+<li><span>16 · 2026</span><div><a lang="en" href="https://theodi.org/insights/reports/a-framework-for-ai-ready-enterprise-data/">A framework for AI-ready enterprise data</a></div></li>
+</ol>
+</details><details><summary>17–24 · 평가 방법과 비교 실험</summary>
+<ol class="references catalogue" start="17">
+<li><span>17 · 2025</span><div><a lang="en" href="https://escholarship.org/content/qt5wq744k8/qt5wq744k8.pdf">Data Readiness for AI: A 360-Degree Survey</a></div></li>
+<li><span>18 · 2026</span><div><a lang="en" href="https://onlinelibrary.wiley.com/doi/full/10.1002/aaai.70054">An actionable framework for AI-ready data</a></div></li>
+<li><span>19 · 2026</span><div><a lang="en" href="https://onlinelibrary.wiley.com/doi/full/10.1002/aaai.70060">The metadata ecosystem and AI: Enabling FAIR and AI-ready data</a></div></li>
+<li><span>20 · 2026</span><div><a lang="en" href="https://onlinelibrary.wiley.com/doi/full/10.1002/aaai.70056">Data readiness pipeline patterns for scientific AI at scale: Insights from climate, fusion, life sciences, and materials</a></div></li>
+<li><span>21 · 2026</span><div><a lang="en" href="https://aclanthology.org/2026.findings-emnlp.534/">UniDoc-Bench: A Unified Benchmark for Document-Centric Multimodal RAG</a></div></li>
+<li><span>22 · 2026</span><div><a lang="en" href="https://aclanthology.org/2026.acl-industry.60/">When Good OCR Is Not Enough: Benchmarking OCR Robustness for Retrieval-Augmented Generation</a></div></li>
+<li><span>23 · 2026</span><div><a lang="en" href="https://aclanthology.org/2026.findings-emnlp.2343/">Same Evidence, Different Decisions: Document Segmentation Bias in Retrieval-Augmented Generation</a></div></li>
+<li><span>24 · 2026</span><div><a lang="en" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13596545/pdf/">Cell-level random splits leak group-owned answers in single-cell benchmarks</a></div></li>
+</ol>
+</details><details><summary>25–32 · 기관 연구와 데이터 품질 표준</summary>
+<ol class="references catalogue" start="25">
+<li><span>25 · 2025</span><div><a lang="en" href="https://www.pnnl.gov/publications/ai-ready-data-pilot-project-report">AI-Ready Data Pilot Project Report</a></div></li>
+<li><span>26 · 2026</span><div><a lang="en" href="https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html">Croissant Format Specification</a></div></li>
+<li><span>27 · 2024</span><div><a lang="en" href="https://www.iso.org/standard/81088.html">ISO/IEC 5259-1:2024 — Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 1: Overview, terminology, and examples</a></div></li>
+<li><span>28 · 2024</span><div><a lang="en" href="https://www.iso.org/standard/81860.html">ISO/IEC 5259-2:2024 — Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 2: Data quality measures</a></div></li>
+<li><span>29 · 2024</span><div><a lang="en" href="https://www.iso.org/standard/81092.html">ISO/IEC 5259-3:2024 — Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 3: Data quality management requirements and guidelines</a></div></li>
+<li><span>30 · 2024</span><div><a lang="en" href="https://www.iso.org/standard/81093.html">ISO/IEC 5259-4:2024 — Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 4: Data quality process framework</a></div></li>
+<li><span>31 · 2025</span><div><a lang="en" href="https://www.iso.org/standard/5259-5">ISO/IEC 5259-5:2025 — Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 5: Data quality governance framework</a></div></li>
+<li><span>32 · 2026</span><div><a lang="en" href="https://www.iso.org/standard/5259-6">ISO/IEC TR 5259-6:2026 — Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 6: Visualization framework for data quality</a></div></li>
+</ol>
+</details>
+</section>
+  <nav class="more" aria-label="함께 읽기"><strong>함께 읽기</strong><a href="../state-of-ai/">State of AI Report 2018–2026</a><a href="../rsi/">재귀적 자기개선(RSI) 거버넌스</a><a href="../#ai-history">인공지능 발전 연표</a></nav>
+  </div>
+</main>
+<footer><div class="wrap"><strong>KCLI</strong><a href="../">AI 학습자료</a><a href="#top">맨 위로 ↑</a></div></footer>
+</body>
+</html>
