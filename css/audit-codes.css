@@ -1,0 +1,68 @@
+/* Sector lookup in the Korean and English audit practice guides. */
+.sector-guide { padding-block: 7rem 3rem; min-height: 100vh; }
+.sector-guide h1 { margin: 1rem 0; font-size: clamp(1.55rem, 3vw, 2.35rem); line-height: 1.3; }
+.sector-guide h2 { margin: 0 0 .5rem; font-size: 1.1rem; line-height: 1.5; }
+.sector-path { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; color: var(--navy-2); font-size: .94rem; }
+@media (max-width: 760px) { .sector-guide { padding-block-start: 5.5rem; } }
+@media print { .sector-guide { padding: 0; } .sector-path { display: none; } }
+#audit-codes { scroll-margin-top: 7.5rem; }
+#audit-codes [hidden] { display: none; }
+.sector-directory { scroll-margin-top: 7rem; margin-block: 1.25rem; border: 1px solid var(--line); background: white; }
+.sector-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .8rem;
+  padding: 1rem;
+}
+.sector-controls label, .sector-count { font-weight: 700; color: var(--navy-2); }
+.sector-controls input, .sector-directory button {
+  min-width: 0;
+  min-height: 2.8rem;
+  padding: .55rem .9rem;
+  border: 1px solid #8397ab;
+  border-radius: 4px;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+}
+.sector-controls input::placeholder { color: #526779; }
+.sector-directory button { cursor: pointer; font-weight: 700; }
+.sector-directory button:hover { background: #e5eff9; }
+.sector-directory :focus-visible { outline: 3px solid #15729a; outline-offset: 2px; }
+.sector-directory .sector-reset { color: white; background: var(--navy-2); border-color: var(--navy-2); }
+.sector-directory .sector-reset:hover { background: var(--navy); }
+.sector-count { min-width: 6rem; text-align: right; font-variant-numeric: tabular-nums; }
+.sector-results { max-height: 26rem; overflow: auto; }
+.sector-results.is-expanded { max-height: none; overflow: visible; }
+#sector-table { width: 100%; table-layout: fixed; border-spacing: 0; text-align: left; }
+#sector-table :is(th, td) { padding: .7rem 1rem; border-bottom: 1px solid var(--line); }
+#sector-table thead th { position: sticky; top: 0; color: white; background: var(--navy-2); z-index: 1; }
+#sector-table thead th:first-child { width: 7.5rem; text-align: center; }
+#sector-table thead th:nth-child(2) { width: 40%; }
+#sector-table tbody th { color: #0d536f; font-size: 1.08rem; font-variant-numeric: tabular-nums; text-align: center; }
+#sector-table tbody td:nth-child(2) { font-weight: 650; }
+#sector-table tbody td:last-child { color: #425b71; }
+#sector-table tbody tr:nth-child(even) { background: #f2f6f9; }
+#sector-table tbody tr:hover { background: #e6f0f6; }
+.sector-directory .sector-expand { display: block; width: 100%; border: 0; border-radius: 0; color: var(--navy-2); }
+.sector-empty { text-align: center; padding: 1rem; }
+.sector-sources { font-size: .9rem; line-height: 1.9; }
+.sector-sources strong, .sector-sources a { margin-right: .6rem; }
+@media (max-width: 760px) {
+  .sector-controls { grid-template-columns: minmax(0, 1fr) auto; padding: .8rem; gap: .55rem; }
+  .sector-count { grid-column: 2; grid-row: 1; min-width: 0; font-size: .9rem; }
+  .sector-controls input { padding-inline: .55rem; }
+  #sector-table, #sector-table tbody { display: block; }
+  #sector-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #sector-table tbody tr { display: grid; grid-template-columns: 3.3rem minmax(0, 1fr); gap: .15rem 0; padding: .75rem .65rem .75rem 0; border-block-start: 1px solid var(--line); }
+  #sector-table tbody tr[hidden] { display: none; }
+  #sector-table tbody :is(th, td) { padding: 0; border: 0; }
+  #sector-table tbody th { grid-row: span 2; }
+}
+@media print {
+  #audit-codes .sector-results { max-height: none; overflow: visible; }
+  #audit-codes .sector-controls, #audit-codes .sector-expand { display: none; }
+  #sector-table thead th { position: static; color: black; background: white; }
+  #sector-table tr { break-inside: avoid; }
+}

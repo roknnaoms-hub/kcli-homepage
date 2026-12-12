@@ -21,3 +21,12 @@ if (toolCase) {
   lesson.textContent = 'Audit exercise · Choosing quality tools and applying Lean Six Sigma DMAIC';
   toolCase.append(document.createElement('br'), lesson);
 }
+
+const competenceLink = document.querySelector('#iso-19011-guide a[href="#auditor-competence"]');
+if (competenceLink) {
+  const guide = document.createElement('a');
+  guide.href = '../audit-codes/';
+  guide.className = 'auditor-inline-link';
+  guide.textContent = 'IAF sector codes';
+  competenceLink.after(guide);
+}

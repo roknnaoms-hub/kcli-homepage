@@ -94,3 +94,17 @@ if (toolCase) {
   lesson.textContent = '심사 실습 · 품질관리도구 선택과 린 6시그마 DMAIC';
   toolCase.append(document.createElement('br'), lesson);
 }
+
+// Keep the sector guide alongside the other audit practice resources.
+const sectorGuideAnchors = englishHome
+  ? ['#site-nav a[href="./audit-practice/"]', '#learning a[href="./audit-practice/#auditor-competence"]']
+  : ['#site-nav a[href="#iso-clauses"]', '#learning-hub a[href="#auditor-competence"]', '#iso-19011-guide a[href="#auditor-competence"]'];
+for (const selector of sectorGuideAnchors) {
+  const anchor = document.querySelector(selector);
+  if (!anchor) continue;
+  const guide = document.createElement('a');
+  guide.href = './audit-codes/';
+  guide.className = anchor.className;
+  guide.textContent = englishHome ? 'IAF sector codes' : '산업분야별 심사코드';
+  anchor.after(guide);
+}
