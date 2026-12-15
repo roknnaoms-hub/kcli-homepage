@@ -14,6 +14,33 @@
   <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/">
   <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/">
   <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/">
+  <style>
+    #administrative-agent-iso {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-row: auto;
+      grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+      grid-template-rows: auto;
+      gap: clamp(18px, 3vw, 40px);
+      align-items: center;
+      scroll-margin-top: 1.5rem;
+    }
+    #administrative-agent-iso h3 { margin-block: 6px 12px; font-size: clamp(1.24rem, 2.2vw, 1.6rem); }
+    #administrative-agent-iso ul { margin: 1rem 0; padding-inline-start: 1.25rem; }
+    #administrative-agent-iso li { margin-block: .5rem; }
+    #administrative-agent-iso li::marker { color: #08746c; }
+    #administrative-agent-iso details { border-inline-start: 3px solid #08746c; padding: 0 1rem; background: #edf6f5; }
+    #administrative-agent-iso summary { cursor: pointer; padding: .8rem 0; color: #075952; font-weight: 700; }
+    #administrative-agent-iso details p { padding-bottom: .8rem; }
+    #administrative-agent-iso .agent-scope { margin-top: 1rem; }
+    #administrative-agent-iso .agent-figure { display: block; width: min(100%, 480px); margin-inline: auto; text-align: center; }
+    #administrative-agent-iso img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+    #administrative-agent-iso .agent-figure span { display: inline-block; padding-block: .5rem; font-size: .92rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+    #administrative-agent-iso :is(a, summary):focus-visible { outline: 3px solid #08746c; outline-offset: 3px; }
+    @media (max-width: 850px) {
+      #administrative-agent-iso { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -38,6 +65,7 @@
         <a class="auditor-inline-link" href="./glossary-2026/">NIA AI 핵심용어 2026</a><a class="auditor-inline-link" href="./trends-2027/">2027 주제별 트렌드 대시보드</a><a class="auditor-inline-link" href="./work-design/">AI 시대의 업무 분장</a>
         <a class="auditor-inline-link" href="#ai-history">인공지능 발전 연표</a>
         <a class="auditor-inline-link" href="#ai-research">AI 연구 브리프</a>
+        <a class="auditor-inline-link" href="#administrative-agent-iso">행정사와 ISO 인증심사원 자격</a>
         <a class="auditor-inline-link" href="./state-of-ai/">State of AI Report 트렌드 분석</a>
         <a class="auditor-inline-link" href="./ai-ready-data/">AI-Ready Data 활용 준비도</a>
         <a class="auditor-inline-link" href="./rsi/">재귀적 자기개선(RSI) 거버넌스</a>
@@ -100,9 +128,38 @@
       <section id="ai-research" aria-labelledby="ai-research-title">
         <div class="briefs-heading">
           <h2 id="ai-research-title">AI 연구 브리프</h2>
-          <time datetime="2026-12-14">2026년 12월 14일</time>
+          <time datetime="2026-12-15">2026년 12월 15일</time>
         </div>
         <div class="ml-card-grid brief-grid">
+          <article id="administrative-agent-iso" aria-labelledby="agent-iso-heading">
+            <div>
+              <p class="brief-series">모두의 AI 시대 · 행정사 실무 · <time datetime="2026-12-15">2026.12.15</time></p>
+              <h3 id="agent-iso-heading">행정사가 ISO 인증심사원 자격을 갖추면 무엇이 달라질까요?</h3>
+              <p>기업 고객에게 자신의 심사 분야와 경력을 설명할 수 있습니다. 심사 기법을 적용하면 AI가 작성한 신청서에서 어떤 요건에 증빙이 빠졌는지 짚어 줄 수 있습니다.</p>
+              <ul>
+                <li><strong>AI 답변 검증</strong>　현행 법령과 정정 공고에서 기준일과 예외 조건을 확인합니다.</li>
+                <li><strong>인허가 서류 누락 예방</strong>　요건별로 증빙서류를 짝지어 주소와 유효기간을 대조합니다.</li>
+                <li><strong>현장과 서류 비교</strong>　의뢰인의 동의를 받아 현장을 살피고 담당자 설명과 작업 기록을 비교합니다.</li>
+                <li><strong>같은 오류의 재발 방지</strong>　보완 요청의 원인과 조치 결과를 기록하고 다음 신청 때 다시 확인합니다.</li>
+                <li><strong>인증심사 참여 기회</strong>　보유 자격과 업종별 경력을 바탕으로 인증기관의 심사원 선발에 지원할 수 있습니다.</li>
+              </ul>
+              <details>
+                <summary>가상 사례 · A공장 인증서로 B공장도 가점을 받을까요?</summary>
+                <p>신청 마감일에 해당 사업장이 ISO 9001 인증 범위에 포함돼야 가점을 받는 사업이라고 가정합니다. AI는 인증서가 있으니 가점을 받는다고 답했습니다.</p>
+                <p><strong>검토 결과</strong>　제출된 인증서와 부속서에는 A공장만 적혀 있습니다. B공장의 가점 요건을 입증하려면 마감일 기준으로 B공장을 포함하는 인증서나 부속서를 추가로 확인해야 합니다.</p>
+              </details>
+              <p class="agent-scope">행정사의 법정 업무 범위는 그대로입니다. 교육 수료와 자격 취득은 별개이며, 인증기관은 역량과 공평성을 확인해 심사를 배정합니다. 직접 경영시스템 구축을 자문한 기업의 인증심사는 맡지 않습니다.</p>
+              <div class="brief-links">
+                <a class="ml-download" href="../assets/ai-learning/administrative-agent-iso-a4.pdf" type="application/pdf">A4 요약본 PDF</a>
+                <a class="auditor-inline-link" href="../assets/ai-learning/administrative-agent-iso-full.pdf" type="application/pdf">인포그래픽 전체 PDF</a>
+                <a class="auditor-inline-link" href="../iqcs-auditor-registration/">심사원 자격 준비 안내</a>
+              </div>
+            </div>
+            <a class="agent-figure" href="../assets/ai-learning/administrative-agent-iso.png" target="_blank" rel="noopener">
+              <img src="../assets/ai-learning/administrative-agent-iso.png" width="1080" height="1528" loading="lazy" decoding="async" alt="행정사의 ISO 인증심사원 자격 활용과 품질·정보보호·AI 경영 분야별 상담 질문">
+              <span>인포그래픽 크게 보기 (새 창)</span>
+            </a>
+          </article>
           <article id="ai-judgment" style="grid-column:1/-1;scroll-margin-top:8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:center">
             <div>
               <p class="brief-series">KCLI AI 리터러시 · 2026.12.14</p>
