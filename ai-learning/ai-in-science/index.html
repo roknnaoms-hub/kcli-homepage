@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>AI로 연구가 빨라지면, 검증도 빨라질까? | KCLI AI 연구 브리프</title>
+  <meta name="description" content="AI in Science의 2026년 9월판과 12월 개정판을 함께 읽습니다. 과학자들이 보고한 시간 절감과 검증 부담을 살펴보고, 함정 진동 시험 사례로 AI 판정을 점검해 보세요.">
+  <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-in-science/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/kcli-mark.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="한국사이버리터러시연구원 KCLI">
+  <meta property="og:url" content="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-in-science/">
+  <meta property="og:title" content="AI로 연구가 빨라지면, 검증도 빨라질까?">
+  <meta property="og:description" content="과학자들이 아낀 시간과 아직 시험하지 못한 가설. 두 조사 결과를 함께 읽고 진동 시험 기록에서 AI가 놓친 근거를 찾아봅니다.">
+  <style>
+    :root{--ink:#173451;--navy:#092641;--teal:#006962;--muted:#455f72;--paper:#f8f8f4;--line:#cfdbde;--gold:#ffd175}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);font:1.07rem/1.85 Pretendard,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.022em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+    p,h1,h2,h3,figure,blockquote,ol,ul{margin:0}
+    p{text-wrap:pretty}
+    p+p{margin-top:1em}
+    h1,h2,h3{line-height:1.4;color:var(--navy);letter-spacing:-.047em;text-wrap:balance}
+    a{color:var(--teal);text-underline-offset:.23em;text-decoration-thickness:1px}
+    .mast a,.contents a,footer a,a.jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:700}
+    a:hover{text-decoration:underline}
+    :focus-visible{outline:3px solid #15827f;outline-offset:4px}
+    .cover :focus-visible{outline-color:var(--gold)}
+    .wrap{width:min(89%,1110px);margin:auto}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .mast,footer{background:var(--paper);font-size:.9rem}
+    .mast .wrap{min-height:76px}
+    .brand{color:var(--navy)}
+    .brand b{font:800 1.55rem/1 Arial,sans-serif;letter-spacing:-.04em}
+    .cover{background:var(--navy);color:white}
+    .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(35px,6vw,84px);align-items:center;padding-block:clamp(46px,5.2vw,74px)}
+    .kicker{display:flex;align-items:center;gap:15px;font:600 .84rem/1.35 Arial,sans-serif;letter-spacing:.13em;color:#8de1d4}
+    .kicker time{color:#c1d4e3;letter-spacing:.045em;font-weight:400;border-left:1px solid #607b8e;padding-left:15px}
+    h1{font-size:clamp(2rem,3.76vw,3.34rem);line-height:1.33;letter-spacing:-.065em;color:white;margin:17px 0 20px}
+    em{font-style:normal;color:var(--gold)}
+    .hero>div>p{color:#e1ebf2;font-size:clamp(1.02rem,1.39vw,1.18rem);max-width:29em;line-height:1.82}
+    .hero strong{white-space:nowrap;color:white}
+    .jump{margin-top:24px;background:#f9f9f5;color:var(--navy);padding:9px 17px;border-radius:4px;font-size:.92rem}
+    .jump span{margin-left:7px;color:var(--teal);font-size:1.25rem;line-height:1}
+    .plot{border-block:1px solid #70869a;place-self:center stretch;padding:22px 0 16px;font-variant-numeric:tabular-nums}
+    figcaption{font-size:clamp(1.12rem,1.67vw,1.3rem);font-weight:700;letter-spacing:-.04em;line-height:1.45}
+    figcaption small,.plot p{display:block;color:#bdd1e1;font-size:.85rem;font-weight:400;letter-spacing:-.01em}
+    figcaption small{margin:6px 0 14px}
+    .bars{--name:4.8em;--num:4.4em}
+    .ticks{display:flex;justify-content:space-between;align-items:center;margin:0 var(--num) 5px var(--name)}
+    .ticks span{font:400 .78rem/1.4 Arial,sans-serif;letter-spacing:0;color:#bfd4e1;transform:translateX(-50%)}
+    .ticks span:nth-child(2){position:absolute;left:50%}
+    .ticks{position:relative}
+    .ticks span:last-child{transform:translateX(50%)}
+    .bar{display:grid;align-items:center;grid-template-columns:var(--name) 1fr var(--num)}
+    .bar span{font-size:.94rem}
+    .bar b{text-align:right;font:700 1.17rem/1.6 Arial,sans-serif;letter-spacing:0}
+    .bar i{display:block;padding-block:14px;border-inline:1px solid #547182;background:linear-gradient(90deg,transparent calc(50% - .5px),#547182 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px))}
+    .bar i::after{content:"";display:block;height:18px;width:calc(2 * var(--pct));background:#8aaac5}
+    .bar:nth-child(2) i::after{background:var(--gold)}
+    .bar:nth-child(2) b{color:var(--gold)}
+    .bar:nth-child(3) i::after{background:#67c8bc}
+    .plot p{margin-top:15px;font-size:.8rem}
+    .contents{border-bottom:1px solid var(--line)}
+    .contents .wrap{display:flex;gap:0 clamp(20px,3.3vw,46px);flex-wrap:wrap;padding:7px 0}
+    .contents a{font-size:.94rem;color:var(--ink)}
+    .body{width:min(89%,960px);margin:auto}
+    section{display:grid;grid-template-columns:clamp(160px,16.5vw,208px) minmax(0,1fr);padding:52px 0}
+    section+section{border-top:1px solid var(--line)}
+    .label{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-weight:700;font-size:.94rem;color:var(--teal)}
+    .label span{font:400 2.18rem/1 Georgia,serif;letter-spacing:-.025em}
+    h2{font-size:clamp(1.44rem,2.2vw,1.8rem);margin-bottom:18px}
+    h3{font-size:1.12rem;margin-bottom:7px}
+    strong{color:#085a56}
+    .insight{margin-block:28px;display:flex;align-items:center;gap:28px;background:#eef6f4;border-top:3px solid var(--teal);padding:26px;font-size:1rem;line-height:1.76}
+    .insight p+p{margin-top:.6em}
+    .ring{flex:none;width:126px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--teal) 45.7%,#c8dfdb 0);display:grid;place-items:center}
+    .ring b{font:700 1.55rem/1 Arial,sans-serif;letter-spacing:-.02em;color:var(--teal);display:grid;place-items:center;width:80%;aspect-ratio:1;border-radius:50%;background:#eef6f4}
+    .question,blockquote{margin-block:24px 0;padding-left:1.1em;border-left:3px solid #d4a745;font-size:1.01rem}
+    .question b,blockquote b{display:block;color:var(--navy);margin-bottom:.25em}
+    details{margin-top:24px;border-block:1px solid #abc4c7;font-size:1rem}
+    summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;color:var(--teal);font-weight:700;line-height:1.6;padding:15px 2px}
+    summary:hover{text-decoration:underline;text-underline-offset:.23em}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:'+';font:400 1.4rem/1 Arial,sans-serif}
+    details[open] summary::after{content:'−'}
+    details>div{padding:2px 2px 20px}
+    table{width:100%;border-collapse:collapse;margin:23px 0 14px;font-size:1.005rem;line-height:1.55;text-align:left;font-variant-numeric:tabular-nums}
+    caption,.note{font-size:.93rem;color:var(--muted);line-height:1.7}
+    caption{text-align:left;padding:0 0 9px}
+    td,th{padding:13px 14px;border-bottom:1px solid var(--line)}
+    thead{background:#edf3f6;color:var(--navy);border-block:1px solid #97aebd}
+    th:first-child{width:20%}
+    th:last-child,td:last-child{text-align:right;white-space:nowrap}
+    td:last-child{font-weight:700;color:var(--teal)}
+    .case td:last-child{color:var(--ink)}
+    .tag{color:var(--teal);font-size:.91rem;font-weight:700;margin-bottom:.55rem}
+    fieldset{border:0;margin:25px 0 0;padding:0;min-width:0}
+    legend{font-weight:700;padding:0;margin-bottom:10px}
+    label{display:flex;align-items:baseline;gap:11px;padding:11px 16px;margin-top:7px;font-size:1rem;line-height:1.65;border:1px solid #bcced3;border-radius:4px;cursor:pointer}
+    label:hover,label:has(:checked){background:#eff6f6;border-color:#24736c}
+    label:focus-within{outline:2px solid var(--teal);outline-offset:1px}
+    input{flex:none;width:1em;height:1em;font:inherit;accent-color:var(--teal);margin:0;position:relative;top:.12em}
+    #feedback:not(:empty){margin-top:15px;padding:14px 18px;font-size:1rem;background:#fff6dc;color:#62440e}
+    #feedback.correct:not(:empty){background:#e3f4ee;color:#074e4f}
+    .steps{padding:0;margin:25px 0 0;counter-reset:step;list-style:none}
+    .steps li{counter-increment:step;position:relative;padding-left:42px}
+    .steps li::before{content:counter(step);position:absolute;left:0;top:0;color:var(--teal);font:700 .96rem/1.85 Arial,sans-serif;width:1.85em;text-align:center;border-radius:50%;background:#e4f1ef}
+    .steps li+li{margin-top:24px}
+    #sources{color:var(--muted);font-size:.91rem}
+    #sources h2{font-size:1.28rem;letter-spacing:-.02em;margin-bottom:5px}
+    #sources ul{padding-left:1.15rem;margin-block:14px}
+    #sources li+li{margin-top:6px}
+    #sources a{font-weight:700}
+    footer{border-top:1px solid var(--line);padding-block:18px}
+    @media(max-width:900px){
+      .wrap,.body{width:min(88%,680px)}
+      .hero{grid-template-columns:1fr;gap:32px}
+      .plot{max-width:560px;justify-self:stretch;border-bottom:none;padding-bottom:0}
+      h1{font-size:clamp(1.6rem,6.65vw,2.9rem)}
+      section{display:block;padding:34px 0}
+      .label{flex-direction:row;align-items:center;gap:12px;margin-bottom:12px}
+      .label span{font-size:1.46rem}
+    }
+    @media(max-width:600px){
+      body{font-size:1rem}
+      .wrap,.body{width:89%}
+      .mast .wrap{min-height:60px}
+      .brand img{width:32px;height:24px}.brand b{font-size:1.35rem}
+      .brand span{display:none}
+      .mast,footer{font-size:.85rem}
+      .hero{padding-block:34px 27px;gap:24px}
+      .kicker{font-size:.76rem}
+      h1{margin:13px 0 15px;font-size:clamp(1.47rem,7vw,2.45rem);line-height:1.4}
+      .hero>div>p{font-size:1rem}
+      .jump{margin-top:17px;font-size:.88rem}
+      .plot{padding-top:19px}
+      .bars{--name:4.35em;--num:3.9em}
+      .bar span{font-size:.86rem}.bar b{font-size:1rem}
+      .bar i{padding-block:11px}.bar i::after{height:15px}
+      .plot p{font-size:.77rem;margin-top:10px}
+      .contents .wrap{column-gap:18px;padding:5px 0}
+      .contents a{font-size:.86rem}
+      h2{font-size:1.35rem}.label{font-size:.87rem}
+      .insight{display:block;padding:20px;margin-block:22px;font-size:.96rem}
+      .ring{width:96px;margin:0 auto 17px}
+      .ring b{font-size:1.18rem}
+      .question,blockquote,.tag,details,.steps,label,#feedback:not(:empty){font-size:.95rem}
+      .note,caption{font-size:.875rem}
+      table{font-size:.88rem}
+      th,td{padding:10px 6px}
+      th:first-child{width:19%;white-space:nowrap}
+      .case th:first-child{white-space:normal}
+      .steps li{padding-left:33px}
+      .steps li:before{font-size:.86rem}
+      h3{font-size:1.04rem}
+      label{padding:11px}
+    }
+    @media(max-width:389px){
+      .contents .wrap{justify-content:space-between;column-gap:4px}
+      .contents a{font-size:.805rem}
+    }
+    @media print{
+      @page{size:A4;margin:11mm 13mm}
+      *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      body,details,.steps,.question,blockquote,.insight,.hero>div>p{font-size:9.5pt;line-height:1.48}
+      .contents,footer,.mast a:not(.brand),a.jump,summary,.skip,fieldset,#feedback{display:none}
+      .wrap,.body{width:100%;max-width:none}
+      .mast .wrap{min-height:10mm}.brand img{width:30px;height:22px}
+      .hero{display:grid;grid-template-columns:1fr 1fr;gap:7mm;padding:3mm}
+      .cover,.plot,.kicker,.kicker time,.hero strong,.hero>div>p,em,h1,.plot p,figcaption small,.bar:nth-child(2) b,.ticks span{background:white;color:var(--ink)}
+      .cover{border-block:1px solid var(--line)}
+      h1{font-size:18pt;margin:3mm 0}
+      .plot{padding:0;border:none;font-size:9.5pt}
+      figcaption,.bar b,.bar span{font-size:10pt}
+      .bar i{padding-block:6px}.bar i::after{height:10px}
+      .plot p,figcaption small{font-size:8pt;margin:1.5mm 0}
+      section{display:block;padding:3mm 0}
+      .label,.label span{font-size:10pt;display:inline;margin:0 2mm 0 0}
+      h2,#sources h2{font-size:13pt;margin:.7mm 0 1.4mm}
+      h3{font-size:10.5pt;margin:0 0 1mm}
+      p+p,.steps li+li,.steps,blockquote,.question{margin-top:2mm}
+      .insight{display:flex;gap:4mm;padding:3mm;margin:3mm 0}
+      .ring{width:20mm;margin:0}.ring b{font-size:10pt}
+      .note,caption,#sources,.tag{font-size:8.65pt;line-height:1.44}
+      details{border:0;margin-top:3mm}details::details-content{display:block;content-visibility:visible}
+      details>div{padding:0}
+      table{font-size:9pt;margin:2mm 0}
+      td,th{padding:1mm 3mm}caption{padding-bottom:1mm}
+      #practice{break-before:page;border-top:none;padding-top:0}
+      #sources ul{margin:1mm 0}#sources li+li{margin-top:.5mm}
+      .question b,blockquote b{display:inline;margin-right:2mm}
+      .insight p+p{margin-top:1mm}
+      .insight{padding:2mm;margin:2mm 0}
+      #survey details{font-size:9pt;line-height:1.43}
+      #survey,#editions{padding:2mm 0}
+      #survey .note{font-size:8.1pt}
+      #survey .question{font-size:9pt}
+      #survey .insight p{line-height:1.42}
+      #survey p+p,#editions p+p{margin-top:1.3mm}
+      .hero>div>p{font-size:9pt}
+      .hero{padding:2mm 0}
+      #sources .label{display:none}
+      .steps li{padding-left:8mm}.steps li:before{font-size:8pt}
+    }
+  </style>
+</head>
+<body id="top">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="mast">
+  <div class="wrap row">
+    <a class="brand" href="../../" aria-label="한국사이버리터러시연구원 홈"><img src="../../assets/kcli-mark.svg" width="40" height="30" alt=""><b>KCLI</b><span>한국사이버리터러시연구원</span></a>
+    <a href="../#ai-research"><span aria-hidden="true">←</span> AI 연구 브리프</a>
+  </div>
+</header>
+<main id="main">
+<article aria-labelledby="headline">
+  <header class="cover">
+    <div class="wrap hero">
+      <div>
+        <div class="kicker"><span lang="en">AI IN SCIENCE</span> <time datetime="2026-12-17">2026. 12. 17.</time></div>
+        <h1 id="headline">AI로 연구가 빨라지면,<br><em>검증도 빨라질까?</em></h1>
+        <p>미국과 영국의 과학자 637명이 AI로 아낀 시간은 주당 평균 <strong>6.9시간</strong>으로 추정됐습니다. 열 명 중 네 명은 미처 시험하지 못한 가설이 늘었다고 답했습니다.</p>
+        <a class="jump" href="#practice">진동 시험 기록으로 검증해 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="plot">
+        <figcaption>아직 시험하지 못한 가설이 늘었나요?<small>3년 전과 비교한 응답 비율</small></figcaption>
+        <div class="bars">
+          <div aria-hidden="true" class="ticks"><span>0</span><span>25</span><span>50%</span></div>
+          <div class="bar"><span>늘었다</span><i aria-hidden="true" style="--pct:40.5%"></i><b>40.5%</b></div>
+          <div class="bar"><span>비슷하다</span><i aria-hidden="true" style="--pct:33.8%"></i><b>33.8%</b></div>
+          <div class="bar"><span>줄었다</span><i aria-hidden="true" style="--pct:24.8%"></i><b>24.8%</b></div>
+        </div>
+        <p>2026년 9월판 · 그림 13B에 표시된 세 범주</p>
+      </figure>
+    </div>
+  </header>
+  <nav class="contents" aria-label="본문 목차">
+    <div class="wrap">
+      <a href="#survey">연구 결과</a><a href="#editions">개정판 비교</a><a href="#practice">검증 실습</a><a href="#application">현장 적용</a><a href="#sources">원문</a>
+    </div>
+  </nav>
+  <div class="body">
+    <section id="survey" aria-labelledby="survey-title">
+      <div class="label"><span>01</span> 연구 결과</div>
+      <div>
+        <h2 id="survey-title">가설을 세운 뒤에 일이 쌓이는 이유</h2>
+        <p>오전에 분석 코드를 완성하고 오후에 가설을 하나 더 세워도, 시험 장비를 쓸 수 있는 날이 다음 달이라면 결론을 앞당기기 어렵습니다. 연구진은 과학자들에게 <strong>연구를 가장 지연시키는 단계가 달라졌는지</strong> 물었습니다.</p>
+        <p>지난 2년간 가장 큰 병목이 실험이나 논문 작성 같은 후반 단계로 옮겨갔다는 응답은 <strong>43.5%</strong>였습니다. 같은 단계에 머물렀다는 응답도 42.4%였습니다. 아이디어 발굴이나 문헌 검토 같은 앞 단계로 옮겨갔다는 응답은 13.8%였습니다.</p>
+        <aside class="insight" aria-label="검증에 쓴 시간">
+          <div class="ring"><b>45.7%</b></div>
+          <div>
+            <h3>AI로 시간을 아낀 사람에게 다시 물었습니다</h3>
+            <p>그중 45.7%는 사실 확인, 코드 오류 수정, 결과 검증에 쓴 시간이 <strong>절약한 시간의 25%를 넘었다</strong>고 답했습니다.</p>
+            <p>45.7%는 이렇게 답한 사람의 비율입니다. 6.9시간은 이미 순절감 추정치이므로 여기서 검증 시간을 다시 빼면 중복 계산이 됩니다.</p>
+          </div>
+        </aside>
+        <p>어떤 질문을 고르는지도 달라졌습니다. 자신의 연구에서 더 안전하고 점진적인 주제를 선택하게 됐다는 응답은 48.8%, 위험을 감수하고 도전적인 주제를 택하게 됐다는 응답은 27.5%였습니다.</p>
+        <p class="question"><b>연구회의에서 던질 질문</b>데이터가 풍부해 AI가 쉽게 풀 수 있는 문제부터 고르다 보면, 어떤 중요한 질문이 뒤로 밀릴까요?</p>
+        <details>
+          <summary>9월판은 AI 사용과 시간 절감을 어떻게 조사했나요?</summary>
+          <div>
+            <p>Google ATLAS·Google DeepMind·MIT FutureTech 연구진은 Gemini 상호작용 약 1,500만 건 중 과학 연구 관련 약 36만 건을 선별하고, 과학 분야 특화 모델 2,690개의 기능을 조사했습니다. 범용 언어모델은 분석·코딩·원고 작성에 많이 쓰였고 특화 모델은 분야별 예측·데이터 생성·분류를 지원했습니다.</p>
+            <p>활용 빈도와 절감 시간은 2026년 7~8월 미국·영국 과학자 637명의 설문에서 얻었습니다. AI를 매일 사용한다고 답한 비율은 46.6%였고, 이들을 포함해 주 1회 이상 사용하는 비율은 77.2%였습니다. 사용 기록만으로는 연구에 걸린 시간을 알 수 없습니다.</p>
+            <p class="note">9월판 3~7쪽, 23~29쪽 · 그림 11, 13, 14. 그래프에는 논문에 표시된 범주별 값을 그대로 사용해 합계가 100%와 다를 수 있습니다.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="editions" aria-labelledby="editions-title">
+      <div class="label"><span>02</span> 개정판 비교</div>
+      <div>
+        <h2 id="editions-title">6.9시간과 7.8시간, 누구의 평균일까요?</h2>
+        <p>12월 15일 공개된 개정판은 첫 조사에 71개국 과학자 1,010명의 응답을 더했습니다. 개정판 안에서도 AI를 쓰지 않는 사람을 포함하는지에 따라 평균이 달라집니다.</p>
+        <table>
+          <caption>AI 활용에 따른 주당 평균 순절감 시간 · 설문 응답 기준</caption>
+          <thead><tr><th scope="col">보고서</th><th scope="col">평균을 낸 대상</th><th scope="col">주당 순절감</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">9월판</th><td>미국·영국 응답자 637명</td><td>약 6.9시간</td></tr>
+            <tr><th scope="row">12월판</th><td>두 조사 전체 1,647명</td><td>약 7시간</td></tr>
+            <tr><th scope="row">12월판</th><td>두 조사 중 AI 사용자만</td><td>약 7.8시간</td></tr>
+          </tbody>
+        </table>
+        <p class="note">표본 구성과 일부 문항이 달라서 두 판의 차이를 시간 경과에 따른 생산성 향상으로 해석할 수 없습니다. 연구자들이 직접 추정한 값이며, AI 도입의 인과효과를 측정한 실험은 아닙니다.</p>
+        <p>개정판에서도 36.9%가 미검증 가설이 늘었다고 답했습니다. 연구 계획에 <strong>검증 담당자와 일정, 필요한 자료</strong>를 함께 적어 보세요.</p>
+      </div>
+    </section>
+    <section id="practice" aria-labelledby="practice-title">
+      <div class="label"><span>03</span> 검증 실습</div>
+      <div>
+        <p class="tag">KCLI 교육용 가상 사례 · 함정 설계·건조</p>
+        <h2 id="practice-title">세 지점 모두 진동 기준을 충족했을까요?</h2>
+        <p>시험계획서에서는 세 지점의 <strong>진동속도 실효값(RMS)</strong>이 각각 5.0 mm/s 이하여야 한다고 가정합니다. AI는 아래 기록을 읽고 “세 지점 모두 적합”이라고 요약했습니다.</p>
+        <table class="case">
+          <caption>가상 시험 기록 · 수치와 기준은 실습용으로 설정했습니다.</caption>
+          <thead><tr><th scope="col">측정 지점</th><th scope="col">기록한 물리량</th><th scope="col">결과</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>진동속도 실효값</td><td>3.8 mm/s</td></tr>
+            <tr><th scope="row">B</th><td>진동속도 실효값</td><td>4.2 mm/s</td></tr>
+            <tr><th scope="row">C</th><td>진동가속도 실효값</td><td>4.6 m/s²</td></tr>
+          </tbody>
+        </table>
+        <fieldset id="choices" hidden>
+          <legend>검토자로서 어떤 판단을 내리시겠습니까?</legend>
+          <label><input type="radio" name="decision" value="pass">세 값 모두 5.0 이하이므로 적합으로 승인한다.</label>
+          <label><input type="radio" name="decision" value="hold">C의 진동속도 기록을 확인할 때까지 전체 판정을 보류한다.</label>
+          <label><input type="radio" name="decision" value="fail">C가 다른 단위를 사용했으므로 기준을 초과했다고 판정한다.</label>
+        </fieldset>
+        <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+        <details id="explain">
+          <summary>판정 근거와 보고서 수정 예시</summary>
+          <div>
+            <p><strong>전체 판정을 보류합니다.</strong> A와 B는 실습 기준을 충족합니다. C에서 기록한 가속도와 기준이 요구한 속도는 서로 다른 물리량입니다. 가속도 실효값 하나만으로는 진동속도 실효값을 결정할 수 없습니다.</p>
+            <p>먼저 C의 원기록에서 측정 항목과 단위를 대조합니다. 속도 기록이 없다면 원시 신호와 시험 절차를 검토해 재분석이나 재측정이 필요한지 판단합니다.</p>
+            <blockquote><b>보고서 수정 예시</b> A와 B는 진동속도 기준을 충족했다. C는 가속도 기록만 있어 속도 기준 충족 여부를 확인할 수 없다. C의 진동속도 실효값을 확보한 뒤 전체 판정을 확정한다.</blockquote>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="application" aria-labelledby="application-title">
+      <div class="label"><span>04</span> 현장 적용</div>
+      <div>
+        <p class="tag">KCLI 제안 · 함정 설계·건조와 국방 모델링 및 시뮬레이션(M&amp;S)</p>
+        <h2 id="application-title">한 줄의 결론에서 시험 원본까지 추적하기</h2>
+        <p>심사자가 “세 지점 모두 적합”이라는 문장을 선택하면 각 지점에 적용한 기준과 시험 기록을 바로 볼 수 있도록 설계합니다. 다음은 이 사례를 연구 지원 시스템에 적용하는 방법입니다.</p>
+        <ol class="steps">
+          <li><h3>기준과 증거를 연결합니다.</h3>폐쇄망의 로컬 언어모델이 검색증강생성(RAG)으로 승인된 기준을 찾을 때 문서 번호, 적용 판본, 조항과 예외 조건을 함께 남깁니다. 온톨로지로 물리량과 단위의 관계를 정의하고, 지식그래프에서 요구사항과 측정 지점별 증거를 연결합니다.</li>
+          <li><h3>계산과 판정을 따로 검토합니다.</h3>전문 해석 모델로 값을 다시 계산합니다. 검증(Verification)에서는 계산식과 단위 처리가 설계대로 구현됐는지 확인합니다. 타당성 확인(Validation)에서는 독립 시험자료와 대조해 모델이 해당 용도에 적합한지 평가합니다.</li>
+          <li><h3>변경한 모델을 독립적으로 평가합니다.</h3>재귀적 자기개선(RSI)으로 모델을 수정했다면 별도로 보관한 시험 사례에 이전 모델과 새 모델을 적용합니다. 증거가 부족한 C를 잘못 승인하는지 확인하고, 담당 전문가가 검토해 승인한 버전만 사용합니다.</li>
+        </ol>
+        <p class="question"><b>팀에서 기록할 지표</b>표본으로 고른 판정 중 원문 조항과 시험 기록을 모두 찾은 비율, 같은 조건으로 판정을 재현한 비율, 증거가 부족한 사례를 잘못 승인한 건수를 검토 시간과 함께 기록해 보세요.</p>
+      </div>
+    </section>
+    <section id="sources" aria-labelledby="sources-title">
+      <div class="label">원문</div>
+      <div>
+        <h2 id="sources-title" lang="en">AI in Science: Early Insights</h2>
+        <p>Mihai Codreanu, Alex Imas, Juan Mateos-Garcia 외 · Google, Google DeepMind, MIT FutureTech 공동 연구</p>
+        <ul>
+          <li><a href="https://ai.google/static/documents/AI-in-Science.pdf#page=23" hreflang="en">2026년 9월판 PDF</a> · 3~7쪽 연구 자료, 23~27쪽 설문과 그림 11·13·14, 26~29쪽 연구의 한계</li>
+          <li><a href="https://ai.google/static/documents/AIinScience2.0.pdf#page=33" hreflang="en">2026년 12월 개정판 PDF</a> · 33쪽 순절감 시간, 35~36쪽 그림 15와 해설, 66~67쪽 부록 4의 표본과 조사 설계</li>
+          <li><a href="https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/" hreflang="en">Google 연구진의 개정판 소개</a> · 2026년 12월 15일</li>
+        </ul>
+        <p>검증 실습과 현장 적용 방안은 한국사이버리터러시연구원이 교육을 위해 구성했습니다. 실제 사업에서는 해당 사업의 승인된 기준과 시험 절차를 확인하십시오.</p>
+      </div>
+    </section>
+  </div>
+</article>
+</main>
+<footer>
+  <div class="wrap row">
+    <a href="../#ai-research">← AI 연구 브리프 목록</a>
+    <a href="#top">맨 위로 ↑</a>
+  </div>
+</footer>
+<script>
+  const explanations = {
+    pass: 'C의 단위를 다시 확인해 보세요. 4.6은 가속도의 값이므로 속도 기준 5.0과 직접 비교할 수 없습니다.',
+    hold: '올바른 판단입니다. A와 B만 확인할 수 있습니다. C의 진동속도 기록을 확보한 뒤 전체 판정을 내립니다.',
+    fail: 'C의 기록으로는 진동속도가 기준을 초과했는지 알 수 없습니다. 증거가 부족할 때는 판정을 보류합니다.'
+  };
+  const choices = document.getElementById('choices');
+  const feedback = document.getElementById('feedback');
+  function review() {
+    const selected = choices.querySelector(':checked');
+    feedback.textContent = selected ? explanations[selected.value] : '';
+    feedback.classList.toggle('correct', selected?.value === 'hold');
+  }
+  choices.addEventListener('change', review);
+  choices.hidden = false;
+  review();
+</script>
+</body>
+</html>
