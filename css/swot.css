@@ -37,15 +37,15 @@
 .swot-steps p { margin-top: 4px; }
 .swot p.swot-example-scope { margin-bottom: 14px; }
 
-.swot-matrix { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; font-size: .94rem; }
-.swot-origin { width: 72px; }
+.swot-matrix { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; font-size: 1rem; }
+.swot-origin { width: 4.5rem; }
+.swot-matrix:lang(en) .swot-origin { width: 6.75rem; }
 .swot-matrix th, .swot-matrix td { padding: clamp(8px, 1.6vw, 16px); border: 1px solid var(--line); vertical-align: top; }
 .swot-matrix th { background: #f0f4f7; }
 .swot-matrix td:nth-child(2) { background: #f0f7fa; }
 .swot-matrix td:nth-child(3) { background: #fcf6eb; }
-.swot-matrix td strong { display: block; color: var(--navy); }
+.swot-matrix td strong { display: block; color: #185f72; font-size: .9rem; margin-bottom: 3px; }
 .swot-matrix td p { margin-top: 4px; }
-.swot-matrix small { display: block; margin-top: 8px; color: #405b71; }
 
 .swot-response { margin-top: 32px; }
 .swot-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
@@ -64,5 +64,41 @@
 
 @media (max-width: 760px) {
   .swot-grid, .swot-overview, .swot-actions { grid-template-columns: minmax(0, 1fr); }
-  .swot-origin { width: 50px; }
+}
+
+/* Keep the evidence, interpretation and exercise readable in both languages. */
+.swot-matrix caption {
+  color: #405b71;
+  text-align: start;
+  font-size: .94rem;
+  padding-bottom: 8px;
+}
+.swot-matrix td:nth-child(3) strong { color: #864b0b; }
+.swot-matrix td b { color: var(--navy); }
+.swot-notes { margin-top: 12px; border-block: 1px solid var(--line); }
+.swot-notes summary { padding: .7rem 0; cursor: pointer; font-weight: 700; color: var(--navy-2); }
+.swot-notes ul { margin: 0 0 .6rem; padding-inline-start: 1.25rem; }
+.swot-notes li + li { margin-top: .45rem; }
+.swot-notes a { color: #145480; text-decoration: underline; text-underline-offset: .2em; }
+.swot-notes time { font-size: .875rem; color: #405b71; white-space: nowrap; }
+.swot-notes p { margin: 0 0 .85rem; }
+.swot-priority dl > div { min-width: 0; }
+.swot-priority dl > div:last-child { flex-basis: 100%; }
+@media (min-width: 761px) and (max-width: 1023px) {
+  .swot-grid { grid-template-columns: minmax(0, 1fr); }
+  .swot-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; }
+  .swot-steps li + li { margin: 0; padding-top: 0; border: 0; }
+}
+@media (max-width: 600px) {
+  .swot-matrix, .swot-matrix caption, .swot-matrix tbody, .swot-matrix tr,
+  .swot-matrix th, .swot-matrix td { display: block; }
+  .swot-matrix colgroup { display: none; }
+  .swot-matrix thead {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .swot-matrix tbody th { padding: 6px 12px; background: var(--navy-2); color: white; }
+  .swot-matrix td { padding: 12px; border-top: 0; }
+  .swot-matrix td strong { display: inline; margin-inline-end: .65rem; }
+  .swot-priority dl > div { display: block; flex-basis: 100%; }
 }

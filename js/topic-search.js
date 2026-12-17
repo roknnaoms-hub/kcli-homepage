@@ -56,7 +56,7 @@
     const auditTopics = [
       ['quality-principles','품질경영 7대 원칙','Seven quality management principles','품질 7원칙 quality principles','ISO 9001 경영'],
       ['quality-pdca','PDCA 개선 절차','PDCA cycle','지속적 개선 계획 실행 점검 조치 continual improvement','품질경영'],
-      ['swot-analysis','SWOT 분석 사례','SWOT analysis','강점 약점 기회 위협 strengths weaknesses','경영전략'],
+      ['swot-analysis','SWOT 분석 사례 · 중소기업 ㈜올곧','SWOT analysis · Allgot SME case','강점 약점 기회 위협 strengths weaknesses opportunities threats 중소기업 실제 사례 올곧 냉동김밥 미국 수출 TOWS Allgot SME frozen gimbap kimbap','경영전략'],
       ['lean-six-sigma-tools','품질관리도구와 린 6시그마','Quality tools and Lean Six Sigma','품질도구 파레토 관리도 특성요인도 DMAIC pareto control charts lean 6 sigma','품질관리 실습 quality practice'],
       ['iso-19011-guide','ISO 19011 심사 실무','ISO 19011 audit practice','심사 지침 감사 audit guidelines','심사절차 증거 교육 evidence procedure'],
       ['auditor-competence','심사원 역량과 전문성','Auditor competence','역량 스킬 자질 전문성 skills competency','심사원 교육 개발 development'],
