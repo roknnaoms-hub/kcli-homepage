@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/">
   <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/">
   <style>
-    #administrative-agent-iso {
+    :is(#administrative-agent-iso, #ai-papers-2026) {
       display: grid;
       grid-column: 1 / -1;
       grid-row: auto;
@@ -25,20 +25,28 @@
       align-items: center;
       scroll-margin-top: 1.5rem;
     }
-    #administrative-agent-iso h3 { margin-block: 6px 12px; font-size: clamp(1.24rem, 2.2vw, 1.6rem); }
-    #administrative-agent-iso ul { margin: 1rem 0; padding-inline-start: 1.25rem; }
-    #administrative-agent-iso li { margin-block: .5rem; }
-    #administrative-agent-iso li::marker { color: #08746c; }
-    #administrative-agent-iso details { border-inline-start: 3px solid #08746c; padding: 0 1rem; background: #edf6f5; }
-    #administrative-agent-iso summary { cursor: pointer; padding: .8rem 0; color: #075952; font-weight: 700; }
-    #administrative-agent-iso details p { padding-bottom: .8rem; }
-    #administrative-agent-iso .agent-scope { margin-top: 1rem; }
-    #administrative-agent-iso .agent-figure { display: block; width: min(100%, 480px); margin-inline: auto; text-align: center; }
-    #administrative-agent-iso img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
-    #administrative-agent-iso .agent-figure span { display: inline-block; padding-block: .5rem; font-size: .92rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
-    #administrative-agent-iso :is(a, summary):focus-visible { outline: 3px solid #08746c; outline-offset: 3px; }
+    :is(#administrative-agent-iso, #ai-papers-2026) h3 { margin-block: 6px 12px; font-size: clamp(1.24rem, 2.2vw, 1.6rem); }
+    :is(#administrative-agent-iso, #ai-papers-2026) ul { margin: 1rem 0; padding-inline-start: 1.25rem; }
+    :is(#administrative-agent-iso, #ai-papers-2026) li { margin-block: .5rem; }
+    :is(#administrative-agent-iso, #ai-papers-2026) li::marker { color: #08746c; }
+    :is(#administrative-agent-iso, #ai-papers-2026) details { border-inline-start: 3px solid #08746c; padding: 0 1rem; background: #edf6f5; }
+    :is(#administrative-agent-iso, #ai-papers-2026) summary { cursor: pointer; padding: .8rem 0; color: #075952; font-weight: 700; }
+    :is(#administrative-agent-iso, #ai-papers-2026) details p { padding-bottom: .8rem; }
+    :is(#administrative-agent-iso, #ai-papers-2026) .agent-scope { margin-top: 1rem; }
+    :is(#administrative-agent-iso, #ai-papers-2026) .agent-figure { display: block; width: min(100%, 480px); margin-inline: auto; text-align: center; }
+    :is(#administrative-agent-iso, #ai-papers-2026) img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+    :is(#administrative-agent-iso, #ai-papers-2026) .agent-figure span { display: inline-block; padding-block: .5rem; font-size: .92rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+    :is(#administrative-agent-iso, #ai-papers-2026) :is(a, summary):focus-visible { outline: 3px solid #08746c; outline-offset: 3px; }
+    #ai-papers-2026 { scroll-margin-top: 4.75rem; }
+    #ai-papers-2026 details a { color: #154b75; text-decoration: underline; text-underline-offset: .2em; }
+    #ai-papers-2026 details ul { margin-top: 0; }
+    #ai-papers-2026 details[open] { padding-bottom: .1rem; }
+    #ai-papers-2026 .agent-figure { align-self: start; }
+    @media (max-width: 520px) {
+      #ai-papers-2026 li > strong:first-child { display: block; }
+    }
     @media (max-width: 850px) {
-      #administrative-agent-iso { grid-template-columns: minmax(0, 1fr); }
+      :is(#administrative-agent-iso, #ai-papers-2026) { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -65,6 +73,7 @@
         <a class="auditor-inline-link" href="./glossary-2026/">NIA AI 핵심용어 2026</a><a class="auditor-inline-link" href="./trends-2027/">2027 주제별 트렌드 대시보드</a><a class="auditor-inline-link" href="./work-design/">AI 시대의 업무 분장</a>
         <a class="auditor-inline-link" href="#ai-history">인공지능 발전 연표</a>
         <a class="auditor-inline-link" href="#ai-research">AI 연구 브리프</a>
+        <a class="auditor-inline-link" href="#ai-papers-2026">2026 AI 논문 102편 종합분석</a>
         <a class="auditor-inline-link" href="#administrative-agent-iso">행정사와 ISO 인증심사원 자격</a>
         <a class="auditor-inline-link" href="./state-of-ai/">State of AI Report 트렌드 분석</a>
         <a class="auditor-inline-link" href="./ai-ready-data/">AI-Ready Data 활용 준비도</a>
@@ -128,9 +137,50 @@
       <section id="ai-research" aria-labelledby="ai-research-title">
         <div class="briefs-heading">
           <h2 id="ai-research-title">AI 연구 브리프</h2>
-          <time datetime="2026-12-15">2026년 12월 15일</time>
+          <time datetime="2026-12-17">2026년 12월 17일</time>
         </div>
         <div class="ml-card-grid brief-grid">
+          <article id="ai-papers-2026" aria-labelledby="papers-2026-heading">
+            <div>
+              <p class="brief-series">KCLI 연구 동향 · <time datetime="2026-12-17">2026.12.17</time></p>
+              <h3 id="papers-2026-heading">2026 AI 논문 102편 종합분석</h3>
+              <p>AI가 심사표를 다 작성했다고 알려 왔습니다. 적용한 기준의 판본이 맞을까요? 예외 조항도 반영했을까요? 연구 문헌 100편과 벤치마크 공식 발표 2건을 바탕으로 AI의 업무 수행 능력을 어떻게 평가할지 살펴봤습니다.</p>
+              <ul>
+                <li><strong>새 규칙을 적용할 수 있는가?</strong> CL-bench는 주어진 자료에서 규칙을 익혀 문제를 푸는 능력을 평가했습니다. 1,899개 과제에서 모델 10종의 평균 해결률은 <strong>17.2%</strong>였습니다.</li>
+                <li><strong>마지막 조건까지 충족했는가?</strong> 컴퓨터 작업 108개를 평가한 OSWorld 2.0에서 가장 높은 성적을 낸 설정의 부분점수는 <strong>54.8%</strong>였습니다. 모든 필수 조건을 충족한 과제의 비율은 <strong>20.6%</strong>였습니다.</li>
+                <li><strong>무엇을 바꿔야 성능이 오르는가?</strong> 로봇 연구 Fast-WAM은 훈련 때 영상과 행동을 함께 학습하고 실행 때는 미래 영상 생성을 생략했습니다. 학습 단계와 실행 단계의 효과를 따로 측정한 사례입니다.</li>
+              </ul>
+              <p><strong>심사 실무에 적용하기</strong> 저장된 심사표를 다시 열어 적용 판본과 예외 조항을 확인합니다. 각 판단의 근거가 인용한 쪽에 실제로 있는지도 대조합니다.</p>
+              <details class="agent-scope">
+                <summary>분야별 편수와 분석 범위 보기</summary>
+                <p>선정 목록의 10개 분야를 네 주제로 묶었습니다. 편수는 이 목록에 한정됩니다.</p>
+                <ul>
+                  <li><strong>에이전트·안전·평가 33편</strong> 에이전트와 신뢰성 10편, 해석가능성과 안전 13편, 평가 10편</li>
+                  <li><strong>시스템·구조·공개 모델 31편</strong> 추론 가속과 시스템 12편, 아키텍처 9편, 오픈 모델 10편</li>
+                  <li><strong>사후학습·확산 및 플로우 21편</strong> 추론과 포스트트레이닝 12편, 확산과 플로우 모델 9편</li>
+                  <li><strong>로보틱스·월드 모델 17편</strong> 로보틱스 8편, 월드 모델 9편</li>
+                </ul>
+                <p>연구 문헌 100편은 제목과 초록을 대조했고, 그중 20편은 본문의 관련 절과 표도 확인했습니다. 목록 057번과 062번은 벤치마크 공식 발표입니다. 수치는 연구진이 보고한 값이며 별도 재현 실험은 하지 않았습니다.</p>
+              </details>
+              <details class="agent-scope">
+                <summary>연구 원문과 평가 조건 확인하기</summary>
+                <ul>
+                  <li><a href="https://top100-ai-papers-2026.vercel.app/">한국어 선정 목록 001~102</a> · 보너스 항목 022번 포함</li>
+                  <li><a href="https://arxiv.org/html/2602.03587v1">CL-bench, 표 2</a> · 문맥 500개를 활용한 과제 1,899개</li>
+                  <li><a href="https://arxiv.org/html/2606.29537v2">OSWorld 2.0, 표 3</a> · 최대 500단계, 묶음 도구 호출 허용</li>
+                  <li><a href="https://arxiv.org/html/2603.16666v2">Fast-WAM</a> · 영상 공동학습의 효과를 비교한 로봇 실험</li>
+                  <li>공식 발표 · <a href="https://www.tbench.ai/news/terminal-bench-science-0-1">Terminal-Bench-Science 0.1</a> · <a href="https://arcprize.org/blog/arc-agi-3-launch">ARC-AGI-3</a></li>
+                </ul>
+              </details>
+              <div class="brief-links">
+                <a class="ml-download" href="../assets/ai-learning/KCLI_AI_102_2026.png" download="KCLI_AI_102_2026.png" type="image/png">인포그래픽 내려받기 (PNG)</a>
+              </div>
+            </div>
+            <a class="agent-figure" href="../assets/ai-learning/KCLI_AI_102_2026.png" target="_blank" rel="noopener">
+              <img src="../assets/ai-learning/KCLI_AI_102_2026.png" width="1600" height="2276" loading="lazy" decoding="async" alt="2026 AI 논문 102편의 주제별 분포와 OSWorld 2.0의 부분점수 54.8%, 완전 완료율 20.6%를 비교한 그림">
+              <span>인포그래픽 크게 보기 (새 창)</span>
+            </a>
+          </article>
           <article id="administrative-agent-iso" aria-labelledby="agent-iso-heading">
             <div>
               <p class="brief-series">모두의 AI 시대 · 행정사 실무 · <time datetime="2026-12-15">2026.12.15</time></p>
