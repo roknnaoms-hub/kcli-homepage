@@ -1,0 +1,191 @@
+// The public search and offline evaluator use the same index and ranking function.
+(() => {
+  'use strict';
+  const defaults = [2, 2, 2];
+  function valid(w) {
+    return Array.isArray(w) && w.length === 3 && w.every(n => Number.isInteger(n) && n >= 1 && n <= 6);
+  }
+  const clean = s => s.normalize('NFKC').toLowerCase()
+    .replace(/iso\s*(?:\/\s*(?:iec|undp)\s*)?[-:]?\s*(?=\d)/g, 'iso ')
+    .replace(/[^a-z0-9가-힣]+/g, ' ').trim();
+  const flat = s => clean(s).replaceAll(' ', '');
+  function catalogue(en, links) {
+    const docs = [];
+    const practice = en ? './audit-practice/' : '';
+    const about = en ? './institute/' : '';
+    const clauses = en ? './clauses/' : '';
+    function add(id, href, ko, english, alias, related = '') {
+      const title = en ? english : ko;
+      const refs = links.get(href) || [];
+      docs.push({ id, href, title, fields: [title, alias + ' ' + (en ? ko : english), [related, ...refs].join(' ')].map(s => ({flat:flat(s), words:clean(s).split(' ')})) });
+    }
+    add('login', 'https://kcli-iso19011-records.roknaoms.chatgpt.site/classroom' + (en ? '?lang=en' : ''), '수강생 로그인 · 온라인 강의실', 'Student sign-in · Online classroom', '로그인 강의실 수강 영상 시청 학습자 LMS login student sign in watch videos', '교육 온라인 수업 access');
+    add('courses','./iso-auditor-training/', 'ISO 인증심사원 교육과정 비교', 'Compare ISO auditor courses', '연수교육 수강 과정 비교 선택 course guide training overview', '교육 신청 registration');
+    add('resources',en ? '#learning' : '#learning-hub','분야별 학습자료','Learning resources','교육자료 학습자료 교재 learning resources study materials','ISO AI');
+    add('certificate','./iso-19011-classroom/#cohort-notices','ISO 19011 회차별 수료·수료증 안내','ISO 19011 cohort and certificate information','수료증 재발급 재출력 수강이력 certificate reprint','교육 수료 completion');
+    add('fees','./iso-auditor-training/#course-inquiries', '교육 일정·교육비 문의', 'Course dates and fees', '수강료 교육비 비용 강의료 가격 교육일정 수강신청 학비 등록금 tuition price cost enrolment schedule course fees', '교육 문의 contact training');
+    add('contact',en ? '#course-inquiries' : '#contact', '연구원 연락처·교육 문의', 'Contact KCLI', '전화 이메일 주소 위치 단체 문의 email phone address inquiries', '교육비 과정 신청 fees');
+    add('class','./iso-19011-classroom/', 'ISO 19011 강의실 · 교육 및 평가 절차', 'ISO 19011 classroom and assessment', '시험 워크숍 워크샵 필기평가 수료 조건 CBT workshop exam completion', '수강 절차 교육 로그인 training login');
+    add('register','./iqcs-auditor-registration/', 'IQCS 심사원 자격 등록', 'IQCS auditor registration', '심사원보 등록비 자격증 등급 심사원등록 구비 서류 auditor grades registration documents', '인증 교육 자격 비용 fees');
+    add('codes','./audit-codes/', '산업분야별 심사코드', 'IAF sector codes', 'iaf 산업분류 업종 코드 심사코드 sector industry scope code', '심사원 등록 auditor');
+    add('graph','./iso-knowledge-graph/', 'ISO 품질경영 용어 지식그래프', 'ISO terminology graph', '온톨로지 품질 용어 지식 그래프 knowledge graph ontology vocabulary', '품질경영 자료 quality');
+    add('dqms','./dqms/', '국방품질경영체제 인증', 'Defense quality management', 'DQMS 국방품질 군수 방산 defence quality certification', 'ISO 9001 심사');
+    add('case','./iso-45001-case/', 'ISO 45001 조선소 안전보건 심사 사례', 'ISO 45001 shipyard audit case', '아차사고 조선소 위험성평가 near miss safety shipyard', '안전보건경영 안전 교육');
+    add('history',about+'#records', '교육 실적과 연수 이력', 'Training history', '교육성과 교육실적 교육이력 수료인원 records track record attendance', '교육 실적 training');
+    add('faq',about+'#faq', '자주 묻는 질문', 'Frequently asked questions', 'FAQ 질문 답변 도움 help', '교육 문의');
+    add('policies',about+'#policies', '연구원 운영방침', 'Training policies', '공평성 품질방침 운영 정책 impartiality policy', '교육 연구원');
+    add('goals','#quality-goals','목표 수립과 품질관리 실습','Goal setting and quality practice','목표수립 품질목표 성과지표 KPI quality objectives goals', '품질경영 실습 tools');
+    add('strategy',(en ? './reading/' : '')+'#management-strategy','경영전략 학습과 사례','Management strategy','경영전략 사업전략 business strategy', 'SWOT 경영 사례');
+    add('clauses',clauses+'#iso-clauses','ISO 표준 조항 목록','Browse ISO clauses','규격 조항 요구사항 조문 standards clauses requirements','ISO 교육');
+    const standards = [
+      ['9001','품질경영','Quality management','QMS 품질관리'],
+      ['14001','환경경영','Environmental management','EMS 환경'],
+      ['45001','안전보건경영','Occupational health and safety','OH&S 안전 산업안전'],
+      ['22301','비즈니스 연속성','Business continuity','BCMS 업무연속성 재난'],
+      ['27001','정보보호','Information security','ISMS 정보보안'],
+      ['27701','개인정보보호','Privacy management','PIMS 개인정보 privacy'],
+      ['42001','인공지능경영','AI management','AIMS AI경영 인공지능 artificial intelligence'],
+      ['53001','지속가능발전목표','Sustainable development goals','SDG SDGs 지속가능성'],
+      ['19011','경영시스템 심사 지침','Auditing guidelines','심사지침']
+    ];
+    for (const [num, ko, title, alias] of standards) {
+      const name = (['27001','27701','42001'].includes(num) ? 'ISO/IEC ' : num === '53001' ? 'ISO/UNDP ' : 'ISO ') + num;
+      if (num !== '19011') add('c'+num, './iso-auditor-training/#iso-'+num, name+' '+ko+' 교육',name+' '+title+' course',alias+' 인증심사원 과정 training', '교육과정 requirements');
+      add('s'+num, clauses+'#iso-'+num+'-clauses', name+' 조항 · '+ko, name+' clauses · '+title, '요구사항 목록 규격 requirements sections', alias+' 표준 standard');
+    }
+    const auditTopics = [
+      ['quality-principles','품질경영 7대 원칙','Seven quality management principles','품질 7원칙 quality principles','ISO 9001 경영'],
+      ['quality-pdca','PDCA 개선 절차','PDCA cycle','지속적 개선 계획 실행 점검 조치 continual improvement','품질경영'],
+      ['swot-analysis','SWOT 분석 사례','SWOT analysis','강점 약점 기회 위협 strengths weaknesses','경영전략'],
+      ['lean-six-sigma-tools','품질관리도구와 린 6시그마','Quality tools and Lean Six Sigma','품질도구 파레토 관리도 특성요인도 DMAIC pareto control charts lean 6 sigma','품질관리 실습 quality practice'],
+      ['iso-19011-guide','ISO 19011 심사 실무','ISO 19011 audit practice','심사 지침 감사 audit guidelines','심사절차 증거 교육 evidence procedure'],
+      ['auditor-competence','심사원 역량과 전문성','Auditor competence','역량 스킬 자질 전문성 skills competency','심사원 교육 개발 development'],
+      ['auditor-cpd','심사원 전문성 개발 · CPD','Continuing professional development · CPD','보수교육 지속적 전문성개발 continuing education','심사원 역량 competence'],
+      ['audit-procedure','심사 절차와 단계','Audit procedure','심사절차 심사계획 절차 단계 audit steps process plan','ISO 19011'],
+      ['audit-time','심사 기간과 심사원 배정','Audit duration and staffing','심사일수 심사시간 심사기간 심사원수 인원수 근로자수 심사공수 배정표 man days audit time employees','심사계획 심사원'],
+      ['audit-information','심사 정보수집 방법','Audit information collection','면담 관찰 문서검토 정보수집 인터뷰 interview observation document review','심사증거 audit evidence'],
+      ['audit-sampling','심사 샘플링 방법과 예시','Audit sampling methods','표본추출 표본수 표본 샘플 크기 샘플링 sampling sample size','통계 심사증거 evidence'],
+      ['audit-findings','심사 발견사항과 부적합','Audit findings and nonconformity','부적합 보고서 적합 판정 findings nonconformance reporting','심사증거 evidence'],
+      ['ai-management','ISO/IEC 42001 인공지능 경영 핵심','ISO/IEC 42001 AI management essentials','AI경영시스템 인공지능경영시스템 AIMS','인공지능 교육 심사 audit']
+    ];
+    for (const [id,...fields] of auditTopics) add(id, practice+'#'+id, ...fields);
+    add('ai','./ai-learning/','인공지능 기술 연결도','AI learning hub','인공지능 학습 AI기술 머신러닝 딥러닝 machine learning deep learning','AI 연구');
+    add('rsi','./ai-learning/rsi/','재귀적 자기개선과 AI 거버넌스 · RSI','Recursive self-improvement · RSI governance','RSI 자기개선 통제장치 감독 AI governance controls','인공지능 research');
+    add('ready','./ai-learning/ai-ready-data/','AI-Ready Data 준비도','AI-ready data assessment','데이터 준비도 AI레디데이터 데이터품질 data readiness quality','검증 dataset');
+    add('report','./ai-learning/state-of-ai/','State of AI Report 동향 분석','State of AI Report trends','인공지능 동향 연차 보고서 트렌드 trends annual report','AI 연구');
+    add('rag','./ai-learning/#llm-rag-lab','RAG 문서 검색 실습','RAG retrieval exercise','근거 검토 문서검색 검색증강생성 retrieval augmented generation evidence','AI 실습 LLM');
+    add('research','./ai-learning/#ai-research','AI 연구 브리프','AI research briefs','논문 인공지능 연구 동향 AI papers research','AI 보고서 자료');
+    if (!en) {
+      add('papers','./ai-learning/#ai-papers-2026','2026 AI 논문 102편 종합분석','2026 AI papers','102편 논문분석','연구 브리프');
+      add('agent','./ai-learning/#administrative-agent-iso','행정사의 ISO 심사원 자격 활용','Administrative agents','행정사 자격 이점','인증심사원');
+      add('ontology','./ai-learning/#ontologybench','OntologyBench 온톨로지 검증','OntologyBench','온톨로지 평가 벤치마크','지식그래프 AI');
+    }
+    return docs;
+  }
+  // Only labels for known destinations affect scores. Never take a URL from a query.
+  function labels(html) {
+    const refs = new Map();
+    for (const [, href, body] of html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+      if (!refs.has(href)) refs.set(href, []);
+      refs.get(href).push(body.replace(/<[^>]+>/g, ' '));
+    }
+    return refs;
+  }
+  function rank(docs, raw, w) {
+    const query = clean(raw.slice(0,80));
+    if (!query) return [];
+    const tokens = [...new Set(query.split(' '))].slice(0,10);
+    const phrase = flat(query);
+    const hits = [];
+    for (const d of docs) {
+      let score = 0, matched = 0;
+      for (const word of tokens) {
+        let best = 0;
+        for (let i = 0; i < 3; i++) {
+          const f = d.fields[i];
+          const has = /^[a-z]{1,3}$/.test(word) ? f.words.includes(word) : f.flat.includes(word);
+          if (has) best = Math.max(best, w[i]);
+        }
+        if (best) matched++;
+        score += best;
+      }
+      if (!matched || matched * 2 < tokens.length) continue;
+      if (tokens.some(t => /^\d{4,5}$/.test(t) && !d.fields.some(f=>f.flat.includes(t)))) continue;
+      score += 8 * matched;
+      if (d.fields[0].flat.startsWith(phrase)) score += 2;
+      else if (tokens.length > 1 && d.fields[0].flat.includes(phrase)) score++;
+      if (d.fields[0].flat === phrase) score += 8;
+      hits.push({ ...d, score });
+    }
+    return hits.sort((a,b) => b.score - a.score).slice(0,5);
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = { valid, defaults, catalogue, labels, rank };
+    return;
+  }
+  const box = document.getElementById('topic-search');
+  if (!box) return;
+  const en = document.documentElement.lang.startsWith('en');
+  const field = box.querySelector('input');
+  const results = box.querySelector('.topic-links');
+  const status = box.querySelector('[role="status"]');
+  const target = new URL('topic-weights.json', document.currentScript.src);
+  const docs = catalogue(en, labels(document.querySelector('main').innerHTML));
+  let weights = defaults;
+  function hide() {
+    results.hidden = true;
+    status.textContent = '';
+  }
+  function show() {
+    if (!field.value.trim()) { hide(); return; }
+    const hits = rank(docs, field.value, weights);
+    results.replaceChildren();
+    for (const hit of hits) {
+      const link = document.createElement('a');
+      link.href = hit.href;
+      if (hit.id === 'login') link.target = '_top';
+      link.textContent = hit.title;
+      results.append(link);
+    }
+    if (!hits.length) {
+      const tip = document.createElement('span');
+      tip.textContent = en ? 'No results. Try a standard number or a shorter term.' : '검색 결과가 없습니다. 규격 번호나 짧은 주제어를 입력해 주세요.';
+      results.append(tip);
+    }
+    status.textContent = hits.length ? (en ? 'Results shown: '+hits.length : '검색 결과 '+hits.length+'건 표시') : results.textContent;
+    results.hidden = false;
+  }
+  function search() {
+    if (!field.value.trim()) { field.focus(); return; }
+    show();
+    const first = results.querySelector('a');
+    if (first) first.focus();
+    else field.focus();
+  }
+  box.hidden = false;
+  field.addEventListener('input', show);
+  field.addEventListener('focus', show);
+  box.querySelector('button').addEventListener('click', search);
+  box.addEventListener('keydown', e => {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === 'Escape') { e.preventDefault(); field.focus(); hide(); }
+    if (e.key === 'Enter' && e.target === field) { e.preventDefault(); search(); }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if (e.target === field && results.hidden) show();
+    const links = Array.from(results.querySelectorAll('a'));
+    if (results.hidden || !links.length) return;
+    e.preventDefault();
+    const i = links.indexOf(e.target);
+    const next = e.key === 'ArrowDown' ? Math.min(i+1, links.length-1) : i-1;
+    (links[next] || field).focus();
+  });
+  // A missing or damaged configuration leaves the working built-in search in place.
+  fetch(target, { cache:'no-cache', credentials:'omit', referrerPolicy:'no-referrer' })
+    .then(r => r.ok ? r.json() : null).then(cfg => {
+      if (cfg?.schema === 1 && valid(cfg.weights)) {
+        weights = cfg.weights;
+        if (!results.hidden && document.activeElement === field) show();
+      }
+    }).catch(() => {});
+})();

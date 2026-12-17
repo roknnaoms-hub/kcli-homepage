@@ -1,0 +1,218 @@
+'use strict';
+// Run from the repository root with Node >= 18. No network calls or automatic publishing.
+// Standard output is the evaluation record. --write updates one local JSON only on acceptance.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {valid, rank, labels, catalogue} = require('../js/topic-search.js');
+const config = 'js/topic-weights.json';
+const read = name => fs.readFileSync(name, 'utf8');
+const languages = ['ko','en'];
+const train = {
+  ko: [
+    ['교육과정','courses'],['수강료','fees'],['자격 등록','register'],['심사코드','codes'],
+    ['정보보안','c27001'],['안전보건 교육','c45001'],['9001 요구사항','s9001'],['ISO 42001 교육','c42001'],
+    ['심사원 역량','auditor-competence'],['표본추출','audit-sampling'],['심사 일수','audit-time'],['품질관리도구','lean-six-sigma-tools'],
+    ['AI 연구','research'],['문서검색','rag'],['인공지능 동향','report'],['심사 지침','iso-19011-guide'],
+    ['심사원 등록','register'],['수강생 강의실','login'],['환경 경영 교육','c14001'],['심사 정보 수집','audit-information']
+  ],
+  en: [
+    ['auditor training','courses'],['sign in','login'],['training cost','fees'],['sector codes','codes'],
+    ['9001 course','c9001'],['27001 clauses','s27001'],['management strategy','strategy'],['continuing education','auditor-cpd'],
+    ['sample size','audit-sampling'],['audit findings','audit-findings'],['quality tools','lean-six-sigma-tools'],['audit duration','audit-time'],
+    ['AI report','report'],['data readiness','ready'],['auditor registration','register'],['ISO 45001 course','c45001'],
+    ['environmental management','c14001'],['AI governance','rsi'],['privacy course','c27701'],['quality goals','goals']
+  ]
+};
+const check = {
+  ko: [
+    ['교육비','fees'],['로그인','login'],['심사원 자격','register'],['심사 샘플링','audit-sampling'],
+    ['심사원수','audit-time'],['문서검토','audit-information'],['ISO9001','c9001'],['ISO 14001 조항','s14001'],
+    ['개인정보보호 교육','c27701'],['인공지능경영 교육','c42001'],['지식그래프','graph'],['국방품질','dqms'],
+    ['재귀적 자기개선','rsi'],['AI 논문 102편','papers'],['품질 경영 원칙','quality-principles'],['교육 문의','contact'],
+    ['강의실','login'],['교육 일정','fees'],['전문성 개발','auditor-cpd'],['심사 절차','audit-procedure']
+  ],
+  en: [
+    ['login','login'],['course fees','fees'],['IAF','codes'],['ISO/IEC 42001','c42001'],
+    ['audit sampling','audit-sampling'],['auditor competence','auditor-competence'],['ISO 9001 requirements','s9001'],['occupational safety course','c45001'],
+    ['information security','c27001'],['registration fees','register'],['RSI','rsi'],['knowledge graph','graph'],
+    ['training history','history'],['AI research','research'],['defense quality','dqms'],['audit time','audit-time'],
+    ['quality practice','goals'],['RAG','rag'],['business continuity','c22301'],['AI training','c42001']
+  ]
+};
+const eps=1e-10;
+function validateState(s) {
+  assert.equal(s.schema,1);
+  assert.deepEqual(Object.keys(s).sort(),['generation','order','q','schema','weights']);
+  assert(Number.isSafeInteger(s.generation) && s.generation>=0);
+  assert(valid(s.weights));
+  assert.deepEqual([...s.order].sort(),[0,1,2]);
+  assert(s.q && Object.getPrototypeOf(s.q)===Object.prototype);
+  for(const [k,v] of Object.entries(s.q)) {
+    assert(/^[1-6]{3}:[0-5]$/.test(k) && Number.isFinite(v) && Math.abs(v)<=12);
+  }
+}
+function build(full) {
+  const corpus={};
+  const map=read('sitemap.xml');
+  const checked=new Set();
+  for(const lang of languages) {
+    const en=lang==='en', dir=en?'en/':'';
+    const html=read(dir+'index.html');
+    const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)[1];
+    assert(html.includes('<html lang="'+lang+'"') && html.includes('id="topic-search"') && html.includes('js/topic-search.js?'));
+    assert(html.includes('css/topic-search.css?') && html.includes('name="viewport"'));
+    const anchors=labels(main);
+    const docs=catalogue(en,anchors);
+    const queriesByText=new Map();
+    for(const {href,id} of docs) for(const label of anchors.get(href)||[]) {
+      const query=label.replace(/[^A-Za-z0-9가-힣 ]/g,' ').replace(/\s+/g,' ').trim();
+      if(query.length<3 || query.length>65) continue;
+      if(!queriesByText.has(query)) queriesByText.set(query,id);
+      else if(queriesByText.get(query)!==id) queriesByText.set(query,null);
+    }
+    docs.linkTests=[...queriesByText].filter(([q,id])=>id && ![...train[lang],...check[lang]].some(([text])=>q===text));
+    assert(docs.linkTests.length>0);
+    assert.equal(new Set(docs.map(d=>d.id)).size,docs.length);
+    for(const {id,href} of docs) {
+      if(id==='login') {
+        assert.equal(href,'https://kcli-iso19011-records.roknaoms.chatgpt.site/classroom'+(en?'?lang=en':''));
+        assert(html.includes('href="'+href+'" target="_top"'));
+        continue;
+      }
+      assert(/^(?:\.\/(?:[a-z0-9-]+\/)+)?(?:#[a-z0-9-]+)?$/.test(href) && href);
+      const [part,hash]=href.split('#');
+      const path=dir+part.replace(/^\.\//,'');
+      if(part) assert(map.includes('/kcli-homepage/'+path+'</loc>'),path+' missing from sitemap');
+      if(!part || full) {
+        const target=part ? read(path+'index.html') : html;
+        assert(target.includes('<title>'));
+        if(hash) assert(target.includes('id="'+hash+'"'),lang+' '+href);
+        checked.add(path+'#'+(hash||''));
+      }
+    }
+    const queries=new Set();
+    for(const [q,id] of [...train[lang], ...check[lang]]) {
+      assert(docs.some(d=>d.id===id) && !queries.has(q));
+      queries.add(q);
+    }
+    corpus[lang]=docs;
+  }
+  return {corpus,checked:checked.size};
+}
+function score(corpus,set,w,langs=languages) {
+  let rr=0, top=0, hit=0, count=0;
+  const ranks={};
+  for(const lang of langs) for(const [q,id] of set[lang]) {
+    const results=rank(corpus[lang],q,w);
+    const r=results.findIndex(d=>d.id===id)+1;
+    ranks[lang+' '+q]=r||6;
+    rr+=r ? 1/r : 0;
+    top+=+(r===1); hit+=+(r>0); count+=results.length;
+  }
+  const n=Object.keys(ranks).length;
+  return {n,top,hit,mrr:rr/n,J:(.7*rr+.3*top-.01*count)/n,ranks};
+}
+function ledger(a,b) {
+  const losses=[],gains=[];
+  for(const q of Object.keys(a.ranks)) {
+    assert(Object.hasOwn(b.ranks,q));
+    if(a.ranks[q]>b.ranks[q]) gains.push([q,a.ranks[q],b.ranks[q]]);
+    if(a.ranks[q]<b.ranks[q]) losses.push([q,a.ranks[q],b.ranks[q]]);
+  }
+  return {gains,losses};
+}
+function safe(a,b) {
+  return !ledger(a,b).losses.length && b.top>=a.top && b.hit>=a.hit && b.mrr+eps>=a.mrr && b.J+eps>=a.J;
+}
+function gate(a,b) {return safe(a,b) && b.J>a.J+eps;}
+function moves(w,order) {
+  const list=[];
+  for(const i of order) for(const d of [1,-1]) {
+    const next=w.slice(); next[i]+=d;
+    if(valid(next)) list.push({next,key:w.join('')+':'+(2*i+Number(d>0))});
+  }
+  return list;
+}
+function optimize(state,corpus,seed) {
+  let randomState=seed>>>0;
+  function random() {
+    randomState=(Math.imul(randomState,1664525)+1013904223)>>>0;
+    return randomState/4294967296;
+  }
+  const live={}, practice={}, verify={};
+  for(const lang of languages) {
+    live[lang]=corpus[lang].linkTests;
+    practice[lang]=train[lang].concat(live[lang].filter((_,i)=>i%2===0));
+    verify[lang]=check[lang].concat(live[lang].filter((_,i)=>i%2===1));
+  }
+  const cache=new Map();
+  function value(w) {
+    const key=w.join('');
+    if(!cache.has(key)) cache.set(key,score(corpus,practice,w));
+    return cache.get(key);
+  }
+  const initial=state.weights, base=value(initial);
+  const better=(a,b)=>safe(base,value(b)) && value(b).J>value(a).J+eps;
+  // Try two nearby search orders on identical starting weights and budgets.
+  function climb(order) {
+    let w=initial, area=0, evaluations=0;
+    for(let round=0; round<4; round++) {
+      let best=w;
+      for(const {next} of moves(w,order)) {
+        if(better(best,next)) best=next;
+        area+=value(best).J; evaluations++;
+      }
+      if(best===w) break;
+      w=best;
+    }
+    return {w,order,area:area+(24-evaluations)*value(w).J};
+  }
+  const current=climb(state.order);
+  const alt=climb([...state.order.slice(1),state.order[0]]);
+  const meta=better(current.w,alt.w) || (Math.abs(value(current.w).J-value(alt.w).J)<eps &&
+    alt.area>current.area+eps) ? alt : current;
+  const q={...state.q};
+  let w=initial, best=meta.w;
+  const future=x=>Math.max(...moves(x,meta.order).map(m=>q[m.key]||0));
+  for(let i=0;i<32;i++) {
+    const all=moves(w,meta.order);
+    const pool=random()<.25 ? all : all.filter(m=>(q[m.key]||0)===future(w));
+    const {next,key}=pool[Math.floor(random()*pool.length)];
+    const old=q[key]||0, reward=value(next).J-value(w).J;
+    q[key]=Number((old+.5*(reward+.9*future(next)-old)).toFixed(7));
+    if(!q[key]) delete q[key];
+    if(better(best,next)) best=next;
+    w=next;
+  }
+  // Freeze the training winner before touching the validation set. No runner-up on rejection.
+  const training=ledger(base,value(best));
+  const before=score(corpus,verify,initial), after=score(corpus,verify,best);
+  const fixedBefore=score(corpus,check,initial), fixedAfter=score(corpus,check,best);
+  const accepted=gate(base,value(best)) && gate(before,after) && languages.every(l=>
+    safe(score(corpus,verify,initial,[l]),score(corpus,verify,best,[l])) &&
+    safe(score(corpus,check,initial,[l]),score(corpus,check,best,[l])));
+  const next=accepted ? {schema:1,generation:state.generation+1,weights:best,order:meta.order,q} : state;
+  validateState(next);
+  const summary=({n,top,hit,mrr,J})=>({n,top,hit,mrr,J});
+  return {next,record:{seed,accepted,configurations:cache.size,weights:initial,candidate:best,
+    fixedValidation:{before:summary(fixedBefore),after:summary(fixedAfter),...ledger(fixedBefore,fixedAfter)},
+    train:{before:summary(base),after:summary(value(best)),...training},
+    validation:{before:summary(before),after:summary(after),...ledger(before,after)}}};
+}
+if(require.main===module) {
+  const raw=read(config),state=JSON.parse(raw);
+  validateState(state);
+  const full=process.argv.includes('--full');
+  const {corpus,checked}=build(full);
+  const date=new Date(Date.now()+9*3600000).toISOString().slice(0,10).replaceAll('-','');
+  const seed=Number(process.env.RSI_SEED || date);
+  assert(Number.isSafeInteger(seed) && seed>=0 && seed<=4294967295);
+  const {next,record}=optimize(state,corpus,seed);
+  if(process.argv.includes('--write') && record.accepted) {
+    assert(full,'Check all destinations with --full before updating');
+    assert.equal(raw,read(config));
+    fs.writeFileSync(config,JSON.stringify(next)+'\n');
+  }
+  console.log(JSON.stringify({full,checked,topics:languages.map(l=>corpus[l].length),...record},null,2));
+}
+module.exports={build,gate,score,train,check,optimize,validateState};

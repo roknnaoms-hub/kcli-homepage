@@ -89,6 +89,8 @@
   </script>
   <link rel="stylesheet" href="./css/audit-time.css">
   <link rel="stylesheet" href="./css/audit-sampling.css">
+  <link rel="stylesheet" href="./css/topic-search.css?v=1">
+  <script src="./js/topic-search.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -152,6 +154,15 @@
         <div class="hero-actions">
           <a class="button primary" href="./iso-auditor-training/">교육과정 비교 <span aria-hidden="true">↗</span></a>
           <a class="button hero-secondary" href="#learning-hub">분야별 학습자료 보기</a>
+        </div>
+        <div class="topic-finder" id="topic-search" role="search" aria-label="교육과정·학습자료 검색" hidden>
+          <label for="topic-query">교육과정·학습자료 검색</label>
+          <div class="topic-bar">
+            <input type="search" id="topic-query" maxlength="80" placeholder="ISO 9001, 심사 샘플링, RSI" autocomplete="off" spellcheck="false" aria-controls="topic-links" enterkeyhint="search">
+            <button type="button" aria-label="검색"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg></button>
+          </div>
+          <p class="sr-only" role="status" aria-live="polite"></p>
+          <div class="topic-links" id="topic-links" hidden></div>
         </div>
         <p class="hero-credentials">
           <a href="./iso-19011-classroom/" target="_top">ISO 19011 과정·평가 안내</a>

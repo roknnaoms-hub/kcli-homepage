@@ -1,0 +1,15 @@
+.topic-finder { max-width: 30rem; margin-top: 1.25rem; color: var(--navy); }
+.topic-finder label { display: block; font-weight: 750; font-size: .9rem; margin: 0 0 .38rem; }
+.topic-bar { display: flex; border: 1px solid #8398a9; border-radius: 10px; background: #fff; overflow: hidden; }
+.topic-bar:focus-within { outline: 3px solid #285777; outline-offset: 2px; }
+.topic-bar input { flex: 1; width: 0; min-width: 0; font: inherit; font-size: 16px; padding: 9px 12px; border: 0; outline: none; color: inherit; background: transparent; }
+.topic-bar input::placeholder { color: #586b7b; }
+.topic-bar button { display: grid; place-items: center; width: 3.1rem; min-height: 44px; background: var(--navy-2); border: 0; color: #fff; cursor: pointer; }
+.topic-bar button:hover, .topic-bar button:focus-visible { background: var(--navy); color: var(--lime); outline: 2px solid var(--lime); outline-offset: -4px; }
+.topic-links { margin-top: 8px; border: 1px solid #c3ced5; background: #fff; border-radius: 10px; padding: 4px 12px; font-size: .94rem; }
+.topic-links a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 9px 3px; line-height: 1.45; font-weight: 650; overflow-wrap: anywhere; }
+.topic-links a::after { content: '→'; color: #285777; }
+.topic-links a + a { border-top: 1px solid #e3e8eb; }
+.topic-links a:hover, .topic-links a:focus-visible { color: #0b517f; text-decoration: underline; text-underline-offset: 4px; }
+.topic-links span { display: block; padding: 9px 0; }
+@media print { .topic-finder { display: none; } }
