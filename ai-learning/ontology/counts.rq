@@ -1,0 +1,10 @@
+PREFIX ex: <https://example.org/kcli/>
+SELECT ?kind (COUNT(DISTINCT ?target) AS ?ships)
+WHERE {
+  ?unit a ex:함정 ;
+        ex:임무수행일 ex:D1 ;
+        ex:탐지 ?target .
+  ?target ex:보고분류 ?kind .
+}
+GROUP BY ?kind
+ORDER BY DESC(?ships)

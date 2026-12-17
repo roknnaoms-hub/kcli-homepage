@@ -1,0 +1,29 @@
+# KCLI 교육용 가상 자료. 이 그래프 전체는 모의일 D1 하루만을 다룹니다.
+# 한 함정은 같은 선박을 하루에 한 번만 보고합니다. 같은 ID는 같은 선박입니다.
+@prefix ex: <https://example.org/kcli/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+ex:상선 rdfs:subClassOf ex:선박 .
+ex:어선 rdfs:subClassOf ex:선박 .
+ex:함정 rdfs:subClassOf ex:선박 .
+ex:선박 owl:equivalentClass ex:Vessel .
+
+ex:모의함01 rdf:type ex:함정 ;
+    ex:임무수행일 ex:D1 ;
+    ex:탐지 ex:M01, ex:M02, ex:M03, ex:F01, ex:F02 .
+ex:모의함02 rdf:type ex:함정 ;
+    ex:임무수행일 ex:D1 ;
+    ex:탐지 ex:M03, ex:M04, ex:M05, ex:F03, ex:U01 .
+
+# 선박 A의 식별자는 M01입니다. 보고분류는 이 모의일의 기록값입니다.
+ex:M01 rdf:type ex:상선 ; rdfs:label "선박 A"@ko ; ex:보고분류 "상선" .
+ex:M02 rdf:type ex:상선 ; ex:보고분류 "상선" .
+ex:M03 rdf:type ex:상선 ; ex:보고분류 "상선" .
+ex:M04 rdf:type ex:상선 ; ex:보고분류 "상선" .
+ex:M05 rdf:type ex:상선 ; ex:보고분류 "상선" .
+ex:F01 rdf:type ex:어선 ; ex:보고분류 "어선" .
+ex:F02 rdf:type ex:어선 ; ex:보고분류 "어선" .
+ex:F03 rdf:type ex:어선 ; ex:보고분류 "어선" .
+ex:U01 rdf:type ex:선박 ; ex:보고분류 "미식별선박" .
