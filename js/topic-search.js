@@ -76,6 +76,7 @@
     add('rag','./ai-learning/#llm-rag-lab','RAG 문서 검색 실습','RAG retrieval exercise','근거 검토 문서검색 검색증강생성 retrieval augmented generation evidence','AI 실습 LLM');
     add('research','./ai-learning/#ai-research','AI 연구 브리프','AI research briefs','논문 인공지능 연구 동향 AI papers research','AI 보고서 자료');
     if (!en) {
+      add('effort','./ai-learning/ai-and-effort/','AI 시대, 어떤 수고를 남길 것인가?','AI and effort','이지영 송길영 솔로몬 수고인류 AI 리터러시 칼럼 판단력','심사 실습 명단 대조 성인 재교육');
       add('papers','./ai-learning/#ai-papers-2026','2026 AI 논문 102편 종합분석','2026 AI papers','102편 논문분석','연구 브리프');
       add('agent','./ai-learning/#administrative-agent-iso','행정사의 ISO 심사원 자격 활용','Administrative agents','행정사 자격 이점','인증심사원');
       add('ontology','./ai-learning/#ontologybench','OntologyBench 온톨로지 검증','OntologyBench','온톨로지 평가 벤치마크','지식그래프 AI');
