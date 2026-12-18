@@ -1,0 +1,137 @@
+// The complete readings are static. Enhance only the two management strategy pages.
+(() => {
+  'use strict';
+  const reader = document.querySelector('.classic-reader');
+  if (!reader) return;
+  const en = document.documentElement.lang === 'en';
+  const one = selector => reader.querySelector(selector);
+  const books = [...reader.querySelectorAll('.classic-book')];
+  const entries = [...reader.querySelectorAll('.classic-entry')];
+  const tools = one('.classic-tools');
+  const search = one('input');
+  const group = one('.classic-filter');
+  const menu = one('.classic-menu');
+  const list = menu.querySelector('nav');
+  const mobile = menu.querySelector('select');
+  const output = one('output');
+  const language = document.querySelector('header .language-switch');
+  const clean = value => value.normalize('NFKC').toLowerCase().replace(/[\s·.,-]/g, '');
+  const index = new Map(entries.map(el => [el, clean(el.textContent)]));
+  const tabs = [...reader.querySelectorAll('.classic-switch a')];
+  const sources = [...reader.querySelectorAll('[data-source]')];
+  let book, current;
+
+  for (const name of new Set(entries.map(el => el.dataset.family).filter(Boolean))) {
+    group.add(new Option(name, name));
+  }
+
+  function matchLanguage(id) {
+    if (language) language.href = (en ? '../../#' : './en/reading/#') + id;
+  }
+
+  function choose(entry, updateURL) {
+    if (current !== entry) {
+      if (current) current.querySelector('details').open = false;
+      current = entry;
+    }
+    for (const el of entries) el.hidden = el !== current;
+    for (const link of list.children) {
+      if (current && link.hash === '#' + current.id) {
+        link.setAttribute('aria-current', 'true');
+        if (list.clientHeight) {
+          const offset = link.offsetTop - list.scrollTop;
+          if (offset < 0) list.scrollTop = link.offsetTop;
+          if (offset + link.offsetHeight > list.clientHeight) {
+            list.scrollTop = link.offsetTop + link.offsetHeight - list.clientHeight;
+          }
+        }
+      } else link.removeAttribute('aria-current');
+    }
+    if (entry) mobile.value = entry.id;
+    const id = entry?.id || book.id;
+    if (updateURL) history.replaceState(history.state, '', '#' + id);
+    matchLanguage(id);
+  }
+
+  function populate(preferred, updateURL = false) {
+    const term = clean(search.value);
+    const results = entries.filter(el => el.parentElement === book &&
+      (!group.value || group.value === el.dataset.family) && (!term || index.get(el).includes(term)));
+    list.replaceChildren();
+    mobile.replaceChildren();
+    for (const el of results) {
+      const a = document.createElement('a');
+      a.href = '#' + el.id;
+      const n = document.createElement('span');
+      n.textContent = el.id.slice(-2);
+      a.append(n, ' ' + el.dataset.name);
+      list.append(a);
+      mobile.add(new Option(a.textContent, el.id));
+    }
+    menu.hidden = !results.length;
+    one('.classic-text').hidden = !results.length;
+    one('.classic-empty').hidden = !!results.length;
+    output.textContent = results.length + ' / ' + book.children.length;
+    choose(results.includes(preferred) ? preferred : results[0], updateURL);
+  }
+
+  function activate(target) {
+    book = books.includes(target) ? target : target.parentElement;
+    for (const el of books) el.hidden = el !== book;
+    for (const link of tabs) {
+      if (link.hash === '#' + book.id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    for (const el of sources) el.hidden = el.dataset.source !== book.id;
+    search.value = group.value = '';
+    group.hidden = book.id !== 'stratagems';
+    populate(target);
+  }
+
+  function route() {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    if (books.includes(target) || entries.includes(target)) {
+      activate(target);
+      reader.scrollIntoView({block: 'start', behavior: 'instant'});
+    } else if (id === 'management-strategy' || id === 'strategy-case') {
+      matchLanguage(id);
+    } else if (en && language) {
+      language.href = id === 'humanities' ? '../../#humanities' : '../../#learning-hub';
+    }
+  }
+
+  search.addEventListener('input', () => populate(current, true));
+  group.addEventListener('change', () => populate(current, true));
+  mobile.addEventListener('change', () => choose(document.getElementById(mobile.value), true));
+  list.addEventListener('click', e => {
+    const link = e.target.closest('a');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    choose(document.getElementById(link.hash.slice(1)), true);
+  });
+  // Re-selecting the current fragment should also clear any filters.
+  document.addEventListener('click', e => {
+    const anchor = e.target.closest('a[href^="#"]');
+    if (e.defaultPrevented || !anchor || anchor.hash !== location.hash) return;
+    const target = document.getElementById(anchor.hash.slice(1));
+    if (books.includes(target) || entries.includes(target)) {
+      e.preventDefault();
+      route();
+    }
+  });
+  reader.classList.add('enhanced');
+  tools.hidden = false;
+  const defaultLanguage = language?.href;
+  activate(books[0]);
+  if (language) language.href = defaultLanguage;
+  window.addEventListener('hashchange', route);
+  route();
+  // Browser fragment positioning runs after deferred scripts on a direct visit.
+  const initial = location.hash;
+  if (reader.contains(document.getElementById(initial.slice(1)))) {
+    window.addEventListener('load', () => requestAnimationFrame(() => {
+      if (location.hash === initial) reader.scrollIntoView({block: 'start', behavior: 'instant'});
+    }), {once: true});
+  }
+})();

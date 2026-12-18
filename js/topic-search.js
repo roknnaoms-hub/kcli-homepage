@@ -35,7 +35,67 @@
     add('faq',about+'#faq', '자주 묻는 질문', 'Frequently asked questions', 'FAQ 질문 답변 도움 help', '교육 문의');
     add('policies',about+'#policies', '연구원 운영방침', 'Training policies', '공평성 품질방침 운영 정책 impartiality policy', '교육 연구원');
     add('goals','#quality-goals','목표 수립과 품질관리 실습','Goal setting and quality practice','목표수립 품질목표 성과지표 KPI quality objectives goals', '품질경영 실습 tools');
-    add('strategy',(en ? './reading/' : '')+'#management-strategy','경영전략 학습과 사례','Management strategy','경영전략 사업전략 business strategy', 'SWOT 경영 사례');
+    const readings = en ? './reading/' : '';
+    add('strategy', readings+'#management-strategy','경영전략 학습과 사례','Management strategy','경영전략 사업전략 business strategy', 'SWOT 경영 사례');
+    add('suntzu', readings+'#suntzu', '손자병법 13편', 'Sun Tzu · 13 chapters', '손자 병법 13편 손자병법 Sunzi Sun Tzu The Art of War', '경영전략 지피지기');
+    add('stratagems', readings+'#stratagems', '병법36계 6계열', '36 Stratagems · 6 groups', '병법 36계 삼십육계 36계 thirty six stratagems 36 tactics', '경영전략 승전계 적전계 공전계 혼전계 병전계 패전계');
+    const names = [
+      // strategy-names:start
+      ["chapter-01", "시계편", "計篇", "Planning"],
+      ["chapter-02", "작전편", "作戰篇", "The cost of action"],
+      ["chapter-03", "모공편", "謀攻篇", "Strategy before action"],
+      ["chapter-04", "군형편", "軍形篇", "Position and readiness"],
+      ["chapter-05", "병세편", "兵勢篇", "Organising effort"],
+      ["chapter-06", "허실편", "虛實篇", "Strengths and gaps"],
+      ["chapter-07", "군쟁편", "軍爭篇", "Coordination"],
+      ["chapter-08", "구변편", "九變篇", "Adapting the plan"],
+      ["chapter-09", "행군편", "行軍篇", "Observing the situation"],
+      ["chapter-10", "지형편", "地形篇", "Understanding the terrain"],
+      ["chapter-11", "구지편", "九地篇", "Different situations"],
+      ["chapter-12", "화공편", "火攻篇", "Consequences of escalation"],
+      ["chapter-13", "용간편", "用間篇", "Sources of information"],
+      ["stratagem-01", "만천과해", "瞞天過海", "Routine can hide change"],
+      ["stratagem-02", "위위구조", "圍魏救趙", "Indirect relief"],
+      ["stratagem-03", "차도살인", "借刀殺人", "Third-party leverage"],
+      ["stratagem-04", "이일대로", "以逸待勞", "Wait for the right time"],
+      ["stratagem-05", "진화타겁", "趁火打劫", "Instability and opportunity"],
+      ["stratagem-06", "성동격서", "聲東擊西", "Diversion"],
+      ["stratagem-07", "무중생유", "無中生有", "Appearances and reality"],
+      ["stratagem-08", "암도진창", "暗渡陳倉", "An alternative route"],
+      ["stratagem-09", "격안관화", "隔岸觀火", "Observe before intervening"],
+      ["stratagem-10", "소리장도", "笑裏藏刀", "Courtesy and competing interests"],
+      ["stratagem-11", "이대도강", "李代桃僵", "Accepting a limited loss"],
+      ["stratagem-12", "순수견양", "順手牽羊", "Small opportunities"],
+      ["stratagem-13", "타초경사", "打草驚蛇", "Test an assumption"],
+      ["stratagem-14", "차시환혼", "借屍還魂", "Reuse an existing structure"],
+      ["stratagem-15", "조호이산", "調虎離山", "A change of setting"],
+      ["stratagem-16", "욕금고종", "欲擒故縱", "Give a decision space"],
+      ["stratagem-17", "포전인옥", "抛磚引玉", "Invite a more useful contribution"],
+      ["stratagem-18", "금적금왕", "擒賊擒王", "Find the pivotal dependency"],
+      ["stratagem-19", "부저추신", "釜底抽薪", "Remove the underlying cause"],
+      ["stratagem-20", "혼수막어", "混水摸魚", "Clarity during uncertainty"],
+      ["stratagem-21", "금선탈각", "金蟬脫殼", "A planned transition"],
+      ["stratagem-22", "관문착적", "關門捉賊", "Define the boundary"],
+      ["stratagem-23", "원교근공", "遠交近攻", "Partnerships across distance"],
+      ["stratagem-24", "가도벌괵", "假道伐虢", "Terms of access"],
+      ["stratagem-25", "투량환주", "偷梁換柱", "Hidden substitutions"],
+      ["stratagem-26", "지상매괴", "指桑罵槐", "Indirect feedback"],
+      ["stratagem-27", "가치부전", "假痴不癲", "Appearances of capability"],
+      ["stratagem-28", "상옥추제", "上屋抽梯", "An exit route"],
+      ["stratagem-29", "수상개화", "樹上開花", "Presentation and substance"],
+      ["stratagem-30", "반객위주", "反客爲主", "A change of role"],
+      ["stratagem-31", "미인계", "美人計", "Bias from personal appeal"],
+      ["stratagem-32", "공성계", "空城計", "Confidence and uncertainty"],
+      ["stratagem-33", "반간계", "反間計", "Conflicting accounts"],
+      ["stratagem-34", "고육계", "苦肉計", "Costly signals"],
+      ["stratagem-35", "연환계", "連環計", "Linked decisions"],
+      ["stratagem-36", "주위상", "走爲上", "Withdrawing responsibly"]
+      // strategy-names:end
+    ];
+    for (const [id, name, hanja, topic] of names) {
+      const title = en ? topic + ' · ' + name : name + ' · ' + hanja;
+      docs.push({id, title, href: readings+'#'+id, names: [name, hanja, topic].map(readingKey)});
+    }
     add('clauses',clauses+'#iso-clauses','ISO 표준 조항 목록','Browse ISO clauses','규격 조항 요구사항 조문 standards clauses requirements','ISO 교육');
     const standards = [
       ['9001','품질경영','Quality management','QMS 품질관리'],
@@ -99,13 +159,18 @@
     }
     return refs;
   }
+  const readingKey = s => s.normalize('NFKC').toLowerCase().replace(/[\s.-]/g, '');
   function rank(docs, raw, w) {
+    const name = readingKey(raw.slice(0,80));
+    const reading = docs.find(d => d.names?.includes(name));
+    if (reading) return [{...reading, score: 1}];
     const query = clean(raw.slice(0,80));
     if (!query) return [];
     const tokens = [...new Set(query.split(' '))].slice(0,10);
     const phrase = flat(query);
     const hits = [];
     for (const d of docs) {
+      if (d.names) continue;
       let score = 0, matched = 0;
       for (const word of tokens) {
         let best = 0;
