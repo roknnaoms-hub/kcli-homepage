@@ -75,6 +75,7 @@
     add('rsi','./ai-learning/rsi/','재귀적 자기개선과 AI 거버넌스 · RSI','Recursive self-improvement · RSI governance','RSI 자기개선 통제장치 감독 AI governance controls','인공지능 research');
     add('rl-rsi','./ai-learning/#rl-rsi','강화학습(RL)과 재귀적 자기개선(RSI) 비교','Reinforcement learning (RL) and recursive self-improvement (RSI)','강화학습과 RSI 비교분석 강화 학습 인포그래픽 알파고 제로 AlphaGo Zero STOP RL vs RSI infographic','보상 정책 개선 절차 연구 브리프');
     add('ready','./ai-learning/ai-ready-data/','AI-Ready Data 준비도','AI-ready data assessment','데이터 준비도 AI레디데이터 데이터품질 data readiness quality','검증 dataset');
+    add('trend-korea','./ai-learning/trend-korea/','트렌드 코리아 2009–2027 소비 트렌드 분석','Trend Korea 2009–2027 consumer trends','김난도 트렌드코리아 소비트렌드 키워드 안목자본 휴먼엣지 권태사회 라이프 ROI 해봄경제 바이브 워킹 저장인류 190개 Rando Kim Nan Do Kim Alpha Sheep human edge taste capital vibe working consumer trends','2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 데이터셋 dataset');
     add('report','./ai-learning/state-of-ai/','State of AI Report 동향 분석','State of AI Report trends','인공지능 동향 연차 보고서 트렌드 trends annual report','AI 연구');
     add('rag','./ai-learning/#llm-rag-lab','RAG 문서 검색 실습','RAG retrieval exercise','근거 검토 문서검색 검색증강생성 retrieval augmented generation evidence','AI 실습 LLM');
     add('research','./ai-learning/#ai-research','AI 연구 브리프','AI research briefs','논문 인공지능 연구 동향 AI papers research','AI 보고서 자료');
