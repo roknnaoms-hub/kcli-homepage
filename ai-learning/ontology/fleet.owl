@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:ex="https://example.org/kcli/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://example.org/kcli/M02">
+    <rdf:type rdf:resource="https://example.org/kcli/상선"/>
+    <ex:보고분류>상선</ex:보고분류>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/선박">
+    <owl:equivalentClass rdf:resource="https://example.org/kcli/Vessel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/M03">
+    <rdf:type rdf:resource="https://example.org/kcli/상선"/>
+    <ex:보고분류>상선</ex:보고분류>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/F03">
+    <rdf:type rdf:resource="https://example.org/kcli/어선"/>
+    <ex:보고분류>어선</ex:보고분류>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/상선">
+    <rdfs:subClassOf rdf:resource="https://example.org/kcli/선박"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/M01">
+    <rdf:type rdf:resource="https://example.org/kcli/상선"/>
+    <rdfs:label xml:lang="ko">선박 A</rdfs:label>
+    <ex:보고분류>상선</ex:보고분류>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/M04">
+    <rdf:type rdf:resource="https://example.org/kcli/상선"/>
+    <ex:보고분류>상선</ex:보고분류>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/어선">
+    <rdfs:subClassOf rdf:resource="https://example.org/kcli/선박"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/F01">
+    <rdf:type rdf:resource="https://example.org/kcli/어선"/>
+    <ex:보고분류>어선</ex:보고분류>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/모의함01">
+    <rdf:type rdf:resource="https://example.org/kcli/함정"/>
+    <ex:임무수행일 rdf:resource="https://example.org/kcli/D1"/>
+    <ex:탐지 rdf:resource="https://example.org/kcli/M01"/>
+    <ex:탐지 rdf:resource="https://example.org/kcli/M02"/>
+    <ex:탐지 rdf:resource="https://example.org/kcli/M03"/>
+    <ex:탐지 rdf:resource="https://example.org/kcli/F01"/>
+    <ex:탐지 rdf:resource="https://example.org/kcli/F02"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/모의함02">
+    <rdf:type rdf:resource="https://example.org/kcli/함정"/>
+    <ex:임무수행일 rdf:resource="https://example.org/kcli/D1"/>
+    <ex:탐지 rdf:resource="https://example.org/kcli/M03"/>
+    <ex:탐지 rdf:resource="https://example.org/kcli/M04"/>
+    <ex:탐지 rdf:resource="https://example.org/kcli/M05"/>
+    <ex:탐지 rdf:resource="https://example.org/kcli/F03"/>
+    <ex:탐지 rdf:resource="https://example.org/kcli/U01"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/U01">
+    <rdf:type rdf:resource="https://example.org/kcli/선박"/>
+    <ex:보고분류>미식별선박</ex:보고분류>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/M05">
+    <rdf:type rdf:resource="https://example.org/kcli/상선"/>
+    <ex:보고분류>상선</ex:보고분류>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/함정">
+    <rdfs:subClassOf rdf:resource="https://example.org/kcli/선박"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/kcli/F02">
+    <rdf:type rdf:resource="https://example.org/kcli/어선"/>
+    <ex:보고분류>어선</ex:보고분류>
+  </rdf:Description>
+</rdf:RDF>

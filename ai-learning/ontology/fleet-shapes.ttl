@@ -1,0 +1,12 @@
+@prefix ex: <https://example.org/kcli/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# KCLI 모의일 D1 실습용 규칙. 탐지 대상마다 허용된 보고 분류를 하나만 기록한다.
+ex:보고분류검사 a sh:NodeShape ;
+    sh:targetObjectsOf ex:탐지 ;
+    sh:property [
+        sh:path ex:보고분류 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "상선" "어선" "미식별선박" )
+    ] .

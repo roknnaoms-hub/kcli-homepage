@@ -33,3 +33,19 @@
   refresh();
   controls.hidden = false;
 })();
+
+// Each example shows the result of validating and querying that variant of fleet.ttl.
+(() => {
+  'use strict';
+  const choice = document.getElementById('case-choice');
+  if (!choice) return;
+  const panels = document.querySelectorAll('#validation [data-case]');
+  function selectCase() {
+    const selected = choice.querySelector('input:checked').value;
+    for (const panel of panels) panel.hidden = panel.dataset.case !== selected;
+  }
+  choice.addEventListener('change', selectCase);
+  window.addEventListener('pageshow', selectCase);
+  selectCase();
+  choice.hidden = false;
+})();
