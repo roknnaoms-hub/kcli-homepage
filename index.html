@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="./css/quality-tools.css">
   <link rel="stylesheet" href="./css/textbook-visuals.css?v=2">
   <script src="./js/app.js?v=quality-goals-1" defer></script>
-  <script src="./js/home-language.js?v=audit-time" defer></script>
+  <script src="./js/home-language.js?v=principles-1" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -89,8 +89,9 @@
   </script>
   <link rel="stylesheet" href="./css/audit-time.css">
   <link rel="stylesheet" href="./css/audit-sampling.css">
+  <link rel="stylesheet" href="./css/principles.css">
   <link rel="stylesheet" href="./css/topic-search.css?v=1">
-  <script src="./js/topic-search.js?v=6" defer></script>
+  <script src="./js/topic-search.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -302,6 +303,7 @@
             <a href="#iso-clauses">8개 표준 조항 목록</a>
             <a href="./iso-knowledge-graph/">ISO 품질경영시스템 용어 지식그래프</a>
             <a href="#iso-19011-guide">ISO 19011 심사 실무</a>
+            <a href="#principles-comparison">품질경영·심사원 7대 원칙 비교</a>
             <a href="#auditor-competence">심사원 역량과 실무 스킬</a>
             <a href="./ai-learning/#administrative-agent-iso">행정사와 ISO 인증심사원 자격</a>
             <a href="#auditor-cpd">지속적 전문성 개발(CPD)</a>
@@ -668,12 +670,13 @@
     <div class="container">
       <div class="section-heading">
         <h2 id="quality-management-title">품질경영 핵심원칙</h2>
-        <p>ISO 9000의 품질경영 7원칙은 ISO 9001:2026의 기반입니다. 프로세스 접근법으로 업무를 연결하고, PDCA 사이클로 성과를 평가하고 개선합니다.</p>
+        <p>ISO 9000:2026의 품질경영 7대 원칙은 ISO 9001:2026의 기반입니다. 프로세스 접근법으로 업무를 연결하고, PDCA 사이클로 성과를 평가하고 개선합니다.</p>
       </div>
       <nav class="quality-links" aria-label="품질경영 주제 바로가기">
         <a class="auditor-inline-link" href="#iso-9001-visuals">교재 시각자료</a>
         <a class="auditor-inline-link" href="#quality-process">프로세스 관리</a>
-        <a class="auditor-inline-link" href="#quality-principles">품질경영 7원칙</a>
+        <a class="auditor-inline-link" href="#quality-principles">품질경영 7대 원칙</a>
+        <a class="auditor-inline-link" href="#principles-comparison">품질경영·심사 7대 원칙 비교</a>
         <a class="auditor-inline-link" href="#iso-9001-concession">8.7 특채 사례</a>
         <a class="auditor-inline-link" href="#iso-9001-performance">9.1 성과 평가 사례</a>
         <a class="auditor-inline-link" href="#quality-pdca">PDCA 사이클</a>
@@ -697,18 +700,67 @@
         </section>
 
         <section id="quality-principles" class="quality-panel" aria-labelledby="quality-principles-title">
-          <h3 id="quality-principles-title">품질경영 7원칙</h3>
-          <dl class="quality-principles">
-            <div><dt>고객중시</dt><dd>고객 요구사항을 충족하고 기대를 파악합니다. 만족도와 불만은 업무 개선에 반영합니다.</dd></div>
-            <div><dt>리더십</dt><dd>품질목표를 공유하고 구성원이 목표 달성에 참여할 수 있도록 자원과 권한을 제공합니다.</dd></div>
-            <div><dt>인원의 적극 참여</dt><dd>구성원의 역량을 높이고 현장에서 품질 문제를 제기하고 개선할 수 있게 합니다.</dd></div>
-            <div><dt>프로세스 접근법</dt><dd>서로 영향을 주는 프로세스를 하나의 시스템으로 관리합니다.</dd></div>
-            <div><dt>개선</dt><dd>성과와 피드백을 바탕으로 문제의 원인을 해결하고 효과를 확인합니다.</dd></div>
-            <div><dt>증거 기반 의사결정</dt><dd>신뢰할 수 있는 데이터와 정보를 분석해 실행 여부와 우선순위를 결정합니다.</dd></div>
-            <div><dt>관계관리</dt><dd>공급자와 협력기관 등 이해관계자와 요구사항을 공유하고 성과를 점검합니다.</dd></div>
+          <h3 id="quality-principles-title">품질경영 7대 원칙</h3>
+          <p class="principle-intro">ISO 9000:2026 · 4.2.2–4.2.8</p>
+          <dl class="principle-list">
+            <div><dt><span class="principle-ref">4.2.2</span>고객중시</dt><dd>고객이 요구하는 품질과 기대를 파악하고, 만족도와 불만을 분석해 제품과 서비스를 개선합니다.</dd></div>
+            <div><dt><span class="principle-ref">4.2.3</span>리더십</dt><dd>경영진이 품질목표를 공유하고, 구성원이 목표를 달성할 수 있도록 책임과 권한을 정하고 자원을 제공합니다.</dd></div>
+            <div><dt><span class="principle-ref">4.2.4</span>인원의 적극 참여</dt><dd>구성원이 필요한 역량을 갖추고 현장에서 문제를 제기하며 해결책을 시험할 수 있게 합니다.</dd></div>
+            <div><dt><span class="principle-ref">4.2.5</span>프로세스 접근법</dt><dd>한 업무의 결과가 다음 업무에 어떻게 쓰이는지 살펴봅니다. 검사에서 출하로 넘어갈 때 필요한 기록과 책임자를 정하는 것이 한 예입니다.</dd></div>
+            <div><dt><span class="principle-ref">4.2.6</span>개선</dt><dd>성과와 고객 의견에서 개선 기회를 찾고, 문제의 원인에 맞게 업무를 바꾼 뒤 효과를 확인합니다.</dd></div>
+            <div><dt><span class="principle-ref">4.2.7</span>증거 기반 의사결정</dt><dd>자료의 신뢰성과 한계를 확인하고, 발생 빈도와 영향 등을 분석해 어떤 문제부터 해결할지 정합니다.</dd></div>
+            <div><dt><span class="principle-ref">4.2.8</span>관계관리</dt><dd>공급자와 협력기관 등 주요 이해관계자와 요구사항을 공유하고 성과를 함께 검토합니다.</dd></div>
           </dl>
+          <a class="principle-jump" href="#principles-comparison">심사원 7대 원칙과 비교하기</a>
         </section>
       </div>
+
+      <section class="quality-panel quality-pdca principle-compare" id="principles-comparison" aria-labelledby="principles-comparison-title">
+        <h3 id="principles-comparison-title">품질경영 7대 원칙과 심사원 7대 원칙 비교</h3>
+        <p>조직은 고객 요구를 충족하도록 업무를 개선합니다. 심사원은 그 업무가 기준에 맞는지 증거로 확인합니다. 두 표준의 원칙은 번호별로 짝을 이루지 않습니다.</p>
+        <table class="principle-matrix">
+          <caption class="sr-only">품질경영 7대 원칙과 심사원 7대 원칙 비교</caption>
+          <thead>
+            <tr><th scope="col">비교 항목</th><th scope="col">품질경영 7대 원칙<span>ISO 9000:2026 <b>4.2.2–4.2.8</b></span></th><th scope="col">심사원 7대 원칙<span>ISO 19011:2026 <b>4.2–4.8</b></span></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">적용 주체</th><td>경영진, 프로세스 책임자, 현장 구성원</td><td>심사프로그램 관리자, 심사팀장, 심사원</td></tr>
+            <tr><th scope="row">핵심 질문</th><td>고객 요구를 꾸준히 충족하려면 어떤 업무를 바꿔야 할까?</td><td>어떤 기준과 증거로 이 업무의 적합성과 효과성을 판단할 수 있을까?</td></tr>
+            <tr><th scope="row">일곱 원칙</th><td><ul class="principle-names"><li>고객중시</li><li>리더십</li><li>인원의 적극 참여</li><li>프로세스 접근법</li><li>개선</li><li>증거 기반 의사결정</li><li>관계관리</li></ul></td><td><ul class="principle-names"><li>성실성</li><li>공정한 보고</li><li>전문가로서의 적절한 주의</li><li>기밀유지</li><li>독립성</li><li>증거 기반 접근법</li><li>리스크 기반 접근법</li></ul></td></tr>
+            <tr><th scope="row">증거의 쓰임</th><td><strong>증거 기반 의사결정</strong>으로 불만, 불량률, 납기 기록을 분석해 개선 순서와 자원 배분을 정합니다.</td><td><strong>증거 기반 접근법</strong>으로 기록, 면담, 관찰 결과를 교차 확인하고 표본에서 확인한 사실을 심사기준과 대조합니다.</td></tr>
+            <tr><th scope="row">주요 결과</th><td>품질목표, 업무 절차 변경, 개선 효과 확인</td><td>심사발견사항, 심사결론, 심사보고서</td></tr>
+          </tbody>
+        </table>
+        <nav class="principle-links" aria-label="두 원칙의 세부 설명">
+          <a href="#quality-principles">품질경영 원칙별 설명</a>
+          <a href="#audit-principles">심사 원칙별 설명</a>
+        </nav>
+        <div class="principle-case">
+          <p class="principle-label">교육용 가상 사례</p>
+          <h4>출하가 승인보다 빨랐다면?</h4>
+          <p>한 제조사에서는 지정 검토자가 전자 검사기록을 승인한 뒤에만 제품을 출하할 수 있습니다. 같은 날 같은 출하 건의 두 기록을 확인했습니다.</p>
+          <div class="principle-times">
+            <div><span>제품 출하</span><time datetime="14:00">14:00</time></div>
+            <div><span>최초 전자승인</span><time datetime="14:20">14:20</time></div>
+            <div><span>승인 시점</span><strong>출하 20분 후</strong></div>
+          </div>
+          <div class="principle-viewpoints">
+            <div><h5>조직의 대응</h5><p>해당 제품의 검사 결과와 고객에게 미칠 영향을 먼저 확인합니다. 검사와 출하 사이에서 승인 확인이 빠진 원인을 찾고, 미승인 출하를 막는 조치가 실제로 작동하는지 시험합니다.</p></div>
+            <div><h5>심사원의 판단</h5><p>출하번호, 검토 권한, 기록 시각과 변경 이력을 대조합니다. 유효한 예외가 없고 승인 전에 출하했다면, 해당 건이 출하 전 승인 요건을 충족하지 못했다고 기록합니다. 이 표본만으로 전체 출하 건의 상태를 단정할 수는 없습니다.</p></div>
+          </div>
+          <p class="principle-criterion">품질경영 원칙은 ISO 9001의 바탕이며 ISO 19011은 심사 지침입니다. 이 사례에서는 회사 절차가 요구하는 승인 시점과 실제 승인 시각을 대조해 부적합을 판단합니다.</p>
+          <details>
+            <summary>승인 시각이 화면에 보이지 않아도 같은 결론을 내릴 수 있을까요?</summary>
+            <p>화면만으로는 승인 누락과 표시 오류를 구별하기 어렵습니다. 원본 전자기록과 시스템 이력을 확인하고 담당자 설명과 대조합니다. 승인 여부와 별개로, 시각 기록 자체가 필수라면 그 요구사항의 충족 여부도 따로 판단합니다.</p>
+            <a href="#dispatch-case">시정과 시정조치 예시 보기</a>
+          </details>
+        </div>
+        <nav class="principle-links" aria-label="ISO 표준 발행 정보">
+          <a href="https://www.iso.org/standard/9000" hreflang="en">ISO 9000:2026 기본사항과 용어</a>
+          <a href="https://www.iso.org/standard/9001" hreflang="en">ISO 9001:2026 요구사항</a>
+          <a href="https://www.iso.org/standard/19011" hreflang="en">ISO 19011:2026 심사 지침</a>
+        </nav>
+      </section>
 
       <section id="quality-pdca" class="quality-panel quality-pdca" aria-labelledby="quality-pdca-title">
         <h3 id="quality-pdca-title">PDCA 사이클</h3>
@@ -1272,6 +1324,8 @@
         <a class="auditor-inline-link" href="./iso-19011-classroom/" target="_top">ISO 19011 과정·평가 안내</a>
         <a class="auditor-inline-link" href="#audit-glossary">ISO 인증심사 기본 용어</a>
         <a class="auditor-inline-link" href="#audit-fundamentals">인증심사원 기본사항</a>
+        <a class="auditor-inline-link" href="#audit-principles">심사원 7대 원칙</a>
+        <a class="auditor-inline-link" href="#principles-comparison">품질경영·심사 7대 원칙 비교</a>
         <a class="auditor-inline-link" href="#auditor-competence">심사원 역량과 실무 스킬</a>
         <a class="auditor-inline-link" href="#auditor-cpd">심사원의 지속적 전문성 개발(CPD)</a>
         <a class="auditor-inline-link" href="#audit-procedure">단계별 심사 절차</a>
@@ -1469,7 +1523,7 @@
           </div>
         </div>
 
-        <div class="audit-highlight">
+        <div class="audit-highlight" id="dispatch-case">
           <h4>출하검사 승인 누락 사례</h4>
           <p>가상의 제조업체를 대상으로 한 학습용 예시입니다.</p>
           <dl class="audit-rows">
@@ -1492,9 +1546,19 @@
         <h3 id="audit-fundamentals-title">인증심사원 기본사항</h3>
         <div class="audit-grid">
           <div style="display: grid; align-content: start; gap: 14px;">
-            <article class="audit-panel">
-              <h4>7가지 심사원칙 <span class="audit-clause">4항</span></h4>
-              <p>성실성, 공정한 보고, 전문가로서의 적절한 주의, 기밀유지, 독립성, 증거 기반 접근법, 리스크 기반 접근법을 적용합니다. 이해상충을 확인하고 검증 가능한 증거를 근거로 판단합니다.</p>
+            <article class="audit-panel" id="audit-principles" aria-labelledby="audit-principles-title">
+              <h4 id="audit-principles-title">심사원 7대 원칙</h4>
+              <p class="principle-intro">ISO 19011:2026의 ‘심사의 원칙’은 심사원의 행동과 심사프로그램 운영에 함께 적용됩니다.</p>
+              <dl class="principle-list">
+                <div><dt><span class="principle-ref">4.2</span>성실성</dt><dd>자신의 역량 범위에서 정직하고 책임 있게 심사합니다. 결론을 바꾸라는 압력을 받아도 확인한 사실을 그대로 기록합니다.</dd></div>
+                <div><dt><span class="principle-ref">4.3</span>공정한 보고</dt><dd>확인한 사실과 결론을 정확히 전달합니다. 중요한 심사 제약과 해소되지 않은 이견도 보고합니다.</dd></div>
+                <div><dt><span class="principle-ref">4.4</span>전문가로서의 적절한 주의</dt><dd>기록과 면담 내용이 다르면 원자료를 더 확인하고, 근거가 충분한지 신중히 판단합니다.</dd></div>
+                <div><dt><span class="principle-ref">4.5</span>기밀유지</dt><dd>심사 중 얻은 개인정보와 영업정보를 보호하고, 정해진 목적과 권한 범위에서만 사용합니다.</dd></div>
+                <div><dt><span class="principle-ref">4.6</span>독립성</dt><dd>이해상충을 밝히고 가능한 한 자신이 수행한 업무의 심사를 피합니다. 편견이 판단에 개입하지 않도록 관리합니다.</dd></div>
+                <div><dt><span class="principle-ref">4.7</span>증거 기반 접근법</dt><dd>적절한 표본을 뽑아 검증 가능한 증거를 심사기준과 대조합니다. 표본으로 확인한 범위와 한계를 구분합니다.</dd></div>
+                <div><dt><span class="principle-ref">4.8</span>리스크 기반 접근법</dt><dd>리스크와 기회를 고려해 심사프로그램과 개별 심사를 계획합니다. 중요한 사안에 심사 시간과 표본을 집중하고 결과를 보고합니다.</dd></div>
+              </dl>
+              <a class="principle-jump" href="#principles-comparison">품질경영 7대 원칙과 비교하기</a>
             </article>
             <article class="audit-panel">
               <h4>심사원 역량과 평가 <span class="audit-clause">7항</span></h4>

@@ -31,7 +31,7 @@ function matchHomepageLanguage() {
   const topic = sections.find(id => Object.hasOwn(topicPages, id) || Object.hasOwn(homeSections, id));
   if (topic && topicPages[topic]) {
     destination.pathname += topicPages[topic] + '/';
-    const exact = sections.find(id => /^(iso-\d+-clauses|auditor-(process|documents|requirements|fees)|policies|director|training-history|audit-glossary|iso-\d+-visuals)$/.test(id));
+    const exact = sections.find(id => /^(iso-\d+-clauses|auditor-(process|documents|requirements|fees)|policies|director|training-history|audit-glossary|quality-principles|audit-principles|principles-comparison|dispatch-case|iso-\d+-visuals)$/.test(id));
     if (topic !== 'auditor-registration' || exact) destination.hash = exact || topic;
   } else if (topic) {
     destination.hash = sections.includes('iso-42001-course') ? 'iso-42001-course' : homeSections[topic];
