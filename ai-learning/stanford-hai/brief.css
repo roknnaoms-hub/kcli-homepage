@@ -1,0 +1,173 @@
+:root {
+  --ink: #0a2340;
+  --text: #27425a;
+  --teal: #006d68;
+  --line: #ccdbe3;
+  --mint: #5fe4d9;
+}
+* { box-sizing: border-box }
+html { scroll-padding-top: 1.3rem }
+body {
+  margin: 0;
+  color: var(--text);
+  font: 1.05rem/1.78 Pretendard,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  letter-spacing: -.026em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.wrap { width: min(89%, 1110px); margin-inline: auto }
+a { color: var(--teal); font-weight: 700; text-underline-offset: .22em }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid #07827b; outline-offset: 4px }
+:is(.cover,.example,footer) :focus-visible { outline-color: #ffe4a6 }
+.skip:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+p,h1,h2,h3,figure,dd,dl { margin: 0 }
+p { text-wrap: pretty }
+p+p { margin-top: .7em }
+h1,h2,h3 { line-height: 1.34; letter-spacing: -.05em; color: var(--ink); text-wrap: balance }
+h2 { margin-block: 10px 19px; font-size: clamp(1.7rem,3.02vw,2.48rem) }
+h3 { font-size: clamp(1.2rem,2vw,1.36rem) }
+.top,.top nav,.brand,.actions,figcaption,.contents>div,.sources nav,footer>div { display: flex; align-items: center; flex-wrap: wrap }
+.top,.contents>div,footer>div { justify-content: space-between }
+.top { gap: 10px; min-height: 76px; font-size: .94rem }
+.top nav,.sources nav { gap: 4px 25px }
+.top a,.contents a,.actions a,footer a { text-decoration: none; color: var(--ink); padding-block: 10px }
+.top a:hover,.contents a:hover,.actions a:hover,footer a:hover { text-decoration: underline }
+.brand { gap: 9px }
+.brand b { font: 800 1.6rem/1 Arial,sans-serif; letter-spacing: -.05em }
+.brand span { font-size: .89rem }
+.cover,.example,footer { background: #081e36; color: white }
+.hero { display: grid; grid-template-columns: 1.55fr 1fr; gap: 4%; align-items: center; padding-block: 36px 27px }
+.intro { padding-block: 28px 45px }
+.eyebrow,.kicker { color: var(--teal); font-size: .96rem; font-weight: 750; letter-spacing: .01em }
+.eyebrow,.example .kicker { color: var(--mint) }
+.eyebrow time { display: inline-block; color: #d0dfec; font: .9rem/1.1 Arial,sans-serif; padding-left: 16px; margin-left: 12px; border-left: 1px solid #67839b }
+h1 { font-size: clamp(2.1rem,4.4vw,3.68rem); font-weight: 800; line-height: 1.26; color: white; letter-spacing: -.065em; margin: 20px 0 25px }
+h1 em { color: var(--mint); font-style: normal }
+.lead { max-width: 32em; color: #edf6ff; font-size: clamp(1.09rem,1.7vw,1.27rem); line-height: 1.73 }
+.context { max-width: 37em; margin-top: 16px; color: #c5d6e6; font-size: 1rem }
+.actions { gap: 12px; margin-top: 32px }
+.actions a { display: inline-flex; align-items: center; gap: 10px; padding: 12px 17px; border: 1px solid #7997b2; border-radius: 6px; color: white; font-size: .96rem }
+.actions .primary { color: var(--ink); background: var(--mint); border-color: var(--mint) }
+.actions small { font-weight: 500; font-size: .84rem }
+figure { width: min(100%,350px); margin-inline: auto }
+.poster,.poster img { display: block; width: 100%; height: auto }
+.poster { box-shadow: 0 12px 26px #030d1c70; cursor: zoom-in }
+figcaption { justify-content: center; gap: 0 16px; color: #d0deeb; font-size: .86rem; padding-top: 7px }
+figcaption a { color: white; padding: 7px 0 }
+.contents { border-bottom: 1px solid var(--line); box-shadow: 0 3px 12px #12345007 }
+.contents>div { gap: 0 20px; padding-block: 9px }
+.contents b { color: var(--teal); font: 700 .93em/1 Arial,sans-serif; margin-right: 9px }
+.section { padding-block: clamp(48px,5.7vw,78px) }
+.sub { max-width: 53em; font-size: 1.1rem }
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 46px; margin-block: 34px }
+.roles article,.priorities article { padding-top: 17px; border-top: 3px solid var(--teal) }
+.roles h3 { display: flex; align-items: baseline; gap: 12px; color: var(--teal) }
+.roles small { font: 600 .91rem/1.35 Arial,sans-serif; color: #516982; letter-spacing: 0 }
+.roles strong { display: block; color: var(--ink); font-size: 1.13rem; margin: 13px 0 5px }
+.roles p,.priorities li,dd,td,.hint,.note { font-size: 1rem }
+.note,.explain { padding: 17px 23px; background: #eef6f6; border-inline-start: 4px solid var(--teal) }
+.tint { background: #f2f6f9 }
+.priorities { display: grid; gap: clamp(24px,3vw,44px); grid-template-columns: repeat(3,1fr); margin-top: 36px }
+.priorities article { border-top-color: var(--ink) }
+.priorities ol { padding: 0; margin: 13px 0 0; list-style: decimal-leading-zero inside }
+.priorities li { padding: 12px 0 12px 2.05em; text-indent: -2.05em; line-height: 1.68 }
+.priorities li+li { border-top: 1px solid var(--line) }
+.priorities li::marker { color: var(--teal); font: 700 1em/1 Arial,sans-serif }
+aside { background: white; padding: 18px 20px; margin-top: 12px; font-size: .98rem }
+aside b { display: block; color: var(--teal); margin-bottom: 4px }
+.explain { margin-block: 26px; font-size: 1rem }
+.explain strong { display: block; font-size: 1.13rem; margin-bottom: 4px; color: var(--teal) }
+#standards h3 { margin: 46px 0 10px; font-size: clamp(1.3rem,2.2vw,1.6rem) }
+.hint { max-width: 55em }
+table,.standards { width: 100%; border-collapse: collapse; margin-top: 23px; border-bottom: 1px solid var(--line) }
+caption { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+th,td { padding: 20px; vertical-align: top; text-align: left; line-height: 1.7 }
+thead { color: white; background: var(--ink); font-size: .97rem }
+thead th { padding-block: 13px }
+thead th:first-child { width: 18% }
+thead th:nth-child(2) { width: 28% }
+tbody tr+tr,.standards>div+div { border-top: 1px solid var(--line) }
+tbody th,dt { color: var(--ink); font-weight: 750 }
+tbody small,dt small { display: block; color: #53687b; font-size: .92rem; font-weight: 500; margin-top: 3px }
+td span { display: block; color: var(--teal); font-size: .96rem; font-weight: 600; margin-top: 6px }
+td span::before { content: "증거 예시  ·  "; white-space: pre }
+.standards { margin-bottom: 24px; border-top: 3px solid var(--ink) }
+.standards>div { display: grid; grid-template-columns: 27% 1fr; gap: 18px; padding: 23px 18px }
+dt { font-size: 1.12rem }
+dt span { display: inline-block; background: #daf2ec; color: #095b51; margin-top: 7px; padding: 1px 8px; font-size: .84rem }
+dd a { white-space: nowrap }
+.example h2 { color: white }
+.example p,.example li { max-width: 53em; color: #e1ecf5 }
+details { margin-top: 26px; border-block: 1px solid #628099 }
+summary { padding: 17px 2px; cursor: pointer; font-weight: 700; color: var(--mint) }
+summary:hover { text-decoration: underline }
+details>div { padding-block: 5px 15px }
+details b,details strong { color: white }
+details ol { padding-left: 1.45em }
+details li { margin-block: 10px }
+.sources { padding-block: 42px 49px; font-size: .98rem }
+.sources h2 { font-size: 1.45rem }
+.sources nav { margin-top: 22px }
+.sources a { display: inline-block; padding-block: 4px }
+.sources cite { font-style: normal }
+footer a { color: white; font-size: .95rem }
+footer>div { padding-block: 15px }
+@media (max-width:950px) {
+  .hero { grid-template-columns: 1.36fr 1fr }
+  .intro { padding-block: 10px }
+  .contents a { font-size: .93rem }
+  .contents>div { gap: 0 6px }
+  .actions { margin-top: 21px; gap: 8px }
+  .actions a { font-size: .9rem; padding: 10px }
+  .actions small { display: none }
+  th,td { padding: 14px }
+  .standards>div { grid-template-columns: 31% 1fr; padding-inline: 4px }
+  .priorities { grid-template-columns: 1fr; gap: 22px }
+  .priorities ol { margin-top: 6px }
+}
+@media (max-width:760px) {
+  .wrap { width: 90% }
+  .top { gap: 0; padding-block: 6px; font-size: .88rem }
+  .top a { padding-block: 7px }
+  .brand span { font-size: .82rem }
+  .brand b { font-size: 1.4rem }
+  .hero,.roles,.standards>div { grid-template-columns: minmax(0,1fr) }
+  .hero { padding-block: 32px 23px; gap: 25px }
+  .intro { padding-block: 0 }
+  h1 { font-size: clamp(1.65rem,8.2vw,3.2rem); margin-block: 14px 18px }
+  .eyebrow,.eyebrow time { font-size: .84rem }
+  .eyebrow time { padding-left: 10px; margin-left: 7px }
+  .actions a { gap: 5px; padding: 11px 12px }
+  .actions .primary::after { content: "(PDF)"; font-size: .78rem; order: 0 }
+  .actions .primary span { order: 1 }
+  .contents>div { display: grid; grid-template-columns: 1fr 1.12fr; gap: 2px 6px }
+  .contents a { font-size: clamp(.78rem,3.65vw,.96rem) }
+  .contents b { margin-right: 4px }
+  .sub,.lead { font-size: 1.065rem }
+  .note,.explain { padding: 16px }
+  table,tbody,tbody tr,tbody th,td { display: block }
+  thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+  tbody th { background: var(--ink); color: white; padding: 10px 15px }
+  tbody small { display: inline; margin-left: 11px; color: #bde7ec }
+  td { padding: 13px 12px 20px }
+  tbody td:first-of-type { background: #eff5f8; color: var(--ink); padding: 12px; font-size: .96rem }
+  tbody td:first-of-type::before { display: block; content: "ISO/IEC 42001 관련 조항"; font-weight: 700 }
+  .standards>div { gap: 10px }
+  dt span { margin-top: 3px }
+  .sources nav { flex-direction: column; align-items: start }
+}
+@media print {
+  .top nav,.contents,.actions,figure,footer,.skip { display: none }
+  .hero,.priorities { display: block }
+  .cover,.example,.tint,.section thead,.section tbody th { background: white }
+  body { font-size: 10pt }
+  body * { color: #102c42 !important }
+  .section,.hero,.intro,.sources { padding-block: 10pt }
+  .wrap { width: 100% }
+  h1 { font-size: 25pt }
+  h2 { font-size: 17pt }
+  h2,h3 { break-after: avoid }
+  article,tr,.standards>div,details,.note { break-inside: avoid }
+  details::details-content { display: block; content-visibility: visible }
+}

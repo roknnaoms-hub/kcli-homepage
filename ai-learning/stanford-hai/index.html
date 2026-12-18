@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Stanford HAI 워크숍 | AI 안전성 평가와 감사 · ISO/IEC 42001과 신뢰성 표준 | KCLI</title>
+  <meta name="description" content="Stanford HAI의 AI 안전성 평가·감사 워크숍 보고서와 한국어 인포그래픽을 읽고, 4가지 역할과 10개 권고를 ISO/IEC 42001 심사 질문 및 AI 신뢰성 표준과 연결합니다.">
+  <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/stanford-hai/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/kcli-mark.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="한국사이버리터러시연구원 KCLI">
+  <meta property="og:title" content="AI 안전성 평가와 감사, 어떻게 신뢰를 얻을까?">
+  <meta property="og:description" content="Stanford HAI 워크숍의 10개 권고와 ISO/IEC 42001·AI 신뢰성 표준을 함께 읽습니다.">
+  <meta property="og:url" content="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/stanford-hai/">
+  <meta property="og:image" content="https://roknnaoms-hub.github.io/kcli-homepage/assets/ai-learning/stanford-hai/overview.webp">
+  <link rel="stylesheet" href="./brief.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="../../"><img src="../../assets/kcli-mark.svg" alt="" width="42" height="32"><b>KCLI</b><span>한국사이버리터러시연구원</span></a>
+    <nav aria-label="상위 메뉴"><a href="../#ai-research">AI 연구 브리프</a><a href="../../#ai-management">ISO/IEC 42001 핵심</a></nav>
+  </div>
+</header>
+<main id="main">
+  <div class="cover">
+    <div class="wrap hero">
+      <div class="intro">
+        <p class="eyebrow">Stanford HAI 워크숍 보고서 <time datetime="2026-12-16">2026. 12. 16.</time></p>
+        <h1>AI 안전성 평가와 감사,<br><em>어떻게 신뢰를 얻을까?</em></h1>
+        <p class="lead">AI가 시험을 통과해도 실제 업무에서 안전하게 쓸 수 있는지는 따로 판단해야 합니다. 누가 기준을 정하고, 누가 시험하며, 누가 독립적으로 증거를 확인할까요?</p>
+        <p class="context">스탠퍼드대학교 인간중심인공지능연구소(HAI)는 2026년 11월 2~3일, 전문가 35명과 함께 첨단 AI의 안전성을 독립적으로 평가하고 감사할 방법을 논의했습니다.</p>
+        <div class="actions">
+          <a class="primary" target="_blank" rel="noopener" hreflang="en" href="https://hai.stanford.edu/assets/files/hai-workshop-report-building-credible-ai-safety-evaluation-and-auditing.pdf?v=1797463817">보고서 원문 <small>영문 PDF · 11쪽</small> <span aria-hidden="true">↗</span></a>
+          <a href="#standards">ISO/IEC 42001 연계 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure id="infographic">
+        <a class="poster" href="../../assets/ai-learning/stanford-hai/overview.webp" target="_blank" rel="noopener">
+          <img src="../../assets/ai-learning/stanford-hai/overview.webp" width="1240" height="1754" fetchpriority="high" alt="한국어 인포그래픽 확대 보기. 사고 조사, 실증 평가, 종합 판단, 감사의 네 질문과 독립성 확보를 위한 세 과제를 정리했습니다. 아래 본문에서 각 항목을 읽을 수 있습니다.">
+        </a>
+        <figcaption>한국어 인포그래픽 <a href="../../assets/ai-learning/stanford-hai/overview.webp" target="_blank" rel="noopener">확대 보기 ↗</a><a href="../../assets/ai-learning/stanford-hai/infographic-ko.pdf" download="KCLI_Stanford_HAI_20261216_KO.pdf">A4 PDF 저장 ↓</a></figcaption>
+      </figure>
+    </div>
+  </div>
+  <nav class="contents" aria-label="이 글의 목차"><div class="wrap">
+    <a href="#roles"><b>01</b> 네 가지 역할</a>
+    <a href="#priorities"><b>02</b> 3대 과제와 10개 권고</a>
+    <a href="#standards"><b>03</b> ISO와 신뢰성 표준</a>
+    <a href="#case"><b>04</b> 심사 사례</a>
+  </div></nav>
+  <section id="roles" class="wrap section" aria-labelledby="roles-title">
+    <p class="kicker">01 &nbsp; 보고서 표 1 · 3~4쪽</p>
+    <h2 id="roles-title">같은 오류를 보고도 네 가지 질문을 합니다</h2>
+    <p class="sub">설계 기준을 검색하는 AI가 폐지된 조항을 현행 기준으로 인용했습니다. 보고서가 소개한 PACT AI의 역할 구분을 이 가상 사례에 적용해 봅니다.</p>
+    <div class="roles">
+      <article>
+        <h3>사고 조사 <small lang="en">Investigation</small></h3>
+        <strong>어떤 경로로 구판을 인용했는가?</strong>
+        <p>질문, 검색 기록과 당시 문서 목록을 대조해 원인을 추적합니다. 조사 단계에서는 규정 위반 여부를 판정하지 않습니다.</p>
+      </article>
+      <article>
+        <h3>실증 평가 <small lang="en">Evaluation</small></h3>
+        <strong>어떤 조건에서 오류가 반복되는가?</strong>
+        <p>문서 판본과 질문 표현을 달리해 반복 시험합니다. 구판 인용 빈도와 실패 조건을 기록하되 시험 결과만으로 안전을 단정하지 않습니다.</p>
+      </article>
+      <article>
+        <h3>종합 판단 <small lang="en">Assessment</small></h3>
+        <strong>이 용도에 보호조치가 충분한가?</strong>
+        <p>잘못된 인용이 설계 검토에 미칠 영향과 담당자의 원문 대조 절차를 검토합니다. 남는 위험과 사용을 제한할 조건을 설명합니다.</p>
+      </article>
+      <article>
+        <h3>감사·심사 <small lang="en">Audit</small></h3>
+        <strong>조직이 정한 기준을 지켰는가?</strong>
+        <p>독립적인 심사원이 미리 정한 문서관리 절차에 따라 폐지본을 제외하고 변경을 승인했는지 기록을 표본으로 확인해 적합 여부를 판단합니다.</p>
+      </article>
+    </div>
+    <p class="note">각 역할은 목적과 산출물로 구분합니다. 한 기관이 여러 역할을 맡을 수 있지만 기준 설정, 측정, 인증 결정 사이에는 이해상충을 방지할 장치가 필요합니다.</p>
+  </section>
+  <div class="tint">
+    <section class="wrap section" id="priorities" aria-labelledby="priority-title">
+      <p class="kicker">02 &nbsp; 워크숍 보고서 요약 · 4~10쪽</p>
+      <h2 id="priority-title">독립적인 평가와 감사를 위한 3대 과제</h2>
+      <p class="sub">보고서 저자들은 평가기관의 역량을 분야별로 확인하는 인정 제도를 가장 시급한 과제로 꼽았습니다. 아래 10개 권고는 워크숍 논의를 종합한 제안이며, 참가자 전원의 합의나 의무 규정으로 해석하지 않습니다.</p>
+      <div class="priorities">
+        <article>
+          <h3>역할과 책임 구분</h3>
+          <ol>
+            <li>평가·감사에 쓰는 용어를 통일하고 역할별 책임을 명확히 알립니다.</li>
+            <li>정책 입안자는 기관별 권한과 책임을 법령과 절차에 구분해 명시합니다.</li>
+            <li>모델 시험 결과를 조직의 검증 담당자에게 넘기는 절차를 정합니다.</li>
+            <li>인정기관은 수행하는 업무에 맞춰 인정 분야와 등급을 구분합니다.</li>
+          </ol>
+        </article>
+        <article>
+          <h3>독립적인 재원과 인력 확보</h3>
+          <ol start="5">
+            <li>불리한 결과를 내도 보수를 받을 수 있게 계약하거나 업계 공동기금을 활용합니다.</li>
+            <li>AI 기술자, 해당 분야 전문가와 사회과학자가 함께 평가합니다.</li>
+            <li>조달·보험을 통해 외부 평가를 장려하고 공동기금의 경쟁 제한을 방지합니다.</li>
+            <li>기부금은 공익 평가, 인재 양성, 불확실성이 큰 연구에 우선 배분합니다.</li>
+          </ol>
+        </article>
+        <article>
+          <h3>인정 제도와 역량 검증</h3>
+          <ol start="9">
+            <li>기존 인정기관과 공공·민간 협력체를 활용해 분야별로 인정 제도를 시범 운영합니다.</li>
+            <li>대학·국립연구소·인정기관이 협력해 전문가 교육과 자격 검증 과정을 마련합니다.</li>
+          </ol>
+          <aside><b>남은 쟁점</b><p>누가 평가기관을 선정하고 감독할까요? 평가자가 접근한 정보와 시험 결과는 어디까지 공개해야 할까요?</p></aside>
+        </article>
+      </div>
+    </section>
+  </div>
+  <section id="standards" class="wrap section" aria-labelledby="standards-title">
+    <p class="kicker">03 &nbsp; KCLI 심사 실무 해설</p>
+    <h2 id="standards-title">ISO/IEC 42001과 AI 신뢰성 표준은 어떻게 연결될까요?</h2>
+    <p class="sub"><a href="https://www.iso.org/standard/42001">ISO/IEC 42001:2023</a>은 조직이 AI 경영시스템(AIMS)을 수립하고 운영·개선하는 데 필요한 요구사항을 제시합니다. 인증 범위는 조직의 경영시스템입니다. 인증서만으로 개별 AI 모델이 모든 환경에서 안전하다고 판단할 수 없습니다.</p>
+    <div class="explain">
+      <strong>신뢰성의 두 가지 의미</strong>
+      <p>정해진 조건과 기간에 필요한 기능을 꾸준히 수행하는 능력은 <b>신뢰도(Reliability)</b>입니다. <b>AI 신뢰성(Trustworthiness)</b>을 판단하려면 신뢰도와 함께 안전성, 보안, 개인정보 보호, 설명가능성도 용도에 맞게 살펴야 합니다. 같은 구판을 매번 인용하면 답변은 일관되지만 근거는 틀립니다.</p>
+    </div>
+    <h3>워크숍 권고를 심사 질문으로 바꾸기</h3>
+    <p class="hint">아래는 KCLI가 구성한 교육용 연결표입니다. 각 기록은 확인 가능한 증거의 예이며, 서식이나 인정 제도를 일괄적으로 요구하지 않습니다.</p>
+    <table>
+      <caption>워크숍 권고별 ISO/IEC 42001 관련 조항과 심사 증거 예시</caption>
+      <thead><tr><th scope="col">워크숍 권고</th><th scope="col">ISO/IEC 42001 관련 조항</th><th scope="col">심사 질문과 확인할 증거</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">역할과 책임<small>권고 1~4</small></th><td>5.3 역할·책임·권한<br>7.5 문서화된 정보<br>9.2 내부심사</td><td>시험 결과를 누가 검토하고 배포를 승인합니까? 내부심사원의 객관성과 공평성을 어떻게 확보했습니까?<span>업무분장표, 결과 인계 기록, 심사원 배정 근거</span></td></tr>
+        <tr><th scope="row">자원과 역량<small>권고 5~8</small></th><td>7.1 자원<br>7.2 역량<br>8.1 운영 기획 및 관리</td><td>위험에 맞는 전문가와 시험 예산을 확보했습니까? 외부 평가자가 불리한 결과도 보고할 수 있습니까?<span>역량 평가표, 시험계획서, 계약상 보수·보고 조건</span></td></tr>
+        <tr><th scope="row">기관의 전문성<small>권고 9~10</small></th><td>7.2 역량<br>8.1 운영 기획 및 관리</td><td>외부 기관이 해당 시험을 수행할 역량을 어떻게 검토했습니까? 인정을 근거로 삼았다면 실제 의뢰한 시험이 인정 범위에 들어갑니까?<span>기관 선정 기록, 인정 범위 문서, 수행자 자격 기록</span></td></tr>
+      </tbody>
+    </table>
+    <h3>어떤 표준에서 무엇을 확인할까요?</h3>
+    <p class="hint">보고서 8쪽 각주 14가 직접 인용한 두 문서에는 ‘원문 인용’을 표시했습니다. 그 밖의 표준과 조항은 KCLI가 실무 적용을 위해 연결했습니다. 표준 번호를 선택하면 ISO 발행 정보를 볼 수 있습니다.</p>
+    <dl class="standards">
+      <div>
+        <dt>신뢰성·품질 기준<small>42001 연계 · 6.2, 9.1</small></dt>
+        <dd><p><a href="https://www.iso.org/standard/77608.html">ISO/IEC TR 24028:2020</a>은 AI 신뢰성의 여러 측면을 정리한 기술보고서입니다. 공통 합격 등급을 정하지 않습니다.</p>
+        <p><a href="https://www.iso.org/standard/80655.html">ISO/IEC 25059:2023</a>의 AI 품질모델을 참고해 업무에 필요한 품질특성을 고르고, 구판 인용률처럼 측정 가능한 지표와 허용 기준을 조직이 정합니다.</p></dd>
+      </div>
+      <div>
+        <dt>리스크와 영향평가<small>42001 연계 · 6.1.2~6.1.4, 8.2~8.4</small></dt>
+        <dd><p><a href="https://www.iso.org/standard/77304.html">ISO/IEC 23894:2023</a>은 AI 리스크 관리 지침입니다. 오류 발생 가능성과 결과를 검토하고 위험을 줄일 조치를 선택합니다.</p>
+        <p><a href="https://www.iso.org/standard/42005">ISO/IEC 42005:2025</a>는 AI 시스템 영향평가 지침입니다. 잘못된 설계 판단으로 누가 어떤 영향을 받을지 파악하고 보호조치를 기록합니다.</p></dd>
+      </div>
+      <div>
+        <dt>위험 기반 시험<small>42001 연계 · 8.1, 9.1</small><span>원문 인용</span></dt>
+        <dd><p><a href="https://www.iso.org/standard/84127.html">ISO/IEC TS 42119-2:2025</a>는 AI 시스템의 위험에 맞는 시험 방법을 선택하는 데 필요한 요구사항과 지침을 제공합니다. 구판과 신판을 함께 검색할 때를 시험 조건에 포함하고 모델·문서 버전과 결과를 남깁니다.</p></dd>
+      </div>
+      <div>
+        <dt>시험기관의 역량<small>42001 연계 · 7.2, 8.1</small><span>원문 인용</span></dt>
+        <dd><p><a href="https://www.iso.org/standard/17025">ISO/IEC 17025:2017</a>는 시험·교정기관의 역량, 공평성과 일관된 운영에 관한 요구사항입니다. 보고서는 AI 분야의 인정 제도를 설계할 때 참고할 기반으로 소개합니다.</p></dd>
+      </div>
+      <div>
+        <dt>경영시스템 인증심사<small>적용 대상 · AIMS 인증기관</small></dt>
+        <dd><p><a href="https://www.iso.org/standard/42006">ISO/IEC 42006:2025</a>는 ISO/IEC 42001에 따라 조직을 심사하고 인증하는 기관에 적용하는 추가 요구사항입니다. 심사팀의 AI 분야 역량과 인증 범위를 확인할 때 참고합니다. 조직 자체의 내부심사는 ISO/IEC 42001의 9.2항에서 다룹니다.</p></dd>
+      </div>
+    </dl>
+    <p class="note"><b>인정과 인증을 구분하세요.</b> 인정은 시험기관이나 인증기관이 특정 업무를 수행할 역량을 갖췄는지 확인하는 절차입니다. 여기서 인증은 조직의 AI 경영시스템이 정해진 요구사항에 적합한지 제3자가 확인하는 절차입니다.</p>
+  </section>
+  <div class="example">
+    <section class="wrap section" id="case" aria-labelledby="case-title">
+      <p class="kicker">04 &nbsp; KCLI 심사 사례 · 가상 상황</p>
+      <h2 id="case-title">재시험을 통과했다면 사용을 재개해도 될까요?</h2>
+      <p>설계 검토팀은 구판 문서를 삭제했고, 같은 질문을 다시 하자 AI가 현행 조항을 인용했습니다. 내부 절차에는 문서 개정 시 구판 제외, 관련 질의 재시험, 담당 부서장의 사용 재개 승인이 명시돼 있습니다. 지금 제출된 자료는 답변 화면 한 장입니다.</p>
+      <details>
+        <summary>심사원이 추가로 요구할 증거와 판단 근거 보기</summary>
+        <div>
+          <p><strong>한 번의 정답으로는 절차 이행을 확인할 수 없습니다.</strong> 사용 재개는 권한을 가진 부서장이 결정합니다. 심사원은 조직이 정한 조건과 승인 절차를 실제로 지켰는지 확인합니다.</p>
+          <ol>
+            <li><b>변경 관리 · 7.5, 8.1</b> 문서대장과 검색 색인의 버전을 대조해 구판이 검색 대상에서 빠졌는지 확인합니다.</li>
+            <li><b>효과 확인 · 9.1</b> 같은 질문과 유사한 표현, 다른 관련 조항까지 포함한 시험 기록을 검토합니다. 실패 사례도 확인합니다.</li>
+            <li><b>시정조치 · 10.2</b> 부적합이 확인되면 원인 분석과 재발 방지 조치의 효과를 확인하고, 승인 기록과 실제 사용 재개 시점을 대조합니다.</li>
+          </ol>
+        </div>
+      </details>
+    </section>
+  </div>
+  <section class="wrap sources" aria-labelledby="source-title">
+    <h2 id="source-title">보고서와 학습자료</h2>
+    <p lang="en">Caroline Meinhardt, Elena Cryst, Tracy Navichoque &amp; Drew Spence. <cite><a href="https://hai.stanford.edu/policy/building-credible-ai-safety-evaluation-and-auditing-workshop-summary-report" hreflang="en">Building Credible AI Safety Evaluation and Auditing</a></cite>. Stanford HAI, 16 December 2026.</p>
+    <p>Google은 워크숍에 자금 등을 지원했습니다. Stanford HAI는 편집 독립성을 유지했고 Google은 발간 전에 보고서를 검토하거나 승인하지 않았다고 밝혔습니다(1쪽 각주 1).</p>
+    <nav aria-label="이어서 읽기">
+      <a href="../../assets/ai-learning/stanford-hai/infographic-ko.pdf" target="_blank" rel="noopener">인포그래픽 PDF 열기 ↗</a>
+      <a href="../../#iso-42001-clauses">ISO/IEC 42001 조항 목록</a>
+      <a href="../../#ai-quality-assurance">AI 품질보증 통합 개념도</a>
+      <a href="../../#iso-42001-course">인증심사원 교육과정</a>
+    </nav>
+  </section>
+</main>
+<footer><div class="wrap"><a href="../../">KCLI 한국사이버리터러시연구원</a><a href="#main">맨 위로 ↑</a></div></footer>
+</body>
+</html>

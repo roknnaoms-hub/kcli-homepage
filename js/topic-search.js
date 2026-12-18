@@ -76,6 +76,7 @@
     add('rag','./ai-learning/#llm-rag-lab','RAG 문서 검색 실습','RAG retrieval exercise','근거 검토 문서검색 검색증강생성 retrieval augmented generation evidence','AI 실습 LLM');
     add('research','./ai-learning/#ai-research','AI 연구 브리프','AI research briefs','논문 인공지능 연구 동향 AI papers research','AI 보고서 자료');
     if (!en) {
+      add('stanford-hai','./ai-learning/stanford-hai/','Stanford HAI 워크숍 · AI 안전성 평가와 감사','Building Credible AI Safety Evaluation and Auditing','스탠퍼드 스탠포드 스탠퍼드대 HAI 워크숍 워크샵 보고서 인포그래픽 AI 신뢰성 표준 독립 평가 조사 실증 인증 인정 신뢰도 PACT AI trustworthiness reliability workshop','ISO/IEC 42001 42005 42006 17025 24028 25059 23894 42119-2 AIMS 심사 증거');
       add('science','./ai-learning/ai-in-science/','과학 연구의 AI 활용과 검증','AI in Science Early Insights','과학 연구 과학자 생산성 검증 부담 병목 순절감 가설 실험 Gemini 구글 딥마인드 Google DeepMind MIT FutureTech','진동 시험 함정 설계 국방 M&S 모의실험 연구 브리프 6.9시간');
       add('effort','./ai-learning/ai-and-effort/','AI 시대, 어떤 수고를 남길 것인가?','AI and effort','이지영 송길영 솔로몬 수고인류 AI 리터러시 칼럼 판단력','심사 실습 명단 대조 성인 재교육');
       add('papers','./ai-learning/#ai-papers-2026','2026 AI 논문 102편 종합분석','2026 AI papers','102편 논문분석','연구 브리프');
