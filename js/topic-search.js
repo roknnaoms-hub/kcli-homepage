@@ -94,7 +94,13 @@
     ];
     for (const [id, name, hanja, topic] of names) {
       const title = en ? topic + ' · ' + name : name + ' · ' + hanja;
-      docs.push({id, title, href: readings+'#'+id, names: [name, hanja, topic].map(readingKey)});
+      // Match the numbered labels used in the readings and their cross-references.
+      const [kind, digits] = id.split('-');
+      const number = Number(digits);
+      const koLabel = '제' + number + (kind === 'chapter' ? '편' : '계');
+      const enLabel = kind + ' ' + number;
+      const aliases = [name, hanja, topic, title, koLabel, enLabel, koLabel + ' ' + name, enLabel + ' ' + topic];
+      docs.push({id, title, href: readings+'#'+id, names: aliases.map(readingKey)});
     }
     add('clauses',clauses+'#iso-clauses','ISO 표준 조항 목록','Browse ISO clauses','규격 조항 요구사항 조문 standards clauses requirements','ISO 교육');
     add('esg','./ai-learning/ai-planning/#esg','ESG·지속가능성','ESG and sustainability','ESG 지속가능경영 환경 사회 지배구조 K-Taxonomy 녹색분류체계 공시 내부통제 ICSR DPP 디지털 제품 여권 Catena-X 공급망 실사 기후 탄소 배출량 SK AX MI 리포트 sustainability reporting supply chain governance climate due diligence','환경경영 AI 에너지');
