@@ -8,7 +8,7 @@
   <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/"><link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/"><link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/"><link rel="icon" type="image/svg+xml" href="../../assets/kcli-mark.svg">
   <title>AI technologies | Learning map, history and ISO/IEC 42001 | KCLI</title>
   <link rel="stylesheet" href="../../css/styles.css?v=kcli-mark-20261116">
-  <link rel="stylesheet" href="../../css/ml-guide.css?v=briefs-20261211">
+  <link rel="stylesheet" href="../../css/ml-guide.css?v=rl-rsi-20261218">
   <link rel="stylesheet" href="../../css/llm-guide.css?v=ai-learning-20261116">
   <script src="./rag-lab.js" defer></script>
 </head>
@@ -37,6 +37,7 @@
         <a class="auditor-inline-link" href="#ai-research">AI research briefs</a>
         <a class="auditor-inline-link" href="./state-of-ai/">State of AI Report trends</a>
         <a class="auditor-inline-link" href="./ai-ready-data/">AI-Ready Data assessment</a>
+        <a class="auditor-inline-link" href="#rl-rsi">Reinforcement learning and RSI</a>
         <a class="auditor-inline-link" href="./rsi/">RSI governance</a>
         <a class="auditor-inline-link" href="#ml-dataset">Data exercise</a>
         <a class="auditor-inline-link" href="#llm-rag-lab">Document retrieval lab</a>
@@ -96,9 +97,40 @@
       <section id="ai-research" aria-labelledby="ai-research-title">
         <div class="briefs-heading">
           <h2 id="ai-research-title">AI research briefs</h2>
-          <time datetime="2026-12-13">13 December 2026</time>
+          <time datetime="2026-12-18">18 December 2026</time>
         </div>
         <div class="ml-card-grid brief-grid">
+          <article id="rl-rsi" aria-labelledby="rl-rsi-title">
+            <div class="rl-copy">
+              <p class="brief-series">Research comparison · <time datetime="2026-12-18">18 December 2026</time></p>
+              <h3 id="rl-rsi-title">Reinforcement learning and RSI</h3>
+              <p>An AI wins more games of Go after training. Does that mean it has also learned to improve its training method?</p>
+              <div class="rl-examples">
+                <p><strong>Reinforcement learning (RL)</strong> An agent uses rewards to learn which actions to take. AlphaGo Zero used self-play to learn to predict moves and game outcomes.</p>
+                <p><strong>Recursive self-improvement (RSI)</strong> A system changes its own improvement process so it can make better changes in the next round. In STOP, a program rewrote its own code and improved performance on some tasks. The underlying language model stayed fixed.</p>
+              </div>
+              <p>Win rates alone cannot tell us. To compare the two procedures, give both versions the same starting point and the same budget. In a review by Chen and colleagues, 4 of 26 studies claiming a better procedure used both controls.</p>
+              <div class="brief-links">
+                <a class="ml-download" href="../../assets/ai-learning/rl-rsi-ko.pdf" type="application/pdf" hreflang="ko" target="_blank" rel="noopener">Open Korean PDF (new tab)</a>
+                <a class="auditor-inline-link" href="../../assets/ai-learning/rl-rsi-ko.png" type="image/png" hreflang="ko" download="KCLI_RL_RSI_KO.png">Download Korean PNG</a>
+              </div>
+              <details>
+                <summary>View all 6 sources</summary>
+                <ol>
+                    <li><a href="https://mitpress.mit.edu/9780262039246/reinforcement-learning/" lang="en" hreflang="en">Sutton &amp; Barto (2018) · Reinforcement Learning, 2nd ed.</a></li>
+                    <li><a href="https://arxiv.org/html/2612.06167v1" lang="en" hreflang="en">Surina et al. (2026) · Waiting for Gödel · §3.2–3.4</a> · preprint</li>
+                    <li><a href="https://pubmed.ncbi.nlm.nih.gov/29052630/" lang="en" hreflang="en">Silver et al. (2017) · AlphaGo Zero · Nature 550, 354–359</a></li>
+                    <li><a href="https://arxiv.org/pdf/2310.02304" lang="en" hreflang="en">Zelikman et al. (2024) · Self-Taught Optimizer (STOP) · §5.1</a></li>
+                    <li><a href="https://nic.schraudolph.org/bib2html/b2hd-SchZhaSch98.html" lang="en" hreflang="en">Schmidhuber et al. (1998) · Reinforcement Learning with Self-Modifying Policies</a></li>
+                    <li><a href="https://arxiv.org/html/2610.27610v1" lang="en" hreflang="en">Chen et al. (2026) · Auditing the Product, Not the Recursion · §6.2, Table 5</a> · preprint</li>
+                </ol>
+              </details>
+            </div>
+            <a class="rl-poster" href="../../assets/ai-learning/rl-rsi-ko.png" type="image/png" hreflang="ko" target="_blank" rel="noopener">
+              <img src="../../assets/ai-learning/rl-rsi-ko.webp" width="960" height="1358" loading="lazy" decoding="async" alt="Korean infographic comparing policy learning in AlphaGo Zero with changes to the code improvement procedure in STOP.">
+              <span>Enlarge Korean infographic (new tab)</span>
+            </a>
+          </article>
           <article style="grid-column:1/-1">
             <p class="brief-series">Recursive self-improvement (RSI)</p>
             <h3>Who approves the next AI model?</h3>
@@ -202,6 +234,7 @@
             <p class="ml-signal">Rewards from interaction with an environment</p>
             <p>An agent observes states and selects actions. It learns a policy that increases the expected cumulative reward over time.</p>
             <p class="ml-example"><strong>Example</strong> A robot learns a policy for reaching a destination by trying different movements.</p>
+            <a class="auditor-inline-link" href="#rl-rsi">Compare reinforcement learning and RSI</a>
           </article>
         </div>
       </section>

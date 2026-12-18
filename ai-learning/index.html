@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/kcli-mark.svg">
   <title>인공지능 첨단기술 | AI 기술 연결도·발전 연표·ISO/IEC 42001 | KCLI</title>
   <link rel="stylesheet" href="../css/styles.css?v=kcli-mark-20261116">
-  <link rel="stylesheet" href="../css/ml-guide.css?v=briefs-20261211">
+  <link rel="stylesheet" href="../css/ml-guide.css?v=rl-rsi-20261218">
   <link rel="stylesheet" href="../css/llm-guide.css?v=ai-learning-20261116">
   <script src="../js/rag-lab.js" defer></script>
   <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/">
@@ -81,6 +81,7 @@
         <a class="auditor-inline-link" href="#administrative-agent-iso">행정사와 ISO 인증심사원 자격</a>
         <a class="auditor-inline-link" href="./state-of-ai/">State of AI Report 트렌드 분석</a>
         <a class="auditor-inline-link" href="./ai-ready-data/">AI-Ready Data 활용 준비도</a>
+        <a class="auditor-inline-link" href="#rl-rsi">강화학습과 RSI 비교</a>
         <a class="auditor-inline-link" href="./rsi/">재귀적 자기개선(RSI) 거버넌스</a>
         <a class="auditor-inline-link" href="#ml-dataset">데이터 실습</a>
         <a class="auditor-inline-link" href="#llm-rag-lab">문서 검색 실습</a>
@@ -144,6 +145,37 @@
           <time datetime="2026-12-18">2026년 12월 18일</time>
         </div>
         <div class="ml-card-grid brief-grid">
+          <article id="rl-rsi" aria-labelledby="rl-rsi-title">
+            <div class="rl-copy">
+              <p class="brief-series">공개 문헌 비교 분석 · <time datetime="2026-12-18">2026.12.18</time></p>
+              <h3 id="rl-rsi-title">강화학습과 RSI는 무엇을 바꾸는가?</h3>
+              <p>바둑 AI의 승률이 올랐다면, 스스로 훈련 방법을 개선하는 능력도 커졌다고 볼 수 있을까요?</p>
+              <div class="rl-examples">
+                <p><strong>강화학습(RL)</strong> 보상을 바탕으로 상황에 맞는 행동을 배웁니다. AlphaGo Zero는 자신과 대국하며 다음 수와 승패를 예측하도록 신경망을 훈련했습니다.</p>
+                <p><strong>재귀적 자기개선(RSI)</strong> 시스템이 자신의 개선 절차를 바꿔 다음에는 더 나은 수정안을 만듭니다. STOP 실험에서는 코드 개선 프로그램이 자기 코드를 고쳐 일부 과제에서 성능을 높였습니다. 기반 언어모델은 그대로 유지했습니다.</p>
+              </div>
+              <p>승률만으로는 알 수 없습니다. 개선 능력을 평가하려면 같은 대상에 같은 자원 예산을 배정해 변경 전후의 절차를 비교해야 합니다. Chen 연구진의 분석에 따르면 개선 절차가 나아졌다고 주장한 논문 26편 중 4편이 두 조건을 모두 맞췄습니다.</p>
+              <div class="brief-links">
+                <a class="ml-download" href="../assets/ai-learning/rl-rsi-ko.pdf" type="application/pdf" hreflang="ko" target="_blank" rel="noopener">PDF 보기 (새 창)</a>
+                <a class="auditor-inline-link" href="../assets/ai-learning/rl-rsi-ko.png" type="image/png" hreflang="ko" download="KCLI_RL_RSI_KO.png">원본 이미지 내려받기 (PNG)</a>
+              </div>
+              <details>
+                <summary>참고 문헌 6편 보기</summary>
+                <ol>
+                    <li><a href="https://mitpress.mit.edu/9780262039246/reinforcement-learning/" lang="en" hreflang="en">Sutton &amp; Barto (2018) · Reinforcement Learning, 2nd ed.</a></li>
+                    <li><a href="https://arxiv.org/html/2612.06167v1" lang="en" hreflang="en">Surina et al. (2026) · Waiting for Gödel · §3.2–3.4</a> · 사전 공개 논문</li>
+                    <li><a href="https://pubmed.ncbi.nlm.nih.gov/29052630/" lang="en" hreflang="en">Silver et al. (2017) · AlphaGo Zero · Nature 550, 354–359</a></li>
+                    <li><a href="https://arxiv.org/pdf/2310.02304" lang="en" hreflang="en">Zelikman et al. (2024) · Self-Taught Optimizer (STOP) · §5.1</a></li>
+                    <li><a href="https://nic.schraudolph.org/bib2html/b2hd-SchZhaSch98.html" lang="en" hreflang="en">Schmidhuber et al. (1998) · Reinforcement Learning with Self-Modifying Policies</a></li>
+                    <li><a href="https://arxiv.org/html/2610.27610v1" lang="en" hreflang="en">Chen et al. (2026) · Auditing the Product, Not the Recursion · §6.2, Table 5</a> · 사전 공개 논문</li>
+                </ol>
+              </details>
+            </div>
+            <a class="rl-poster" href="../assets/ai-learning/rl-rsi-ko.png" type="image/png" hreflang="ko" target="_blank" rel="noopener">
+              <img src="../assets/ai-learning/rl-rsi-ko.webp" width="960" height="1358" loading="lazy" decoding="async" alt="AlphaGo Zero의 행동 정책 학습과 STOP의 코드 개선 절차를 비교한 인포그래픽. 각 과정의 순서와 평가 방법을 보여 줍니다.">
+              <span>인포그래픽 크게 보기 (새 창)</span>
+            </a>
+          </article>
           <article id="stanford-hai" aria-labelledby="hai-heading" style="grid-column:1/-1;grid-row:auto;display:block;scroll-margin-top:5rem">
             <p class="brief-series">Stanford HAI 워크숍 보고서 · <time datetime="2026-12-16">2026.12.16</time></p>
             <h3 id="hai-heading" style="margin:6px 0 10px">AI 안전성 평가와 감사, 어떻게 신뢰를 얻을까?</h3>
@@ -386,6 +418,7 @@
             <p class="ml-signal">환경과의 상호작용에서 얻는 보상</p>
             <p>에이전트가 상태를 관측하고 행동을 선택합니다. 장기적인 누적 보상을 높이도록 행동 정책을 학습합니다.</p>
             <p class="ml-example"><strong>예시</strong> 로봇이 이동 행동을 시도하며 목표 지점에 도달하는 정책을 학습</p>
+            <a class="auditor-inline-link" href="#rl-rsi">강화학습과 RSI의 차이 보기</a>
           </article>
         </div>
       </section>
