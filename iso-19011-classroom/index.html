@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' https:; connect-src 'self' https://kcli-iso19011-records.roknaoms.chatgpt.site; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="한국사이버리터러시연구원(KCLI)의 ISO 19011 온라인 강의실입니다. 12교시 구성, 12시간 인정 및 교육·평가 절차를 안내합니다. 공식 기록은 로그인 LMS에서 확인하세요.">
   <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/iso-19011-classroom/">
@@ -17,6 +17,7 @@
   <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/iso-19011-classroom/">
   <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/iso-19011-classroom/">
   <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/iso-19011-classroom/">
+  <script src="../js/iso19011-schedule.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -79,18 +80,9 @@
     </section>
 
     <section id="cohort-notices" class="classroom-card classroom-process" aria-labelledby="cohort-notices-title">
-      <h2 id="cohort-notices-title">회차별 교육 안내</h2>
-      <p>교육 일정, 수강 가능 기간, 집합교육 장소는 회차별로 확인하세요.</p>
-      <details>
-        <summary id="december-2026-title">12월 12일 ISO 19011:2026 경영시스템 심사원 양성과정</summary>
-        <div id="december-2026">
-          <p><strong>집합교육</strong> · <time datetime="2026-12-12T10:00:00+09:00">2026년 12월 12일(토) 10:00~18:00 (한국시간, 집합 8시간)</time><br><strong>교육장소</strong> · 솔데스크 강남학원 701호</p>
-          <p><strong>사전 이수</strong> · 집합교육 전까지 공식 온라인 강의실에서 12시간을 사전 이수합니다. 이번 회차의 강의 영상은 한국어입니다.</p>
-          <p><strong>신청 및 교육비</strong> · 교육 신청·문의는 이메일로 접수합니다. KCLI가 확정 명단을 받아 개인별 아이디와 비밀번호를 발급합니다. 교육비, 납부 방법, 취소·환불 조건은 납부 전에 담당자에게 확인해 주십시오.</p>
-          <p><a href="mailto:ISO@nanumsecure.co.kr?subject=ISO%2019011%3A2026%20%C2%B7%202026-12-12">교육 신청·문의 메일 보내기 · ISO@nanumsecure.co.kr</a></p>
-          <p><strong>수료 후</strong> · 온라인 교육 종료 후 한 달간 강의실을 이용할 수 있습니다. 계정 이용이 종료된 후에도 KCLI는 수강이력을 보관하며 수료자의 수료증을 재출력할 수 있습니다.</p>
-        </div>
-      </details>
+      <h2 id="cohort-notices-title">회차별 교육 및 수료 안내</h2>
+      <div data-iso-sessions hidden></div>
+      <p>계정 이용이 끝나도 온라인 수강기록은 보관되며, 발급된 수료증은 재출력할 수 있습니다.</p>
     </section>
 
     <noscript><p class="classroom-alert">강의 목록과 수강 기록을 보려면 브라우저에서 자바스크립트를 사용해 주세요.</p></noscript>
