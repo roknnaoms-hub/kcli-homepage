@@ -6,7 +6,7 @@ const topicPages = {
   records: 'institute', iqcs: 'institute', 'iqcs-designation': 'institute', faq: 'institute',
   'management-strategy': 'reading', humanities: 'reading',
   'iso-9001-concession': 'audit-practice', 'iso-9001-performance': 'audit-practice',
-  'quality-management': 'audit-practice', 'swot-analysis': 'audit-practice',
+  'quality-management': 'audit-practice', 'swot-analysis': 'audit-practice', 'pestle-analysis': 'audit-practice',
   'lean-six-sigma-tools': 'audit-practice', 'ai-management': 'audit-practice', 'iso-19011-guide': 'audit-practice',
   'auditor-competence': 'audit-practice', 'auditor-cpd': 'audit-practice', 'audit-sampling': 'audit-practice',
   'audit-time': 'audit-practice',

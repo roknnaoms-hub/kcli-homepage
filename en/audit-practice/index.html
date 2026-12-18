@@ -9,6 +9,8 @@
   <link rel="icon" href="../../assets/kcli-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../css/styles.css?v=auditor-cpd">
   <link rel="stylesheet" href="../../css/swot.css?v=allgot-1">
+  <link rel="stylesheet" href="../../css/pestle.css?v=1">
+  <script src="../../js/pestle.js?v=1" defer></script>
   <link rel="stylesheet" href="../../css/quality-tools.css">
   <link rel="stylesheet" href="../../css/turtle-diagram.css">
   <link rel="stylesheet" href="../../css/textbook-visuals.css">
@@ -44,7 +46,7 @@
   <div class="guide-hero"><div class="container">
     <h1>ISO audit practice and quality tools</h1>
     <p>Work through quality management, organisational context and AI governance, then put the evidence together in an audit. The examples, data tables and coursebook diagrams below are in English.</p>
-    <nav class="practice-topics" aria-label="Topics"><a href="#quality-management">Quality management</a><a href="#swot-analysis">SWOT analysis</a><a href="#lean-six-sigma-tools">Seven quality tools</a><a href="#ai-management">AI management</a><a href="#iso-19011-guide">Audit practice</a></nav>
+    <nav class="practice-topics" aria-label="Topics"><a href="#quality-management">Quality management</a><a href="#swot-analysis">SWOT analysis</a><a href="#pestle-analysis">PESTLE analysis</a><a href="#lean-six-sigma-tools">Seven quality tools</a><a href="#ai-management">AI management</a><a href="#iso-19011-guide">Audit practice</a></nav>
   </div></div>
 <section id="quality-management" class="section quality-management" aria-labelledby="quality-management-title">
     <div class="container">
@@ -63,6 +65,7 @@
         <a class="auditor-inline-link" href="#iso-9001-performance">9.1 Performance evaluation example</a>
         <a class="auditor-inline-link" href="#quality-pdca">The PDCA cycle</a>
         <a class="auditor-inline-link" href="#swot-analysis">SWOT analysis of organisational context</a>
+        <a class="auditor-inline-link" href="#pestle-analysis">PESTLE analysis</a>
         <a class="auditor-inline-link" href="#lean-six-sigma-tools">Seven quality tools for Lean Six Sigma</a>
       </nav>
 
@@ -366,6 +369,113 @@
       </nav>
     </div>
   </section>
+  <section id="pestle-analysis" class="section pestle" aria-labelledby="pestle-title">
+    <div class="container">
+      <div class="section-heading">
+        <h2 id="pestle-title">PESTLE analysis</h2>
+        <p>PESTLE examines six aspects of the external environment to identify changes that could affect an organisation’s objectives.</p>
+      </div>
+      <h3>How to carry out the analysis</h3>
+      <ol class="pestle-steps">
+        <li><strong>Define the decision</strong><p>Set the objective, market and time frame. For example, choose how to deliver next quarter’s US orders.</p></li>
+        <li><strong>Check the evidence</strong><p>Look for changes in each of the six areas. Record the source and review date. Separate facts from assumptions.</p></li>
+        <li><strong>Rank the effects</strong><p>Estimate the effect on cost, quality and delivery. Rank issues by likelihood, impact and how soon a response is needed.</p></li>
+        <li><strong>Act on the findings</strong><p>Map favourable changes to opportunities (O) and adverse ones to threats (T). Assign an owner, a deadline and a review date.</p></li>
+      </ol>
+      <h3>Six external factors to investigate</h3>
+      <p class="pestle-intro">These hypothetical scenarios build on the Allgot frozen gimbap case above. Expand a factor to see what to check and how the findings could affect the decision.</p>
+      <div class="pestle-factors">
+        <article class="pestle-factor">
+          <h4><span aria-hidden="true">P</span><span>Political</span></h4>
+          <p class="pestle-scope">Government policy and trade relations</p>
+          <p>Could a change in export policy make refrigerated shipments eligible for support?</p>
+          <details>
+            <summary>Evidence and response<span class="sr-only"> · Political</span></summary>
+            <p><strong>Evidence</strong> Check the official programme notice for eligible products, coverage dates and the application deadline.</p>
+            <p><strong class="pestle-o">Opportunity (O)</strong> Once eligibility and funding are confirmed, compare shipping options after deducting the subsidy.</p>
+          </details>
+        </article>
+        <article class="pestle-factor">
+          <h4><span aria-hidden="true">E</span><span>Economic</span></h4>
+          <p class="pestle-scope">Interest rates, currencies and inflation</p>
+          <p>Would split deliveries still cost less if freight or exchange rates changed?</p>
+          <details>
+            <summary>Evidence and response<span class="sr-only"> · Economic</span></summary>
+            <p><strong>Evidence</strong> Compare quotes for the same route and temperature range using exchange rates from the same date.</p>
+            <p><strong class="pestle-t">Threat (T)</strong> Higher freight rates make extra trips more expensive. Compare total costs before the quotes expire.</p>
+          </details>
+        </article>
+        <article class="pestle-factor">
+          <h4><span aria-hidden="true">S</span><span>Social</span></h4>
+          <p class="pestle-scope">Demographics, lifestyles and values</p>
+          <p>Are local preferences for convenience foods translating into repeat purchases?</p>
+          <details>
+            <summary>Evidence and response<span class="sr-only"> · Social</span></summary>
+            <p><strong>Evidence</strong> Compare sales by store, repeat purchases and retailer reorders during and after promotions.</p>
+            <p><strong class="pestle-o">Opportunity (O)</strong> If reorders continue after promotions end, discuss a regular supply schedule with the buyer.</p>
+          </details>
+        </article>
+        <article class="pestle-factor">
+          <h4><span aria-hidden="true">T</span><span>Technological</span></h4>
+          <p class="pestle-scope">Adoption of new technologies</p>
+          <p>Could a carrier’s real-time temperature tracking service reveal a problem sooner?</p>
+          <details>
+            <summary>Evidence and response<span class="sr-only"> · Technological</span></summary>
+            <p><strong>Evidence</strong> Compare service specifications with trial shipment logs for sampling intervals, data gaps and alert times.</p>
+            <p><strong class="pestle-o">Opportunity (O)</strong> If alerts arrive sooner and fewer readings are missing, extend the trial and agree who responds.</p>
+          </details>
+        </article>
+        <article class="pestle-factor">
+          <h4><span aria-hidden="true">L</span><span>Legal</span></h4>
+          <p class="pestle-scope">Legal duties and regulatory scope</p>
+          <p>If food labelling rules change, which shipments would need new packaging?</p>
+          <details>
+            <summary>Evidence and response<span class="sr-only"> · Legal</span></summary>
+            <p><strong>Evidence</strong> Check the regulator’s published text for affected products, effective dates and transition provisions.</p>
+            <p><strong class="pestle-t">Threat (T)</strong> If the new rule applies, include time for packaging changes and approval in the delivery plan.</p>
+          </details>
+        </article>
+        <article class="pestle-factor">
+          <h4><span aria-hidden="true">E</span><span>Environmental</span></h4>
+          <p class="pestle-scope">Climate, natural hazards and resources</p>
+          <p>Could the shipment stay frozen if a heatwave or storm delayed handling at the port?</p>
+          <details>
+            <summary>Evidence and response<span class="sr-only"> · Environmental</span></summary>
+            <p><strong>Evidence</strong> Check weather alerts and port notices. Compare the expected delay with the time that refrigeration power is available.</p>
+            <p><strong class="pestle-t">Threat (T)</strong> If the delay could outlast the power supply, arrange alternative cold storage and a backup route.</p>
+          </details>
+        </article>
+      </div>
+      <div class="pestle-lab">
+        <div>
+          <h3>Economic exercise · When would a higher freight rate change the decision?</h3>
+          <p>A carrier’s price increase is an external threat (T). Limited spare production capacity is an internal weakness (W). Consider both when comparing delivery plans.</p>
+          <p><strong>Classroom assumptions</strong> The buyer accepts either schedule. A single shipment requires KRW 1,500,000 in overtime. Two shipments need no overtime. Each trip costs the same. Costs common to both plans are excluded.</p>
+          <p>At KRW 1,500,000 per trip, both options cost KRW 3,000,000. At that point, compare the time available for inspection and the risk of delay.</p>
+        </div>
+        <div class="pestle-compare" hidden>
+          <label for="pestle-freight">Freight per trip <strong data-fare></strong></label>
+          <input id="pestle-freight" type="range" min="50" max="250" step="10" value="120">
+          <div class="pestle-scale" aria-hidden="true"><span>KRW 500,000</span><span>KRW 2,500,000</span></div>
+          <dl>
+            <div><dt>One shipment</dt><dd data-single></dd></div>
+            <div><dt>Two shipments</dt><dd data-split></dd></div>
+          </dl>
+          <output for="pestle-freight" aria-live="polite"></output>
+        </div>
+      </div>
+      <details class="pestle-review">
+        <summary>Audit exercise · How can you tell whether a rate change affected a decision?</summary>
+        <p>Select one order. Check the freight quote available before the contract was signed and its expiry date. Compare the cost calculation, the buyer’s agreed schedule and the freight invoice. If the costs differed, check who reviewed the difference, when they reviewed it and how it affected the next quote.</p>
+      </details>
+      <nav class="quality-links pestle-links" aria-label="PESTLE resources">
+        <a class="auditor-inline-link" href="#swot-analysis">Back to the SWOT case</a>
+        <a class="auditor-inline-link" href="../reading/#strategy-case">Discuss Allgot’s delivery options</a>
+        <a class="auditor-inline-link" href="https://www.cipd.org/en/knowledge/factsheets/pestle-analysis-factsheet/" hreflang="en">CIPD guide to PESTLE analysis</a>
+      </nav>
+    </div>
+  </section>
+
 <section id="lean-six-sigma-tools" class="section quality-tools" aria-labelledby="lean-six-sigma-title">
     <div class="container">
       <div class="section-heading">
