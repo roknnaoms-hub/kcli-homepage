@@ -97,6 +97,7 @@
       docs.push({id, title, href: readings+'#'+id, names: [name, hanja, topic].map(readingKey)});
     }
     add('clauses',clauses+'#iso-clauses','ISO 표준 조항 목록','Browse ISO clauses','규격 조항 요구사항 조문 standards clauses requirements','ISO 교육');
+    add('esg','./ai-learning/ai-planning/#esg','ESG·지속가능성','ESG and sustainability','ESG 지속가능경영 환경 사회 지배구조 K-Taxonomy 녹색분류체계 공시 내부통제 ICSR DPP 디지털 제품 여권 Catena-X 공급망 실사 기후 탄소 배출량 SK AX MI 리포트 sustainability reporting supply chain governance climate due diligence','환경경영 AI 에너지');
     const standards = [
       ['9001','품질경영','Quality management','QMS 품질관리'],
       ['14001','환경경영','Environmental management','EMS 환경'],
@@ -135,6 +136,8 @@
     add('ai','./ai-learning/','인공지능 기술 연결도','AI learning hub','인공지능 학습 AI기술 머신러닝 딥러닝 machine learning deep learning','AI 연구');
     add('rsi','./ai-learning/rsi/','재귀적 자기개선과 AI 거버넌스 · RSI','Recursive self-improvement · RSI governance','RSI 자기개선 통제장치 감독 AI governance controls','인공지능 research');
     add('rl-rsi','./ai-learning/#rl-rsi','강화학습(RL)과 재귀적 자기개선(RSI) 비교','Reinforcement learning (RL) and recursive self-improvement (RSI)','강화학습과 RSI 비교분석 강화 학습 인포그래픽 알파고 제로 AlphaGo Zero STOP RL vs RSI infographic','보상 정책 개선 절차 연구 브리프');
+    add('ai-planning','./ai-learning/ai-planning/','AI 시대의 BPR·ISP·ISMP','AI projects · BPR, ISP and ISMP','BPR ISP ISMP 업무재설계 업무 프로세스 혁신 정보화전략계획 정보시스템 마스터플랜 제안요청서 RFP 인수시험 business process reengineering information strategy plan information system master plan','경영전략 AI 기획');
+    add('investment','./ai-learning/ai-planning/#investment','정보화 투자관리 가이드','IT investment guide','정보화투자관리가이드 공공 정보화사업 사전준비도 소규모 사업계획서 총구축비 개념검증 PoC NIA investment management public budget readiness','사업타당성 실현가능성 규모적정성');
     add('ready','./ai-learning/ai-ready-data/','AI-Ready Data 준비도','AI-ready data assessment','데이터 준비도 AI레디데이터 데이터품질 data readiness quality','검증 dataset');
     add('trend-korea','./ai-learning/trend-korea/','트렌드 코리아 2009–2027 소비 트렌드 분석','Trend Korea 2009–2027 consumer trends','김난도 트렌드코리아 소비트렌드 키워드 안목자본 휴먼엣지 권태사회 라이프 ROI 해봄경제 바이브 워킹 저장인류 190개 Rando Kim Nan Do Kim Alpha Sheep human edge taste capital vibe working consumer trends','2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 데이터셋 dataset');
     add('report','./ai-learning/state-of-ai/','State of AI Report 동향 분석','State of AI Report trends','인공지능 동향 연차 보고서 트렌드 trends annual report','AI 연구');
