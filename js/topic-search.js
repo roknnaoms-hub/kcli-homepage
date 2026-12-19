@@ -142,6 +142,7 @@
     add('ai','./ai-learning/','인공지능 기술 연결도','AI learning hub','인공지능 학습 AI기술 머신러닝 딥러닝 machine learning deep learning','AI 연구');
     add('rsi','./ai-learning/rsi/','재귀적 자기개선과 AI 거버넌스 · RSI','Recursive self-improvement · RSI governance','RSI 자기개선 통제장치 감독 AI governance controls','인공지능 research');
     add('rl-rsi','./ai-learning/#rl-rsi','강화학습(RL)과 재귀적 자기개선(RSI) 비교','Reinforcement learning (RL) and recursive self-improvement (RSI)','강화학습과 RSI 비교분석 강화 학습 인포그래픽 알파고 제로 AlphaGo Zero STOP RL vs RSI infographic','보상 정책 개선 절차 연구 브리프');
+    add('undercurrents','./ai-learning/undercurrents/','AI와 노동시장 · 핵심 통찰 | Anthropic Undercurrents','AI and the labour market | Anthropic Undercurrents','앤트로픽 언더커런츠 경제지수 수면 아래의 변화 Claude 클로드 생산성 고용 임금 재작업 업무 분장 인포그래픽 핵심통찰 AI 노동시장 Economic Index labor market productivity employment pay','심사보고서 성과지표 지식관리 검증');
     add('ai-planning','./ai-learning/ai-planning/','AI 시대의 BPR·ISP·ISMP','AI projects · BPR, ISP and ISMP','BPR ISP ISMP 업무재설계 업무 프로세스 혁신 정보화전략계획 정보시스템 마스터플랜 제안요청서 RFP 인수시험 business process reengineering information strategy plan information system master plan','경영전략 AI 기획');
     add('investment','./ai-learning/ai-planning/#investment','정보화 투자관리 가이드','IT investment guide','정보화투자관리가이드 공공 정보화사업 사전준비도 소규모 사업계획서 총구축비 개념검증 PoC NIA investment management public budget readiness','사업타당성 실현가능성 규모적정성');
     add('ready','./ai-learning/ai-ready-data/','AI-Ready Data 준비도','AI-ready data assessment','데이터 준비도 AI레디데이터 데이터품질 data readiness quality','검증 dataset');
@@ -216,17 +217,18 @@
   const status = box.querySelector('[role="status"]');
   const target = new URL('topic-weights.json', document.currentScript.src);
   const docs = catalogue(en, labels(document.querySelector('main').innerHTML));
-  // Reuse the catalogue entry in both Korean learning menus.
-  const science = docs.find(doc => doc.id === 'science');
-  if (science) {
-    const menus = document.querySelectorAll('#learning-hub .path-links, #ai-learning-resources .ai-management-links');
+  // Keep the learning menus and search results on the same destinations.
+  const menus = document.querySelectorAll('#learning-hub .path-links, #learning .path-links, #ai-learning-resources .ai-management-links');
+  for (const id of ['science', 'undercurrents']) {
+    const topic = docs.find(doc => doc.id === id);
+    if (!topic) continue;
     for (const menu of menus) {
       const briefs = menu.querySelector('a[href="./ai-learning/#ai-research"]');
-      if (!briefs || menu.querySelector('a[href="' + science.href + '"]')) continue;
+      if (!briefs || menu.querySelector('a[href="' + topic.href + '"]')) continue;
       const link = document.createElement('a');
-      link.href = science.href;
+      link.href = topic.href;
       link.className = briefs.className;
-      link.textContent = science.title;
+      link.textContent = topic.title;
       briefs.after(link);
     }
   }
