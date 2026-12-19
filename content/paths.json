@@ -1,0 +1,47 @@
+[
+  {
+    "slug":"evidence","standard":"19011","category":"audit","date":"2026-12-19",
+    "ko":["심사 증거를 판단하고 싶습니다","서명이 빠진 점검표","점검표 한 장에 서명이 없습니다. 보고서에 ‘점검을 실시하지 않았다’고 적어도 될까요?","서명 누락과 점검 미실시를 구분합니다. 서명 요건을 먼저 확인하고, 설비 이력과 담당자 면담으로 실제 점검 여부를 대조합니다."],
+    "en":["Assess audit evidence","An unsigned inspection sheet","One inspection sheet has no signature. Can you conclude that nobody inspected the equipment?","Separate a missing signature from a missed inspection. Check whether a signature was required, then compare equipment records with the operator’s account."]
+  },
+  {
+    "slug":"repeat-claims","standard":"9001","category":"audit","date":"2026-12-19",
+    "ko":["반복되는 고객 불만을 줄이고 싶습니다","같은 불만이 다시 들어온 이유","고객 문의에 답하는 시간은 줄었지만 같은 문제로 다시 전화하는 고객이 늘었습니다. 어떤 기록을 더 보시겠습니까?","최초 문의와 재접수 내역을 연결해 답변 누락과 제품 결함을 구분합니다. 응답시간과 함께 같은 이유로 다시 접수된 비율을 살핍니다."],
+    "en":["Reduce repeat complaints","When a case reopens","First responses are faster, yet more customers call back about the same issue. Which records would you review?","Match each repeat call to the original ticket. Separate incomplete answers from product faults and compare response time with the proportion of cases reopened for the same reason."]
+  },
+  {
+    "slug":"ai-review","standard":"42001","category":"digital","date":"2026-12-19",
+    "ko":["AI가 작성한 보고서를 검토하고 싶습니다","AI 초안의 근거 확인","AI가 ‘모든 협력사가 평가를 마쳤다’고 썼습니다. 원본에는 일부 협력사의 결과만 있습니다. 어느 문장까지 승인하시겠습니까?","대상 명단과 결과가 있는 명단을 대조합니다. 확인된 범위만 문장에 남기고 미확인 대상을 표시한 뒤, 사람이 수정한 이유와 승인 근거를 기록합니다."],
+    "en":["Review reports drafted by AI","Checking a claim in an AI draft","An AI draft says all suppliers were assessed. The source covers only some suppliers. What would you approve?","Compare the supplier register with the assessments. Limit the statement to verified cases, flag missing evidence and record the reviewer’s reason for the edit and approval."]
+  },
+  {
+    "slug":"energy","standard":"14001","category":"operations","date":"2026-12-19",
+    "ko":["환경 개선 효과를 확인하고 싶습니다","전력 사용량이 줄어든 달","전력 사용량과 생산량이 함께 줄었습니다. 새 설비의 효과를 어떻게 확인하시겠습니까?","제품 구성과 가동시간이 비슷한 기간을 골라 총사용량과 제품 한 단위당 사용량을 함께 비교합니다. 계량기 교체 여부도 확인합니다."],
+    "en":["Evaluate environmental performance","Lower energy use","Electricity use and output both fell. How would you assess the effect of new equipment?","Compare total use and use per unit for periods with similar operating hours and product mixes. Check whether the meter changed."]
+  },
+  {
+    "slug":"near-miss","standard":"45001","category":"operations","date":"2026-12-19",
+    "ko":["현장의 안전 개선을 확인하고 싶습니다","다시 보고된 아차사고","통로 개선 조치를 완료한 뒤 같은 장소에서 아차사고가 다시 보고됐습니다. 어떤 증거가 필요할까요?","완료 사진과 실제 작업 시간대의 통행 모습을 대조합니다. 교대조별 의견과 후속 점검 기록을 확인해 남은 위험을 파악합니다."],
+    "en":["Check workplace safety improvements","A recurring near miss","After a walkway was improved, another near miss occurred there. What evidence would you seek?","Compare completion photos with traffic during work. Review feedback from different shifts and follow-up records to identify remaining risks."]
+  },
+  {
+    "slug":"continuity","standard":"22301","category":"operations","date":"2026-12-19",
+    "ko":["업무 중단에 대비하고 싶습니다","서버 복구와 업무 재개","서버는 복구됐지만 주문을 다시 접수할 수 없었습니다. 복구 훈련의 종료 기준을 어떻게 바꾸시겠습니까?","서버 구동 시각과 첫 정상 주문 완료 시각을 나누어 기록합니다. 담당자 인계와 연계 서비스까지 훈련 범위에 넣습니다."],
+    "en":["Prepare for business disruption","When service actually resumes","A server is back online but customers still cannot order. What should mark the end of the recovery exercise?","Record server restart and the first successful order separately. Include staff handovers and dependent services in the exercise."]
+  },
+  {
+    "slug":"access-review","standard":"27001","category":"digital","date":"2026-12-19",
+    "ko":["정보 접근권한을 점검하고 싶습니다","부서 이동 후 남은 권한","부서를 옮긴 직원의 이전 업무 권한이 남아 있습니다. 어떤 기록으로 적정성을 판단하시겠습니까?","인사 발령일과 권한 변경일을 맞춰 봅니다. 인수인계를 위한 예외가 있다면 승인 범위, 만료일과 종료 확인 기록을 확인합니다."],
+    "en":["Review information access","Access after a transfer","Someone who changed departments still has permissions from the previous role. What would you check?","Compare transfer dates with permission changes. For any handover exception, check approval scope, expiry and evidence of closure."]
+  },
+  {
+    "slug":"privacy","standard":"27701","category":"digital","date":"2026-12-19",
+    "ko":["개인정보 수집 항목을 검토하고 싶습니다","신청서에 남은 필수 항목","행사 안내에 쓰던 신청서를 자료 신청용으로 재사용합니다. 이전 필수 항목을 모두 유지해도 될까요?","항목별로 수집 목적과 실제 사용 업무를 연결해 봅니다. 용도가 사라진 항목은 제외 대상으로 표시하고 보관 기준과 담당자를 확인합니다."],
+    "en":["Review personal data collection","A reused sign-up form","An event registration form is now used to request a guide. Should every old field remain required?","Match each field to its purpose and actual use. Flag fields that no longer serve a purpose, then check retention criteria and responsibility."]
+  },
+  {
+    "slug":"impact","standard":"53001","category":"audit","date":"2026-12-19",
+    "ko":["지속가능발전 목표의 성과를 보고 싶습니다","교육 횟수와 현장 변화","협력사 대상 교육 횟수가 늘었습니다. 교육이 현장 변화로 이어졌다고 판단하려면 무엇을 더 확인해야 할까요?","교육 횟수와 현장 성과를 구분합니다. 같은 협력사의 교육 전후 개선 이행 기록을 비교하고 다른 변화 요인도 적습니다."],
+    "en":["Assess progress on sustainability goals","Training and workplace outcomes","More supplier workshops took place. What evidence could show a change in workplace practice?","Separate sessions delivered from outcomes. Compare action completion at the same suppliers before and after training and record other possible explanations."]
+  }
+]

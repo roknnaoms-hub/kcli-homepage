@@ -167,6 +167,16 @@
       add('hanbit-vibration','./ai-learning/ontology/#hanbit','한빛호 추진축 진동 분석 · 국방 M&S와 AI','Hanbit shaft vibration analysis','정상 데이터 비정상 데이터 베어링 진동센서 잔차 오경보 미탐지 RMS 한빛호 인포그래픽','온톨로지 RDF SPARQL SHACL 진동 속도 입력 벡터');
       add('ontology','./ai-learning/#ontologybench','OntologyBench 온톨로지 검증','OntologyBench','온톨로지 평가 벤치마크','지식그래프 AI');
     }
+    add('path-finder','./paths/',"목적별 교육 찾기","Find training by goal","과정추천 맞춤교육 과정찾기 교육추천 course finder learning paths");
+    add('path-evidence','./paths/evidence/',"서명이 빠진 점검표","An unsigned inspection sheet","심사 증거를 판단하고 싶습니다 Assess audit evidence");
+    add('path-repeat-claims','./paths/repeat-claims/',"같은 불만이 다시 들어온 이유","When a case reopens","반복되는 고객 불만을 줄이고 싶습니다 Reduce repeat complaints");
+    add('path-ai-review','./paths/ai-review/',"AI 초안의 근거 확인","Checking a claim in an AI draft","AI가 작성한 보고서를 검토하고 싶습니다 Review reports drafted by AI");
+    add('path-energy','./paths/energy/',"전력 사용량이 줄어든 달","Lower energy use","환경 개선 효과를 확인하고 싶습니다 Evaluate environmental performance");
+    add('path-near-miss','./paths/near-miss/',"다시 보고된 아차사고","A recurring near miss","현장의 안전 개선을 확인하고 싶습니다 Check workplace safety improvements");
+    add('path-continuity','./paths/continuity/',"서버 복구와 업무 재개","When service actually resumes","업무 중단에 대비하고 싶습니다 Prepare for business disruption");
+    add('path-access-review','./paths/access-review/',"부서 이동 후 남은 권한","Access after a transfer","정보 접근권한을 점검하고 싶습니다 Review information access");
+    add('path-privacy','./paths/privacy/',"신청서에 남은 필수 항목","A reused sign-up form","개인정보 수집 항목을 검토하고 싶습니다 Review personal data collection");
+    add('path-impact','./paths/impact/',"교육 횟수와 현장 변화","Training and workplace outcomes","지속가능발전 목표의 성과를 보고 싶습니다 Assess progress on sustainability goals");
     return docs;
   }
   // Only labels for known destinations affect scores. Never take a URL from a query.
