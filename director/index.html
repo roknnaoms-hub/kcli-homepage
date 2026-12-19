@@ -7,14 +7,14 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="index,follow">
   <title>오명섭 원장 소개·저서 | 한국사이버리터러시연구원(KCLI)</title>
-  <meta name="description" content="한국사이버리터러시연구원(KCLI) 오명섭 원장의 심사 분야와 주요 저서를 소개합니다. 품질·환경·인공지능·안전보건경영시스템 인증심사원 안내서의 출간 정보와 교보문고 전자책 링크를 확인하세요.">
+  <meta name="description" content="오명섭 원장의 『21세기 인공지능시대 관리자를 위한 손자병법』과 ISO 인증심사원 안내서를 소개합니다. 출간 정보와 교보eBook 링크, KCLI 학습자료를 확인하세요.">
   <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/director/">
   <link rel="icon" type="image/svg+xml" href="../assets/kcli-mark.svg">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="KCLI 한국사이버리터러시연구원">
   <meta property="og:title" content="오명섭 원장 소개·저서 | 한국사이버리터러시연구원(KCLI)">
-  <meta property="og:description" content="오명섭 원장이 집필하고 KCLI가 발행한 ISO 인증심사원 안내서와 표준별 교육자료를 살펴보세요.">
+  <meta property="og:description" content="오명섭 원장의 『21세기 인공지능시대 관리자를 위한 손자병법』과 ISO 인증심사원 안내서를 소개합니다. 출간 정보와 교보eBook 링크, KCLI 학습자료를 확인하세요.">
   <meta property="og:url" content="https://roknnaoms-hub.github.io/kcli-homepage/director/">
   <meta property="og:image" content="https://roknnaoms-hub.github.io/kcli-homepage/assets/kcli-director-oh-myeongseop.webp">
   <meta property="og:image:alt" content="한국사이버리터러시연구원 오명섭 원장">
@@ -33,6 +33,7 @@
         "publisher": {"@id": "https://roknnaoms-hub.github.io/kcli-homepage/#kcli"},
         "isPartOf": {"@id": "https://roknnaoms-hub.github.io/kcli-homepage/#website"},
         "mentions": [
+          {"@id": "https://roknnaoms-hub.github.io/kcli-homepage/director/#book-suntzu"},
           {"@id": "https://roknnaoms-hub.github.io/kcli-homepage/director/#book-14001"},
           {"@id": "https://roknnaoms-hub.github.io/kcli-homepage/director/#book-42001"},
           {"@id": "https://roknnaoms-hub.github.io/kcli-homepage/director/#book-45001"},
@@ -54,6 +55,24 @@
         "name": "한국사이버리터러시연구원",
         "alternateName": ["KCLI", "Korea Cyber Literacy Institute"],
         "url": "https://roknnaoms-hub.github.io/kcli-homepage/"
+      },
+      {
+        "@type": "Book",
+        "@id": "https://roknnaoms-hub.github.io/kcli-homepage/director/#book-suntzu",
+        "name": "21세기 인공지능시대 관리자를 위한 손자병법",
+        "alternateName": "Sun Tzu’s The Art of War for Managers in the 21st-Century AI Era",
+        "author": {
+          "@id": "https://roknnaoms-hub.github.io/kcli-homepage/director/#person"
+        },
+        "publisher": {
+          "@id": "https://roknnaoms-hub.github.io/kcli-homepage/#kcli"
+        },
+        "datePublished": "2026-07-07",
+        "isbn": "9791198532251",
+        "inLanguage": "ko",
+        "bookFormat": "https://schema.org/EBook",
+        "numberOfPages": 272,
+        "sameAs": "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013287788"
       },
       {
         "@type": "Book",
@@ -139,6 +158,17 @@
     .profile .links { margin-top: .8rem; }
     .content { padding-block: clamp(2.25rem, 5vw, 4rem); }
     .content h2 + p { margin-top: .45rem; color: var(--muted); }
+    .strategy-book { scroll-margin-top: 1.5rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); padding: clamp(1.1rem, 3vw, 2rem); background: #eff5f3; border-top: 3px solid #1b655e; }
+    .strategy-book .category { color: #185d56; font-size: .9rem; font-weight: 750; margin-bottom: .45rem; }
+    .strategy-book h2 { text-wrap: balance; }
+    .strategy-book h2 a { color: var(--ink); text-decoration: none; }
+    .strategy-book h2 a:hover { text-decoration: underline; }
+    .strategy-book .summary { max-width: 48rem; margin-block: .95rem; }
+    .strategy-book .prompt { padding-inline-start: 1rem; border-inline-start: 3px solid #b08944; }
+    .strategy-book .prompt strong { margin-inline-end: .5rem; }
+    .strategy-book .links { margin-top: 1rem; }
+    .strategy-book .kyobo { background: #164f50; color: white; border-radius: 4px; padding: .4rem 1rem; text-decoration: none; }
+    .strategy-book .kyobo:hover { background: var(--ink); }
     .books { list-style: none; padding: 0; margin: 1.5rem 0 0; border-top: 2px solid var(--ink); }
     .books li { padding: 1.12rem 0; border-bottom: 1px solid var(--rule); }
     .book-meta { flex-wrap: wrap; gap: .1rem 1rem; margin-top: .35rem; color: var(--muted); font-size: .88rem; }
@@ -188,10 +218,22 @@
         </div>
         <img src="../assets/kcli-director-oh-myeongseop.webp" width="800" height="872" alt="오명섭 원장">
         <p class="bio">ISO 9001 품질, ISO 14001 환경, ISO 45001 안전보건 분야의 선임심사원입니다. 경영시스템 심사를 준비하는 실무자를 위해 한국사이버리터러시연구원에서 인증심사원 안내서를 펴냈습니다.</p>
-        <div class="links"><a href="#books">인증심사원 안내서</a><a href="../#director">원장 인사말·경력</a></div>
+        <div class="links"><a href="#book-suntzu">관리자를 위한 손자병법</a><a href="#books">인증심사원 안내서</a><a href="../#director">원장 인사말·경력</a></div>
       </div>
     </section>
     <div class="wrap content">
+      <section class="strategy-book" id="book-suntzu" aria-labelledby="suntzu-title">
+        <p class="category">KCLI 출판 · 경영전략</p>
+        <h2 id="suntzu-title"><a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013287788" target="_top" hreflang="ko">21세기 인공지능시대 관리자를 위한 손자병법</a></h2>
+        <p class="book-meta"><span>오명섭 지음</span><span>한국사이버리터러시연구원</span><time datetime="2026-07-07">2026년 7월 7일</time><span>PDF · 272쪽</span><span>ISBN 9791198532251</span></p>
+        <p class="summary">정보가 부족할 때 관리자는 AI의 제안을 어디까지 믿고 결정할 수 있을까요? 손자병법 13편을 따라 상황을 읽고 대안을 비교하는 법을 살펴봅니다. 리더십과 경영전략, AI 활용과 ISO 경영시스템에 고전의 지혜를 적용하는 방법을 다룹니다.</p>
+        <p class="prompt"><strong>KCLI 토론 질문</strong>AI가 납기를 앞당길 수 있다고 제안했습니다. 고객에게 약속하기 전에 생산 현장에서 어떤 사실을 확인하시겠습니까?</p>
+        <div class="links">
+          <a class="kyobo" href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013287788" target="_top" hreflang="ko">교보eBook에서 책 소개·목차 보기 <span aria-hidden="true">↗</span></a>
+          <a href="../#suntzu">손자병법 13편 학습하기</a>
+          <a href="../#strategy-case">납품 사례로 토론하기</a>
+        </div>
+      </section>
       <section aria-labelledby="books">
         <h2 id="books">KCLI 인증심사원 안내서</h2>
         <p>오명섭 원장이 집필하고 한국사이버리터러시연구원이 발행한 전자책입니다. 책 제목을 선택하면 교보문고에서 책 소개와 목차를 볼 수 있습니다.</p>

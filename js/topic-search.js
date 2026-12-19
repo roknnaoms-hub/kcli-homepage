@@ -38,6 +38,7 @@
     const readings = en ? './reading/' : '';
     add('strategy', readings+'#management-strategy','경영전략 학습과 사례','Management strategy','경영전략 사업전략 business strategy', 'SWOT 경영 사례');
     add('suntzu', readings+'#suntzu', '손자병법 13편', 'Sun Tzu · 13 chapters', '손자 병법 13편 손자병법 Sunzi Sun Tzu The Art of War', '경영전략 지피지기');
+    add('book-suntzu','./director/#book-suntzu','21세기 인공지능시대 관리자를 위한 손자병법','Sun Tzu’s The Art of War for Managers in the 21st-Century AI Era','오명섭 손자병법 전자책 교보문고 교보eBook 저서 도서 21세기 인공지능 시대 관리자 AI 경영전략 9791198532251 Oh Myeongseop Sun Tzu Kyobo ebook','한국사이버리터러시연구원 리더십 출판 KCLI book');
     add('stratagems', readings+'#stratagems', '병법36계 6계열', '36 Stratagems · 6 groups', '병법 36계 삼십육계 36계 thirty six stratagems 36 tactics', '경영전략 승전계 적전계 공전계 혼전계 병전계 패전계');
     const names = [
       // strategy-names:start

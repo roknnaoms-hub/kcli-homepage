@@ -21,6 +21,21 @@
   const sources = [...reader.querySelectorAll('[data-source]')];
   let book, current;
 
+  // Keep the publication with the Sun Tzu sources when the reader switches tabs.
+  const sunTzuLinks = one('.classic-foot .path-links[data-source="suntzu"]');
+  if (sunTzuLinks) {
+    const details = document.createElement('a');
+    details.href = (en ? '../' : './') + 'director/#book-suntzu';
+    details.textContent = en ? 'Sun Tzu for managers · KCLI' : '오명섭 저 · 21세기 인공지능시대 관리자를 위한 손자병법';
+    const ebook = document.createElement('a');
+    ebook.href = 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013287788';
+    ebook.hreflang = 'ko';
+    ebook.target = '_top';
+    ebook.textContent = en ? 'Kyobo eBook (Korean)' : '교보eBook에서 보기';
+    sunTzuLinks.append(details, ebook);
+  }
+
+
   for (const name of new Set(entries.map(el => el.dataset.family).filter(Boolean))) {
     group.add(new Option(name, name));
   }
