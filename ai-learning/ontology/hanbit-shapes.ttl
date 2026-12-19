@@ -1,0 +1,7 @@
+@prefix : <https://example.org/hanbit#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+[] sh:targetSubjectsOf :측정센서 ;
+   sh:property [ sh:path :rms ; sh:minCount 1 ] ;
+   sh:property [ sh:path :단위 ;
+                 sh:hasValue "mm/s" ] .

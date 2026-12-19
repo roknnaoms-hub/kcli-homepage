@@ -264,3 +264,34 @@ footer a { color:white!important }
   .case-result[hidden] { display:block!important }
   .case-result,.format-pair article,.distinction article { break-inside:avoid }
 }
+
+/* Hanbit sensor records use the same units and identifiers as the poster. */
+#hanbit {background:var(--pale)}
+#hanbit .hanbit-layout {display:grid;grid-template-columns:minmax(250px,29%) minmax(0,1fr);align-items:start;gap:clamp(24px,4vw,60px);margin-top:32px}
+.hanbit-poster,.hanbit-poster img {display:block;width:100%;height:auto}
+.hanbit-poster {box-shadow:0 5px 20px #1234511a}
+.hanbit-material .files {margin:10px 0 0;justify-content:center}
+.hanbit-explanation h3 {margin:24px 0 8px}
+#hanbit table {background:white;margin-top:16px;text-align:center}
+#hanbit th,#hanbit td {padding:10px 7px;word-spacing:normal}
+#hanbit thead {background:#dfeeed}
+#hanbit th[scope=row] {color:var(--teal)}
+#hanbit .codebox {margin:18px 0}
+#hanbit .codebox pre {overflow-wrap:normal;word-break:normal;white-space:pre;overflow:auto}
+#hanbit summary {font-size:1.06rem}
+#hanbit .files a {font-size:.94rem}
+@media (max-width:920px){
+  #hanbit .hanbit-layout {grid-template-columns:1fr}
+  .hanbit-poster {aspect-ratio:1320 / 675;overflow:hidden}
+  .hanbit-material .files {justify-content:start}
+}
+@media(max-width:550px){
+  #hanbit table {table-layout:auto}
+  #hanbit th,#hanbit td {padding:9px 3px;font-size:.875rem}
+  #hanbit td:nth-child(4) {max-width:8em}
+  #hanbit td:last-child {max-width:5em}
+}
+@media print{
+  #hanbit .hanbit-layout {display:block}
+  #hanbit .hanbit-material {display:none}
+}

@@ -1,0 +1,22 @@
+@prefix : <https://example.org/hanbit#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:센서 a owl:Class .
+:진동센서 a owl:Class .
+:베어링 a owl:Class .
+:B1 a :베어링 .
+:측정센서 a owl:ObjectProperty .
+:rms a owl:DatatypeProperty .
+:단위 a owl:DatatypeProperty .
+:회전수 a owl:DatatypeProperty .
+:부하율 a owl:DatatypeProperty .
+:A :회전수 120 ; :부하율 70 .
+:B :회전수 120 ; :부하율 70 .
+
+:진동센서 rdfs:subClassOf :센서 .
+:부착대상 a owl:ObjectProperty .
+:S1 a :진동센서 ; :부착대상 :B1 .
+:A :측정센서 :S1 ; :rms 2.1 ; :단위 "mm/s" .
+:B :측정센서 :S1 ; :rms 4.8 ; :단위 "mm/s" .

@@ -156,6 +156,7 @@
       add('papers','./ai-learning/#ai-papers-2026','2026 AI 논문 102편 종합분석','2026 AI papers','102편 논문분석','연구 브리프');
       add('agent','./ai-learning/#administrative-agent-iso','행정사의 ISO 심사원 자격 활용','Administrative agents','행정사 자격 이점','인증심사원');
       add('ontology-basics','./ai-learning/ontology/','온톨로지, 국방 M&S 그리고 인공지능','Ontology, defense M&S and AI','온톨로지 개념 기초 온토로지 RDF RDFS OWL OWL2 SPARQL SHACL TTL Turtle RDF/XML 셰이프 데이터 검증 보고 분류 지식표현 시맨틱 웹 국방 모델링 시뮬레이션','함정 선박 탐지 중복 집계 지식그래프 오명섭 W3C 모의실험');
+      add('hanbit-vibration','./ai-learning/ontology/#hanbit','한빛호 추진축 진동 분석 · 국방 M&S와 AI','Hanbit shaft vibration analysis','정상 데이터 비정상 데이터 베어링 진동센서 잔차 오경보 미탐지 RMS 한빛호 인포그래픽','온톨로지 RDF SPARQL SHACL 진동 속도 입력 벡터');
       add('ontology','./ai-learning/#ontologybench','OntologyBench 온톨로지 검증','OntologyBench','온톨로지 평가 벤치마크','지식그래프 AI');
     }
     return docs;

@@ -1,0 +1,5 @@
+PREFIX : <https://example.org/hanbit#>
+
+SELECT ?기록 ?값 ?단위 WHERE {
+  ?기록 :측정센서 :S1 ; :rms ?값 ; :단위 ?단위 .
+} ORDER BY ?기록
