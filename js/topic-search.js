@@ -36,6 +36,9 @@
     add('policies',about+'#policies', '연구원 운영방침', 'Training policies', '공평성 품질방침 운영 정책 impartiality policy', '교육 연구원');
     add('goals','#quality-goals','목표 수립과 품질관리 실습','Goal setting and quality practice','목표수립 품질목표 성과지표 KPI quality objectives goals', '품질경영 실습 tools');
     const readings = en ? './reading/' : '';
+    add('think-like-the-greats','./reading/think-like-the-greats/','거인처럼 생각하라 · 위대한 성취를 이룬 거인들의 10가지 생각법','Think Like the Greats · Ten ways of thinking',
+      '피터 홀린스 Peter Hollins 서애경 비즈니스북스 9791162544891 인문학 독서 사고법 humanities 마르쿠스 아우렐리우스 아르키메데스 미켈란젤로 히포크라테스 레오나르도 다빈치 아리스토텔레스 마리 퀴리 헤로도토스 윌리엄 셰익스피어 모차르트',
+      'Marcus Aurelius Archimedes Michelangelo Hippocrates Leonardo da Vinci Aristotle Marie Curie Herodotus William Shakespeare Mozart AI 보충교육 비판적 사고');
     add('strategy', readings+'#management-strategy','경영전략 학습과 사례','Management strategy','경영전략 사업전략 business strategy', 'SWOT 경영 사례');
     add('suntzu', readings+'#suntzu', '손자병법 13편', 'Sun Tzu · 13 chapters', '손자 병법 13편 손자병법 Sunzi Sun Tzu The Art of War', '경영전략 지피지기');
     add('book-suntzu','./director/#book-suntzu','21세기 인공지능시대 관리자를 위한 손자병법','Sun Tzu’s The Art of War for Managers in the 21st-Century AI Era','오명섭 손자병법 전자책 교보문고 교보eBook 저서 도서 21세기 인공지능 시대 관리자 AI 경영전략 9791198532251 Oh Myeongseop Sun Tzu Kyobo ebook','한국사이버리터러시연구원 리더십 출판 KCLI book');
