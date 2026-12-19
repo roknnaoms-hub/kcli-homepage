@@ -162,6 +162,11 @@ function updateInquiry() {
   const country = document.getElementById('enquiry-country')?.value;
   const timezone = document.getElementById('enquiry-timezone')?.value.trim();
   const region = isEnglish ? [country && 'Country or region: ' + country, timezone && 'Time zone: ' + timezone].filter(Boolean) : [];
+  // Only a standard from the existing course selector may enter a group draft.
+  const focus = new URLSearchParams(location.search).get('focus');
+  const subjectArea = inquiryType.value === 'organization' && Array.from(inquiryType.options)
+    .find(item => item.value === focus)?.dataset.standard;
+  if (subjectArea) region.push((isEnglish ? 'Requested course: ' : '관심 규격: ') + subjectArea);
   const draft = [...region, body].join('\n');
   inquiryMail.href = 'mailto:roknaoms@naver.com?subject=' + encodeURIComponent('[KCLI] ' + subject) + '&body=' + encodeURIComponent(draft);
 }

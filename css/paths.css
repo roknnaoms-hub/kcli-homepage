@@ -1,0 +1,51 @@
+:root{--ink:#102a43;--blue:#184d77;--line:#cbd6df;--muted:#425971;--gold:#f0c35a;--paper:#f6f5f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Pretendard,"Noto Sans CJK KR","Malgun Gothic",Arial,sans-serif;overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+[hidden]{display:none!important}
+a{color:var(--blue);text-underline-offset:.26em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2081ad;outline-offset:4px}
+.width{width:min(1110px,91%);margin-inline:auto}
+.skip,.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.skip:focus{clip-path:none;width:auto;height:auto;background:white;padding:1rem;z-index:1}
+header{border-bottom:1px solid var(--line)}
+header>div,nav,.brand,.end,footer,.meta,.filters{display:flex;align-items:center;justify-content:space-between;gap:1.3rem}
+header>div{min-height:76px}
+.brand{font-weight:900;font-size:1.3rem;color:var(--ink);letter-spacing:.07em;text-decoration:none;gap:.6rem}
+nav,.back,footer,.end a{font-weight:700;font-size:.95rem}
+main{padding:clamp(2rem,5.5vw,4.3rem) 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.25;letter-spacing:-.05em;text-wrap:balance}
+.kicker,.meta{color:var(--blue);font-weight:750;font-size:.92rem}
+.kicker{display:flex;align-items:center;gap:.7rem;margin-bottom:.75rem}
+.kicker:before{content:"";height:3px;width:1.8rem;background:#c99526}
+.lead{margin-top:1rem;max-width:44em;color:var(--muted);font-size:clamp(1rem,1.65vw,1.19rem)}
+.filters{justify-content:flex-start;flex-wrap:wrap;gap:.55rem;margin:2rem 0 1.25rem}
+button{font:inherit;font-size:.94rem;font-weight:650;border:1px solid #98acbc;background:none;color:var(--ink);padding:.55rem 1.15rem;border-radius:30px;cursor:pointer;min-height:44px}
+button:hover,.card:hover{border-color:var(--blue);background:#f3f9fc}
+[aria-pressed=true],[aria-pressed=true]:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.card{display:flex;flex-direction:column;gap:.95rem;background:#fff;border:1px solid var(--line);border-radius:13px;padding:clamp(1.1rem,2vw,1.55rem);text-decoration:none;color:inherit}
+.meta span{font-size:1.25rem;line-height:1}
+.card h2{font-size:1.18rem;line-height:1.5;letter-spacing:-.03em;text-wrap:balance}
+.sub{margin-top:auto;color:var(--muted);font-size:.93rem}
+.end{padding:1.45rem 1.7rem;margin-top:1.5rem;background:#e6eef3;border-radius:12px;flex-wrap:wrap}
+.end h2,article h2{font-size:1.16rem}
+.case{display:grid;grid-template-columns:1.8fr 1fr;align-items:start;gap:clamp(2rem,6vw,5rem);margin-top:2.2rem}
+.case h1{font-size:clamp(2rem,3.7vw,2.8rem)}
+details{background:white;border:1px solid var(--line);border-radius:12px;margin:2rem 0 2.5rem}
+summary{padding:1.2rem;color:var(--blue);font-weight:750;cursor:pointer}
+details p{padding:0 1.2rem 1.6rem;line-height:1.9}
+.related{display:flex;flex-direction:column;align-items:start;gap:.65rem;margin-top:1rem}
+aside{padding:clamp(1.4rem,3vw,2rem);border-radius:14px;background:var(--ink);color:#fff}
+aside .kicker,aside .detail{color:#ffe1a1}
+aside h2{font-size:1.65rem}
+aside h2+p{margin-top:.5rem}
+.detail{display:inline-block;margin:1rem 0 1.8rem}
+.action{display:block;border-radius:8px;padding:.8rem;text-align:center;background:var(--gold);color:#102a43;text-decoration:none;font-weight:750}
+.secondary{border:1px solid #a7c4dd;color:#fff;background:none;margin-top:.75rem}
+.action:hover{background:white;color:var(--ink)}
+small{display:block;color:#cfdfef;font-size:.88rem;margin-top:1rem}
+footer{padding:1.5rem 0 2rem;border-top:1px solid var(--line);flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.case{grid-template-columns:1fr}.case aside{max-width:540px}}
+@media(max-width:580px){.grid{grid-template-columns:1fr;gap:.8rem}.card{gap:.6rem}.filters{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}button{padding:.52rem .3rem;font-size:.88rem}header>div{min-height:62px;gap:.5rem}nav{font-size:.88rem;gap:.85rem}.brand{font-size:1rem;gap:.25rem}.brand img{width:30px}.end,footer{gap:.75rem}.end{padding:1.1rem}}
