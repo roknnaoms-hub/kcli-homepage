@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open and closed world assumptions | KCLI AI research briefs</title>
+  <meta name="description" content="Can a missing name prove a ship missed an exercise? Compare open and closed world assumptions, then use OWL 2 and SHACL to interpret a missing commander record.">
+  <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/open-world/">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/kcli-mark.svg">
+  <link rel="stylesheet" href="../../../ai-learning/ontology/ontology.css?v=4-world">
+</head>
+<body class="world-page">
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="../../"><img src="../../../assets/kcli-mark.svg" alt="" width="41" height="31"><b>KCLI</b></a>
+    <nav aria-label="Learning resources"><a href="../">AI learning hub</a><a href="../#ai-research">AI research briefs</a></nav>
+  </div>
+</header>
+<main id="content" class="wrap block">
+  <div class="world-heading">
+    <p class="index">Ontology · Illustrative cases</p>
+    <a href="../../../ai-learning/ontology/#open-world" hreflang="ko" lang="ko">한국어</a>
+  </div>
+  <h1 id="world-title">Open and closed world assumptions</h1>
+  <div class="world-layout">
+    <figure>
+      <a class="world-poster" href="../../../assets/ai-learning/open-closed-world.png" target="_blank" rel="noopener" aria-label="Open the full Korean infographic in a new tab">
+        <img src="../../../assets/ai-learning/open-closed-world.webp" width="1200" height="1893" alt="Korean infographic comparing two interpretations of Hanbit’s absence from the list and two checks on a missing commander record.">
+      </a>
+      <figcaption class="files">
+        <a href="../../../assets/ai-learning/open-closed-world.png" target="_blank" rel="noopener">Enlarge (KO) ↗</a>
+        <a href="../../../assets/ai-learning/open-closed-world.png" download>Download PNG</a>
+      </figcaption>
+    </figure>
+    <div class="world-copy">
+      <h2>Did the ship Hanbit miss the exercise?</h2>
+      <p>Hanbit does not appear on the list of participating ships. The answer depends on whether the list covers every ship that took part.</p>
+      <div class="world-pair">
+        <article>
+          <h3>Open world <span>OWA</span></h3>
+          <p class="world-term">Open World Assumption</p>
+          <p><strong>Participation unknown</strong>If only some ships have reported, Hanbit’s record may still be on its way. Either outcome remains possible.</p>
+        </article>
+        <article>
+          <h3>Closed world <span>CWA</span></h3>
+          <p class="world-term">Closed World Assumption</p>
+          <p><strong>Did not participate</strong>Assume the final list includes every ship that took part in this exercise. Under that assumption, Hanbit’s absence settles the question.</p>
+        </article>
+      </div>
+      <details>
+        <summary>What if the list covers planned attendance?</summary>
+        <p>Even a complete plan leaves actual attendance uncertain. Hanbit could have joined at short notice. Check the final attendance record and the reporting cutoff for this exercise.</p>
+      </details>
+      <h2>What if the 412th Battalion’s commander field is empty?</h2>
+      <p><strong>OWL 2 inference.</strong> Suppose every battalion has at least one commander. Given that the 412th is a battalion, the model implies that a commander exists. The available facts do not identify that person.</p>
+      <p><strong>SHACL validation.</strong> A shape with <code>sh:minCount 1</code> on the commander property requires at least one value in the graph being checked. A missing value fails this check. The failure alone cannot establish that the post is vacant.</p>
+    </div>
+  </div>
+  <p class="world-source">The battalion example is adapted from §2.3.5, p. 44 of the Korean manuscript <cite lang="ko">온톨로지, 국방 M&amp;S 그리고 인공지능</cite> by <span lang="ko">오명섭</span>.
+    <a href="https://www.w3.org/TR/owl2-primer/">W3C OWL 2 Primer §§2, 5.2 ↗</a>
+    <a href="https://www.w3.org/TR/shacl/#MinCountConstraintComponent">SHACL §4.2.1 ↗</a>
+  </p>
+</main>
+<footer><div class="wrap top"><a href="../../">KCLI</a><a href="#content">Back to top ↑</a></div></footer>
+</body>
+</html>

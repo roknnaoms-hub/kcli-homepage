@@ -295,3 +295,52 @@ footer a { color:white!important }
   #hanbit .hanbit-layout {display:block}
   #hanbit .hanbit-material {display:none}
 }
+
+/* Exercise roster and the commander record, in Korean and English. */
+@media (min-width:741px) {
+  .contents .wrap {display:grid;grid-template-columns:repeat(4,1fr);gap:0 14px}
+}
+.world-page {letter-spacing:normal;line-height:1.65}
+.world-page header,#open-world {border-bottom:1px solid var(--line)}
+.world-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.world-heading a {font-weight:700;padding-block:8px}
+#world-title {color:var(--navy);margin:8px 0 30px}
+.world-page h1 {font-size:clamp(2rem,4.5vw,3.25rem);letter-spacing:-.04em}
+.world-layout {display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);align-items:start;gap:clamp(28px,4vw,56px)}
+.world-layout figure {margin:0;padding:0;background:transparent}
+.world-layout figcaption.files {border:0;padding:0}
+.world-poster,.world-poster img {display:block;width:100%;height:auto}
+.world-poster {cursor:zoom-in;box-shadow:0 3px 17px #102e471a}
+.world-layout .files {margin:6px 0 0;justify-content:center}
+.world-copy>h3,.world-copy>h2 {margin:0 0 10px;font-size:clamp(1.22rem,2vw,1.48rem);letter-spacing:-.035em}
+.world-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:24px 0 20px}
+.world-pair article {color:var(--teal);border-top:3px solid;padding-top:12px}
+.world-pair article+article {color:#a53d14}
+.world-pair h4,.world-pair h3 {color:inherit;margin:0;font-size:1.12rem;line-height:1.45;letter-spacing:-.03em}
+.world-pair span {font-size:.88em;margin-left:4px}
+.world-term {font-size:.9rem;letter-spacing:0}
+.world-pair p+p {color:var(--ink);margin-top:10px;font-size:1rem;line-height:1.7}
+.world-pair strong {display:block;color:var(--navy);margin-bottom:2px}
+.world-copy details {margin:18px 0 28px;padding:3px 16px;background:var(--pale);border:0}
+.world-copy details[open] {padding-bottom:16px}
+.world-source {color:var(--soft);margin-top:30px;border-top:1px solid var(--line);padding-top:16px;font-size:.92rem}
+.world-source a {display:inline-block;margin-right:12px}
+@media (max-width:900px) {
+  .world-layout {grid-template-columns:1fr}
+  .world-layout figure {width:min(100%,365px);margin-inline:auto}
+  .world-copy {max-width:44rem;margin:auto}
+}
+@media (max-width:580px) {
+  .world-pair {grid-template-columns:1fr;gap:16px}
+  .world-pair strong {margin-bottom:0}
+  .world-heading .index {font-size:.8rem}
+  .world-layout .files {gap:0 14px}
+  .world-layout .files a {font-size:.87rem}
+  .world-source a {padding:8px 0}
+  #world-title {margin-bottom:20px}
+}
+@media print {
+  .world-layout {display:block}
+  .world-layout figure,.world-heading a {display:none}
+  .world-pair {break-inside:avoid}
+}

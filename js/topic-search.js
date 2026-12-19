@@ -167,6 +167,10 @@
       add('hanbit-vibration','./ai-learning/ontology/#hanbit','한빛호 추진축 진동 분석 · 국방 M&S와 AI','Hanbit shaft vibration analysis','정상 데이터 비정상 데이터 베어링 진동센서 잔차 오경보 미탐지 RMS 한빛호 인포그래픽','온톨로지 RDF SPARQL SHACL 진동 속도 입력 벡터');
       add('ontology','./ai-learning/#ontologybench','OntologyBench 온톨로지 검증','OntologyBench','온톨로지 평가 벤치마크','지식그래프 AI');
     }
+    add('open-world', en ? './ai-learning/open-world/' : './ai-learning/ontology/#open-world',
+      '열린 세계와 닫힌 세계 · OWA와 CWA', 'Open and closed world assumptions · OWA and CWA',
+      '열린 세계 가정 닫힌 세계 가정 개방 세계 폐쇄 세계 OWA CWA Open World Assumption Closed World Assumption 한빛함 훈련 참가 명단 제412대대 지휘관',
+      '온톨로지 OWL 2 SHACL sh:minCount 추론 검증 ontology inference missing data Hanbit roster 412th Battalion commander infographic 인포그래픽');
     add('path-finder','./paths/',"목적별 교육 찾기","Find training by goal","과정추천 맞춤교육 과정찾기 교육추천 course finder learning paths");
     add('path-evidence','./paths/evidence/',"서명이 빠진 점검표","An unsigned inspection sheet","심사 증거를 판단하고 싶습니다 Assess audit evidence");
     add('path-repeat-claims','./paths/repeat-claims/',"같은 불만이 다시 들어온 이유","When a case reopens","반복되는 고객 불만을 줄이고 싶습니다 Reduce repeat complaints");
