@@ -36,6 +36,9 @@
     add('policies',about+'#policies', '연구원 운영방침', 'Training policies', '공평성 품질방침 운영 정책 impartiality policy', '교육 연구원');
     add('goals','#quality-goals','목표 수립과 품질관리 실습','Goal setting and quality practice','목표수립 품질목표 성과지표 KPI quality objectives goals', '품질경영 실습 tools');
     const readings = en ? './reading/' : '';
+    add('after-change','./reading/after-change/','애프터 체인지 · 변화에 대처하는 7가지 방법','The Other Side of Change · Seven ways to adapt',
+      '애프터체인지 무너진 뒤에 강해지는 힘 마야 샹카르 Maya Shankar 이상미 21세기북스 9791176610032 회복탄력성 회복 탄력성 변화 대응력 resilience adapting to change',
+      '인문학 독서 정체성 가능한 자기 반추 심리적 거리두기 메타인지 자기연민 심사보고서 가상 사례 humanities identity metacognition self compassion audit report');
     add('think-like-the-greats','./reading/think-like-the-greats/','거인처럼 생각하라 · 위대한 성취를 이룬 거인들의 10가지 생각법','Think Like the Greats · Ten ways of thinking',
       '피터 홀린스 Peter Hollins 서애경 비즈니스북스 9791162544891 인문학 독서 사고법 humanities 마르쿠스 아우렐리우스 아르키메데스 미켈란젤로 히포크라테스 레오나르도 다빈치 아리스토텔레스 마리 퀴리 헤로도토스 윌리엄 셰익스피어 모차르트',
       'Marcus Aurelius Archimedes Michelangelo Hippocrates Leonardo da Vinci Aristotle Marie Curie Herodotus William Shakespeare Mozart AI 보충교육 비판적 사고');
@@ -234,6 +237,32 @@
       link.className = briefs.className;
       link.textContent = topic.title;
       briefs.after(link);
+    }
+  }
+  const changeGuide = docs.find(topic => topic.id === 'after-change');
+  if (changeGuide) {
+    const guideLink = document.createElement('a');
+    guideLink.href = changeGuide.href;
+    guideLink.textContent = changeGuide.title;
+    const humanities = document.querySelector(en
+      ? '#learning .path-links a[href="./reading/#humanities"]'
+      : '#learning-hub .path-links a[href="#humanities"]')?.parentElement;
+    const existingGuide = 'a[href="' + changeGuide.href + '"]';
+    if (humanities && !humanities.querySelector(existingGuide)) humanities.append(guideLink);
+
+    // The English humanities section is a separate reading page.
+    const readingCopy = document.querySelector('#humanities .reading-copy');
+    const firstQuestion = readingCopy?.querySelector('.reading-question');
+    if (!en && firstQuestion && !readingCopy.querySelector(existingGuide)) {
+      const discussion = document.createElement('div');
+      discussion.className = 'reading-question';
+      const heading = document.createElement('h3');
+      heading.textContent = 'AI가 보고서 초안을 쓰면 내 역할은 어떻게 달라질까요?';
+      const readingLink = guideLink.cloneNode(true);
+      readingLink.className = 'auditor-inline-link';
+      readingLink.textContent = '『애프터 체인지』 · 변화에 대처하는 7가지 방법과 심사 사례 읽기';
+      discussion.append(heading, readingLink);
+      firstQuestion.after(discussion);
     }
   }
   let weights = defaults;
