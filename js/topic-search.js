@@ -148,6 +148,7 @@
     for (const [id,...fields] of auditTopics) add(id, practice+'#'+id, ...fields);
     add('ai','./ai-learning/','인공지능 기술 연결도','AI learning hub','인공지능 학습 AI기술 머신러닝 딥러닝 machine learning deep learning','AI 연구');
     add('rsi','./ai-learning/rsi/','재귀적 자기개선과 AI 거버넌스 · RSI','Recursive self-improvement · RSI governance','RSI 자기개선 통제장치 감독 AI governance controls','인공지능 research');
+    add('rsi-architecture','./ai-learning/rsi/#architecture','RSI 기술 발전 과정과 아키텍처','History and architecture of RSI','RSI 기술 발전경과 인포그래픽 기술 아키텍처 다윈 괴델 머신 DGM Darwin Gödel Machine AlphaEvolve MASS 자기개선 루프 모델 미세 조정 LoRA infographic timeline architecture','Sakana AI 내부 외부 이중 루프 탐색 학습 dual loop history');
     add('rl-rsi','./ai-learning/#rl-rsi','강화학습(RL)과 재귀적 자기개선(RSI) 비교','Reinforcement learning (RL) and recursive self-improvement (RSI)','강화학습과 RSI 비교분석 강화 학습 인포그래픽 알파고 제로 AlphaGo Zero STOP RL vs RSI infographic','보상 정책 개선 절차 연구 브리프');
     add('undercurrents','./ai-learning/undercurrents/','AI와 노동시장 · 핵심 통찰 | Anthropic Undercurrents','AI and the labour market | Anthropic Undercurrents','앤트로픽 언더커런츠 경제지수 수면 아래의 변화 Claude 클로드 생산성 고용 임금 재작업 업무 분장 인포그래픽 핵심통찰 AI 노동시장 Economic Index labor market productivity employment pay','심사보고서 성과지표 지식관리 검증');
     add('ai-planning','./ai-learning/ai-planning/','AI 시대의 BPR·ISP·ISMP','AI projects · BPR, ISP and ISMP','BPR ISP ISMP 업무재설계 업무 프로세스 혁신 정보화전략계획 정보시스템 마스터플랜 제안요청서 RFP 인수시험 business process reengineering information strategy plan information system master plan','경영전략 AI 기획');

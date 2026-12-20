@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Recursive self-improvement (RSI) and AI governance | KCLI</title>
-  <meta name="description" content="Who approves a successor model? Explore the SaferAI and CLTR proposal for oversight, risk tiers and 17 governance elements, with sample audit evidence from KCLI.">
-  <meta property="og:title" content="Recursive self-improvement (RSI) and AI governance | KCLI">
-  <meta property="og:description" content="Who approves a successor model? Explore the SaferAI and CLTR proposal for oversight, risk tiers and 17 governance elements, with sample audit evidence from KCLI.">
+  <title>RSI architecture and AI governance | KCLI</title>
+  <meta name="description" content="Explore RSI history, search and training loops, the DGM, AlphaEvolve and MASS experiments, and 17 governance controls with audit examples.">
+  <meta property="og:title" content="RSI architecture and AI governance | KCLI">
+  <meta property="og:description" content="Explore RSI history, search and training loops, the DGM, AlphaEvolve and MASS experiments, and 17 governance controls with audit examples.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/rsi/">
   <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/rsi/">
@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/rsi/">
   <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/rsi/">
   <link rel="icon" href="../../../assets/kcli-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../css/rsi.css">
+  <link rel="stylesheet" href="../../../css/rsi.css?v=ec4ab2b3d3">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -63,6 +63,7 @@
   </div>
   <nav class="contents" aria-label="On this page">
     <div class="wrap">
+      <a href="#architecture">Architecture</a>
       <a href="#oversight">Oversight</a>
       <a href="#approval">Risk tiers</a>
       <a href="#structure">17 elements</a>
@@ -72,6 +73,41 @@
     </div>
   </nav>
   <div class="wrap article">
+  <section id="architecture" aria-labelledby="architecture-title">
+    <div class="arch-intro">
+      <p class="topic"><span>INFOGRAPHIC</span> <time datetime="2026-12-20">20 Dec 2026</time></p>
+      <h2 id="architecture-title">RSI history and architecture</h2>
+      <p class="summary">Can an AI that rewrites its code propose a better change next time? Follow the idea from the 1965 intelligence explosion hypothesis to multi-agent experiments in 2026.</p>
+    </div>
+    <figure class="arch-art">
+      <a href="../../../assets/ai-learning/rsi-architecture-ko.png" type="image/png" hreflang="ko" target="_blank" rel="noopener">
+        <img src="../../../assets/ai-learning/rsi-architecture-ko.webp" width="1120" height="1584" loading="lazy" decoding="async" alt="Korean RSI timeline and architecture diagram. An inner loop generates, tests and stores candidates. An optional outer loop trains on selected runs and checks the updated model.">
+        <span>Enlarge Korean infographic (new tab)</span>
+      </a>
+    </figure>
+    <div class="arch-text">
+      <h3>What changes in each loop?</h3>
+      <p>This reference design combines ideas from the Darwin Gödel Machine (DGM) and MASS. Some systems use only the inner loop.</p>
+      <dl>
+        <dt>Inner loop · Search for candidates</dt>
+        <dd>The agent tests changes to code or workflows while model weights stay fixed. A lower-scoring version can still lead to a better solution later.</dd>
+        <dt>Outer loop · Train the model</dt>
+        <dd>The team fine-tunes the model on selected runs, then tests it on held-out tasks before choosing which version to use for the next search.</dd>
+      </dl>
+      <div class="arch-actions">
+        <a href="../../../assets/ai-learning/rsi-architecture-ko.pdf" type="application/pdf" hreflang="ko" download="KCLI_RSI_Architecture_KO.pdf">Download Korean A3 PDF</a>
+        <a href="../../../assets/ai-learning/rsi-architecture-ko.png" type="image/png" hreflang="ko" download="KCLI_RSI_Architecture_KO.png">Download Korean PNG</a>
+      </div>
+    </div>
+    <details class="arch-evidence">
+      <summary>Research findings, limitations and sources</summary>
+      <ul class="references">
+        <li><span>2025 · Agent code</span><div><a href="https://arxiv.org/html/2505.22954v1">Darwin Gödel Machine (DGM)</a><p>After 80 iterations, the agent solved 50% of tasks on a subset of SWE-bench Verified, up from 20%. It rewrote its own code while the underlying model stayed fixed.</p></div></li>
+        <li><span>2025 · Algorithm optimisation</span><div><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/">Google DeepMind’s AlphaEvolve</a><p>Google reported recovering an average of 0.7% of its global computing resources by improving data centre scheduling. This measures resource efficiency.</p></div></li>
+        <li><span>2026 · Multi-agent self-supervision</span><div><a href="https://pub.sakana.ai/mass/">MASS results by task</a><p>After two cycles, scores per output token reached 1.2 to 1.6 times the baseline on four research benchmarks but only 0.94 times the baseline on SWE-bench Verified. Gains did not transfer to every task.</p></div></li>
+      </ul>
+    </details>
+  </section>
   <section id="oversight" aria-labelledby="h1">
     <p class="topic"><span>01</span> RSI GOVERNANCE</p>
     <h2 id="h1">Who intervenes, and when?</h2>

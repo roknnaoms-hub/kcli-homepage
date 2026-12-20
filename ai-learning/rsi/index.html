@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>재귀적 자기개선(RSI)과 AI 거버넌스 | KCLI</title>
-  <meta name="description" content="AI가 후속 모델을 개발할 때 누가 승인하고 중단할 수 있을까요? SaferAI와 CLTR의 3단계 감독체계, 위험등급별 승인 절차, 17개 구성요소와 KCLI의 심사 증거 예시를 살펴봅니다.">
-  <meta property="og:title" content="재귀적 자기개선(RSI)과 AI 거버넌스 | KCLI">
-  <meta property="og:description" content="AI가 후속 모델을 개발할 때 누가 승인하고 중단할 수 있을까요? SaferAI와 CLTR의 3단계 감독체계, 위험등급별 승인 절차, 17개 구성요소와 KCLI의 심사 증거 예시를 살펴봅니다.">
+  <title>재귀적 자기개선(RSI) 기술 아키텍처와 AI 거버넌스 | KCLI</title>
+  <meta name="description" content="RSI 발전 연표와 후보 탐색·모델 학습 구조를 인포그래픽으로 살펴보고, DGM·AlphaEvolve·MASS의 성과와 한계, 위험등급별 승인 절차와 17개 통제장치를 확인합니다.">
+  <meta property="og:title" content="재귀적 자기개선(RSI) 기술 아키텍처와 AI 거버넌스 | KCLI">
+  <meta property="og:description" content="RSI 발전 연표와 후보 탐색·모델 학습 구조를 인포그래픽으로 살펴보고, DGM·AlphaEvolve·MASS의 성과와 한계, 위험등급별 승인 절차와 17개 통제장치를 확인합니다.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/rsi/">
   <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/rsi/">
@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/rsi/">
   <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/rsi/">
   <link rel="icon" href="../../assets/kcli-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../css/rsi.css">
+  <link rel="stylesheet" href="../../css/rsi.css?v=ec4ab2b3d3">
 </head>
 <body id="top">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -63,6 +63,7 @@
   </div>
   <nav class="contents" aria-label="본문 목차">
     <div class="wrap">
+      <a href="#architecture">기술 아키텍처</a>
       <a href="#oversight">감독 시점</a>
       <a href="#approval">위험등급과 승인</a>
       <a href="#structure">17개 구성요소</a>
@@ -72,6 +73,41 @@
     </div>
   </nav>
   <div class="wrap article">
+  <section id="architecture" aria-labelledby="architecture-title">
+    <div class="arch-intro">
+      <p class="topic"><span>인포그래픽</span> <time datetime="2026-12-20">2026. 12. 20.</time></p>
+      <h2 id="architecture-title">RSI 기술 발전 과정과 아키텍처</h2>
+      <p class="summary">AI가 자신의 코드를 고치면 다음에는 더 좋은 수정안을 만들 수 있을까요? 1965년 지능 폭발 가설부터 2026년 다중 에이전트 연구까지, 무엇을 바꾸고 어떻게 개선을 확인했는지 살펴봅니다.</p>
+    </div>
+    <figure class="arch-art">
+      <a href="../../assets/ai-learning/rsi-architecture-ko.png" type="image/png" target="_blank" rel="noopener">
+        <img src="../../assets/ai-learning/rsi-architecture-ko.webp" width="1120" height="1584" loading="lazy" decoding="async" alt="RSI 발전 연표와 기술 구조도. 후보 생성·평가·저장을 반복하는 내부 루프가 선별한 기록을 학습하고 재검증하는 외부 루프로 이어집니다.">
+        <span>인포그래픽 크게 보기 (새 창)</span>
+      </a>
+    </figure>
+    <div class="arch-text">
+      <h3>두 순환 과정에서 무엇이 바뀔까요?</h3>
+      <p>다윈 괴델 머신(DGM)과 MASS의 원리를 한 그림에 정리한 참조 설계입니다. 연구에 따라 내부 루프만 사용할 수도 있습니다.</p>
+      <dl>
+        <dt>내부 루프 · 후보 탐색</dt>
+        <dd>모델 가중치를 고정하고 코드나 작업 순서를 바꿔 시험합니다. 지금은 점수가 낮은 버전도 다음 시도의 출발점이 될 수 있습니다.</dd>
+        <dt>외부 루프 · 모델 학습</dt>
+        <dd>선별한 실행 기록으로 모델을 미세 조정합니다. 학습에 쓰지 않은 과제로 다시 평가한 뒤 다음 탐색에 쓸 모델을 결정합니다.</dd>
+      </dl>
+      <div class="arch-actions">
+        <a href="../../assets/ai-learning/rsi-architecture-ko.pdf" type="application/pdf" download="KCLI_RSI_Architecture_KO.pdf">A3 인쇄용 PDF 내려받기</a>
+        <a href="../../assets/ai-learning/rsi-architecture-ko.png" type="image/png" download="KCLI_RSI_Architecture_KO.png">원본 PNG 내려받기</a>
+      </div>
+    </div>
+    <details class="arch-evidence">
+      <summary>연구별 성과와 한계, 원문 보기</summary>
+      <ul class="references">
+        <li><span>2025 · 에이전트 코드</span><div><a href="https://arxiv.org/html/2505.22954v1" hreflang="en">다윈 괴델 머신(DGM)</a><p>80회 반복 후 SWE-bench Verified 일부 과제의 해결률이 20%에서 50%로 올랐습니다. 기반 모델을 고정한 상태에서 에이전트가 자신의 코드를 수정했습니다.</p></div></li>
+        <li><span>2025 · 알고리즘 최적화</span><div><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" hreflang="en">Google DeepMind의 AlphaEvolve</a><p>구글은 데이터센터 작업 배정 알고리즘을 개선해 전 세계 연산 자원의 평균 0.7%를 추가로 사용할 수 있었다고 보고했습니다. 여기서 측정한 대상은 자원 효율입니다.</p></div></li>
+        <li><span>2026 · 다중 에이전트 자기지도학습</span><div><a href="https://pub.sakana.ai/mass/" hreflang="en">MASS의 과제별 실험 결과</a><p>두 주기 후 출력 토큰당 점수는 연구용 벤치마크 4종에서 기준 모델의 1.2~1.6배였지만, SWE-bench Verified에서는 0.94배였습니다. 개선 효과가 다른 과제에도 이어지는지 별도로 확인해야 합니다.</p></div></li>
+      </ul>
+    </details>
+  </section>
   <section id="oversight" aria-labelledby="h1">
     <p class="topic"><span>01</span> RSI 거버넌스</p>
     <h2 id="h1">언제, 누가 개입할까요?</h2>
