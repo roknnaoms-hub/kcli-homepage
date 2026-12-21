@@ -12,11 +12,11 @@ const topicPages = {
   'audit-time': 'audit-practice',
   'iso-clauses': 'clauses', 'auditor-registration': 'iqcs-auditor-registration'
 };
-const homeSections = { 'quality-goals': 'quality-goals', 'learning-hub': 'learning', contact: 'contact', education: 'course-options', approach: 'approach' };
+const homeSections = { 'overseas-certification': 'overseas-certification', 'quality-goals': 'quality-goals', 'learning-hub': 'learning', contact: 'contact', education: 'course-options', approach: 'approach' };
 function matchHomepageLanguage() {
   if (document.documentElement.lang === 'en') {
     const korean = new URL('../', location.href);
-    if (location.hash === '#quality-goals') korean.hash = 'quality-goals';
+    if (['#quality-goals', '#overseas-certification'].includes(location.hash)) korean.hash = location.hash;
     homeLanguageLink.href = korean.href;
     return;
   }

@@ -30,6 +30,9 @@
     add('codes','./audit-codes/', '산업분야별 심사코드', 'IAF sector codes', 'iaf 산업분류 업종 코드 심사코드 sector industry scope code', '심사원 등록 auditor');
     add('graph','./iso-knowledge-graph/', 'ISO 품질경영 용어 지식그래프', 'ISO terminology graph', '온톨로지 품질 용어 지식 그래프 knowledge graph ontology vocabulary', '품질경영 자료 quality');
     add('dqms','./dqms/', '국방품질경영체제 인증', 'Defense quality management', 'DQMS 국방품질 군수 방산 defence quality certification', 'ISO 9001 심사');
+    add('overseas-certification', '#overseas-certification', '해외인증제도 · KnowTBT', 'Overseas product certification · KnowTBT',
+      '해외인증 기술규제 정보포털 국가별 인증제도 품목별 인증제도 해외 시행 예고 규제 수출 인증 의무 인증 강제 인증 자율 인증 제품인증 적합성평가 CE 표시 CE 마킹 HS 코드 WTO TBT Know TBT',
+      '해외기술규제 무역기술장벽 해외제품인증 overseas certification export requirements certification by country product compliance technical barriers to trade CE marking HS code');
     add('case','./iso-45001-case/', 'ISO 45001 조선소 안전보건 심사 사례', 'ISO 45001 shipyard audit case', '아차사고 조선소 위험성평가 near miss safety shipyard', '안전보건경영 안전 교육');
     add('history',about+'#records', '교육 실적과 연수 이력', 'Training history', '교육성과 교육실적 교육이력 수료인원 records track record attendance', '교육 실적 training');
     add('faq',about+'#faq', '자주 묻는 질문', 'Frequently asked questions', 'FAQ 질문 답변 도움 help', '교육 문의');
