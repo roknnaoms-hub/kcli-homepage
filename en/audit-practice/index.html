@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../css/pestle.css?v=1">
   <script src="../../js/pestle.js?v=1" defer></script>
   <link rel="stylesheet" href="../../css/quality-tools.css">
+  <link rel="stylesheet" href="../../css/ai-pdca.css">
   <link rel="stylesheet" href="../../css/turtle-diagram.css">
   <link rel="stylesheet" href="../../css/textbook-visuals.css">
   <script defer src="../../js/app.js"></script>
@@ -64,6 +65,7 @@
         <a class="auditor-inline-link" href="#iso-9001-concession">8.7 Concession example</a>
         <a class="auditor-inline-link" href="#iso-9001-performance">9.1 Performance evaluation example</a>
         <a class="auditor-inline-link" href="#quality-pdca">The PDCA cycle</a>
+        <a class="auditor-inline-link" href="#ai-pdca">PDCA for AI-assisted quality control</a>
         <a class="auditor-inline-link" href="#swot-analysis">SWOT analysis of organisational context</a>
         <a class="auditor-inline-link" href="#pestle-analysis">PESTLE analysis</a>
         <a class="auditor-inline-link" href="#lean-six-sigma-tools">Seven quality tools for Lean Six Sigma</a>
@@ -176,6 +178,41 @@
           <li><h4><span lang="en">Act</span></h4><p class="quality-clause">Clause 10 · Improvement</p><p>Identify causes, implement improvements, check their effectiveness and feed the results into the next plan.</p></li>
         </ol>
         <p class="quality-audit-note">When auditing a process under clause 4.4, examine operating criteria, performance records and evidence of effective improvement. Compare objective evidence with the applicable requirements.</p>
+      </section>
+
+      <section id="ai-pdca" class="quality-panel" aria-labelledby="ai-pdca-title">
+        <div class="pdca-case">
+          <div>
+            <h3 id="ai-pdca-title">PDCA for AI-assisted quality control</h3>
+            <h4>Both models are 99% accurate. How many defects did they miss?</h4>
+            <p>In this fictional exercise, two models inspect the same 1,000 bearings. An independent inspection confirms 990 good bearings and 10 defective ones.</p>
+            <table>
+              <caption class="sr-only">Results of two AI models in a simulated bearing inspection</caption>
+              <thead><tr><th scope="col">Inspection result</th><th scope="col">Model A</th><th scope="col">Model B</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Defects detected</th><td>20%</td><td>90%</td></tr>
+                <tr><th scope="row">Defective bearings missed</th><td>8</td><td>1</td></tr>
+                <tr><th scope="row">Good bearings flagged</th><td>2</td><td>9</td></tr>
+              </tbody>
+            </table>
+            <p>Model B catches seven more defective bearings and flags seven more good ones. Weigh the risk of shipping defective products against the cost of reinspection.</p>
+            <div class="pdca-files">
+              <a href="../../assets/quality/ai-pdca-ko.png" type="image/png" hreflang="ko">Full infographic · PNG (Korean)</a>
+              <a href="../../assets/quality/ai-pdca-ko.pdf" type="application/pdf" hreflang="ko" download>Download guide · 4-page PDF (Korean)</a>
+            </div>
+          </div>
+          <a class="pdca-image" href="../../assets/quality/ai-pdca-ko.png" hreflang="ko"><img src="../../assets/quality/ai-pdca-ko.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Open the Korean infographic on applying PDCA to missed cracks in bearings"></a>
+        </div>
+        <details>
+          <summary>Practical exercise · From sampling to corrective action and approval</summary>
+          <ol class="quality-cycle" role="list">
+            <li><strong>Plan</strong>Define cracks and scratches, performance targets and stop conditions. Sample randomly by lot, machine and shift in proportion to production volume.</li>
+            <li><strong>Do</strong>Fix the model version and decision threshold. Inspect the entire sample without seeing the AI decisions, then match results by product ID.</li>
+            <li><strong>Check</strong>Calculate the share of defects missed and the share of good items flagged. Rechecking only accepted items cannot tell you what fraction of all defects the model missed.</li>
+            <li><strong>Act</strong>Investigate why cracks formed and why the model missed them. Suspend automatic acceptance after a critical miss. Test the changes on a fresh sample before expanding use.</li>
+          </ol>
+          <p><strong>Example decision.</strong> Model B detected 9 of 10 defective bearings. Assuming independent, representative observations, the two-sided 95% exact binomial confidence interval for detection is 55.5% to 99.7%. If the agreed lower limit must reach 90%, defer approval and extend validation. This threshold is for illustration.</p>
+        </details>
       </section>
 
       <section id="iso-9001-competence" class="quality-panel quality-pdca" aria-labelledby="iso-9001-competence-title">

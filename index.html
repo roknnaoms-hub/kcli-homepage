@@ -28,9 +28,10 @@
   <link rel="stylesheet" href="./css/pestle.css?v=1">
   <script src="./js/pestle.js?v=1" defer></script>
   <link rel="stylesheet" href="./css/quality-tools.css">
+  <link rel="stylesheet" href="./css/ai-pdca.css">
   <link rel="stylesheet" href="./css/textbook-visuals.css?v=2">
   <script src="./js/app.js?v=paths-1" defer></script>
-  <script src="./js/home-language.js?v=pestle-1" defer></script>
+  <script src="./js/home-language.js?v=6dac74f684" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -93,7 +94,7 @@
   <link rel="stylesheet" href="./css/audit-sampling.css">
   <link rel="stylesheet" href="./css/principles.css">
   <link rel="stylesheet" href="./css/topic-search.css?v=1">
-  <script src="./js/topic-search.js?v=ff7c348402" defer></script>
+  <script src="./js/topic-search.js?v=c5258127d1" defer></script>
   <script src="./js/iso19011-schedule.js" defer></script>
   <link rel="stylesheet" href="./css/strategy-reader.css?v=1">
   <script src="./js/strategy-reader.js?v=1" defer></script>
@@ -296,6 +297,7 @@
         </div>
       </div>
       <div class="path-links goals-actions">
+        <a href="#ai-pdca">AI가 놓친 불량 찾기 · PDCA 실습</a>
         <a href="./ai-learning/#llm-rag-lab">AI가 찾은 근거 검토하기</a>
         <a href="#contact" data-course="quality-goals">내 업무에 맞는 실습 상담</a>
       </div>
@@ -1169,6 +1171,7 @@
         <a class="auditor-inline-link" href="#iso-9001-concession">8.7 특채 사례</a>
         <a class="auditor-inline-link" href="#iso-9001-performance">9.1 성과 평가 사례</a>
         <a class="auditor-inline-link" href="#quality-pdca">PDCA 사이클</a>
+        <a class="auditor-inline-link" href="#ai-pdca">인공지능 시대의 PDCA 품질관리</a>
         <a class="auditor-inline-link" href="#swot-analysis">조직 상황 SWOT 분석</a>
         <a class="auditor-inline-link" href="#pestle-analysis">PESTLE 외부환경 분석</a>
         <a class="auditor-inline-link" href="#lean-six-sigma-tools">린 6시그마 7가지 품질측정도구</a>
@@ -1262,6 +1265,41 @@
           <li><h4><span lang="en">Act</span> 조치</h4><p class="quality-clause">10항 · 개선</p><p>문제의 원인을 찾아 개선하고, 조치의 효과를 확인해 다음 계획에 반영합니다.</p></li>
         </ol>
         <p class="quality-audit-note">4.4항의 프로세스를 심사할 때는 업무 기준, 성과 기록, 개선 효과를 확인한 기록 등을 검토합니다. 적합 여부는 적용되는 요구사항과 객관적 증거를 대조해 판단합니다.</p>
+      </section>
+
+      <section id="ai-pdca" class="quality-panel" aria-labelledby="ai-pdca-title">
+        <div class="pdca-case">
+          <div>
+            <h3 id="ai-pdca-title">인공지능 시대의 PDCA 품질관리</h3>
+            <h4>정확도는 둘 다 99%인데, 놓친 불량은 몇 개일까요?</h4>
+            <p>베어링 1,000개를 두 AI 모델로 검사한 가상 사례입니다. 독립 검사로 양품 990개와 불량품 10개를 확인했습니다.</p>
+            <table>
+              <caption class="sr-only">베어링 외관 검사 가상 사례에서 두 모델의 판정 결과</caption>
+              <thead><tr><th scope="col">검사 결과</th><th scope="col">모델 A</th><th scope="col">모델 B</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">불량 검출률</th><td>20%</td><td>90%</td></tr>
+                <tr><th scope="row">놓친 불량품</th><td>8개</td><td>1개</td></tr>
+                <tr><th scope="row">불량으로 판정한 양품</th><td>2개</td><td>9개</td></tr>
+              </tbody>
+            </table>
+            <p>모델 B는 불량품 7개를 더 찾았지만 양품 7개를 더 걸러냈습니다. 모델을 선택할 때는 불량 유출 위험과 재검사 비용을 함께 따져야 합니다.</p>
+            <div class="pdca-files">
+              <a href="./assets/quality/ai-pdca-ko.png" type="image/png">전체 인포그래픽 보기 · PNG</a>
+              <a href="./assets/quality/ai-pdca-ko.pdf" type="application/pdf" download>세부 방법론 내려받기 · PDF 4쪽</a>
+            </div>
+          </div>
+          <a class="pdca-image" href="./assets/quality/ai-pdca-ko.png"><img src="./assets/quality/ai-pdca-ko.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="AI가 놓친 불량을 찾는 PDCA 4단계와 베어링 균열 검사 사례 전체 이미지 열기"></a>
+        </div>
+        <details>
+          <summary>현장 실습 · 표본 설계부터 시정조치와 확대 승인까지</summary>
+          <ol class="quality-cycle" role="list">
+            <li><strong>Plan · 계획</strong>균열과 흠집의 판정 기준, 목표와 중단 조건을 정합니다. 로트·설비·교대조별 생산량에 비례해 무작위로 표본을 뽑습니다.</li>
+            <li><strong>Do · 실행</strong>모델 버전과 판정 임계값을 고정합니다. 검사자는 AI 판정을 보지 않고 표본 전체를 검사한 뒤 제품 ID별로 두 결과를 대조합니다.</li>
+            <li><strong>Check · 점검</strong>실제 불량품 중 놓친 비율과 실제 양품 중 잘못 걸러낸 비율을 따로 계산합니다. AI 합격품만 재검사하면 전체 미검출률은 알 수 없습니다.</li>
+            <li><strong>Act · 개선</strong>균열 발생 원인과 미검출 원인을 따로 검증합니다. 중대 결함을 놓치면 자동 합격을 멈추고, 개선 후 새 표본으로 효과를 확인해 확대 여부를 결정합니다.</li>
+          </ol>
+          <p><strong>승인 판단 예시</strong>　모델 B는 불량품 10개 중 9개를 찾았습니다. 독립적이고 대표성 있는 표본을 가정하면 검출률의 양측 95% 정확 이항 신뢰구간은 55.5%~99.7%입니다. 하한이 90% 이상이어야 한다고 미리 정했다면 승인을 보류하고 검증을 연장합니다. 이 기준은 교육용 예시입니다.</p>
+        </details>
       </section>
 
       <section id="iso-9001-concession" class="quality-panel quality-pdca" aria-labelledby="iso-9001-concession-title">

@@ -132,6 +132,7 @@
       ['audit-principles','심사원 7대 원칙','Seven audit principles','심사의 원칙 심사원칙 심사 7원칙 심사원 7원칙 7가지 심사원칙 성실성 공정한 보고 전문가로서의 적절한 주의 기밀유지 독립성 증거 기반 접근법 리스크 기반 접근법 seven principles of auditing','ISO 19011 심사 실무 auditor principles'],
       ['principles-comparison','품질경영과 심사원 7대 원칙 비교','Quality management and auditing compared','품질경영 7대 원칙 비교 심사원 7대 원칙 비교 심사 원칙 차이 비교 출하 승인 사례 compare quality audit principles','ISO 9000 ISO 19011 7원칙'],
       ['quality-pdca','PDCA 개선 절차','PDCA cycle','지속적 개선 계획 실행 점검 조치 continual improvement','품질경영'],
+      ['ai-pdca','인공지능 시대의 PDCA 품질관리','PDCA for AI-assisted quality control','AI PDCA 품질관리 인공지능시대 베어링 균열 인포그래픽 세부 방법론 불량 검출률 미검출 오검출 합격품 표본 검사 quality control false negatives false positives bearing inspection defects','ISO 9001 정확도 독립 검사 신뢰구간 시정조치 AI inspection sampling confidence interval'],
       ['swot-analysis','SWOT 분석 사례 · 중소기업 ㈜올곧','SWOT analysis · Allgot SME case','강점 약점 기회 위협 strengths weaknesses opportunities threats 중소기업 실제 사례 올곧 냉동김밥 미국 수출 TOWS Allgot SME frozen gimbap kimbap','경영전략'],
       ['pestle-analysis','PESTLE 분석 방법론','PESTLE analysis','PESTEL PEST 분석 외부환경 거시환경 분석 페스틀 분석 정치 경제 사회 문화 기술 법률 환경 political economic social technological legal environmental macro external environment','경영전략 외부 요인 기회 위협 external factors opportunities threats'],
       ['lean-six-sigma-tools','품질관리도구와 린 6시그마','Quality tools and Lean Six Sigma','품질도구 파레토 관리도 특성요인도 DMAIC pareto control charts lean 6 sigma','품질관리 실습 quality practice'],
