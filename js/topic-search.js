@@ -186,8 +186,8 @@
     add('path-access-review','./paths/access-review/',"부서 이동 후 남은 권한","Access after a transfer","정보 접근권한을 점검하고 싶습니다 Review information access");
     add('path-privacy','./paths/privacy/',"신청서에 남은 필수 항목","A reused sign-up form","개인정보 수집 항목을 검토하고 싶습니다 Review personal data collection");
     add('path-impact','./paths/impact/',"교육 횟수와 현장 변화","Training and workplace outcomes","지속가능발전 목표의 성과를 보고 싶습니다 Assess progress on sustainability goals");
-    add('safety-2027','./iso-auditor-training/safety-2027/', '국민안전역량협회 2027 ISO 자격과정', '2027 ISO courses for members of 국민안전역량협회', '안전역량협회 회원 교육안 공통과정 전문과정 6개 분야 안전교육 강사 national safety competency association member courses training proposal', 'ISO 19011 19시간');
-    add('safety-tasks','./iso-auditor-training/safety-2027/#fees', '국민안전역량협회 모의심사 실습과 교육비 계산', 'Member mock audits and tuition calculator', '교육비 계산기 수강료 실습 결과물 교안 영향평가서 재난안전 교안 fees calculator safety lesson', '회원 2027 ISO 27701 42001 45001');
+    add('safety-2027','./iso-auditor-training/safety-2027/', '2027년 ISO 교육안', '2027 ISO Training Plan', '2027 ISO 교육안 2027년 교육계획 인증심사원 자격과정 공통과정 전문과정 6개 분야 안전교육 강사 auditor courses training programme', 'ISO 19011 19시간');
+    add('safety-tasks','./iso-auditor-training/safety-2027/#fees', '2027년 모의심사 실습과 예상 교육비 계산', '2027 mock audits and tuition calculator', '교육비 계산기 수강료 실습 결과물 교안 영향평가서 재난안전 교안 fees calculator safety lesson', '2027 ISO 27701 42001 45001');
     add('safety-case','./iso-auditor-training/safety-2027/#case', 'ISO 19011 모의심사 · 전산 승인과 서면 승인', 'ISO 19011 mock audit · Shipment approvals', '전산 승인 기록 부품 제조사 출하대장 모의심사 사례 종이 승인 dispatch approval evidence audit case');
     return docs;
   }
