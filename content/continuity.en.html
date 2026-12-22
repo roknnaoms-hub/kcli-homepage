@@ -1,0 +1,46 @@
+<div class="recovery">
+  <div class="recovery-head">
+    <div>
+      {intro}
+      <div class="jump"><a href="#targets">Recovery objectives ↓</a><a href="#exercise">Order processing exercise ↓</a></div>
+    </div>
+    <section class="materials" aria-labelledby="materials-title">
+      <h2 id="materials-title">ISO 22301 resources in Korean</h2>
+      <a href="{assets}recovery-timeline-ko.pdf" hreflang="ko" type="application/pdf">Charts and exercise <span>PDF · 2 pages ↗</span></a>
+      <a href="{assets}disaster-recovery-guide-ko.pdf" hreflang="ko" type="application/pdf">Response and recovery guide <span>PDF · 11 pages ↗</span></a>
+      <p>Pages 9–11 include a business impact worksheet, an incident log and a recovery sign-off form.</p>
+    </section>
+  </div>
+  <section class="illustration" id="targets" aria-labelledby="targets-title">
+    <div>
+      <p class="kicker">01 · Concepts</p>
+      <h2 id="targets-title">Three measures of recovery</h2>
+      <p>A <strong>business impact analysis (BIA)</strong> examines how the effects of a disruption change over time. Use the results to prioritise activities and identify the resources needed to resume them.</p>
+      <dl>
+        <dt>Maximum tolerable period of disruption (MTPD)</dt><dd>When would the impact of continued disruption become unacceptable?</dd>
+        <dt>Recovery time objective (RTO)</dt><dd>Within that limit, how soon must the activity resume at the agreed minimum capacity?</dd>
+        <dt>Recovery point objective (RPO)</dt><dd>Up to what point before the disruption must the data be restored?</dd>
+      </dl>
+    </div>
+    <figure>
+      <a href="{assets}recovery-targets-ko.png" hreflang="ko"><img src="{assets}recovery-targets-ko.png" width="3840" height="2160" decoding="async" alt="The RPO looks back from the interruption. The RTO and MTPD look ahead. Minimum service resumes before full operations return."></a>
+      <figcaption><a href="{assets}recovery-targets-ko.png" hreflang="ko">Enlarge diagram (Korean) ↗</a><a href="{assets}recovery-targets-ko.png" download>Save 4K PNG ↓</a></figcaption>
+    </figure>
+  </section>
+  <section class="illustration" id="exercise" aria-labelledby="exercise-title">
+    <div>
+      <p class="kicker">02 · Exercise</p>
+      <h2 id="exercise-title">Did the team meet both objectives?</h2>
+      <p>Orders stop at 09:00. The 17:00 dispatch cut-off sets an eight-hour limit. To demonstrate minimum service, the team must pass at least ten urgent orders to dispatch in 30 minutes without duplicates.</p>
+      <dl>
+        <dt>RTO met · Two-hour target</dt><dd>The team passed 12 orders to dispatch between 10:00 and 10:30 without duplicates. Service resumed in 90 minutes, 30 minutes ahead of target.</dd>
+        <dt>Initial restore missed the 15-minute RPO</dt><dd>The team needed records through 08:45. The restored data ended at 08:40, leaving a 20-minute gap, five minutes over the limit.</dd>
+      </dl>
+      <p>The team recovered four missing orders at 11:20 and approved a return to normal operations at noon. All figures are illustrative.</p>
+    </div>
+    <figure>
+      <a href="{assets}order-exercise-ko.png" hreflang="ko"><img src="{assets}order-exercise-ko.png" width="3840" height="2160" loading="lazy" decoding="async" alt="Order processing resumed in 90 minutes. The initial 20-minute data gap exceeded the allowance by five minutes."></a>
+      <figcaption><a href="{assets}order-exercise-ko.png" hreflang="ko">Enlarge exercise (Korean) ↗</a><a href="{assets}order-exercise-ko.png" download>Save 4K PNG ↓</a></figcaption>
+    </figure>
+  </section>
+</div>

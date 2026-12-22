@@ -44,12 +44,19 @@ def row(key,path,ko,en,extra):
     return "    add('"+key+"','./"+path+"/',"+args+");"
 rows=[row('path-finder','paths','목적별 교육 찾기','Find training by goal','과정추천 맞춤교육 과정찾기 교육추천 course finder learning paths')]
 for d in data:
-    rows.append(row('path-'+d['slug'],'paths/'+d['slug'],d['ko'][1],d['en'][1],d['ko'][0]+' '+d['en'][0]))
+    keywords=d['ko'][0]+' '+d['en'][0]
+    if d['slug']=='continuity':
+        keywords+=' ISO 22301:2019 BIA MTPD RTO RPO 업무영향분석 사업영향분석 최대허용중단기간 목표복구시간 목표복구시점 복구목표시간 복구목표시점 업무연속성 재난대응 복구 가이드 인포그래픽 모의훈련 business impact analysis maximum tolerable period of disruption recovery time objective recovery point objective disaster recovery guide'
+    rows.append(row('path-'+d['slug'],'paths/'+d['slug'],d['ko'][1],d['en'][1],keywords))
 code=read('js/topic-search.js')
 old=[x for x in code.splitlines() if x.startswith("    add('path-")]
 require(not old or all(any(x.split(',')[0]==y.split(',')[0] for y in rows) for x in old),'A published entry cannot be silently removed')
-for x in old: code=sub(code,x+'\n','')
-out['js/topic-search.js']=sub(code,'    return docs;', '\n'.join(rows)+'\n    return docs;')
+# Keep the existing search order, including any topics published after the paths.
+block='\n'.join(rows)+'\n'
+if old:
+    out['js/topic-search.js']=sub(code,'\n'.join(old)+'\n',block)
+else:
+    out['js/topic-search.js']=sub(code,'    return docs;',block+'    return docs;')
 rev=hashlib.sha256(out['js/topic-search.js'].encode()).hexdigest()[:10]
 last=max(x['date'] for x in data)
 sitemap=read('sitemap.xml')
@@ -65,6 +72,10 @@ def page(slug,ttl,summary,body,dt):
     rel='../'*path.count('/')
     top='../../' if slug else '../'
     langlink=rel+other
+    extra_css=''
+    if slug=='continuity':
+        ttl='ISO 22301 · '+ttl+' · BIA, MTPD, RTO, RPO'
+        extra_css=f'\n<link rel="stylesheet" href="{rel}css/continuity.css">'
     out[dest]=f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -79,7 +90,7 @@ def page(slug,ttl,summary,body,dt):
 <link rel="alternate" hreflang="ko" href="{base+tail}">
 <link rel="alternate" hreflang="en" href="{base}en/{tail}">
 <link rel="icon" href="{rel}assets/kcli-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{rel}css/paths.css">
+<link rel="stylesheet" href="{rel}css/paths.css">{extra_css}
 <script src="{rel}js/paths.js" defer></script>
 </head>
 <body>
@@ -122,11 +133,17 @@ for en in (False,True):
         related=[a for a in data if a['slug']!=slug and (a['category']==d['category'] or a['standard']==n)]
         more=''.join(f'<a href="../{a["slug"]}/">{esc(a[lang][1])} ↗</a>' for a in related[:2])
         cards.append(f'''<a class="card" data-category="{d['category']}" href="./{slug}/"><span class="meta">{label}<span aria-hidden="true">↗</span></span><h2>{goal}</h2><span class="sub">{title}</span></a>''')
-        body=f'''<a class="back" href="../">← {finder}</a>
-<div class="case"><article><p class="kicker">{label} · {tr('가상 사례','Illustrative case')}</p>
+        case_intro=f'''<p class="kicker">{label} · {tr('가상 사례','Illustrative case')}</p>
 <h1>{title}</h1><p class="lead">{question}</p>
 <details><summary>{tr('검토 예시 보기','Compare your reasoning')}</summary><p>{answer}</p></details>
-<h2>{tr('함께 읽을 자료','Further reading')}</h2><div class="related"><a href="{clauses}">{label} {tr('조항 살펴보기','clauses')} ↗</a>{more}</div></article>
+'''
+        lesson=''
+        if slug=='continuity':
+            rel='../../../' if en else '../../'
+            lesson=read('content/continuity.'+lang+'.html').format(intro=case_intro,assets=rel+'assets/iso22301/')
+            case_intro=''
+        body=f'''<a class="back" href="../">← {finder}</a>
+{lesson}<div class="case"><article>{case_intro}<h2>{tr('함께 읽을 자료','Further reading')}</h2><div class="related"><a href="{clauses}">{label} {tr('조항 살펴보기','clauses')} ↗</a>{more}</div></article>
 <aside><p class="kicker">{tr('관련 교육','Training')}</p><h2>{label}</h2><p>{goal}</p>
 <a class="detail" href="{detail}">{tr('교육 내용 확인','Course details')} →</a>
 <a class="action" href="../../?course=iso-{n}#contact">{tr('개인 교육 문의','Individual enquiry')}</a>

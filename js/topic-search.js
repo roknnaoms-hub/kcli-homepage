@@ -197,7 +197,7 @@
     add('path-ai-review','./paths/ai-review/',"AI 초안의 근거 확인","Checking a claim in an AI draft","AI가 작성한 보고서를 검토하고 싶습니다 Review reports drafted by AI");
     add('path-energy','./paths/energy/',"전력 사용량이 줄어든 달","Lower energy use","환경 개선 효과를 확인하고 싶습니다 Evaluate environmental performance");
     add('path-near-miss','./paths/near-miss/',"다시 보고된 아차사고","A recurring near miss","현장의 안전 개선을 확인하고 싶습니다 Check workplace safety improvements");
-    add('path-continuity','./paths/continuity/',"서버 복구와 업무 재개","When service actually resumes","업무 중단에 대비하고 싶습니다 Prepare for business disruption");
+    add('path-continuity','./paths/continuity/',"서버 복구와 업무 재개","When service actually resumes","업무 중단에 대비하고 싶습니다 Prepare for business disruption ISO 22301:2019 BIA MTPD RTO RPO 업무영향분석 사업영향분석 최대허용중단기간 목표복구시간 목표복구시점 복구목표시간 복구목표시점 업무연속성 재난대응 복구 가이드 인포그래픽 모의훈련 business impact analysis maximum tolerable period of disruption recovery time objective recovery point objective disaster recovery guide");
     add('path-access-review','./paths/access-review/',"부서 이동 후 남은 권한","Access after a transfer","정보 접근권한을 점검하고 싶습니다 Review information access");
     add('path-privacy','./paths/privacy/',"신청서에 남은 필수 항목","A reused sign-up form","개인정보 수집 항목을 검토하고 싶습니다 Review personal data collection");
     add('path-impact','./paths/impact/',"교육 횟수와 현장 변화","Training and workplace outcomes","지속가능발전 목표의 성과를 보고 싶습니다 Assess progress on sustainability goals");

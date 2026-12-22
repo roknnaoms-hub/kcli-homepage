@@ -1,0 +1,46 @@
+<div class="recovery">
+  <div class="recovery-head">
+    <div>
+      {intro}
+      <div class="jump"><a href="#targets">복구 기준 살펴보기 ↓</a><a href="#exercise">주문 처리 모의훈련 ↓</a></div>
+    </div>
+    <section class="materials" aria-labelledby="materials-title">
+      <h2 id="materials-title">ISO 22301 학습자료</h2>
+      <a href="{assets}recovery-timeline-ko.pdf" type="application/pdf">개념도와 모의훈련 <span>PDF 2쪽 ↗</span></a>
+      <a href="{assets}disaster-recovery-guide-ko.pdf" type="application/pdf">재난대응 및 복구 가이드 <span>PDF 11쪽 ↗</span></a>
+      <p>가이드 9~11쪽에 업무영향분석표, 상황일지와 복귀 판정표가 있습니다.</p>
+    </section>
+  </div>
+  <section class="illustration" id="targets" aria-labelledby="targets-title">
+    <div>
+      <p class="kicker">01 · 개념도</p>
+      <h2 id="targets-title">업무 중단 전후의 시간 기준</h2>
+      <p><strong>업무영향분석(BIA)</strong>은 중단이 길어질수록 피해가 어떻게 달라지는지 살펴보는 과정입니다. 그 결과를 바탕으로 먼저 재개할 업무와 필요한 자원을 정합니다.</p>
+      <dl>
+        <dt>최대허용중단기간(MTPD)</dt><dd>업무를 재개하지 못하면 언제부터 피해를 감당하기 어려운지 판단합니다.</dd>
+        <dt>목표복구시간(RTO)</dt><dd>허용 한계 안에서 최소 업무 수준을 언제까지 회복할지 정합니다.</dd>
+        <dt>목표복구시점(RPO)</dt><dd>중단 전 어느 시점까지의 데이터가 복원되어야 하는지 정합니다.</dd>
+      </dl>
+    </div>
+    <figure>
+      <a href="{assets}recovery-targets-ko.png"><img src="{assets}recovery-targets-ko.png" width="3840" height="2160" decoding="async" alt="업무 중단 전의 RPO와 중단 후의 RTO 및 MTPD. 최소 업무 수준에 도달한 뒤 정상 운영으로 복귀하는 과정"></a>
+      <figcaption><a href="{assets}recovery-targets-ko.png">개념도 크게 보기 ↗</a><a href="{assets}recovery-targets-ko.png" download>4K PNG 저장 ↓</a></figcaption>
+    </figure>
+  </section>
+  <section class="illustration" id="exercise" aria-labelledby="exercise-title">
+    <div>
+      <p class="kicker">02 · 모의훈련</p>
+      <h2 id="exercise-title">두 복구 목표를 모두 달성했을까요?</h2>
+      <p>09시에 주문 접수가 중단됐습니다. 출하 마감은 17시로, 허용 한계는 8시간입니다. 업무 재개 기준은 30분 동안 긴급 주문 10건 이상을 중복 없이 출하팀에 인계하는 것입니다.</p>
+      <dl>
+        <dt>RTO 충족 · 목표 2시간</dt><dd>10시부터 30분간 12건을 중복 없이 인계했습니다. 10시 30분에 재개를 확인했으므로 목표보다 30분 빠릅니다.</dd>
+        <dt>초기 복원본의 RPO 미달 · 목표 15분</dt><dd>08시 45분까지 기록이 필요했지만 08시 40분까지만 복원됐습니다. 공백은 20분으로 허용치를 5분 넘겼습니다.</dd>
+      </dl>
+      <p>11시 20분에 누락 주문 4건을 복원하고, 12시에 정상 복귀를 승인했습니다. 모든 수치는 훈련용 예시입니다.</p>
+    </div>
+    <figure>
+      <a href="{assets}order-exercise-ko.png"><img src="{assets}order-exercise-ko.png" width="3840" height="2160" loading="lazy" decoding="async" alt="주문 처리 모의훈련 결과. 업무 재개는 90분으로 목표를 충족했으나 초기 데이터 공백은 20분으로 목표를 5분 초과"></a>
+      <figcaption><a href="{assets}order-exercise-ko.png">모의훈련 크게 보기 ↗</a><a href="{assets}order-exercise-ko.png" download>4K PNG 저장 ↓</a></figcaption>
+    </figure>
+  </section>
+</div>

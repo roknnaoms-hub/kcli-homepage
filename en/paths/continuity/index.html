@@ -6,13 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>When service actually resumes | KCLI</title>
-<meta name="description" content="A server is back online but customers still cannot order. What should mark the end of the recovery exercise?">
+<title>ISO 22301 · When service actually resumes · BIA, MTPD, RTO, RPO | KCLI</title>
+<meta name="description" content="Orders stopped at 09:00. The server came back online at 09:40, but dispatch still could not receive orders. When should the team record that service resumed?">
 <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/en/paths/continuity/">
 <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/paths/continuity/">
 <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/paths/continuity/">
 <link rel="icon" href="../../../assets/kcli-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../css/paths.css">
+<link rel="stylesheet" href="../../../css/continuity.css">
 <script src="../../../js/paths.js" defer></script>
 </head>
 <body>
@@ -20,10 +21,56 @@
 <header><div class="width"><a class="brand" href="../../"><img src="../../../assets/kcli-mark.svg" width="36" height="28" alt="">KCLI</a>
 <nav><a href="../../iso-auditor-training/">Courses</a><a href="../../../paths/continuity/" hreflang="ko" lang="ko">한국어</a></nav></div></header>
 <main class="width" id="main"><a class="back" href="../">← Find training by goal</a>
-<div class="case"><article><p class="kicker">ISO 22301 · Illustrative case</p>
-<h1>When service actually resumes</h1><p class="lead">A server is back online but customers still cannot order. What should mark the end of the recovery exercise?</p>
-<details><summary>Compare your reasoning</summary><p>Record server restart and the first successful order separately. Include staff handovers and dependent services in the exercise.</p></details>
-<h2>Further reading</h2><div class="related"><a href="../../clauses/#iso-22301-clauses">ISO 22301 clauses ↗</a><a href="../energy/">Lower energy use ↗</a><a href="../near-miss/">A recurring near miss ↗</a></div></article>
+<div class="recovery">
+  <div class="recovery-head">
+    <div>
+      <p class="kicker">ISO 22301 · Illustrative case</p>
+<h1>When service actually resumes</h1><p class="lead">Orders stopped at 09:00. The server came back online at 09:40, but dispatch still could not receive orders. When should the team record that service resumed?</p>
+<details><summary>Compare your reasoning</summary><p>Record the restart separately. Verify the entire process from intake to dispatch and record when the team meets the agreed volume and error limits. Check the restored data separately.</p></details>
+
+      <div class="jump"><a href="#targets">Recovery objectives ↓</a><a href="#exercise">Order processing exercise ↓</a></div>
+    </div>
+    <section class="materials" aria-labelledby="materials-title">
+      <h2 id="materials-title">ISO 22301 resources in Korean</h2>
+      <a href="../../../assets/iso22301/recovery-timeline-ko.pdf" hreflang="ko" type="application/pdf">Charts and exercise <span>PDF · 2 pages ↗</span></a>
+      <a href="../../../assets/iso22301/disaster-recovery-guide-ko.pdf" hreflang="ko" type="application/pdf">Response and recovery guide <span>PDF · 11 pages ↗</span></a>
+      <p>Pages 9–11 include a business impact worksheet, an incident log and a recovery sign-off form.</p>
+    </section>
+  </div>
+  <section class="illustration" id="targets" aria-labelledby="targets-title">
+    <div>
+      <p class="kicker">01 · Concepts</p>
+      <h2 id="targets-title">Three measures of recovery</h2>
+      <p>A <strong>business impact analysis (BIA)</strong> examines how the effects of a disruption change over time. Use the results to prioritise activities and identify the resources needed to resume them.</p>
+      <dl>
+        <dt>Maximum tolerable period of disruption (MTPD)</dt><dd>When would the impact of continued disruption become unacceptable?</dd>
+        <dt>Recovery time objective (RTO)</dt><dd>Within that limit, how soon must the activity resume at the agreed minimum capacity?</dd>
+        <dt>Recovery point objective (RPO)</dt><dd>Up to what point before the disruption must the data be restored?</dd>
+      </dl>
+    </div>
+    <figure>
+      <a href="../../../assets/iso22301/recovery-targets-ko.png" hreflang="ko"><img src="../../../assets/iso22301/recovery-targets-ko.png" width="3840" height="2160" decoding="async" alt="The RPO looks back from the interruption. The RTO and MTPD look ahead. Minimum service resumes before full operations return."></a>
+      <figcaption><a href="../../../assets/iso22301/recovery-targets-ko.png" hreflang="ko">Enlarge diagram (Korean) ↗</a><a href="../../../assets/iso22301/recovery-targets-ko.png" download>Save 4K PNG ↓</a></figcaption>
+    </figure>
+  </section>
+  <section class="illustration" id="exercise" aria-labelledby="exercise-title">
+    <div>
+      <p class="kicker">02 · Exercise</p>
+      <h2 id="exercise-title">Did the team meet both objectives?</h2>
+      <p>Orders stop at 09:00. The 17:00 dispatch cut-off sets an eight-hour limit. To demonstrate minimum service, the team must pass at least ten urgent orders to dispatch in 30 minutes without duplicates.</p>
+      <dl>
+        <dt>RTO met · Two-hour target</dt><dd>The team passed 12 orders to dispatch between 10:00 and 10:30 without duplicates. Service resumed in 90 minutes, 30 minutes ahead of target.</dd>
+        <dt>Initial restore missed the 15-minute RPO</dt><dd>The team needed records through 08:45. The restored data ended at 08:40, leaving a 20-minute gap, five minutes over the limit.</dd>
+      </dl>
+      <p>The team recovered four missing orders at 11:20 and approved a return to normal operations at noon. All figures are illustrative.</p>
+    </div>
+    <figure>
+      <a href="../../../assets/iso22301/order-exercise-ko.png" hreflang="ko"><img src="../../../assets/iso22301/order-exercise-ko.png" width="3840" height="2160" loading="lazy" decoding="async" alt="Order processing resumed in 90 minutes. The initial 20-minute data gap exceeded the allowance by five minutes."></a>
+      <figcaption><a href="../../../assets/iso22301/order-exercise-ko.png" hreflang="ko">Enlarge exercise (Korean) ↗</a><a href="../../../assets/iso22301/order-exercise-ko.png" download>Save 4K PNG ↓</a></figcaption>
+    </figure>
+  </section>
+</div>
+<div class="case"><article><h2>Further reading</h2><div class="related"><a href="../../clauses/#iso-22301-clauses">ISO 22301 clauses ↗</a><a href="../energy/">Lower energy use ↗</a><a href="../near-miss/">A recurring near miss ↗</a></div></article>
 <aside><p class="kicker">Training</p><h2>ISO 22301</h2><p>Prepare for business disruption</p>
 <a class="detail" href="../../iso-auditor-training/#iso-22301">Course details →</a>
 <a class="action" href="../../?course=iso-22301#contact">Individual enquiry</a>

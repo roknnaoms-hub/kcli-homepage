@@ -6,13 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>서버 복구와 업무 재개 | KCLI</title>
-<meta name="description" content="서버는 복구됐지만 주문을 다시 접수할 수 없었습니다. 복구 훈련의 종료 기준을 어떻게 바꾸시겠습니까?">
+<title>ISO 22301 · 서버 복구와 업무 재개 · BIA, MTPD, RTO, RPO | KCLI</title>
+<meta name="description" content="09시에 주문 접수가 중단됐습니다. 09시 40분에 서버가 켜졌지만 출하팀에 주문이 전달되지 않습니다. 업무 재개 시각을 어떻게 판단할까요?">
 <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/paths/continuity/">
 <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/paths/continuity/">
 <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/paths/continuity/">
 <link rel="icon" href="../../assets/kcli-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../css/paths.css">
+<link rel="stylesheet" href="../../css/continuity.css">
 <script src="../../js/paths.js" defer></script>
 </head>
 <body>
@@ -20,10 +21,56 @@
 <header><div class="width"><a class="brand" href="../../"><img src="../../assets/kcli-mark.svg" width="36" height="28" alt="">KCLI</a>
 <nav><a href="../../iso-auditor-training/">과정 비교</a><a href="../../en/paths/continuity/" hreflang="en" lang="en">English</a></nav></div></header>
 <main class="width" id="main"><a class="back" href="../">← 목적별 교육 찾기</a>
-<div class="case"><article><p class="kicker">ISO 22301 · 가상 사례</p>
-<h1>서버 복구와 업무 재개</h1><p class="lead">서버는 복구됐지만 주문을 다시 접수할 수 없었습니다. 복구 훈련의 종료 기준을 어떻게 바꾸시겠습니까?</p>
-<details><summary>검토 예시 보기</summary><p>서버 구동 시각과 첫 정상 주문 완료 시각을 나누어 기록합니다. 담당자 인계와 연계 서비스까지 훈련 범위에 넣습니다.</p></details>
-<h2>함께 읽을 자료</h2><div class="related"><a href="../../#iso-22301-clauses">ISO 22301 조항 살펴보기 ↗</a><a href="../energy/">전력 사용량이 줄어든 달 ↗</a><a href="../near-miss/">다시 보고된 아차사고 ↗</a></div></article>
+<div class="recovery">
+  <div class="recovery-head">
+    <div>
+      <p class="kicker">ISO 22301 · 가상 사례</p>
+<h1>서버 복구와 업무 재개</h1><p class="lead">09시에 주문 접수가 중단됐습니다. 09시 40분에 서버가 켜졌지만 출하팀에 주문이 전달되지 않습니다. 업무 재개 시각을 어떻게 판단할까요?</p>
+<details><summary>검토 예시 보기</summary><p>서버가 켜진 시각과 주문 접수부터 출하팀 인계까지 확인한 시각을 구분합니다. 정해진 처리량과 오류 기준을 충족한 시각을 기록하고, 복원된 데이터의 공백은 별도로 판정합니다.</p></details>
+
+      <div class="jump"><a href="#targets">복구 기준 살펴보기 ↓</a><a href="#exercise">주문 처리 모의훈련 ↓</a></div>
+    </div>
+    <section class="materials" aria-labelledby="materials-title">
+      <h2 id="materials-title">ISO 22301 학습자료</h2>
+      <a href="../../assets/iso22301/recovery-timeline-ko.pdf" type="application/pdf">개념도와 모의훈련 <span>PDF 2쪽 ↗</span></a>
+      <a href="../../assets/iso22301/disaster-recovery-guide-ko.pdf" type="application/pdf">재난대응 및 복구 가이드 <span>PDF 11쪽 ↗</span></a>
+      <p>가이드 9~11쪽에 업무영향분석표, 상황일지와 복귀 판정표가 있습니다.</p>
+    </section>
+  </div>
+  <section class="illustration" id="targets" aria-labelledby="targets-title">
+    <div>
+      <p class="kicker">01 · 개념도</p>
+      <h2 id="targets-title">업무 중단 전후의 시간 기준</h2>
+      <p><strong>업무영향분석(BIA)</strong>은 중단이 길어질수록 피해가 어떻게 달라지는지 살펴보는 과정입니다. 그 결과를 바탕으로 먼저 재개할 업무와 필요한 자원을 정합니다.</p>
+      <dl>
+        <dt>최대허용중단기간(MTPD)</dt><dd>업무를 재개하지 못하면 언제부터 피해를 감당하기 어려운지 판단합니다.</dd>
+        <dt>목표복구시간(RTO)</dt><dd>허용 한계 안에서 최소 업무 수준을 언제까지 회복할지 정합니다.</dd>
+        <dt>목표복구시점(RPO)</dt><dd>중단 전 어느 시점까지의 데이터가 복원되어야 하는지 정합니다.</dd>
+      </dl>
+    </div>
+    <figure>
+      <a href="../../assets/iso22301/recovery-targets-ko.png"><img src="../../assets/iso22301/recovery-targets-ko.png" width="3840" height="2160" decoding="async" alt="업무 중단 전의 RPO와 중단 후의 RTO 및 MTPD. 최소 업무 수준에 도달한 뒤 정상 운영으로 복귀하는 과정"></a>
+      <figcaption><a href="../../assets/iso22301/recovery-targets-ko.png">개념도 크게 보기 ↗</a><a href="../../assets/iso22301/recovery-targets-ko.png" download>4K PNG 저장 ↓</a></figcaption>
+    </figure>
+  </section>
+  <section class="illustration" id="exercise" aria-labelledby="exercise-title">
+    <div>
+      <p class="kicker">02 · 모의훈련</p>
+      <h2 id="exercise-title">두 복구 목표를 모두 달성했을까요?</h2>
+      <p>09시에 주문 접수가 중단됐습니다. 출하 마감은 17시로, 허용 한계는 8시간입니다. 업무 재개 기준은 30분 동안 긴급 주문 10건 이상을 중복 없이 출하팀에 인계하는 것입니다.</p>
+      <dl>
+        <dt>RTO 충족 · 목표 2시간</dt><dd>10시부터 30분간 12건을 중복 없이 인계했습니다. 10시 30분에 재개를 확인했으므로 목표보다 30분 빠릅니다.</dd>
+        <dt>초기 복원본의 RPO 미달 · 목표 15분</dt><dd>08시 45분까지 기록이 필요했지만 08시 40분까지만 복원됐습니다. 공백은 20분으로 허용치를 5분 넘겼습니다.</dd>
+      </dl>
+      <p>11시 20분에 누락 주문 4건을 복원하고, 12시에 정상 복귀를 승인했습니다. 모든 수치는 훈련용 예시입니다.</p>
+    </div>
+    <figure>
+      <a href="../../assets/iso22301/order-exercise-ko.png"><img src="../../assets/iso22301/order-exercise-ko.png" width="3840" height="2160" loading="lazy" decoding="async" alt="주문 처리 모의훈련 결과. 업무 재개는 90분으로 목표를 충족했으나 초기 데이터 공백은 20분으로 목표를 5분 초과"></a>
+      <figcaption><a href="../../assets/iso22301/order-exercise-ko.png">모의훈련 크게 보기 ↗</a><a href="../../assets/iso22301/order-exercise-ko.png" download>4K PNG 저장 ↓</a></figcaption>
+    </figure>
+  </section>
+</div>
+<div class="case"><article><h2>함께 읽을 자료</h2><div class="related"><a href="../../#iso-22301-clauses">ISO 22301 조항 살펴보기 ↗</a><a href="../energy/">전력 사용량이 줄어든 달 ↗</a><a href="../near-miss/">다시 보고된 아차사고 ↗</a></div></article>
 <aside><p class="kicker">관련 교육</p><h2>ISO 22301</h2><p>업무 중단에 대비하고 싶습니다</p>
 <a class="detail" href="../../iso-auditor-training/#iso-22301">교육 내용 확인 →</a>
 <a class="action" href="../../?course=iso-22301#contact">개인 교육 문의</a>
