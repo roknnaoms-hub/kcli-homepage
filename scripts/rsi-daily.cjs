@@ -29,14 +29,18 @@ const check = {
     ['심사원수','audit-time'],['문서검토','audit-information'],['ISO9001','c9001'],['ISO 14001 조항','s14001'],
     ['개인정보보호 교육','c27701'],['인공지능경영 교육','c42001'],['지식그래프','graph'],['국방품질','dqms'],
     ['재귀적 자기개선','rsi'],['AI 논문 102편','papers'],['품질 경영 원칙','quality-principles'],['교육 문의','contact'],
-    ['강의실','login'],['교육 일정','fees'],['전문성 개발','auditor-cpd'],['심사 절차','audit-procedure']
+    ['강의실','login'],['교육 일정','fees'],['전문성 개발','auditor-cpd'],['심사 절차','audit-procedure'],
+    ['ISO19011교육시간','safety-core'],['ISO 19011:2026 교육비','safety-tasks'],['2027 ISO 9001','safety-tasks'],
+    ['ISO 19011 12시간','class'],['ISO 19011 로그인','login'],['ISO 19011 수료증','certificate']
   ],
   en: [
     ['login','login'],['course fees','fees'],['IAF','codes'],['ISO/IEC 42001','c42001'],
     ['audit sampling','audit-sampling'],['auditor competence','auditor-competence'],['ISO 9001 requirements','s9001'],['occupational safety course','c45001'],
     ['information security','c27001'],['registration fees','register'],['RSI','rsi'],['knowledge graph','graph'],
     ['training history','history'],['AI research','research'],['defense quality','dqms'],['audit time','audit-time'],
-    ['quality practice','goals'],['RAG','rag'],['business continuity','c22301'],['AI training','c42001']
+    ['quality practice','goals'],['RAG','rag'],['business continuity','c22301'],['AI training','c42001'],
+    ['ISO 19011 hours','safety-core'],['ISO/IEC 27001:2022 fees','safety-tasks'],['2027 ISO 45001 tuition','safety-tasks'],
+    ['ISO 19011 classroom','class'],['ISO 19011 sign in','login'],['ISO 19011 certificate','certificate']
   ]
 };
 const eps=1e-10;
