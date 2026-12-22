@@ -1,7 +1,8 @@
 // The public search and offline evaluator use the same index and ranking function.
 (() => {
   'use strict';
-  const defaults = [2, 2, 2];
+  // Use the verified title-first ranking before the config loads and if it fails.
+  const defaults = [3, 2, 2];
   function valid(w) {
     return Array.isArray(w) && w.length === 3 && w.every(n => Number.isInteger(n) && n >= 1 && n <= 6);
   }

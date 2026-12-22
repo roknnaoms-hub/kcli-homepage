@@ -3,7 +3,7 @@
 // Standard output is the evaluation record. --write updates one local JSON only on acceptance.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const {valid, rank, labels, catalogue} = require('../js/topic-search.js');
+const {valid, rank, labels, catalogue, defaults} = require('../js/topic-search.js');
 const config = 'js/topic-weights.json';
 const read = name => fs.readFileSync(name, 'utf8');
 const languages = ['ko','en'];
@@ -211,12 +211,13 @@ if(require.main===module) {
   const date=new Date(Date.now()+9*3600000).toISOString().slice(0,10).replaceAll('-','');
   const seed=Number(process.env.RSI_SEED || date);
   assert(Number.isSafeInteger(seed) && seed>=0 && seed<=4294967295);
+  const fallback=score(corpus,check,defaults);
   const {next,record}=optimize(state,corpus,seed);
   if(process.argv.includes('--write') && record.accepted) {
     assert(full,'Check all destinations with --full before updating');
     assert.equal(raw,read(config));
     fs.writeFileSync(config,JSON.stringify(next)+'\n');
   }
-  console.log(JSON.stringify({full,checked,topics:languages.map(l=>corpus[l].length),...record},null,2));
+  console.log(JSON.stringify({full,checked,topics:languages.map(l=>corpus[l].length),fallback:{n:fallback.n,top:fallback.top,hit:fallback.hit},...record},null,2));
 }
 module.exports={build,gate,score,train,check,optimize,validateState};
