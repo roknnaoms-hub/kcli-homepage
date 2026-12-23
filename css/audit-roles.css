@@ -1,0 +1,90 @@
+/* KCLI learning resources | ISO, CISA and Korean supervision */
+body { background:#fff; }
+.container { --container:1100px; }
+.header-inner { height:68px; }
+.language-switch { color:var(--navy-2); font-weight:700; padding:.6rem 0 .6rem .8rem; }
+.roles { padding:106px 0 50px; line-height:1.75; overflow-wrap:anywhere; }
+.roles:lang(ko) { word-break:keep-all; }
+.roles a, .language-switch:hover { color:#115a80; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.23em; }
+.roles a:hover { color:var(--navy); text-decoration-thickness:2px; }
+a:focus-visible,summary:focus-visible { outline:3px solid #14819b; outline-offset:4px; }
+:where(a,summary) { scroll-margin-block:85px; }
+.roles .meta, .roles nav { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem 1.5rem; }
+.roles .meta { justify-content:space-between; color:#4b6176; font-size:.92rem; }
+.roles .meta a { font-weight:700; }
+.roles h1,.roles h2,.roles h3 { line-height:1.32; color:var(--navy); text-wrap:balance; letter-spacing:-.035em; }
+.roles h1 { font-size:clamp(2rem,4vw,2.8rem); margin:1.55rem 0 .85rem; }
+.roles .lead { font-size:clamp(1.06rem,2.1vw,1.21rem); max-width:55rem; color:#324e69; margin:0 0 1.55rem; }
+.roles nav { border-block:1px solid #b9cbd7; gap:0 1.65rem; padding:.4rem 0; font-size:.98rem; }
+.roles nav a { color:var(--navy-2); text-decoration:none; padding:.45rem 0; font-weight:700; }
+.roles nav a:hover { text-decoration:underline; }
+.roles section { padding:2.35rem 0; border-bottom:1px solid var(--line); scroll-margin-top:60px; }
+.roles h2 { margin:0 0 .75rem; font-size:clamp(1.45rem,3vw,1.9rem); }
+.roles h3 { font-size:1.23rem; margin:1.75rem 0 .5rem; }
+.roles p { margin:.6rem 0; }
+.roles section > :last-child { margin-bottom:0; }
+.roles table { width:100%; margin:1.35rem 0; border-collapse:collapse; table-layout:fixed; text-align:left; font-size:1rem; line-height:1.63; }
+.roles caption { text-align:left; font-size:.92rem; margin-bottom:.55rem; color:#47627c; font-weight:600; }
+.roles th,.roles td { padding:.9rem 1rem; vertical-align:top; border-bottom:1px solid #d2dfe6; }
+.roles thead th { background:var(--navy); color:white; }
+.roles thead th:first-child { width:21%; }
+.roles .roles-table thead th:first-child { width:15%; }
+.roles tbody th { background:#f2f6f9; color:var(--navy-2); }
+.roles td+td { border-left:1px solid #e5ebee; }
+.roles-table thead th:nth-child(2) { box-shadow:inset 0 4px #9ec791; }
+.roles-table thead th:nth-child(3) { box-shadow:inset 0 4px #679dd8; }
+.roles-table thead th:nth-child(4) { box-shadow:inset 0 4px #89d8ef; }
+.roles .roles-table tbody tr:first-child td { font-weight:700; color:#103c62; background:#f5f9fb; }
+.roles .weights thead th:first-child { width:25%; }
+.weights th:nth-child(2) { width:16%; }
+.weights .meter { display:block; margin:.35rem 0; height:6px; width:100%; background:#e3ecf2; }
+.weights .meter::before { content:''; display:block; height:100%; background:#247592; width:var(--pct); }
+.m18 { --pct:18%; } .m12 { --pct:12%; } .m26 { --pct:26%; }
+.roles .answer { margin:1.2rem 0; padding:1rem 1.25rem; background:#f1f6fa; border-left:4px solid var(--navy-2); }
+.roles .answer strong { color:var(--navy); }
+.roles ol { padding-left:1.5rem; }
+.roles li { padding-left:.3rem; margin:.5rem 0; }
+.roles li::marker { color:var(--navy-2); font-weight:800; }
+.roles .scenario b { font-size:.92rem; color:#135b76; margin-right:.5rem; }
+.roles details { background:#f5f3ec; padding:0 1.1rem; }
+.roles summary { padding:.95rem 0; cursor:pointer; color:var(--navy-2); font-weight:700; }
+.roles details p { margin:0; padding-bottom:1.1rem; }
+.roles .more { font-weight:600; margin-top:1rem; }
+.roles dl { display:grid; grid-template-columns:22% 1fr; margin:1rem 0; }
+.roles dt,.roles dd { border-top:1px solid var(--line); margin:0; padding:.9rem 0; }
+.roles dt { font-weight:700; padding-right:1rem; color:var(--navy-2); }
+.roles .end { border:0; padding-top:1.5rem; }
+.roles .end a:last-child { margin-left:auto; }
+@media (max-width:800px) {
+  .container { width:calc(100% - 36px); }
+  .header-inner { height:62px; }
+  .brand { gap:7px; }
+  .brand small { font-size:.66rem; }
+  .roles { padding-top:86px; }
+  .roles .meta { font-size:.83rem; gap:.3rem .8rem; }
+  .roles h1 { font-size:clamp(1.65rem,6.6vw,2.1rem); margin-top:1.15rem; }
+  .roles nav { font-size:.93rem; column-gap:1.1rem; }
+  .roles section { padding:1.8rem 0; }
+  .roles table,.roles tbody,.roles tr,.roles th,.roles td,.roles caption,.roles dl { display:block; width:100%; }
+  .roles thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .roles tbody th { background:var(--navy); color:white; padding:.6rem .85rem; }
+  .roles td { padding:.7rem .35rem; }
+  .roles td+td { border-left:0; }
+  .roles td::before { content:attr(data-label); display:block; color:#135b76; font-size:.9rem; font-weight:700; margin-bottom:.1rem; }
+  .roles td:last-child { border-bottom:0; padding-bottom:1.15rem; }
+  .roles tr:last-child td:last-child { border-bottom:1px solid var(--line); }
+  .roles .roles-table tbody tr:first-child td { background:white; }
+  .roles .meter { width:60%; display:inline-block; vertical-align:middle; margin-left:.7rem; }
+  .roles dt { padding-bottom:.15rem; }
+  .roles dd { padding-top:0; border:0; }
+}
+@media (max-width:380px) { .brand small { display:none; } }
+@media print {
+  .site-header,.skip-link,.roles nav,.roles .more { display:none; }
+  .roles { padding:0; width:100%; font-size:10pt; }
+  .roles section { padding:1rem 0; }
+  .roles tr,.roles details { break-inside:avoid; }
+  .roles h2,.roles h3 { break-after:avoid; }
+  .roles thead th,.roles tbody th { color:#111; background:#fff; }
+  .roles details::details-content { content-visibility:visible; }
+}

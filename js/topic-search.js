@@ -145,6 +145,9 @@
       }
       add('s'+num, clauses+'#iso-'+num+'-clauses', name+' 조항 · '+ko, name+' clauses · '+title, '요구사항 목록 규격 requirements sections', alias+' 표준 standard '+version(num));
     }
+    add('audit-roles','./audit-roles/','ISO 인증심사원·CISA·정보시스템감리원 비교','ISO auditors, CISA and Korean IT supervision compared',
+      'CISA ISACA IT 감사 정보시스템 감사사 국제공인정보시스템감사사 정보시스템감리사 감리원 수석감리원 감리 유사자격 감리원증 자격 인정 CPE 계속교육 IT audit Korean information systems supervision certification auditor',
+      'ISO 19011 27001 42001 내부통제 퇴직자 계정 생성형 AI 사례 audit controls access review');
     add('iso-lean-six-sigma','./lean-six-sigma/','ISO 9001과 린 6시그마 비교','ISO 9001 and Lean Six Sigma compared',
       'ISO와 린6시그마 비교분석 린식스시그마 린 시그마 LSS ISO 9001:2026 vs Lean 6 Sigma PDCA DMAIC DPMO Cpk DOWNTIME 8대 낭비 공정능력지수 ISO 13053 ISO 18404',
       '개선과제 수료증 오류율 심사 증거 lean six sigma comparison defects process capability');
