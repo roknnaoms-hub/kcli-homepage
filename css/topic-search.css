@@ -12,6 +12,40 @@
 .topic-links a + a { border-top: 1px solid #e3e8eb; }
 .topic-links a:hover, .topic-links a:focus-visible { color: #0b517f; text-decoration: underline; text-underline-offset: 4px; }
 .topic-links span { display: block; padding: 9px 0; }
+.topic-shortcuts:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  margin-top: 7px;
+}
+.topic-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 5px 12px;
+  border: 1px solid #c2d2da;
+  border-radius: 2rem;
+  color: #214c6a;
+  background: #edf3f5;
+  font-size: .84rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.topic-shortcuts a:hover, .topic-shortcuts a:focus-visible {
+  background: var(--navy-2);
+  color: white;
+}
+.topic-shortcuts a:focus-visible { outline: 2px solid #285777; outline-offset: 2px; }
+@media (max-width: 540px) {
+  .topic-shortcuts:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .topic-shortcuts a { min-height: 44px; padding: 5px 6px; }
+  .topic-shortcuts a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 @media print { .topic-finder { display: none; } }
 
 /* The course plan and hours are available without JavaScript. */

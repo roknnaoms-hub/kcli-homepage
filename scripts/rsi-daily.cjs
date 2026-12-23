@@ -31,7 +31,15 @@ const check = {
     ['재귀적 자기개선','rsi'],['AI 논문 102편','papers'],['품질 경영 원칙','quality-principles'],['교육 문의','contact'],
     ['강의실','login'],['교육 일정','fees'],['전문성 개발','auditor-cpd'],['심사 절차','audit-procedure'],
     ['ISO19011교육시간','safety-core'],['ISO 19011:2026 교육비','safety-tasks'],['2027 ISO 9001','safety-tasks'],
-    ['ISO 19011 12시간','class'],['ISO 19011 로그인','login'],['ISO 19011 수료증','certificate']
+    ['ISO 19011 12시간','class'],['ISO 19011 로그인','login'],['ISO 19011 수료증','certificate'],
+    ['군 간부 PDCA','military-pdca'],['심사 자격 비교','audit-roles'],['린 6시그마','iso-lean-six-sigma'],
+    ['RSI','rsi'],['RSI 승인 절차','rsi-approval'],['17개 통제장치','rsi-controls'],
+    ['RSI 심사 증거','rsi-audit'],['RSI 발전연표','rsi-architecture'],['강화학습 RSI 차이','rl-rsi'],
+    ['AI 발전연표','ai-history'],['심사 기본 용어','audit-glossary'],['교육안내서','handbooks'],
+    ['터틀 다이어그램','turtle-diagram'],['ISO 9001 교재','iso-9001-visuals'],['ISO 19011 교재','iso-19011-visuals'],
+    ['ISO9001 7.2','iso-9001-competence'],['특채 승인','iso-9001-concession'],['ISO 9001 9.1','iso-9001-performance'],
+    ['수강 신청','fees'],['ISO 19011 강의실','class'],['ISO19011동영상','login'],['ISO 45001','c45001'],
+    ['ISO 9001:2026 강의실','login'],['ISO/IEC 27001:2022 로그인','login'],['ISO 22301 수강료','fees']
   ],
   en: [
     ['login','login'],['course fees','fees'],['IAF','codes'],['ISO/IEC 42001','c42001'],
@@ -40,9 +48,26 @@ const check = {
     ['training history','history'],['AI research','research'],['defense quality','dqms'],['audit time','audit-time'],
     ['quality practice','goals'],['RAG','rag'],['business continuity','c22301'],['AI training','c42001'],
     ['ISO 19011 hours','safety-core'],['ISO/IEC 27001:2022 fees','safety-tasks'],['2027 ISO 45001 tuition','safety-tasks'],
-    ['ISO 19011 classroom','class'],['ISO 19011 sign in','login'],['ISO 19011 certificate','certificate']
+    ['ISO 19011 classroom','class'],['ISO 19011 sign in','login'],['ISO 19011 certificate','certificate'],
+    ['Military PDCA','military-pdca'],['Audit roles','audit-roles'],['Lean Six Sigma','iso-lean-six-sigma'],
+    ['RSI approval','rsi-approval'],['17 controls','rsi-controls'],['RSI audit','rsi-audit'],
+    ['RSI architecture','rsi-architecture'],['RL and RSI','rl-rsi'],['AI timeline','ai-history'],
+    ['audit glossary','audit-glossary'],['auditor handbooks','handbooks'],['turtle diagram','turtle-diagram'],
+    ['ISO 9001 textbook','iso-9001-visuals'],['ISO 19011 textbook','iso-19011-visuals'],
+    ['ISO 9001 7.2','iso-9001-competence'],['ISO 9001 8.7','iso-9001-concession'],['ISO 9001 9.1','iso-9001-performance'],
+    ['sign up','fees'],['ISO 19011 videos','login'],['ISO 45001','c45001'],
+    ['ISO/IEC 27001:2022 login','login'],['ISO 53001 tuition','fees'],['ISO 9001 training cost','safety-tasks']
   ]
 };
+// Exercise the shared LMS and enquiry routes independently of the catalogue's aliases.
+for (const n of [9001,14001,45001,22301,27001,27701,42001,53001,19011]) {
+  check.ko.push(['ISO '+n+' 교육일정','fees'],['ISO'+n+'로그인','login']);
+  check.en.push(['ISO '+n+' schedule','fees'],['ISO '+n+' login','login']);
+  if (n !== 19011) {
+    check.ko.push(['ISO '+n+' 강의실','login']);
+    check.en.push(['ISO '+n+' classroom','login']);
+  }
+}
 const eps=1e-10;
 function validateState(s) {
   assert.equal(s.schema,1);
@@ -77,6 +102,9 @@ function build(full) {
     docs.linkTests=[...queriesByText].filter(([q,id])=>id && ![...train[lang],...check[lang]].some(([text])=>q===text));
     assert(docs.linkTests.length>0);
     assert.equal(new Set(docs.map(d=>d.id)).size,docs.length);
+    for (const q of ['ISO 9001:2015 로그인','ISO 9001:2015 login','ISO 99999 classroom','ISO 99999 강의실']) {
+      assert.equal(rank(docs,q,defaults).length,0,lang+' '+q+' must not link to a different standard or edition');
+    }
     for(const {id,href} of docs) {
       if(id==='login') {
         assert.equal(href,'https://kcli-iso19011-records.roknaoms.chatgpt.site/classroom'+(en?'?lang=en':''));

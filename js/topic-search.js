@@ -11,15 +11,16 @@
     .replace(/\b(\d{4,5})(?!년)(?=[가-힣a-z])/g, '$1 ')
     .replace(/[^a-z0-9가-힣]+/g, ' ').trim();
   const flat = s => clean(s).replaceAll(' ', '');
+  // Course numbers and editions must match the published guide, including for shared services.
+  const edition = {
+    19011:'2026', 9001:'2026', 14001:'2026', 45001:'2018', 22301:'2019',
+    27001:'2022', 27701:'2025', 42001:'2023', 53001:'2026'
+  };
+  const estimated = [19011, 9001, 14001, 45001, 27001, 27701, 42001];
   function catalogue(en, links) {
     const docs = [];
-    // Match the published course guide. Only seven courses have 2027 estimates.
-    const edition = {
-      19011:'2026', 9001:'2026', 14001:'2026', 45001:'2018', 22301:'2019',
-      27001:'2022', 27701:'2025', 42001:'2023', 53001:'2026'
-    };
     const version = number => number + ':' + edition[number];
-    const priced = [19011, 9001, 14001, 45001, 27001, 27701, 42001].map(version).join(' ');
+    const priced = estimated.map(version).join(' ');
     const practice = en ? './audit-practice/' : '';
     const about = en ? './institute/' : '';
     const clauses = en ? './clauses/' : '';
@@ -30,12 +31,12 @@
       const fields = values.map(s => ({flat:flat(s), words:clean(s).split(' ')}));
       docs.push({id, href, title, labels:refs.map(flat), fields});
     }
-    add('login', 'https://kcli-iso19011-records.roknaoms.chatgpt.site/classroom' + (en ? '?lang=en' : ''), '수강생 로그인 · 온라인 강의실', 'Student sign-in · Online classroom', '로그인 강의실 수강 영상 시청 학습자 LMS login student sign in watch videos', '교육 온라인 수업 access ISO ' + version(19011));
+    add('login', 'https://kcli-iso19011-records.roknaoms.chatgpt.site/classroom' + (en ? '?lang=en' : ''), '수강생 로그인 · 공식 온라인 강의실', 'Student sign-in · Online classroom', '로그인 강의실 수강 영상 시청 학습자 LMS login student sign in watch videos 동영상 강의 듣기 강의실 입장 온라인강의실', '교육 온라인 수업 access ISO ' + version(19011));
     add('courses','./iso-auditor-training/', 'ISO 인증심사원 교육과정 비교', 'Compare ISO auditor courses', '연수교육 수강 과정 비교 선택 course guide training overview', '교육 신청 registration');
     add('resources',en ? '#learning' : '#learning-hub','분야별 학습자료','Learning resources','교육자료 학습자료 교재 learning resources study materials','ISO AI');
-    add('class','./iso-19011-classroom/', 'ISO 19011 강의실 · 교육 및 평가 절차', 'ISO 19011 classroom and assessment', '12시간 인정 12 hours 시험 워크숍 워크샵 필기평가 수료 조건 CBT workshop exam completion', '수강 절차 교육 training ' + version(19011));
+    add('class','./iso-19011-classroom/', 'ISO 19011 공개 강의실 · 교육 및 평가 절차', 'ISO 19011 classroom preview and assessment', '12시간 인정 12 hours 시험 워크숍 워크샵 필기평가 수료 조건 CBT workshop exam completion 미리보기', '수강 절차 교육 training ' + version(19011));
     add('certificate','./iso-19011-classroom/#cohort-notices','ISO 19011 회차별 수료·수료증 안내','ISO 19011 cohort and certificate information','수료증 재발급 재출력 수강이력 certificate reprint','교육 수료 completion ' + version(19011));
-    add('fees','./iso-auditor-training/#course-inquiries', '교육 일정·접수 문의', 'Course dates and enrolment', '수강료 교육비 비용 강의료 가격 교육일정 수강신청 학비 등록금 tuition price cost schedule course fees', '교육 문의 contact training');
+    add('fees','./iso-auditor-training/#course-inquiries', '교육 일정·접수 문의', 'Course dates and enrolment', '수강료 교육비 비용 강의료 가격 교육일정 수강신청 교육 신청 학비 등록금 tuition price cost schedule course fees enrollment sign up', '교육 문의 contact training');
     add('contact',en ? '#course-inquiries' : '#contact', '연구원 연락처·교육 문의', 'Contact KCLI', '전화 이메일 주소 위치 단체 문의 email phone address inquiries', '교육비 과정 신청 fees');
     add('register','./iqcs-auditor-registration/', 'IQCS 심사원 자격 등록', 'IQCS auditor registration', '심사원보 등록비 자격증 등급 심사원등록 구비 서류 auditor grades registration documents', '인증 교육 자격 비용 fees');
     add('codes','./audit-codes/', '산업분야별 심사코드', 'IAF sector codes', 'iaf 산업분류 업종 코드 심사코드 sector industry scope code', '심사원 등록 auditor');
@@ -44,7 +45,6 @@
     add('overseas-certification', '#overseas-certification', '해외인증제도 · KnowTBT', 'Overseas product certification · KnowTBT',
       '해외인증 기술규제 정보포털 국가별 인증제도 품목별 인증제도 해외 시행 예고 규제 수출 인증 의무 인증 강제 인증 자율 인증 제품인증 적합성평가 CE 표시 CE 마킹 HS 코드 WTO TBT Know TBT',
       '해외기술규제 무역기술장벽 해외제품인증 overseas certification export requirements certification by country product compliance technical barriers to trade CE marking HS code');
-    add('case','./iso-45001-case/', 'ISO 45001 조선소 안전보건 심사 사례', 'ISO 45001 shipyard audit case', '아차사고 조선소 위험성평가 near miss safety shipyard', '안전보건경영 안전 교육');
     add('history',about+'#records', '교육 실적과 연수 이력', 'Training history', '교육성과 교육실적 교육이력 수료인원 records track record attendance', '교육 실적 training');
     add('faq',about+'#faq', '자주 묻는 질문', 'Frequently asked questions', 'FAQ 질문 답변 도움 help', '교육 문의');
     add('policies',about+'#policies', '연구원 운영방침', 'Training policies', '공평성 품질방침 운영 정책 impartiality policy', '교육 연구원');
@@ -145,8 +145,21 @@
       }
       add('s'+num, clauses+'#iso-'+num+'-clauses', name+' 조항 · '+ko, name+' clauses · '+title, '요구사항 목록 규격 requirements sections', alias+' 표준 standard '+version(num));
     }
+    add('case','./iso-45001-case/', 'ISO 45001 조선소 안전보건 심사 사례', 'ISO 45001 shipyard audit case', '아차사고 조선소 위험성평가 near miss safety shipyard', '안전보건경영 안전 교육');
+    add('handbooks','./director/#books','KCLI 인증심사원 안내서','KCLI auditor handbooks','교육안내서 심사원 안내서 교재 도서 출판 auditor handbook publications');
+    add('audit-glossary',practice+'#audit-glossary','ISO 심사 기본 용어','Audit glossary','인증심사 용어집 심사용어 audit terminology definitions');
+    const quality = en ? practice : './iso-9001-learning/';
+    add('turtle-diagram',quality+'#turtle-diagram','ISO 9001 4.4 터틀 다이어그램','ISO 9001 4.4 Turtle diagram','프로세스 접근법 거북이 도표 process approach process map',version(9001));
+    add('iso-9001-competence',quality+'#iso-9001-competence','ISO 9001 7.2 역량','ISO 9001 7.2 Competence','적격성 역량평가 competence records',version(9001));
+    add('iso-9001-concession',practice+'#iso-9001-concession','ISO 9001 8.7 부적합 출력 관리와 특채','ISO 9001 8.7 Nonconforming outputs and concessions','특채 승인 양보 허가 concession',version(9001));
+    add('iso-9001-performance',practice+'#iso-9001-performance','ISO 9001 9.1 성과평가 사례','ISO 9001 9.1 Performance evaluation example','모니터링 측정 분석 평가 monitoring measurement analysis evaluation',version(9001));
+    for (const number of [9001, 19011]) {
+      const id = 'iso-'+number+'-visuals';
+      add(id,practice+'#'+id,'ISO '+number+' 교재 시각자료','ISO '+number+' textbook visuals',
+        '도해 교재 그림 학습자료 diagrams textbook illustrations',version(number));
+    }
     add('audit-roles','./audit-roles/','ISO 인증심사원·CISA·정보시스템감리원 비교','ISO auditors, CISA and Korean IT supervision compared',
-      'CISA ISACA IT 감사 정보시스템 감사사 국제공인정보시스템감사사 정보시스템감리사 감리원 수석감리원 감리 유사자격 감리원증 자격 인정 CPE 계속교육 IT audit Korean information systems supervision certification auditor',
+      'CISA ISACA IT 감사 정보시스템 감사사 국제공인정보시스템감사사 정보시스템감리사 감리원 수석감리원 감리 유사자격 감리원증 자격 인정 CPE 계속교육 IT audit roles Korean information systems supervision certification auditor',
       'ISO 19011 27001 42001 내부통제 퇴직자 계정 생성형 AI 사례 audit controls access review');
     add('iso-lean-six-sigma','./lean-six-sigma/','ISO 9001과 린 6시그마 비교','ISO 9001 and Lean Six Sigma compared',
       'ISO와 린6시그마 비교분석 린식스시그마 린 시그마 LSS ISO 9001:2026 vs Lean 6 Sigma PDCA DMAIC DPMO Cpk DOWNTIME 8대 낭비 공정능력지수 ISO 13053 ISO 18404',
@@ -172,8 +185,15 @@
     ];
     for (const [id,...fields] of auditTopics) add(id, practice+'#'+id, ...fields);
     add('ai','./ai-learning/','인공지능 기술 연결도','AI learning hub','인공지능 학습 AI기술 머신러닝 딥러닝 machine learning deep learning','AI 연구');
-    add('rsi','./ai-learning/rsi/','RSI · 재귀적 자기개선과 AI 거버넌스','Recursive self-improvement · RSI governance','RSI 자기개선 통제장치 감독 AI governance controls','인공지능 research');
-    add('rsi-architecture','./ai-learning/rsi/#architecture','RSI 기술 발전 과정과 아키텍처','History and architecture of RSI','RSI 기술 발전경과 인포그래픽 기술 아키텍처 다윈 괴델 머신 DGM Darwin Gödel Machine AlphaEvolve MASS 자기개선 루프 모델 미세 조정 LoRA infographic timeline architecture','Sakana AI 내부 외부 이중 루프 탐색 학습 dual loop history');
+    add('ai-history','./ai-learning/#ai-history','인공지능 발전 연표','History of AI','AI 발전연표 AI 역사 타임라인 AI timeline');
+    add('rsi','./ai-learning/rsi/','RSI · 재귀적 자기개선과 AI 거버넌스','RSI governance · Recursive self-improvement','RSI 자기개선 감독 AI governance','인공지능 research');
+    add('rsi-architecture','./ai-learning/rsi/#architecture','RSI 기술 발전 과정과 아키텍처','History and architecture of RSI','RSI 기술 발전경과 발전연표 인포그래픽 기술 아키텍처 다윈 괴델 머신 DGM Darwin Gödel Machine AlphaEvolve MASS 자기개선 루프 모델 미세 조정 LoRA infographic timeline architecture','Sakana AI 내부 외부 이중 루프 탐색 학습 dual loop history');
+    add('rsi-controls','./ai-learning/rsi/#structure','RSI 17개 통제장치와 역할','RSI · 17 controls and their roles',
+      '17개 구성요소 통제 장치 AI가 AI를 검증 When AI Checks AI elements safeguards oversight');
+    add('rsi-approval','./ai-learning/rsi/#approval','RSI 위험등급과 7단계 승인 절차','RSI risk tiers and approval process',
+      '위험 등급 승인권한 작업절차 인간 감독 후속 모델 7 steps risk levels human oversight successor model');
+    add('rsi-audit','./ai-learning/rsi/#audit','RSI 심사 질문과 증거 예시','RSI audit questions and evidence',
+      '감사 체크리스트 독립 평가 변경 이력 추적성 비상 중단 복구 audit checklist traceability evaluation');
     add('rl-rsi','./ai-learning/#rl-rsi','강화학습(RL)과 재귀적 자기개선(RSI) 비교','Reinforcement learning (RL) and recursive self-improvement (RSI)','강화학습과 RSI 비교분석 강화 학습 인포그래픽 알파고 제로 AlphaGo Zero STOP RL vs RSI infographic','보상 정책 개선 절차 연구 브리프');
     add('undercurrents','./ai-learning/undercurrents/','AI와 노동시장 · 핵심 통찰 | Anthropic Undercurrents','AI and the labour market | Anthropic Undercurrents','앤트로픽 언더커런츠 경제지수 수면 아래의 변화 Claude 클로드 생산성 고용 임금 재작업 업무 분장 인포그래픽 핵심통찰 AI 노동시장 Economic Index labor market productivity employment pay','심사보고서 성과지표 지식관리 검증');
     add('ai-planning','./ai-learning/ai-planning/','AI 시대의 BPR·ISP·ISMP','AI projects · BPR, ISP and ISMP','BPR ISP ISMP 업무재설계 업무 프로세스 혁신 정보화전략계획 정보시스템 마스터플랜 제안요청서 RFP 인수시험 business process reengineering information strategy plan information system master plan','경영전략 AI 기획');
@@ -231,6 +251,28 @@
   const readingKey = s => s.normalize('NFKC').toLowerCase().replace(/[\s.-]/g, '');
   const numberMatch = (field, word) => field.words.some(term =>
     term.startsWith(word) && !/^\d/.test(term.slice(word.length)));
+  // The LMS and the enquiry desk serve multiple standards. Recognise only explicit
+  // service requests, so these shared links never displace ordinary course results.
+  function serviceFor(query, editions) {
+    if (/^(?:수강신청|교육신청|signup|enrolment|enrollment)$/.test(query.replaceAll(' ',''))) return 'fees';
+    const words = query.split(' ');
+    const numbers = words.filter(t => Object.hasOwn(edition, t));
+    if (numbers.length !== 1) return;
+    const [number] = numbers;
+    if (editions.some(pair => pair !== number + edition[number])) return;
+    const request = words.filter(t => t !== 'iso' && t !== number && t !== edition[number]).join('');
+    const access = /^(?:수강생|학생|공식)?(?:온라인)?(?:강의실|강의영상|동영상강의|동영상|영상시청|강의듣기|로그인|로그인하기|lms)(?:로그인|입장|바로가기|시청)?$/;
+    const accessEn = /^(?:student)?(?:online)?(?:lms|login|signin|classroom|videos?|watchvideos?)(?:login|signin|access)?$/;
+    if (access.test(request) || accessEn.test(request)) {
+      // The stand-alone ISO 19011 classroom page also provides a public preview.
+      if (number === '19011' && /^(강의실|classroom)$/.test(request)) return;
+      return 'login';
+    }
+    if (/^(?:교육|수강|과정|강의|개강|course|training)?(?:일정|일자|신청|접수|신청방법|문의|schedule|dates?|enrolment|enrollment|signup|apply)$/.test(request)) return 'fees';
+    if (number === '19011' && /^(?:교육시간|수업시간|hours|coursehours|duration)$/.test(request)) return 'safety-core';
+    if (/^(?:교육비|수강료|강의료|가격|비용|(?:course|training)?(?:fees?|cost|price|tuition))$/.test(request))
+      return estimated.includes(Number(number)) ? 'safety-tasks' : 'fees';
+  }
   function rank(docs, raw, w) {
     const name = readingKey(raw.slice(0,80));
     const reading = docs.find(d => d.names?.includes(name));
@@ -240,11 +282,14 @@
     const editions = Array.from(raw.slice(0,80).normalize('NFKC').matchAll(/(\d{4,5})\s*:\s*(\d{4})/g),
       ([, standard, year]) => standard + year);
     if (!query) return [];
+    const service = serviceFor(query, editions);
+    if (service) return docs.filter(d => d.id === service).map(d => ({...d, score:1}));
     const tokens = [...new Set(query.split(' '))].slice(0,10);
     const phrase = flat(query);
     const hits = [];
     for (const d of docs) {
       if (d.names) continue;
+      if (tokens.includes('rsi') && !d.fields.some(f => f.words.includes('rsi'))) continue;
       if (editions.some(pair => !d.fields.some(field => field.flat.includes(pair)))) continue;
       let score = 0, matched = 0;
       for (const word of tokens) {
@@ -285,6 +330,39 @@
   const status = box.querySelector('[role="status"]');
   const target = new URL('topic-weights.json', document.currentScript.src);
   const docs = catalogue(en, labels(document.querySelector('main').innerHTML));
+  // Short labels keep the first screen compact. Reuse the verified catalogue URLs.
+  const shortcuts = document.createElement('nav');
+  shortcuts.className = 'topic-shortcuts';
+  shortcuts.setAttribute('aria-label', en ? 'Learning shortcuts' : '학습자료 바로가기');
+  results.after(shortcuts);
+  function linkFor(topic, title = topic.title) {
+    const link = document.createElement('a');
+    link.href = topic.href;
+    if (topic.id === 'login') link.target = '_top';
+    link.textContent = title;
+    return link;
+  }
+  function quickLinks(emptySearch) {
+    const items = emptySearch ? [
+      ['military-pdca','군 간부 PDCA','Military PDCA'],
+      ['audit-roles','심사 자격 비교','Audit roles'],
+      ['iso-lean-six-sigma','린 6시그마','Lean Six Sigma'],
+      ['rsi','RSI','RSI']
+    ] : [
+      ['courses','교육과정 비교','Compare courses'],
+      ['resources','학습자료','Resources'],
+      ['login','수강생 로그인','Student sign-in']
+    ];
+    shortcuts.replaceChildren();
+    for (const [id, ko, english] of items) {
+      const topic = docs.find(d => d.id === id);
+      if (!topic) continue;
+      const link = linkFor(topic, en ? english : ko);
+      link.title = topic.title;
+      shortcuts.append(link);
+    }
+    shortcuts.hidden = false;
+  }
   // Keep the learning menus and search results on the same destinations.
   const menus = document.querySelectorAll('#learning-hub .path-links, #learning .path-links, #ai-learning-resources .ai-management-links');
   for (const id of ['science', 'undercurrents']) {
@@ -329,23 +407,21 @@
   let weights = defaults;
   function hide() {
     results.hidden = true;
+    results.replaceChildren();
     status.textContent = '';
+    quickLinks(true);
   }
   function show() {
     if (!field.value.trim()) { hide(); return; }
     const hits = rank(docs, field.value, weights);
     results.replaceChildren();
-    for (const hit of hits) {
-      const link = document.createElement('a');
-      link.href = hit.href;
-      if (hit.id === 'login') link.target = '_top';
-      link.textContent = hit.title;
-      results.append(link);
-    }
+    shortcuts.hidden = true;
+    for (const hit of hits) results.append(linkFor(hit));
     if (!hits.length) {
       const tip = document.createElement('span');
       tip.textContent = en ? 'No results. Try a standard number or a shorter term.' : '검색 결과가 없습니다. 규격 번호나 짧은 주제어를 입력해 주세요.';
       results.append(tip);
+      quickLinks(false);
     }
     status.textContent = hits.length ? (en ? 'Results shown: '+hits.length : '검색 결과 '+hits.length+'건 표시') : results.textContent;
     results.hidden = false;
@@ -357,18 +433,19 @@
     if (first) first.focus();
     else field.focus();
   }
+  show();
   box.hidden = false;
   field.addEventListener('input', show);
   field.addEventListener('focus', show);
   box.querySelector('button').addEventListener('click', search);
   box.addEventListener('keydown', e => {
     if (e.isComposing || e.keyCode === 229) return;
-    if (e.key === 'Escape') { e.preventDefault(); field.focus(); hide(); }
+    if (e.key === 'Escape' && !results.hidden) { e.preventDefault(); field.focus(); hide(); }
     if (e.key === 'Enter' && e.target === field) { e.preventDefault(); search(); }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     if (e.target === field && results.hidden) show();
-    const links = Array.from(results.querySelectorAll('a'));
-    if (results.hidden || !links.length) return;
+    const links = Array.from((shortcuts.hidden ? results : shortcuts).querySelectorAll('a'));
+    if (!links.length) return;
     e.preventDefault();
     const i = links.indexOf(e.target);
     const next = e.key === 'ArrowDown' ? Math.min(i+1, links.length-1) : i-1;
