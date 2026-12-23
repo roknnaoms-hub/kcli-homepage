@@ -43,11 +43,12 @@
         <a class="auditor-inline-link" href="./state-of-ai/">State of AI Report trends</a>
         <a class="auditor-inline-link" href="./ai-ready-data/">AI-Ready Data assessment</a>
         <a class="auditor-inline-link" href="../audit-practice/#ai-pdca">PDCA for AI-assisted quality control</a>
+        <a class="auditor-inline-link" href="#ml-dataset">Supervised learning · iris classification</a>
+        <a class="auditor-inline-link" href="#ml-clustering">Unsupervised learning · clustering irises</a>
         <a class="auditor-inline-link" href="#rl-taxonomy">Reinforcement learning taxonomy</a>
         <a class="auditor-inline-link" href="#rl-rsi">Reinforcement learning and RSI</a>
         <a class="auditor-inline-link" href="./rsi/#architecture">RSI history and architecture</a>
         <a class="auditor-inline-link" href="./rsi/">RSI governance</a>
-        <a class="auditor-inline-link" href="#ml-dataset">Data exercise</a>
         <a class="auditor-inline-link" href="#llm-rag-lab">Document retrieval lab</a>
         <a class="auditor-inline-link" href="#ai-system-architecture">ISO/IEC 42001 and AIMS</a>
       </nav>
@@ -286,12 +287,14 @@
             <p class="ml-signal">Inputs paired with known labels</p>
             <p>Learn the relationship between inputs and outputs to predict a category or numerical value for a new input.</p>
             <p class="ml-example"><strong>Example</strong> Classify an iris species or predict the service life of a component.</p>
+            <a class="auditor-inline-link" href="#ml-dataset">Iris classification exercise</a>
           </article>
           <article>
             <h3>Unsupervised learning</h3>
             <p class="ml-signal">Unlabelled observations</p>
             <p>Find groups or underlying structure in observations. Common approaches include clustering and dimensionality reduction.</p>
             <p class="ml-example"><strong>Example</strong> Group customers by usage pattern and interpret the characteristics of each group.</p>
+            <a class="auditor-inline-link" href="#ml-clustering">Iris clustering example</a>
           </article>
           <article>
             <h3>Reinforcement learning</h3>
@@ -302,62 +305,6 @@
             <a class="auditor-inline-link" href="#rl-rsi">Compare reinforcement learning and RSI</a>
           </article>
         </div>
-      </section>
-
-      <section id="rl-taxonomy" aria-labelledby="rl-taxonomy-title">
-        <div class="rl-guide">
-          <div class="rl-heading">
-            <h2 id="rl-taxonomy-title">Reinforcement learning taxonomy</h2>
-            <a href="../../ai-learning/#rl-taxonomy" hreflang="ko" lang="ko">한국어</a>
-          </div>
-          <p>Does training in a simulator make an agent model-based? Look at how the agent uses a model of its environment to predict what an action will do.</p>
-          <div class="rl-files">
-            <a class="ml-download" href="../../assets/ai-learning/rl-taxonomy-ko.pdf" type="application/pdf" hreflang="ko" target="_blank" rel="noopener">Open Korean PDF <span aria-hidden="true">↗</span><span class="sr-only"> (new tab)</span></a>
-            <a href="../../assets/ai-learning/rl-taxonomy-ko.png" type="image/png" hreflang="ko" download="KCLI_RL_Taxonomy_KO.png">Download Korean PNG <span aria-hidden="true">↓</span></a>
-          </div>
-          <div class="rl-tree">
-            <p class="rl-root">Does the agent simulate outcomes with an environment model?</p>
-            <div class="rl-branch">
-              <h3>Model-free</h3>
-              <p>The agent learns action values or a policy, the rule for choosing actions, directly from experience.</p>
-              <dl>
-                <dt>Value-based</dt><dd>SARSA · Q-learning · DQN · DRQN</dd>
-                <dt>Policy optimisation</dt><dd>REINFORCE · PPO-Clip · SAC</dd>
-              </dl>
-            </div>
-            <div class="rl-branch rl-model">
-              <h3>Model-based</h3>
-              <p>The agent uses predicted outcomes to plan actions or generate simulated experience for learning.</p>
-              <dl>
-                <dt>Planning and simulation</dt><dd>Dyna-Q · MuZero · Dreamer</dd>
-              </dl>
-            </div>
-          </div>
-          <p class="rl-example"><strong>PPO trained in a simulator</strong> remains model-free when it learns only from the actions it takes and the rewards it observes. MuZero uses a learned model to explore possible moves before choosing one.</p>
-          <details>
-            <summary>Three other ways to classify an algorithm</summary>
-            <dl>
-              <dt>Does the agent collect new experience?</dt>
-              <dd>Online learning gathers more data during training. Offline learning uses a fixed dataset collected in advance.</dd>
-              <dt>Which policy collected the experience?</dt>
-              <dd>On-policy methods such as SARSA and PPO use data from the policy being updated. Off-policy methods such as DQN and SAC can also use data from other policies. DQN can train online while reusing past experience.</dd>
-              <dt>How does the agent represent the return?</dt>
-              <dd>DQN estimates the expected return. Distributional methods such as C51, QR-DQN, IQN and DSAC learn the distribution of returns. Two routes with the same mean can have different probabilities of a low score.</dd>
-            </dl>
-          </details>
-          <details>
-            <summary>Inside the Korean PDF · examples and sources</summary>
-            <ol>
-              <li>The taxonomy and <a href="https://arxiv.org/abs/2606.11087v2">Q-Guided Flow (2026 preprint)</a>, which guides action generation at test time.</li>
-              <li>Eight algorithms compared, with illustrative examples of route selection and speed control for a ship’s cooling water pump.</li>
-              <li>Sixteen references keyed to the diagram. Select a title for the paper or its publication details.</li>
-            </ol>
-          </details>
-        </div>
-        <a class="rl-figure" href="../../assets/ai-learning/rl-taxonomy-ko.png" type="image/png" hreflang="ko" target="_blank" rel="noopener">
-          <img src="../../assets/ai-learning/rl-taxonomy-ko.webp" width="1120" height="1584" loading="lazy" decoding="async" alt="Korean chart grouping value learning and policy optimisation under model-free RL and planning and simulation under model-based RL. It also covers three other classification criteria and QGF.">
-          <span>Enlarge the Korean chart (new tab) <span aria-hidden="true">↗</span></span>
-        </a>
       </section>
 
       <section id="ml-dataset" class="ml-dataset" aria-labelledby="ml-dataset-title">
@@ -428,6 +375,68 @@
             <figcaption>All three species overlap in sepal length and width. The same observations are easier or harder to distinguish depending on which features you compare.</figcaption>
           </figure>
         </div>
+      </section>
+
+      <section id="ml-clustering" class="ml-dataset" aria-labelledby="ml-clustering-title">
+        <h2 id="ml-clustering-title">Unsupervised learning · clustering irises</h2>
+        <p>Hide the species labels for <a class="auditor-inline-link" href="#ml-dataset">training samples 1, 51 and 101</a>. Use only petal length and width. If you group the closest pair first, which two samples form the first cluster?</p>
+        <p class="ml-data-check"><strong>Samples 51 and 101</strong> are closest. Plotting the two measurements as coordinates puts them about 1.70 cm apart in a straight line. Reveal the labels and you will see that they belong to different species. Similar measurements do not guarantee a shared species.</p>
+      </section>
+
+      <section id="rl-taxonomy" aria-labelledby="rl-taxonomy-title">
+        <div class="rl-guide">
+          <div class="rl-heading">
+            <h2 id="rl-taxonomy-title">Reinforcement learning taxonomy</h2>
+            <a href="../../ai-learning/#rl-taxonomy" hreflang="ko" lang="ko">한국어</a>
+          </div>
+          <p>Does training in a simulator make an agent model-based? Look at how the agent uses a model of its environment to predict what an action will do.</p>
+          <div class="rl-files">
+            <a class="ml-download" href="../../assets/ai-learning/rl-taxonomy-ko.pdf" type="application/pdf" hreflang="ko" target="_blank" rel="noopener">Open Korean PDF <span aria-hidden="true">↗</span><span class="sr-only"> (new tab)</span></a>
+            <a href="../../assets/ai-learning/rl-taxonomy-ko.png" type="image/png" hreflang="ko" download="KCLI_RL_Taxonomy_KO.png">Download Korean PNG <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="rl-tree">
+            <p class="rl-root">Does the agent simulate outcomes with an environment model?</p>
+            <div class="rl-branch">
+              <h3>Model-free</h3>
+              <p>The agent learns action values or a policy, the rule for choosing actions, directly from experience.</p>
+              <dl>
+                <dt>Value-based</dt><dd>SARSA · Q-learning · DQN · DRQN</dd>
+                <dt>Policy optimisation</dt><dd>REINFORCE · PPO-Clip · SAC</dd>
+              </dl>
+            </div>
+            <div class="rl-branch rl-model">
+              <h3>Model-based</h3>
+              <p>The agent uses predicted outcomes to plan actions or generate simulated experience for learning.</p>
+              <dl>
+                <dt>Planning and simulation</dt><dd>Dyna-Q · MuZero · Dreamer</dd>
+              </dl>
+            </div>
+          </div>
+          <p class="rl-example"><strong>PPO trained in a simulator</strong> remains model-free when it learns only from the actions it takes and the rewards it observes. MuZero uses a learned model to explore possible moves before choosing one.</p>
+          <details>
+            <summary>Three other ways to classify an algorithm</summary>
+            <dl>
+              <dt>Does the agent collect new experience?</dt>
+              <dd>Online learning gathers more data during training. Offline learning uses a fixed dataset collected in advance.</dd>
+              <dt>Which policy collected the experience?</dt>
+              <dd>On-policy methods such as SARSA and PPO use data from the policy being updated. Off-policy methods such as DQN and SAC can also use data from other policies. DQN can train online while reusing past experience.</dd>
+              <dt>How does the agent represent the return?</dt>
+              <dd>DQN estimates the expected return. Distributional methods such as C51, QR-DQN, IQN and DSAC learn the distribution of returns. Two routes with the same mean can have different probabilities of a low score.</dd>
+            </dl>
+          </details>
+          <details>
+            <summary>Inside the Korean PDF · examples and sources</summary>
+            <ol>
+              <li>The taxonomy and <a href="https://arxiv.org/abs/2606.11087v2">Q-Guided Flow (2026 preprint)</a>, which guides action generation at test time.</li>
+              <li>Eight algorithms compared, with illustrative examples of route selection and speed control for a ship’s cooling water pump.</li>
+              <li>Sixteen references keyed to the diagram. Select a title for the paper or its publication details.</li>
+            </ol>
+          </details>
+        </div>
+        <a class="rl-figure" href="../../assets/ai-learning/rl-taxonomy-ko.png" type="image/png" hreflang="ko" target="_blank" rel="noopener">
+          <img src="../../assets/ai-learning/rl-taxonomy-ko.webp" width="1120" height="1584" loading="lazy" decoding="async" alt="Korean chart grouping value learning and policy optimisation under model-free RL and planning and simulation under model-based RL. It also covers three other classification criteria and QGF.">
+          <span>Enlarge the Korean chart (new tab) <span aria-hidden="true">↗</span></span>
+        </a>
       </section>
 
       <section id="llm-technologies" class="llm-guide" aria-labelledby="llm-technologies-title">
