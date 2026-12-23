@@ -186,6 +186,12 @@
     for (const [id,...fields] of auditTopics) add(id, practice+'#'+id, ...fields);
     add('ai','./ai-learning/','인공지능 기술 연결도','AI learning hub','인공지능 학습 AI기술 머신러닝 딥러닝 machine learning deep learning','AI 연구');
     add('ai-history','./ai-learning/#ai-history','인공지능 발전 연표','History of AI','AI 발전연표 AI 역사 타임라인 AI timeline');
+    add('agi-1997','./ai-learning/#agi-1997','AGI · 범용인공지능의 의미와 초기 용례','AGI · Artificial general intelligence and its origins',
+      '1997 범용 인공지능 범용 AI 인공일반지능 일반인공지능 AGI란 뜻 정의 용어 유래 마크 구브루드 Mark Gubrud general AI meaning definition origins','AGI 역사 발전연표 history timeline');
+    add('agi-2024','./ai-learning/#agi-2024','AGI 평가 · 성능과 범용성','AGI assessment · Performance and generality',
+      '2024 ICML Levels of AGI Morris 모리스 수준 단계 평가 기준 범용인공지능 general intelligence capabilities');
+    add('agi-2026','./ai-learning/#agi-2026','AGI 연구 · 10가지 인지 능력','AGI research · Ten cognitive abilities',
+      '2026 구글 딥마인드 10가지 인지능력 학습 기억 추론 범용인공지능 Google DeepMind cognitive framework memory reasoning');
     add('rsi','./ai-learning/rsi/','RSI · 재귀적 자기개선과 AI 거버넌스','RSI governance · Recursive self-improvement','RSI 자기개선 감독 AI governance','인공지능 research');
     add('rsi-architecture','./ai-learning/rsi/#architecture','RSI 기술 발전 과정과 아키텍처','History and architecture of RSI','RSI 기술 발전경과 발전연표 인포그래픽 기술 아키텍처 다윈 괴델 머신 DGM Darwin Gödel Machine AlphaEvolve MASS 자기개선 루프 모델 미세 조정 LoRA infographic timeline architecture','Sakana AI 내부 외부 이중 루프 탐색 학습 dual loop history');
     add('rsi-controls','./ai-learning/rsi/#structure','RSI 17개 통제장치와 역할','RSI · 17 controls and their roles',
@@ -285,11 +291,12 @@
     const service = serviceFor(query, editions);
     if (service) return docs.filter(d => d.id === service).map(d => ({...d, score:1}));
     const tokens = [...new Set(query.split(' '))].slice(0,10);
+    const topics = tokens.filter(t => t === 'rsi' || t === 'agi');
     const phrase = flat(query);
     const hits = [];
     for (const d of docs) {
       if (d.names) continue;
-      if (tokens.includes('rsi') && !d.fields.some(f => f.words.includes('rsi'))) continue;
+      if (topics.length && !topics.some(t => d.fields.some(f => f.words.includes(t)))) continue;
       if (editions.some(pair => !d.fields.some(field => field.flat.includes(pair)))) continue;
       let score = 0, matched = 0;
       for (const word of tokens) {

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI의 발전 연표와 기술 연결도를 따라 머신러닝, 딥러닝, LLM, RAG, 에이전트와 ISO/IEC 42001의 관계를 익히고 데이터 분석과 문서 검색을 실습합니다.">
+  <meta name="description" content="인공지능 발전 연표에서 범용인공지능(AGI) 연구의 흐름을 살펴봅니다. 기술 연결도를 따라 머신러닝, 딥러닝, LLM, RAG, 에이전트와 ISO/IEC 42001의 관계를 익히고 데이터 분석과 문서 검색을 실습합니다.">
   <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/">
   <link rel="icon" type="image/svg+xml" href="../assets/kcli-mark.svg">
   <title>인공지능 첨단기술 | AI 기술 연결도·발전 연표·ISO/IEC 42001 | KCLI</title>
   <link rel="stylesheet" href="../css/styles.css?v=kcli-mark-20261116">
-  <link rel="stylesheet" href="../css/ml-guide.css?v=rl-rsi-20261218">
+  <link rel="stylesheet" href="../css/ml-guide.css?v=eca1dbda8e">
   <link rel="stylesheet" href="../css/llm-guide.css?v=ai-learning-20261116">
   <script src="../js/rag-lab.js" defer></script>
   <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/">
@@ -131,16 +131,42 @@
       <section id="ai-history" class="ai-history" aria-labelledby="history-title">
         <h2 id="history-title">인공지능 발전 연표</h2>
         <p class="ml-intro">지식을 규칙으로 표현하던 연구에서 데이터 학습, 언어 생성, 외부 도구 사용으로 연구 주제가 넓어졌습니다. 주요 연구와 표준이 각각 어떤 문제를 다뤘는지 살펴보세요.</p>
+        <nav class="ai-management-links" aria-label="범용인공지능 연구 연표 바로가기">
+          <a class="auditor-inline-link" href="#agi-1997">1997 · AGI의 의미</a>
+          <a class="auditor-inline-link" href="#agi-2024">2024 · 성능과 범용성</a>
+          <a class="auditor-inline-link" href="#agi-2026">2026 · 10가지 인지 능력</a>
+        </nav>
         <ol class="milestones">
           <li><time datetime="1956">1956</time><div><h3>AI를 연구 분야로 논의하다</h3><p>다트머스 여름 연구 모임에서 학습과 추론을 기계로 구현할 가능성을 논의했습니다. <a href="https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth">다트머스 기록</a></p></div></li>
           <li><time datetime="1965">1965</time><div><h3>전문가 지식을 규칙으로 표현하다</h3><p>DENDRAL은 화학자의 지식을 활용해 관측 데이터와 일치할 수 있는 분자 구조를 추론했습니다. <a href="https://www.computerhistory.org/timeline/ai-robotics/">컴퓨터역사박물관</a></p></div></li>
           <li><time datetime="1986">1986</time><div><h3>오차를 이용해 신경망을 학습시키다</h3><p>루멜하트 등의 연구는 역전파로 여러 층의 가중치를 조정해 특징을 학습하는 방법을 보였습니다. <a href="https://doi.org/10.1038/323533a0">역전파 논문</a></p></div></li>
+          <li id="agi-1997">
+            <time datetime="1997">1997</time>
+            <div>
+              <h3>범용인공지능(AGI)의 초기 용례</h3>
+              <p>마크 구브루드(Mark Gubrud)는 1997년 논문에서 <span lang="en">Artificial General Intelligence</span>라는 표현을 썼습니다. AGI는 여러 분야에서 배운 지식을 새로운 문제에 적용할 수 있는 인공지능을 뜻합니다. <a href="https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/measuring-progress-toward-agi/measuring-progress-toward-agi-a-cognitive-framework.pdf#page=1" hreflang="en">용어의 유래(PDF 1쪽)</a></p>
+            </div>
+          </li>
           <li><time datetime="2012">2012</time><div><h3>딥러닝으로 이미지를 분류하다</h3><p>AlexNet은 대규모 이미지 데이터와 합성곱 신경망을 활용해 ImageNet 분류 대회에서 오류율을 낮췄습니다. <a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html">AlexNet 논문</a></p></div></li>
           <li><time datetime="2017">2017</time><div><h3>Transformer가 문맥의 관계를 학습하다</h3><p>기계번역 연구에서 어텐션을 중심으로 한 구조를 제안했습니다. 오늘날 여러 대규모 언어모델이 이 구조를 활용합니다. <a href="https://arxiv.org/abs/1706.03762">Transformer 논문</a></p></div></li>
           <li><time datetime="2020">2020</time><div><h3>RAG가 검색과 생성을 결합하다</h3><p>외부 문서에서 찾은 정보를 생성 모델에 제공해 지식이 필요한 질문에 답하는 방법을 연구했습니다. <a href="https://arxiv.org/abs/2005.11401">RAG 논문</a></p></div></li>
           <li><time datetime="2022">2022</time><div><h3>언어모델이 도구를 쓰고 결과를 관찰하다</h3><p>ReAct 연구는 모델이 외부 환경에서 얻은 정보를 다음 판단과 행동에 반영하는 방법을 제시했습니다. <a href="https://arxiv.org/abs/2210.03629">ReAct 논문</a></p></div></li>
           <li><time datetime="2023">2023</time><div><h3>AI 운영을 위한 경영시스템 표준 발행</h3><p>ISO/IEC 42001은 조직이 AI 경영시스템을 수립·운영하고 지속적으로 개선하기 위한 요구사항을 제시했습니다. <a href="https://www.iso.org/standard/42001">ISO 표준 안내</a></p></div></li>
+          <li id="agi-2024">
+            <time datetime="2024-07">2024</time>
+            <div>
+              <h3>AGI의 성능과 범용성을 구분하다</h3>
+              <p>모리스 연구진은 한 과제를 얼마나 잘하는지(성능)와 얼마나 다양한 과제를 해내는지(범용성)를 두 축으로 삼아 AI의 역량을 평가하는 방안을 ICML에서 발표했습니다. <a href="https://proceedings.mlr.press/v235/morris24b.html" hreflang="en">ICML 2024 논문</a></p>
+            </div>
+          </li>
           <li><time datetime="2024">2024</time><div><h3>AI와 외부 도구의 연결 방식을 공유하다</h3><p>MCP가 공개되면서 AI 애플리케이션이 공통 규약을 통해 자료와 도구를 연결하는 방법이 제시됐습니다. <a href="https://www.anthropic.com/news/model-context-protocol">MCP 발표</a></p></div></li>
+          <li id="agi-2026">
+            <time datetime="2026-03-17">2026</time>
+            <div>
+              <h3>10가지 인지 능력으로 AGI 연구의 진전을 살피다</h3>
+              <p>구글 딥마인드는 학습·기억·추론 등 10가지 인지 능력을 각각 평가하는 방법을 제안했습니다. 학습에 쓰지 않은 과제로 능력별 강점과 약점을 비교합니다. <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/measuring-agi-cognitive-framework/" hreflang="en">구글 딥마인드 발표</a></p>
+            </div>
+          </li>
           <li><time datetime="2026">2026</time><div><h3>에이전트의 실행과 기록을 분리하다</h3><p>Anthropic은 모델을 제어하는 하네스, 도구 실행 환경, 세션 기록을 분리한 운영 사례를 공개했습니다. <a href="https://www.anthropic.com/research/managed-agents">에이전트 설계 사례</a></p></div></li>
           <li id="rsi-2026"><time datetime="2026-12-03">2026</time><div><h3>재귀적 자기개선(RSI)을 감독하는 체계 제안</h3><p>12월 3일 SaferAI와 CLTR은 AI가 후속 모델을 개발하는 과정에서 작업별 위험을 검토하고, 후속 모델의 생성과 승격을 사람이 각각 승인하는 방안을 발표했습니다. <a href="./rsi/">RSI 해설</a> · <a href="https://www.safer-ai.org/research/when-ai-checks-ai-a-governance-structure-for-recursive-self-improvement" hreflang="en">발표 원문</a></p></div></li>
         </ol>

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Trace how machine learning, deep learning, LLMs, RAG and agents connect to ISO/IEC 42001. Explore the history of AI, analyse a dataset and try document retrieval.">
+  <meta name="description" content="Trace how machine learning, deep learning, LLMs, RAG and agents connect to ISO/IEC 42001. Explore the history of AI and artificial general intelligence (AGI), analyse a dataset and try document retrieval.">
   <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/">
   <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/"><link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/"><link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/"><link rel="icon" type="image/svg+xml" href="../../assets/kcli-mark.svg">
   <title>AI technologies | Learning map, history and ISO/IEC 42001 | KCLI</title>
   <link rel="stylesheet" href="../../css/styles.css?v=kcli-mark-20261116">
-  <link rel="stylesheet" href="../../css/ml-guide.css?v=rl-rsi-20261218">
+  <link rel="stylesheet" href="../../css/ml-guide.css?v=eca1dbda8e">
   <link rel="stylesheet" href="../../css/llm-guide.css?v=ai-learning-20261116">
   <script src="./rag-lab.js" defer></script>
 </head>
@@ -86,16 +86,42 @@
       <section id="ai-history" class="ai-history" aria-labelledby="history-title">
         <h2 id="history-title">History of AI</h2>
         <p class="ml-intro">AI research has expanded from representing knowledge as rules to learning from data, generating language and using external tools. Explore the questions addressed by these projects and standards.</p>
+        <nav class="ai-management-links" aria-label="Artificial general intelligence milestones">
+          <a class="auditor-inline-link" href="#agi-1997">1997 · What AGI means</a>
+          <a class="auditor-inline-link" href="#agi-2024">2024 · Performance and generality</a>
+          <a class="auditor-inline-link" href="#agi-2026">2026 · Ten cognitive abilities</a>
+        </nav>
         <ol class="milestones">
           <li><time datetime="1956">1956</time><div><h3>AI as a field of study</h3><p>The Dartmouth summer research project explored whether machines could carry out learning and reasoning. <a href="https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth">Dartmouth account</a></p></div></li>
           <li><time datetime="1965">1965</time><div><h3>Encoding expert knowledge as rules</h3><p>DENDRAL used chemists’ knowledge to infer molecular structures consistent with observed data. <a href="https://www.computerhistory.org/timeline/ai-robotics/">Computer History Museum</a></p></div></li>
           <li><time datetime="1986">1986</time><div><h3>Training neural networks using errors</h3><p>Rumelhart and colleagues showed how backpropagation adjusts weights across layers to learn useful features. <a href="https://doi.org/10.1038/323533a0">Backpropagation paper</a></p></div></li>
+          <li id="agi-1997">
+            <time datetime="1997">1997</time>
+            <div>
+              <h3>An early use of the term artificial general intelligence (AGI)</h3>
+              <p>Mark Gubrud used the term in a 1997 paper. AGI refers to an AI system that can draw on knowledge from different fields to solve unfamiliar problems. <a href="https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/measuring-progress-toward-agi/measuring-progress-toward-agi-a-cognitive-framework.pdf#page=1" hreflang="en">History of the term (PDF, p. 1)</a></p>
+            </div>
+          </li>
           <li><time datetime="2012">2012</time><div><h3>Classifying images with deep learning</h3><p>AlexNet used a convolutional neural network and a large image dataset to reduce the error rate in the ImageNet classification competition. <a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html">AlexNet paper</a></p></div></li>
           <li><time datetime="2017">2017</time><div><h3>Learning relationships in context</h3><p>Researchers proposed an attention-based architecture for machine translation. Many large language models now use this architecture. <a href="https://arxiv.org/abs/1706.03762">Transformer paper</a></p></div></li>
           <li><time datetime="2020">2020</time><div><h3>Combining retrieval and generation</h3><p>The RAG study explored answering knowledge-intensive questions by supplying a generative model with information retrieved from external documents. <a href="https://arxiv.org/abs/2005.11401">RAG paper</a></p></div></li>
           <li><time datetime="2022">2022</time><div><h3>Using tools and observing their results</h3><p>ReAct showed how a language model can use information from its environment to guide subsequent reasoning and actions. <a href="https://arxiv.org/abs/2210.03629">ReAct paper</a></p></div></li>
           <li><time datetime="2023">2023</time><div><h3>A management system standard for AI</h3><p>ISO/IEC 42001 set out requirements for establishing, operating and continually improving an AI management system. <a href="https://www.iso.org/standard/42001">ISO standard overview</a></p></div></li>
+          <li id="agi-2024">
+            <time datetime="2024-07">2024</time>
+            <div>
+              <h3>Assessing AGI by performance and generality</h3>
+              <p>At ICML, Meredith Ringel Morris and colleagues proposed two questions for assessing AI capabilities. How well does a system perform a task? How wide a range of tasks can it handle? <a href="https://proceedings.mlr.press/v235/morris24b.html" hreflang="en">ICML 2024 paper</a></p>
+            </div>
+          </li>
           <li><time datetime="2024">2024</time><div><h3>A shared interface for tools and data</h3><p>The Model Context Protocol introduced a common way for AI applications to connect to resources and tools. <a href="https://www.anthropic.com/news/model-context-protocol">MCP announcement</a></p></div></li>
+          <li id="agi-2026">
+            <time datetime="2026-03-17">2026</time>
+            <div>
+              <h3>Measuring progress toward AGI across ten cognitive abilities</h3>
+              <p>Google DeepMind proposed evaluating ten abilities, including learning, memory and reasoning. Tests on tasks held out of training reveal where a system performs well and where it struggles. <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/measuring-agi-cognitive-framework/" hreflang="en">Google DeepMind announcement</a></p>
+            </div>
+          </li>
           <li><time datetime="2026">2026</time><div><h3>Separating agent execution from session records</h3><p>Anthropic described separating the model harness, tool execution environment and session records in a managed agent system. <a href="https://www.anthropic.com/research/managed-agents">Agent design case study</a></p></div></li>
           <li id="rsi-2026"><time datetime="2026-12-03">2026</time><div><h3>A proposal for governing recursive self-improvement (RSI)</h3><p>On 3 December, SaferAI and CLTR proposed risk checks during automated AI research and separate human approvals for creating a successor and adopting it as the next baseline. <a href="./rsi/">RSI brief</a> · <a href="https://www.safer-ai.org/research/when-ai-checks-ai-a-governance-structure-for-recursive-self-improvement" hreflang="en">Original paper</a></p></div></li>
         </ol>
