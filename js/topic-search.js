@@ -145,6 +145,9 @@
       }
       add('s'+num, clauses+'#iso-'+num+'-clauses', name+' 조항 · '+ko, name+' clauses · '+title, '요구사항 목록 규격 requirements sections', alias+' 표준 standard '+version(num));
     }
+    add('iso-lean-six-sigma','./lean-six-sigma/','ISO 9001과 린 6시그마 비교','ISO 9001 and Lean Six Sigma compared',
+      'ISO와 린6시그마 비교분석 린식스시그마 린 시그마 LSS ISO 9001:2026 vs Lean 6 Sigma PDCA DMAIC DPMO Cpk DOWNTIME 8대 낭비 공정능력지수 ISO 13053 ISO 18404',
+      '개선과제 수료증 오류율 심사 증거 lean six sigma comparison defects process capability');
     const auditTopics = [
       ['quality-principles','품질경영 7대 원칙','Seven quality management principles','품질 7원칙 품질경영원칙 고객중시 리더십 인원의 적극 참여 프로세스 접근법 개선 증거 기반 의사결정 관계관리 quality principles','ISO 9000 ISO 9001 경영'],
       ['audit-principles','심사원 7대 원칙','Seven audit principles','심사의 원칙 심사원칙 심사 7원칙 심사원 7원칙 7가지 심사원칙 성실성 공정한 보고 전문가로서의 적절한 주의 기밀유지 독립성 증거 기반 접근법 리스크 기반 접근법 seven principles of auditing','ISO 19011 심사 실무 auditor principles'],

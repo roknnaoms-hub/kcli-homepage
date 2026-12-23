@@ -3,11 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>품질관리도구와 린 6시그마 | KCLI</title>
-  <meta name="description" content="검사 대기열이 길고 가공 부품의 외경 초과가 반복된다면 무엇부터 살펴봐야 할까요? 대기시간과 치수 변동은 서로 다른 현상입니다. 이 실습에서는 하나의 가공 공정을 두 관점으로 살펴보고 개선 효과를 확인할 증거를 고릅니다.">
+  <title>ISO 9001과 린 6시그마 비교 | KCLI</title>
+  <meta name="description" content="ISO 9001:2026 품질경영시스템과 린 6시그마를 비교합니다. PDCA와 DMAIC를 연결해 수료증 오류율과 발급시간을 검토하고 가공 부품 검사에서 7가지 품질관리도구를 선택합니다.">
+  <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/lean-six-sigma/">
+  <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/lean-six-sigma/">
+  <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/lean-six-sigma/">
   <link rel="icon" href="../assets/kcli-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/lean-six-sigma.css">
+  <link rel="stylesheet" href="../css/lean-six-sigma.css?v=48f40af548">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -17,9 +20,103 @@
   </div></header>
   <main id="main" class="quality-lesson">
     <div class="container">
-      <h1>품질관리도구와 린 6시그마</h1>
+      <p class="lss-kicker">ISO 9001:2026 <span>품질경영 · 심사 실습</span></p>
+      <h1>ISO 9001과 린 6시그마 비교</h1>
+      <p class="lss-lead">수료증을 더 빨리 발급했는데 이름 오류가 늘었다면 개선에 성공했을까요? ISO 9001로 지켜야 할 품질 기준과 책임을 정하고, 린으로 대기와 중복 작업을 찾고, 6시그마로 오류가 반복되는 원인을 검증해 봅니다.</p>
+      <nav class="lss-jump" aria-label="이 자료의 목차">
+        <a href="#compare">비교표</a><a href="#cycles">PDCA와 DMAIC</a><a href="#issuance">수료증 사례</a><a href="#measures">8대 낭비와 지표</a><a href="#machining">가공 부품 실습</a>
+      </nav>
+      <section id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title">품질 기준을 세우고 개선 효과를 확인하는 법</h2>
+        <table class="lss-matrix">
+          <thead><tr><th scope="col">비교 기준</th><th scope="col">ISO 9001:2026</th><th scope="col">린 6시그마 <span lang="en">Lean Six Sigma</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">목적</th><td data-label="ISO 9001:2026">고객과 적용 법규의 요구사항을 일관되게 충족하고 고객 만족을 높이는 품질경영시스템 표준입니다.</td><td data-label="린 6시그마">린의 낭비 제거와 6시그마의 변동 감소를 결합해 업무 흐름과 결과의 정확성을 개선하는 방법론입니다.</td></tr>
+            <tr><th scope="row">출발점</th><td data-label="ISO 9001:2026">고객과 무엇을 약속했으며 누가 어떤 기준으로 결과를 확인합니까?</td><td data-label="린 6시그마">어느 단계에서 얼마나 기다리며 어떤 조건에서 오류가 집중됩니까?</td></tr>
+            <tr><th scope="row">범위와 책임</th><td data-label="ISO 9001:2026">경영진과 프로세스 책임자가 품질경영시스템 적용 범위 안에서 업무 간 인계와 위험을 관리합니다.</td><td data-label="린 6시그마">현장 담당자와 개선팀이 주문부터 인도까지 흐름을 살피고, 영향이 큰 문제를 과제로 선정합니다.</td></tr>
+            <tr><th scope="row">방법과 증거</th><td data-label="ISO 9001:2026">PDCA로 품질목표 달성도, 고객 의견, 내부심사 결과와 시정조치의 효과를 검토합니다.</td><td data-label="린 6시그마">가치흐름도와 DMAIC로 원인을 검증하고, 같은 조건에서 처리시간·결함률·산포를 비교합니다.</td></tr>
+            <tr><th scope="row">인증과 역량</th><td data-label="ISO 9001:2026">조직은 품질경영시스템에 대한 제3자 인증을 선택할 수 있습니다. 인증서만으로 특정 공정의 불량률을 판단할 수는 없습니다.</td><td data-label="린 6시그마">그린벨트·블랙벨트는 개선 인력의 역량 수준을 나타냅니다. 프로젝트의 성과는 실제 공정 기록으로 확인합니다.</td></tr>
+          </tbody>
+        </table>
+        <p class="case-note"><strong>심사 판단의 기준</strong>　ISO 9001은 특정 벨트 자격이나 DMAIC의 사용을 요구하지 않습니다. 조직에 적용되는 요구사항을 먼저 확인하고, 선택한 방법이 효과적이었는지 객관적 증거로 판단합니다.</p>
+      </section>
+      <section id="cycles" aria-labelledby="cycles-title">
+        <h2 id="cycles-title">PDCA 안에서 DMAIC를 언제 쓸까요?</h2>
+        <p>계획(Plan), 실행(Do), 점검(Check), 조치(Act)를 반복하다가 원인이 불분명한 문제가 되풀이되면 개선 과제로 선정합니다. 원인이 분명한 단순 오류는 즉시 바로잡고 재발 방지 조치가 필요한지 검토합니다.</p>
+        <ol class="lss-cycle" aria-label="수료증 오류에 적용한 DMAIC">
+          <li><b>정의 <span lang="en">Define</span></b>영문명 오류의 판정 기준을 정합니다.</li>
+          <li><b>측정 <span lang="en">Measure</span></b>최초 발급분의 오류율과 대기시간을 잽니다.</li>
+          <li><b>분석 <span lang="en">Analyze</span></b>입력 경로별 오류율을 비교하고 원본과 대조합니다.</li>
+          <li><b>개선 <span lang="en">Improve</span></b>재입력이 원인이라면 원본을 한 번만 불러오는 방식을 시험합니다.</li>
+          <li><b>관리 <span lang="en">Control</span></b>다음 회차의 지표와 이상 시 대응 책임자를 정합니다.</li>
+        </ol>
+        <p>효과가 확인되면 발급 절차와 담당자 교육에 반영합니다. 다음 경영검토에서는 처리시간과 정확성이 함께 개선됐는지 살핍니다.</p>
+        <details class="lss-fold"><summary>ISO 9001:2026 조항별 적용 예시와 심사증거</summary>
+          <dl class="lss-list">
+            <div><dt>4~5항 · 조직 상황과 리더십</dt><dd>수강 신청부터 발급까지의 흐름을 그립니다. 본인 확인과 최종 발급 승인 책임자가 누구인지 확인합니다.</dd></div>
+            <div><dt>6항 · 기획</dt><dd>오발급 위험과 중복입력 제거 기회를 구분하고, 정확성과 발급시간 목표를 함께 정합니다.</dd></div>
+            <div><dt>7~8항 · 지원과 운용</dt><dd>담당자가 같은 오류를 동일하게 분류하는지 확인합니다. 수료 요건, 성명 원본, 승인 기록을 표본과 대조합니다.</dd></div>
+            <div><dt>9.1 · 모니터링과 평가</dt><dd>발급대장으로 오류율을 재계산하고, 전체 소요시간을 작업시간과 대기시간으로 나눕니다.</dd></div>
+            <div><dt>9.2~9.3 · 내부심사와 경영검토</dt><dd>다음 회차의 발급 기록을 표본으로 확인하고 경영진이 잔여 위험과 자원 필요성을 어떻게 검토했는지 추적합니다.</dd></div>
+            <div><dt>10.1 · 지속적 개선</dt><dd>여러 회차에서 효과가 유지되는지 검토하고 다른 과정에 확대할 조건을 정합니다.</dd></div>
+            <div><dt>10.2 · 부적합 및 시정조치</dt><dd>잘못된 수료증을 정정하고 영향 범위를 확인합니다. 원인 제거 조치가 필요하면 실행한 뒤 재발 여부를 검토합니다.</dd></div>
+          </dl>
+          <a class="auditor-inline-link" href="../#iso-9001-clauses">ISO 9001 조항 목록 보기</a>
+        </details>
+      </section>
+      <section id="issuance" aria-labelledby="issuance-title">
+        <h2 id="issuance-title">수료증을 빨리 발급해도 정확할까요?</h2>
+        <p><strong>교육용 가상 사례입니다.</strong> 동일한 조건으로 200건씩 발급한다고 가정했습니다. 아래 값은 개선 목표이며 KCLI의 실제 운영 실적이 아닙니다.</p>
+        <figure class="lss-targets"><figcaption>가정한 기준값 → 목표값 · 상대 감소율</figcaption>
+          <dl>
+            <div><dt>최초 발급 오류율</dt><dd><span>5% → 0.5%</span><meter min="0" max="100" value="90" aria-hidden="true"></meter><strong>90% 감소</strong></dd></div>
+            <div><dt>평균 발급 소요시간</dt><dd><span>60분 → 15분</span><meter min="0" max="100" value="75" aria-hidden="true"></meter><strong>75% 감소</strong></dd></div>
+            <div><dt>건당 중복입력</dt><dd><span>4회 → 1회</span><meter min="0" max="100" value="75" aria-hidden="true"></meter><strong>75% 감소</strong></dd></div>
+            <div><dt>200건당 재발급</dt><dd><span>10건 → 1건</span><meter min="0" max="100" value="90" aria-hidden="true"></meter><strong>90% 감소</strong></dd></div>
+          </dl>
+        </figure>
+        <p>오류율은 오류가 있는 최초 발급 건수를 전체 최초 발급 건수로 나눕니다. 200건 중 10건에서 1건으로 줄면 4.5%p 하락하고, 기존 오류율 대비 감소율은 90%입니다. 재발급 사유는 별도로 집계합니다.</p>
+        <details class="lss-fold"><summary>심사 실습 · 발급시간이 15분이 되면 과제를 마쳐도 될까요?</summary>
+          <p><strong>발급시간만으로는 효과를 판단하기 어렵습니다.</strong> 처리시간을 수료 확정부터 최초 발급까지 같은 기준으로 쟀는지 확인합니다. 재발급 누락과 승인 생략이 없는지 원본과 대조하고, 다음 회차에서도 오류율이 낮게 유지되는지 점검합니다.</p>
+          <p>표본이 작으면 한 건이 결과를 크게 바꿉니다. 회차별 발급 건수와 과정 구성을 함께 보고, 누적 자료로 개선 효과를 다시 검토합니다.</p>
+        </details>
+        <details class="lss-fold"><summary>AI로 오류를 찾을 때 확인할 사항</summary>
+          <p>가명 처리한 연습 자료로 영문 성명 순서와 누락 항목을 탐지해 봅니다. 온톨로지로 발급 기준·검증 기록·시정조치를 연결하면 어떤 근거로 판정했는지 추적할 수 있습니다.</p>
+          <p>AI가 스스로 점검 규칙의 개선안을 만드는 재귀적 자기개선(RSI)을 실험할 때는 별도 평가 자료로 놓친 오류와 잘못된 경고를 모두 비교합니다. 담당자가 원본과 대조한 뒤 규칙 변경과 최종 발급을 승인합니다.</p>
+          <a class="auditor-inline-link" href="../#ai-pdca">AI 검사와 PDCA 실습</a> · <a class="auditor-inline-link" href="../ai-learning/rsi/">RSI와 인간의 감독</a>
+        </details>
+      </section>
+      <section id="measures" aria-labelledby="measures-title">
+        <h2 id="measures-title">낭비와 변동을 구분하는 방법</h2>
+        <details class="lss-fold"><summary>린의 8대 낭비 · DOWNTIME</summary>
+          <dl class="lss-list">
+            <div><dt>D · 결함</dt><dd>영문명 오기 때문에 다시 발급합니다.</dd></div>
+            <div><dt>O · 과잉생산</dt><dd>수료 확정 전에 전원 분량을 출력합니다.</dd></div>
+            <div><dt>W · 대기</dt><dd>일괄 결재를 기다리며 발급이 지연됩니다.</dd></div>
+            <div><dt>N · 인재 미활용</dt><dd>검토 전문가가 명단을 반복해서 옮겨 적습니다.</dd></div>
+            <div><dt>T · 운송</dt><dd>같은 파일을 여러 부서로 불필요하게 전달합니다.</dd></div>
+            <div><dt>I · 재고</dt><dd>발급할 수 있는 신청서가 처리되지 않고 쌓입니다.</dd></div>
+            <div><dt>M · 동작</dt><dd>담당자가 최신 양식을 찾느라 여러 폴더를 오갑니다.</dd></div>
+            <div><dt>E · 과잉처리</dt><dd>동일한 성명을 서로 다른 시스템에 다시 입력합니다.</dd></div>
+          </dl>
+          <p>수료자격 확인, 개인정보 보호, 발급이력 보존에 필요한 통제는 유지합니다.</p>
+        </details>
+        <details class="lss-fold"><summary>DPMO · 오류가 있는 수료증과 오류 항목 수의 차이</summary>
+          <p>수료증 한 장에 오류가 두 곳이면 오류 수료증은 한 장, 결함은 두 건입니다. 모든 장에서 같은 항목을 빠짐없이 확인할 때 다음 식을 적용합니다.</p>
+          <p class="lss-formula">DPMO = 총결함 수 ÷ (검사 수량 × 장당 검사 기회 수) × 1,000,000</p>
+          <p>별도 가상 예시로 수료증 200장에 대해 성명·과정·발급일을 모두 검사하여 오류 항목 3건을 찾았다면 3 ÷ 600 × 1,000,000 = 5,000 DPMO입니다.</p>
+        </details>
+        <details class="lss-fold"><summary>Cpk · 외경 측정값이 규격한계에 얼마나 가까운가?</summary>
+          <p>외경처럼 연속적인 측정값의 공정능력을 평가할 때 씁니다. 양측 규격이 있고 공정이 안정적이며 정규분포 가정이 적절한지 먼저 확인합니다.</p>
+          <p class="lss-formula">C<sub>pk</sub> = min { (USL − μ) / (3σ), (μ − LSL) / (3σ) }</p>
+          <p>USL과 LSL은 규격상한과 규격하한, μ와 σ는 공정평균과 표준편차입니다. 평균이 어느 한쪽 한계에 가까워지거나 산포가 커질 때의 영향을 살핍니다. 수료증 오류율과 같은 비율 자료에는 이 식을 적용하지 않습니다.</p>
+        </details>
+      </section>
+      <section id="machining" aria-labelledby="machining-title">
+        <h2 id="machining-title">품질관리도구와 린 6시그마</h2>
       <p class="introduction">검사 대기열이 길고 가공 부품의 외경 초과가 반복된다면 무엇부터 살펴봐야 할까요? 대기시간과 치수 변동은 서로 다른 현상입니다. 이 실습에서는 하나의 가공 공정을 두 관점으로 살펴보고 개선 효과를 확인할 증거를 고릅니다.</p>
       <a class="auditor-inline-link" href="../#lean-six-sigma-tools">7가지 도구의 도표·계산식</a>
+      </section>
       <section>
         <h2>같은 공정을 보는 두 가지 관점</h2>
         <div class="audit-grid">
@@ -59,9 +156,22 @@
         <h2>심사 질문</h2>
         <p class="case-note">“개선 전후의 제품 구성과 검사 기준이 같았습니까? 다음 교대에서도 효과가 유지됐다는 기록을 보여주실 수 있습니까?” 심사원은 조직이 선택한 방법의 적절성과 효과를 적용 요구사항과 객관적 증거로 판단합니다. 위 사례의 개선안은 교육용 예시입니다.</p>
       </section>
+      <section id="references" aria-labelledby="references-title">
+        <h2 id="references-title">표준과 참고자료</h2>
+        <p>ISO 13053은 6시그마 프로젝트의 단계와 도구를, ISO 18404는 린·6시그마를 적용하는 인력과 조직의 역량을 다룹니다.</p>
+      </section>
       <nav class="quality-links" aria-label="참고자료">
         <a class="auditor-inline-link" href="https://asq.org/quality-resources/seven-basic-quality-tools">ASQ · 7가지 품질관리도구</a>
         <a class="auditor-inline-link" href="https://asq.org/quality-resources/dmaic">ASQ · DMAIC</a>
+        <a class="auditor-inline-link" href="https://www.iso.org/standard/9001">ISO 9001:2026</a>
+        <a class="auditor-inline-link" href="https://www.iso.org/standard/52901.html">ISO 13053-1:2011 · DMAIC</a>
+        <a class="auditor-inline-link" href="https://www.iso.org/standard/52902.html">ISO 13053-2:2011 · 도구</a>
+        <a class="auditor-inline-link" href="https://www.iso.org/standard/62405.html">ISO 18404:2015 · 역량</a>
+        <a class="auditor-inline-link" href="https://asq.org/quality-resources/lean">ASQ · 린의 8대 낭비</a>
+        <a class="auditor-inline-link" href="https://asq.org/quality-resources/six-sigma">ASQ · Lean Six Sigma</a>
+        <a class="auditor-inline-link" href="https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm">NIST · Cpk</a>
+        <a class="auditor-inline-link" href="https://support.minitab.com/ko-kr/workspace/glossary/d/dpmo/">Minitab · DPMO</a>
+        <a class="auditor-inline-link" href="#main">처음으로</a>
       </nav>
     </div>
   </main>

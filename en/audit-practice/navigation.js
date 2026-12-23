@@ -17,7 +17,7 @@ const toolCase = document.querySelector('#lean-six-sigma-tools .quality-tool-cas
 if (toolCase) {
   const lesson = document.createElement('a');
   lesson.className = 'auditor-inline-link';
-  lesson.href = '../lean-six-sigma/';
+  lesson.href = '../lean-six-sigma/#machining';
   lesson.textContent = 'Audit exercise · Choosing quality tools and applying Lean Six Sigma DMAIC';
   toolCase.append(document.createElement('br'), lesson);
 }

@@ -90,7 +90,7 @@ const toolCase = document.querySelector('#lean-six-sigma-tools .quality-tool-cas
 if (toolCase) {
   const lesson = document.createElement('a');
   lesson.className = 'auditor-inline-link';
-  lesson.href = './lean-six-sigma/';
+  lesson.href = './lean-six-sigma/#machining';
   lesson.textContent = '심사 실습 · 품질관리도구 선택과 린 6시그마 DMAIC';
   toolCase.append(document.createElement('br'), lesson);
 }
@@ -107,4 +107,30 @@ for (const selector of sectorGuideAnchors) {
   guide.className = anchor.className;
   guide.textContent = englishHome ? 'IAF sector codes' : '산업분야별 심사코드';
   anchor.after(guide);
+}
+
+// Share the comparison in both learning menus and alongside the Korean PDCA cycle.
+const comparisonTitle = englishHome ? 'ISO 9001 and Lean Six Sigma compared' : 'ISO 9001과 린 6시그마 비교';
+function addComparisonLink(container, title, fragment = '') {
+  const href = './lean-six-sigma/' + fragment;
+  if (!container || container.querySelector('a[href="' + href + '"]')) return;
+  const link = document.createElement('a');
+  link.href = href;
+  link.textContent = title;
+  if (container !== learningLinks) link.className = 'auditor-inline-link';
+  const nearby = container.querySelector('a[href$="#principles-comparison"]');
+  if (nearby) nearby.after(link);
+  else container.append(link);
+}
+addComparisonLink(learningLinks, comparisonTitle);
+if (!englishHome) {
+  addComparisonLink(qualityLinks, comparisonTitle);
+  const cycle = document.getElementById('quality-pdca');
+  if (cycle) {
+    const exercise = document.createElement('p');
+    exercise.className = 'quality-audit-note';
+    exercise.textContent = '수료증 발급이 빨라져도 이름 오류가 늘면 어떻게 판단할까요? ISO 9001로 확인할 기준을 정하고 린 6시그마로 대기시간과 오류 원인을 나누어 살펴봅니다. ';
+    addComparisonLink(exercise, 'PDCA와 DMAIC 연결하기 · 수료증 발급 사례', '#cycles');
+    cycle.append(exercise);
+  }
 }
