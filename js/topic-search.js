@@ -214,6 +214,9 @@
       version(19011)+' 10 hours online 6 hours in person 16 hours course duration written exam mock audit');
     add('safety-tasks','./iso-auditor-training/safety-2027/#fees', '2027년 과정별 모의심사 실습', '2027 mock audits by course', '예상 교육비 계산기 수강료 가격 비용 실습 결과물 교안 영향평가서 재난안전 교안 fees calculator tuition cost price safety lesson', '2027 ISO '+priced);
     add('safety-case','./iso-auditor-training/safety-2027/#case', 'ISO 19011 모의심사 · 전산 승인과 서면 승인', 'ISO 19011 mock audit · Shipment approvals', '전산 승인 기록 부품 제조사 출하대장 모의심사 사례 종이 승인 dispatch approval evidence audit case');
+    add('military-pdca','./military-pdca/','장교·부사관의 PDCA 관리능력 함양','PDCA for military officers and NCOs',
+      '현역 군인 군 간부 군인교육 장교 및 부사관 부대 교육관리 ISO 교육 필요성 관리능력 함양 지휘관 인수인계 사후검토 출석부 이수대장 non-commissioned officers noncommissioned officer NCO active duty service members',
+      '교육훈련 보충교육 점검표 시정조치 재발 방지 ISO 9001 ISO 19011 training records handover after action review');
     return docs;
   }
   // Only labels for known destinations affect scores. Never take a URL from a query.

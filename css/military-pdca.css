@@ -1,0 +1,110 @@
+/* KCLI · PDCA in unit training */
+body { background:#fff; }
+.container { --container:1090px; }
+.header-inner { height:68px; }
+.language-switch { font-weight:700; padding:.65rem 0 .65rem .8rem; }
+.lesson { padding:96px 0 50px; line-height:1.73; overflow-wrap:anywhere; color:#2f495f; }
+.lesson:lang(ko) { word-break:keep-all; }
+.lesson a, .language-switch:hover { color:#0e567e; text-decoration:underline; text-underline-offset:.23em; }
+.lesson a:hover { text-decoration-thickness:2px; }
+.lesson :is(a,summary) { scroll-margin-block:90px; }
+.lesson :is(h1,h2,h3) { margin:0; color:var(--navy); letter-spacing:-.035em; line-height:1.32; text-wrap:balance; }
+.lesson h1 { font-size:clamp(2rem,4vw,3.12rem); letter-spacing:-.05em; }
+.lesson h2 { font-size:clamp(1.45rem,2.55vw,1.95rem); }
+.lesson p { margin:.75rem 0 0; }
+.lesson .crumb { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem 1.3rem; color:#526b80; font-size:.92rem; }
+.crumb a { font-weight:700; }
+.crumb span { border-left:1px solid #a4b8ca; padding-left:1.3rem; }
+.lesson .intro, .lesson .standards, .lesson .review { display:grid; gap:clamp(1.7rem,5vw,4.2rem); align-items:start; }
+.lesson .intro { grid-template-columns:1.12fr 1fr; padding:2rem 0 2.6rem; }
+.lesson .kicker { display:flex; gap:.65rem; align-items:center; color:#185976; margin:.35rem 0 .9rem; font-size:.94rem; font-weight:750; }
+.kicker::before { content:""; width:1.8rem; height:3px; background:#b17717; flex:none; }
+.lesson .lead { font-weight:600; color:#123552; font-size:clamp(1.1rem,1.9vw,1.23rem); margin:1.25rem 0 .8rem; }
+.lesson table { border-collapse:collapse; width:100%; table-layout:fixed; text-align:left; line-height:1.6; }
+.lesson th, .lesson td { padding:.85rem 1rem; border-bottom:1px solid #cbdbe5; }
+.lesson thead th { background:var(--navy); color:white; }
+.lesson .roster { background:var(--navy); padding:clamp(1.25rem,2.5vw,2rem); border-radius:14px; color:#e3edf7; }
+.lesson .roster h2 { color:white; font-size:clamp(1.3rem,2.1vw,1.6rem); }
+.lesson .caption { font-weight:700; color:#a4dbfc; font-size:.9rem; margin:0 0 .55rem; }
+.roster p, .roster table { font-size:.97rem; }
+.roster table { margin:1rem 0 .5rem; }
+.roster th, .roster td { border-color:#415a73; padding:.45rem .3rem; text-align:center; }
+.roster thead th { background:#183956; }
+.roster th:first-child { width:26%; }
+.lesson summary { font-weight:700; color:#105b79; padding:.6rem 0; cursor:pointer; }
+.lesson summary:hover { text-decoration:underline; text-underline-offset:.2em; }
+.lesson .roster summary { color:#f6d37a; padding-bottom:.1rem; }
+.lesson details p { margin:.4rem 0 0; }
+.lesson .standards { grid-template-columns:1fr 1fr; background:#eff5f7; border-top:3px solid #225475; padding:1.6rem 2rem 1.9rem; }
+.standards h3 { font-size:1.24rem; }
+.standards h3 span { font-size:1.04rem; margin-left:.5rem; font-weight:600; color:#1e516c; }
+.lesson .cycle, .lesson .review { padding:2.8rem 0; border-bottom:1px solid #bdceda; }
+.lesson .roles { margin-top:1.3rem; }
+.roles th:first-child { width:14%; }
+.roles th, .roles td { vertical-align:top; }
+.roles tbody th { background:#f0f5f9; color:var(--navy); }
+.roles tbody th span { display:block; color:#155d80; }
+.roles td+td { border-left:1px solid #dde6ed; }
+.lesson .distinction { margin:1.3rem 0 0; padding-left:1.15rem; border-left:4px solid #e1b149; }
+.distinction strong { margin-right:.45rem; color:var(--navy); }
+.lesson .review { grid-template-columns: .85fr 1.15fr; }
+.rates caption { text-align:left; padding-bottom:.6rem; font-size:.93rem; color:#455f78; }
+.rates th:first-child { width:42%; }
+.rates small { display:block; font-size:.89rem; margin-top:.25rem; color:#475f74; font-weight:400; }
+.rates b, .rates small { font-variant-numeric:tabular-nums; }
+.rates b span { font-size:.9em; font-weight:500; }
+.rates meter { display:block; width:100%; height:1rem; }
+.rates meter::-webkit-meter-bar { background:#e5edf1; border:0; }
+.rates meter::-webkit-meter-optimum-value { background:#226b89; }
+.rates meter::-moz-meter-bar { background:#226b89; }
+.review details { margin-top:.45rem; }
+.lesson .further { padding-top:2.25rem; }
+.lesson .further h2 { font-size:1.35rem; }
+.further nav { display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; margin:1rem 0; font-weight:700; }
+.further p { color:#4f687c; font-size:.92rem; }
+.further p span { display:inline-block; margin-inline-start:1rem; }
+@media(max-width:900px) {
+  .lesson .intro,.lesson .review { grid-template-columns:1fr; }
+  .lesson .intro { padding-top:1.4rem; }
+  .lesson .lead { margin:1rem 0 .6rem; }
+  .lesson .standards { padding:1.35rem; gap:1.4rem; }
+  .standards h3 span { display:block; margin:.25rem 0 0; }
+}
+@media(max-width:700px) {
+  .container { width:calc(100% - 36px); }
+  .lesson { padding-top:88px; }
+  .lesson .standards { grid-template-columns:1fr; }
+  .lesson .cycle,.lesson .review { padding:2rem 0; }
+  .lesson .crumb { gap:.35rem .9rem; font-size:.88rem; }
+  .crumb span { padding-left:.9rem; }
+  .roles, .roles :is(tbody,tr,th,td) { display:block; }
+  .roles thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  .roles tbody th:first-child { width:100%; background:var(--navy); color:white; padding:.5rem .9rem; }
+  .roles tbody th span { display:inline-block; color:#a4dbfc; margin-right:.5rem; }
+  .roles tbody td { display:grid; grid-template-columns:4rem 1fr; gap:.7rem; padding:.85rem .15rem; border-left:0; }
+  .roles tbody td::before { content:attr(data-role); color:#105779; font-weight:700; }
+  .roles tr+tr { margin-top:1rem; }
+  .rates th, .rates td { padding:.65rem .3rem; font-size:.95rem; }
+  .rates th:first-child { width:40%; }
+  .rates small { font-size:.83rem; }
+  .rates b span { display:block; }
+  .further p span { display:block; margin:.5rem 0 0; }
+}
+@media(max-width:400px) {
+  .header-inner .brand small { display:none; }
+  .lesson h1 { font-size:1.85rem; }
+  .roster th,.roster td { padding-inline:.12rem; font-size:.9rem; }
+  .lesson .roster { padding:1.05rem; }
+  .lesson .crumb { gap:.2rem .6rem; }
+  .crumb span { padding-left:.6rem; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media print {
+  .lesson { padding:0; font-size:10pt; }
+  .lesson :is(.crumb,.further nav,summary,.kicker::before) { display:none; }
+  .lesson :is(.roster,.roster h2,.roster th,.roster .caption,thead th,.roles tbody th:first-child) { background:white; color:#102a43; }
+  .lesson :is(.review,.cycle,.intro,.standards) { padding:1rem 0; }
+  .lesson tr,.lesson .roster,.lesson .review { break-inside:avoid; }
+  .lesson details::details-content { content-visibility:visible; }
+}
+.lesson h1 span { display:block; }
