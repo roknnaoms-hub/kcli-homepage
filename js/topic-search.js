@@ -35,7 +35,7 @@
     add('resources',en ? '#learning' : '#learning-hub','분야별 학습자료','Learning resources','교육자료 학습자료 교재 learning resources study materials','ISO AI');
     add('class','./iso-19011-classroom/', 'ISO 19011 강의실 · 교육 및 평가 절차', 'ISO 19011 classroom and assessment', '12시간 인정 12 hours 시험 워크숍 워크샵 필기평가 수료 조건 CBT workshop exam completion', '수강 절차 교육 training ' + version(19011));
     add('certificate','./iso-19011-classroom/#cohort-notices','ISO 19011 회차별 수료·수료증 안내','ISO 19011 cohort and certificate information','수료증 재발급 재출력 수강이력 certificate reprint','교육 수료 completion ' + version(19011));
-    add('fees','./iso-auditor-training/#course-inquiries', '교육 일정·교육비 문의', 'Course dates and fees', '수강료 교육비 비용 강의료 가격 교육일정 수강신청 학비 등록금 tuition price cost enrolment schedule course fees', '교육 문의 contact training');
+    add('fees','./iso-auditor-training/#course-inquiries', '교육 일정·접수 문의', 'Course dates and enrolment', '수강료 교육비 비용 강의료 가격 교육일정 수강신청 학비 등록금 tuition price cost schedule course fees', '교육 문의 contact training');
     add('contact',en ? '#course-inquiries' : '#contact', '연구원 연락처·교육 문의', 'Contact KCLI', '전화 이메일 주소 위치 단체 문의 email phone address inquiries', '교육비 과정 신청 fees');
     add('register','./iqcs-auditor-registration/', 'IQCS 심사원 자격 등록', 'IQCS auditor registration', '심사원보 등록비 자격증 등급 심사원등록 구비 서류 auditor grades registration documents', '인증 교육 자격 비용 fees');
     add('codes','./audit-codes/', '산업분야별 심사코드', 'IAF sector codes', 'iaf 산업분류 업종 코드 심사코드 sector industry scope code', '심사원 등록 auditor');
@@ -212,7 +212,7 @@
       '2027년 ISO 19011 공통과정 · 교육시간과 평가', '2027 ISO 19011 core course · Hours and assessment',
       '교육 시간 수업시간 교육기간 공통 과정 온라인 10시간 대면 6시간 총 16시간 사전학습 강의 필기시험 모의심사 결과 평가',
       version(19011)+' 10 hours online 6 hours in person 16 hours course duration written exam mock audit');
-    add('safety-tasks','./iso-auditor-training/safety-2027/#fees', '2027년 모의심사 실습과 예상 교육비 계산', '2027 mock audits and tuition calculator', '교육비 계산기 수강료 가격 비용 실습 결과물 교안 영향평가서 재난안전 교안 fees calculator tuition cost price safety lesson', '2027 ISO '+priced);
+    add('safety-tasks','./iso-auditor-training/safety-2027/#fees', '2027년 과정별 모의심사 실습', '2027 mock audits by course', '예상 교육비 계산기 수강료 가격 비용 실습 결과물 교안 영향평가서 재난안전 교안 fees calculator tuition cost price safety lesson', '2027 ISO '+priced);
     add('safety-case','./iso-auditor-training/safety-2027/#case', 'ISO 19011 모의심사 · 전산 승인과 서면 승인', 'ISO 19011 mock audit · Shipment approvals', '전산 승인 기록 부품 제조사 출하대장 모의심사 사례 종이 승인 dispatch approval evidence audit case');
     return docs;
   }

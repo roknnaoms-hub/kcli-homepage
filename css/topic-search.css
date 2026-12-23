@@ -14,12 +14,10 @@
 .topic-links span { display: block; padding: 9px 0; }
 @media print { .topic-finder { display: none; } }
 
-/* Course plan and fee estimate remain available with scripting off. */
+/* The course plan and hours are available without JavaScript. */
 .training-plan {
   display: grid;
-  grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 0 12px;
   margin-top: 16px;
   max-width: 30rem;
   padding: 4px 0 10px;
@@ -29,9 +27,7 @@
   line-height: 1.55;
 }
 .training-plan a { display: flex; align-items: center; min-height: 44px; font-weight: 750; }
-.training-plan .plan-fees { gap: 7px; color: #00665f; font-size: .9rem; }
 .training-plan .plan-hours {
-  grid-column: 1 / -1;
   flex-wrap: wrap;
   gap: 0 10px;
   color: #36536a;
@@ -45,6 +41,5 @@
 .training-plan a:focus-visible { outline: 3px solid #285777; outline-offset: 2px; }
 @media (max-width: 370px) {
   .training-plan .plan-hours { font-size: .86rem; }
-  .training-plan { column-gap: 6px; font-size: .87rem; }
-  .training-plan .plan-fees { font-size: .83rem; gap: 3px; }
+  .training-plan { font-size: .87rem; }
 }
