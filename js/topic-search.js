@@ -200,6 +200,9 @@
       '위험 등급 승인권한 작업절차 인간 감독 후속 모델 7 steps risk levels human oversight successor model');
     add('rsi-audit','./ai-learning/rsi/#audit','RSI 심사 질문과 증거 예시','RSI audit questions and evidence',
       '감사 체크리스트 독립 평가 변경 이력 추적성 비상 중단 복구 audit checklist traceability evaluation');
+    add('rl-taxonomy','./ai-learning/#rl-taxonomy','강화학습(RL) 기술 분류도','Reinforcement learning (RL) taxonomy',
+      '강화 학습 기술 분류도 강화학습 분류도 강화학습 알고리즘 분류 체계 모델 프리 모델 기반 가치 기반 정책 최적화 액터 크리틱 SARSA Q-learning DQN DRQN REINFORCE PPO PPO-Clip SAC Dyna-Q MuZero Dreamer QGF Q-Guided Flow',
+      'model free model based actor critic algorithms on-policy off-policy 온폴리시 오프폴리시 온라인 학습 오프라인 학습 누적보상 분포강화학습 C51 QR-DQN IQN DSAC 선박 냉각수 펌프 distributional RL');
     add('rl-rsi','./ai-learning/#rl-rsi','강화학습(RL)과 재귀적 자기개선(RSI) 비교','Reinforcement learning (RL) and recursive self-improvement (RSI)','강화학습과 RSI 비교분석 강화 학습 인포그래픽 알파고 제로 AlphaGo Zero STOP RL vs RSI infographic','보상 정책 개선 절차 연구 브리프');
     add('undercurrents','./ai-learning/undercurrents/','AI와 노동시장 · 핵심 통찰 | Anthropic Undercurrents','AI and the labour market | Anthropic Undercurrents','앤트로픽 언더커런츠 경제지수 수면 아래의 변화 Claude 클로드 생산성 고용 임금 재작업 업무 분장 인포그래픽 핵심통찰 AI 노동시장 Economic Index labor market productivity employment pay','심사보고서 성과지표 지식관리 검증');
     add('ai-planning','./ai-learning/ai-planning/','AI 시대의 BPR·ISP·ISMP','AI projects · BPR, ISP and ISMP','BPR ISP ISMP 업무재설계 업무 프로세스 혁신 정보화전략계획 정보시스템 마스터플랜 제안요청서 RFP 인수시험 business process reengineering information strategy plan information system master plan','경영전략 AI 기획');
@@ -372,6 +375,14 @@
   }
   // Keep the learning menus and search results on the same destinations.
   const menus = document.querySelectorAll('#learning-hub .path-links, #learning .path-links, #ai-learning-resources .ai-management-links');
+  const taxonomy = docs.find(topic => topic.id === 'rl-taxonomy');
+  for (const menu of menus) {
+    const comparison = menu.querySelector('a[href="./ai-learning/#rl-rsi"]');
+    if (!comparison || menu.querySelector('a[href="' + taxonomy.href + '"]')) continue;
+    const link = linkFor(taxonomy, en ? 'Reinforcement learning taxonomy' : '강화학습 기술 분류도');
+    link.className = comparison.className;
+    comparison.before(link);
+  }
   for (const id of ['science', 'undercurrents']) {
     const topic = docs.find(doc => doc.id === id);
     if (!topic) continue;

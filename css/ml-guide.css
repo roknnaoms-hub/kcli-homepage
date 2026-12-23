@@ -151,3 +151,64 @@
 @media (max-width: 850px) {
   #rl-rsi { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* RL taxonomy. The text tree accompanies the original Korean poster. */
+#rl-taxonomy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 36px);
+  align-items: start;
+  padding: clamp(14px, 2vw, 26px);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  border-radius: 8px;
+  background: #fff;
+}
+#rl-taxonomy a:not(.ml-download) { color: #164e79; text-decoration: underline; text-underline-offset: .2em; font-weight: 700; }
+#rl-taxonomy :is(a, summary):focus-visible { outline: 3px solid #08746c; outline-offset: 3px; }
+.rl-heading, .rl-files { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 18px; font-size: .91rem; }
+.rl-heading { justify-content: space-between; margin-bottom: .55rem; }
+.rl-heading a { padding-block: .5rem; }
+.rl-guide h2 { margin: 0; text-wrap: balance; }
+.rl-guide strong { color: var(--navy); }
+.rl-files { margin: .9rem 0 1.25rem; }
+.rl-files a { display: inline-flex; align-items: center; min-height: 44px; gap: .5em; }
+.rl-guide .rl-root { background: #102a46; color: #fff; padding: .7rem 1rem; border-radius: 6px; font-weight: 700; text-wrap: balance; }
+.rl-branch {
+  --branch: #174fa4;
+  position: relative;
+  margin-left: 1.8rem;
+  padding: .85rem 1rem;
+  border-left: 3px solid var(--branch);
+  border-radius: 0 6px 6px 0;
+  background: #eef4ff;
+}
+.rl-branch.rl-model { --branch: #006b65; background: #e7f6f3; }
+.rl-tree { display: grid; gap: .85rem; }
+.rl-branch::before, .rl-branch::after { position: absolute; content: ""; }
+.rl-branch::before { left: calc(-.9rem - 3px); top: -.85rem; bottom: 0; width: .9rem; border-left: 2px solid #829aad; }
+.rl-branch:last-child::before { bottom: calc(100% - 1.8rem); }
+.rl-branch::after { left: calc(-.9rem - 3px); top: 1.7rem; width: .9rem; border-top: 2px solid #829aad; }
+.rl-branch h3 { color: var(--branch); margin: 0 0 .2rem; }
+.rl-branch h3 span { margin-inline-start: .35rem; font-size: .85rem; }
+.rl-guide dl { margin: .5rem 0 0; }
+.rl-guide dt { font-weight: 700; }
+.rl-guide dd { margin: 0; }
+.rl-branch dl { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .35rem 1rem; font-size: .92rem; }
+.rl-branch :is(dt, dd) { color: var(--branch); }
+.rl-guide .rl-example { margin: 1rem 0; }
+.rl-guide details { border-top: 1px solid var(--line); }
+.rl-guide summary { color: var(--navy-2); padding-block: .75rem; cursor: pointer; font-weight: 700; }
+.rl-guide details dl, .rl-guide ol { margin: 0 0 1rem; font-size: .95rem; }
+.rl-guide ol { padding-left: 1.5rem; }
+.rl-guide details dd + dt, .rl-guide li + li { margin-top: .6rem; }
+.rl-figure { width: min(100%, 580px); justify-self: center; text-align: center; font-size: .93rem; cursor: zoom-in; }
+.rl-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 5px; }
+.rl-figure > span { display: block; padding-block: .65rem; }
+@media (max-width: 960px) {
+  #rl-taxonomy { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px), (min-width: 961px) and (max-width: 1100px) {
+  .rl-branch dl { display: block; }
+  .rl-branch dd + dt { margin-top: .4rem; }
+}
