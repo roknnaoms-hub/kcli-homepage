@@ -1,6 +1,49 @@
 // The complete readings are static. Enhance only the two management strategy pages.
 (() => {
   'use strict';
+  // All three exercises and the expandable library are reachable without scripting.
+  const workshop = document.querySelector('.strategy-workshop');
+  const tablist = workshop?.querySelector('.strategy-tabs');
+  const topics = tablist ? Array.from(tablist.querySelectorAll('a')) : [];
+  const cases = topics.map(a => document.getElementById(a.hash.slice(1)));
+  const library = document.getElementById('classic-library');
+  function showCase(index, setFragment = false) {
+    topics.forEach((a,i) => {
+      a.setAttribute('aria-selected', String(i === index));
+      a.tabIndex = i === index ? 0 : -1;
+      cases[i].hidden = i !== index;
+    });
+    if (setFragment) {
+      const id = cases[index].id;
+      history.replaceState(history.state, '', '#' + id);
+      matchLanguage(id);
+    }
+  }
+  function initCases() {
+    if (!tablist || !topics.length || cases.some(el => !el)) return;
+    tablist.setAttribute('role','tablist');
+    topics.forEach((a,i) => {
+      a.setAttribute('role','tab');
+      a.setAttribute('aria-controls',cases[i].id);
+      cases[i].setAttribute('role','tabpanel');
+      cases[i].setAttribute('aria-labelledby',a.id);
+      cases[i].tabIndex = 0;
+      a.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        showCase(i,true);
+      });
+      a.addEventListener('keydown', event => {
+        const n=topics.length;
+        const dest = {ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1, ' ':i}[event.key];
+        if (!Number.isInteger(dest)) return;
+        event.preventDefault();
+        showCase(dest,true);
+        topics[dest].focus({preventScroll:true});
+      });
+    });
+    showCase(0);
+  }
   const reader = document.querySelector('.classic-reader');
   if (!reader) return;
   const en = document.documentElement.lang === 'en';
@@ -106,10 +149,19 @@
   function route() {
     const id = location.hash.slice(1);
     const target = document.getElementById(id);
-    if (books.includes(target) || entries.includes(target)) {
+    if (target && cases.includes(target)) {
+      showCase(cases.indexOf(target));
+      matchLanguage(id);
+      workshop.scrollIntoView({block:'start',behavior:'instant'});
+    } else if (id === 'classic-library' && library) {
+      library.open = true;
+      matchLanguage(id);
+      library.scrollIntoView({block:'start',behavior:'instant'});
+    } else if (books.includes(target) || entries.includes(target)) {
+      if (library) library.open = true;
       activate(target);
       reader.scrollIntoView({block: 'start', behavior: 'instant'});
-    } else if (id === 'management-strategy' || id === 'strategy-case') {
+    } else if (id === 'management-strategy') {
       matchLanguage(id);
     } else if (en && language) {
       language.href = id === 'humanities' ? '../../#humanities' : '../../#learning-hub';
@@ -130,9 +182,16 @@
     const anchor = e.target.closest('a[href^="#"]');
     if (e.defaultPrevented || !anchor || anchor.hash !== location.hash) return;
     const target = document.getElementById(anchor.hash.slice(1));
-    if (books.includes(target) || entries.includes(target)) {
+    if (books.includes(target) || entries.includes(target) || cases.includes(target) || target === library) {
       e.preventDefault();
       route();
+    }
+  });
+  initCases();
+  library?.addEventListener('toggle', () => {
+    if (!library.open && library.contains(document.getElementById(location.hash.slice(1)))) {
+      history.replaceState(history.state,'','#humanities');
+      matchLanguage('humanities');
     }
   });
   reader.classList.add('enhanced');
@@ -144,9 +203,12 @@
   route();
   // Browser fragment positioning runs after deferred scripts on a direct visit.
   const initial = location.hash;
-  if (reader.contains(document.getElementById(initial.slice(1)))) {
+  const initialPanel = document.getElementById(initial.slice(1));
+  const initialView = cases.includes(initialPanel) ? workshop :
+    reader.contains(initialPanel) ? reader : initialPanel === library ? library : null;
+  if (initialView) {
     window.addEventListener('load', () => requestAnimationFrame(() => {
-      if (location.hash === initial) reader.scrollIntoView({block: 'start', behavior: 'instant'});
+      if (location.hash === initial) initialView.scrollIntoView({block: 'start', behavior: 'instant'});
     }), {once: true});
   }
 })();

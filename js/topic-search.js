@@ -59,10 +59,14 @@
     add('think-like-the-greats','./reading/think-like-the-greats/','거인처럼 생각하라 · 위대한 성취를 이룬 거인들의 10가지 생각법','Think Like the Greats · Ten ways of thinking',
       '피터 홀린스 Peter Hollins 서애경 비즈니스북스 9791162544891 인문학 독서 사고법 humanities 마르쿠스 아우렐리우스 아르키메데스 미켈란젤로 히포크라테스 레오나르도 다빈치 아리스토텔레스 마리 퀴리 헤로도토스 윌리엄 셰익스피어 모차르트',
       'Marcus Aurelius Archimedes Michelangelo Hippocrates Leonardo da Vinci Aristotle Marie Curie Herodotus William Shakespeare Mozart AI 보충교육 비판적 사고');
-    add('strategy', readings+'#management-strategy','경영전략 학습과 사례','Management strategy','경영전략 사업전략 business strategy', 'SWOT 경영 사례');
-    add('suntzu', readings+'#suntzu', '손자병법 13편', 'Sun Tzu · 13 chapters', '손자 병법 13편 손자병법 Sunzi Sun Tzu The Art of War', '경영전략 지피지기');
-    add('book-suntzu','./director/#book-suntzu','21세기 인공지능시대 관리자를 위한 손자병법','Sun Tzu’s The Art of War for Managers in the 21st-Century AI Era','오명섭 손자병법 전자책 교보문고 교보eBook 저서 도서 21세기 인공지능 시대 관리자 AI 경영전략 9791198532251 Oh Myeongseop Sun Tzu Kyobo ebook','한국사이버리터러시연구원 리더십 출판 KCLI book');
-    add('stratagems', readings+'#stratagems', '병법36계 6계열', '36 Stratagems · 6 groups', '병법 36계 삼십육계 36계 thirty six stratagems 36 tactics', '경영전략 승전계 적전계 공전계 혼전계 병전계 패전계');
+    add('strategy',readings+'#management-strategy','경영전략과 ISO 9001 실습','Management strategy','경영전략 사업전략 전략 목표와 실행 경영 전략 ISO 9001 실습 business strategy ISO 9001 exercises','SWOT 경영 사례');
+    add('strategy-service',readings+'#strategy-service','고객 응대와 재문의 분석','Customer service and repeat contacts','고객 응대 재문의율 답변 기한 상담팀 응답시간 서비스 품질 customer support repeat enquiries response time');
+    add('strategy-case',readings+'#strategy-case','추가 주문과 납기 관리','Delivery planning','납품 사례 분할 납품 납기 관리 주문 검토 납기일 납기관리 배송 일정 delivery dates split shipment repeat order delivery planning Allgot');
+    add('strategy-handover',readings+'#strategy-handover','업무 인수인계 점검','Staff handovers','후임자 업무 공백 담당자 휴가 업무 인계 확인 인수인계 점검 staff absence handover check backup colleague');
+    add('classic-library',readings+'#classic-library','인문학 선택 읽기 · 동양 고전','Optional reading in East Asian classics','인문학 선택자료 동양고전 고전 읽기 classical literature optional reading');
+    add('suntzu', readings+'#suntzu', '손자병법 13편', 'Sun Tzu · 13 chapters', '손자 병법 13편 손자병법 Sunzi Sun Tzu The Art of War', '동양 고전 지피지기');
+    add('book-suntzu','./director/#book-suntzu','21세기 인공지능시대 관리자를 위한 손자병법','Sun Tzu’s The Art of War for Managers in the 21st-Century AI Era','오명섭 손자병법 전자책 교보문고 교보eBook 저서 도서 21세기 인공지능 시대 관리자 AI 9791198532251 Oh Myeongseop Sun Tzu Kyobo ebook','한국사이버리터러시연구원 리더십 출판 KCLI book');
+    add('stratagems', readings+'#stratagems', '병법36계 6계열', '36 Stratagems · 6 groups', '병법 36계 삼십육계 36계 thirty six stratagems 36 tactics', '동양 고전 승전계 적전계 공전계 혼전계 병전계 패전계');
     const names = [
       // strategy-names:start
       ["chapter-01", "시계편", "計篇", "Planning"],
@@ -357,6 +361,9 @@
         score += best;
       }
       if (!matched || matched * 2 < tokens.length) continue;
+      // Avoid suggesting a book from a partial word alone (관리 in 관리자).
+      if (d.id === 'book-suntzu' && matched < tokens.length &&
+          !tokens.some(t => d.fields.some(f => f.words.includes(t)))) continue;
       if (tokens.some(t => /^\d{4,5}$/.test(t) && !d.fields.some(f=>numberMatch(f, t)))) continue;
       score += 8 * matched;
       if (d.fields[0].flat.startsWith(phrase)) score += 2;

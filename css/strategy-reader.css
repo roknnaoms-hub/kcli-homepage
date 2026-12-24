@@ -83,3 +83,60 @@
 }
 
 .classic-reader .classic-menu a { min-height: 2.95rem; }
+
+/* ISO case studies and the optional reading shelf have separate entry points. */
+#management-strategy, .strategy-workshop, .strategy-practice, #classic-library { scroll-margin-top: 6rem; }
+:root:has(.strategy-workshop :target, #management-strategy:target, #classic-library:target) { scroll-behavior: auto; }
+.strategy-workshop, .classic-library {
+  min-width: 0; margin: 1rem 0 .75rem; border: 1px solid #c9d5df; border-radius: .7rem;
+  background: white; overflow: clip; overflow-wrap: anywhere;
+}
+.strategy-workshop { container: cases / inline-size; }
+.strategy-workshop:lang(ko), .strategy-lead:lang(ko), .classic-library:lang(ko) { word-break: keep-all; }
+.strategy-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); background: #edf2f6; }
+.strategy-workshop .strategy-tabs a {
+  display: grid; place-items: center; min-height: 3.35rem; padding: .65rem .3rem;
+  text-align: center; font-weight: 750; font-size: 1rem; color: var(--navy); line-height: 1.4; text-decoration: none;
+}
+.strategy-tabs a:hover { background: #dce8ed; }
+.strategy-tabs a[aria-selected="true"] { color: white; background: var(--navy); box-shadow: inset 0 -3px #e4bf5b; }
+.strategy-workshop .strategy-tabs a:focus-visible, .strategy-practice:focus-visible, .classic-library > summary:focus-visible { outline: 3px solid #2087ae; outline-offset: -4px; }
+.strategy-workshop .strategy-practice { margin: 0; border: 0; padding: clamp(1rem, 3.5cqw, 1.55rem); background: white; }
+.strategy-workshop .strategy-practice[hidden] { display: none; }
+.strategy-workshop .strategy-practice + .strategy-practice { border-top: 1px solid var(--line); }
+.strategy-kind { display: block; font-size: .88rem; color: #166360; font-weight: 700; }
+.strategy-workshop .strategy-practice > :is(h3,h4) { font-size: clamp(1.12rem,3.5cqw,1.27rem); line-height: 1.45; margin: .3rem 0 .5rem; color: var(--navy); }
+.strategy-workshop .strategy-evidence {
+  width: 100%; margin: 1rem 0; border-collapse: collapse; border-block: 1px solid #cbd9e2;
+  font-size: .95rem; line-height: 1.55; color: #19364e;
+}
+.strategy-evidence :is(th,td) { text-align: center; padding: .55rem .75rem; border-bottom: 1px solid #dfe6ec; }
+.strategy-evidence th:first-child { text-align: left; width: 56%; }
+.strategy-evidence tbody th { font-weight: 500; }
+.strategy-evidence thead { background: #edf2f6; }
+.strategy-evidence td:last-child { color: #105c59; font-weight: 750; background: #f2f9f8; }
+.strategy-workshop .strategy-practice summary, .strategy-links summary, .classic-library > summary { color: var(--navy); font-weight: 700; padding-block: .72rem; cursor: pointer; }
+.strategy-workshop summary:hover, .strategy-links summary:hover, .classic-library > summary:hover { color: #146579; }
+.strategy-next { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.strategy-workshop .strategy-next a { font-weight: 700; font-size: .93rem; }
+.strategy-next a:first-child { margin-right: auto; text-decoration: underline; text-underline-offset: .2em; }
+.strategy-next a:not(:first-child) {
+  display: grid; place-items: center; text-align: center; color: #09365a; text-decoration: none;
+  padding: .53rem .8rem; min-height: 2.8rem; border-radius: .4rem; border: 1px solid #285372;
+}
+.strategy-next a:nth-child(2) { color: white; background: var(--navy-2); }
+.strategy-next a:not(:first-child):hover { background: #125766; color: white; }
+.strategy-links details { margin-top: .35rem; }
+.classic-library { margin: 1.5rem 0 0; padding-inline: clamp(.8rem, 2.5vw, 1.5rem); }
+.classic-library > summary { padding-block: 1.1rem; }
+.classic-library > p { margin: 0 0 1.25rem; color: #40596d; }
+.classic-library .classic-bridge a { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+@container cases (max-width: 34rem) {
+  .strategy-workshop .strategy-tabs a { font-size: .91rem; padding-inline: .22rem; }
+  .strategy-workshop .strategy-evidence { font-size: .88rem; }
+  .strategy-evidence :is(th,td) { padding: .5rem .3rem; }
+  .strategy-evidence th:first-child { width: 50%; }
+  .strategy-next { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem .45rem; }
+  .strategy-next a:first-child { grid-column: 1/-1; }
+  .strategy-workshop .strategy-next a:not(:first-child) { height: 100%; padding: .5rem .2rem; font-size: .87rem; }
+}

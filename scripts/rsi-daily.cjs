@@ -101,6 +101,13 @@ const needs = [
   ["고객 불만", "Customer complaints", "path-repeat-claims"],
   ["AI 보고서 검토", "Review AI reports", "path-ai-review"],
   ["직무별 교육 상담", "Training for my role", "training-fit"],
+  ["경영전략", "Business strategy", "strategy"],
+  ["고객 응대", "Customer service", "strategy-service"],
+  ["납기 관리", "Delivery planning", "strategy-case"],
+  ["업무 인수인계", "Staff handovers", "strategy-handover"],
+  ["동양 고전", "Optional reading", "classic-library"],
+  ["손자병법", "Sun Tzu", "suntzu"],
+  ["병법36계", "Thirty-Six Stratagems", "stratagems"],
 ];
 for (const [ko,en,id] of needs) {
   check.ko.push([ko,id]);
@@ -139,6 +146,22 @@ function build(full) {
     assert(html.includes('css/topic-search.css?') && html.includes('name="viewport"'));
     const anchors=labels(main);
     const docs=catalogue(en,anchors);
+    // General strategy searches should lead to practice. Named readings remain searchable.
+    for(const q of en ? ['management strategy','delivery planning'] : ['경영전략','납기 관리']) {
+      assert(!rank(docs,q,defaults).some(d=>['book-suntzu','suntzu','stratagems'].includes(d.id)),q);
+    }
+    if(full || !en) {
+      const page=en ? read('en/reading/index.html') : html;
+      const workshop=page.match(/<section id="management-strategy"[^>]*>([\s\S]*?)<\/section>/);
+      assert(workshop && !/classic-reader|손자병법|병법36계|Sun Tzu|Stratagems/i.test(workshop[1]));
+      for(const key of ['service','case','handover']) {
+        assert(workshop[1].includes('id="strategy-'+key+'"') && workshop[1].includes('href="#strategy-'+key+'"'));
+      }
+      const shelf=page.indexOf('<details id="classic-library"');
+      assert(shelf>page.indexOf('id="humanities"') && shelf>workshop.index);
+      assert.equal((page.slice(shelf).match(/id="chapter-\d+"/g)||[]).length,13);
+      assert.equal((page.slice(shelf).match(/id="stratagem-\d+"/g)||[]).length,36);
+    }
     const queriesByText=new Map();
     for(const {href,id} of docs) for(const label of anchors.get(href)||[]) {
       const query=label.replace(/[^A-Za-z0-9가-힣 ]/g,' ').replace(/\s+/g,' ').trim();

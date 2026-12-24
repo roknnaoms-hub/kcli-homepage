@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="./css/quality-tools.css">
   <link rel="stylesheet" href="./css/ai-pdca.css">
   <link rel="stylesheet" href="./css/textbook-visuals.css?v=2">
-  <script src="./js/training-fit.js?v=f1c4fd8ad2" defer></script>
+  <script src="./js/training-fit.js?v=862b5425cc" defer></script>
   <script src="./js/app.js?v=fit1" defer></script>
   <script src="./js/home-language.js?v=fit1" defer></script>
   <script type="application/ld+json">
@@ -96,10 +96,10 @@
   <link rel="stylesheet" href="./css/principles.css">
   <link rel="stylesheet" href="./css/topic-search.css?v=b8f059a782">
   <link rel="stylesheet" href="./css/overseas-certification.css">
-  <script src="./js/topic-search.js?v=95fe3cf42c" defer></script>
+  <script src="./js/topic-search.js?v=b5de614973" defer></script>
   <script src="./js/iso19011-schedule.js" defer></script>
-  <link rel="stylesheet" href="./css/strategy-reader.css?v=1">
-  <script src="./js/strategy-reader.js?v=1" defer></script>
+  <link rel="stylesheet" href="./css/strategy-reader.css?v=work2">
+  <script src="./js/strategy-reader.js?v=work2" defer></script>
   <link rel="stylesheet" href="./css/training-fit.css?v=fit1">
 </head>
 <body>
@@ -139,9 +139,10 @@
       <details class="nav-group">
         <summary>경영전략</summary>
         <div class="nav-group-links">
-          <a href="#management-strategy">경영전략 학습·사례 토론</a>
-          <a href="#suntzu">손자병법 13편</a>
-          <a href="#stratagems">병법36계 6계열</a>
+          <a href="#management-strategy">경영전략과 ISO 9001 실습</a>
+          <a href="#strategy-service">고객 응대와 재문의 분석</a>
+          <a href="#strategy-case">추가 주문과 납기 관리</a>
+          <a href="#strategy-handover">업무 인수인계 점검</a>
           <a href="#swot-analysis">SWOT 분석 사례</a>
           <a href="#pestle-analysis">PESTLE 분석 방법론</a>
           <a href="./organizational-knowledge/">암묵지와 형식지 · 현장 노하우 전수</a>
@@ -369,9 +370,141 @@
           <section id="management-strategy" aria-labelledby="strategy-title">
             <h3 id="strategy-title">경영전략</h3>
             <div>
-              <p>손자병법으로 의사결정의 조건을 짚고, 병법36계로 대안을 찾아보세요. <a class="classic-case-link" href="#strategy-case">㈜올곧 납품 사례</a>에서 두 대안의 비용과 위험을 비교합니다.</p>
+              <p class="strategy-lead">우리 팀의 목표가 고객에게도 좋은 결과로 이어질까요? 세 가지 사례로 ISO 9001의 품질목표를 정하고, 실행 결과를 어떤 기록으로 확인할지 연습합니다.</p>
+      <div class="strategy-workshop">
+        <nav class="strategy-tabs" aria-label="경영전략 실습 주제"><a id="tab-service" href="#strategy-service">고객 응대</a><a id="tab-case" href="#strategy-case">납기 관리</a><a id="tab-handover" href="#strategy-handover">업무 인수인계</a></nav>
+        <div class="strategy-practice" id="strategy-service">
+          <span class="strategy-kind">가상 사례 · 고객지원팀</span>
+          <h4>답변 기한을 모두 지켰는데, 왜 고객은 다시 연락했을까요?</h4>
+          <p>고객지원팀은 첫 답변을 하루 안에 보내기로 했습니다. 지난달과 이번 달에 각각 접수한 문의 20건을 비교해 보세요.</p>
+          <table class="strategy-evidence">
+            <caption class="sr-only">월별 문의 20건의 첫 답변과 재문의 비교</caption>
+            <thead><tr><th scope="col">확인한 기록</th><th scope="col">지난달</th><th scope="col">이번 달</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">하루 안에 첫 답변</th><td>18건</td><td>20건</td></tr>
+              <tr><th scope="row">7일 내 같은 문제로 재문의</th><td>2건</td><td>4건</td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary>어떤 지표를 함께 봐야 할까요?</summary>
+            <p>기한 내 첫 답변 비율은 90%에서 100%로 올랐지만, 재문의 비율도 10%에서 20%로 높아졌습니다. 이 숫자만으로 재문의 원인을 알 수는 없습니다.</p>
+            <p><strong>확인할 기록</strong> · 이번 달 재문의 4건의 첫 답변과 추가 질문을 나란히 놓고, 안내가 빠졌는지 고객의 요청이 달라졌는지 구분해 보세요.</p>
+          </details>
+          <details>
+            <summary>다음 달 실행계획 예시 보기</summary>
+            <p>필수 안내가 빠진 경우에는 상담팀장이 답변 양식에 확인 항목을 넣습니다. 다음 달에는 하루 내 답변을 유지하면서 같은 문제로 다시 문의한 비율을 10% 이하로 낮추는 것을 목표로 삼습니다.</p>
+            <p><strong>심사 질문</strong> · “양식을 바꾼 뒤 고객이 다시 연락해야 했던 건이 줄었는지 어떤 기록으로 확인하셨나요?” 마지막 문의도 7일간 관찰한 뒤 같은 기준으로 비교합니다.</p>
+          </details>
+          <div class="strategy-next">
+            <a href="#iso-9001-performance">성과평가 실습</a>
+            <a href="./?course=iso-9001&amp;topic=repeat-claims#contact">개인 교육 문의</a>
+            <a href="./?course=organization&amp;focus=iso-9001&amp;topic=repeat-claims#contact">기업·기관 문의</a>
+          </div>
+        </div>
+        <div class="strategy-practice" id="strategy-case">
+          <span class="strategy-kind">㈜올곧 수출 사례 · 가상 추가 주문</span>
+          <h4>추가 주문을 전량 납품할 수 있다고 약속해도 될까요?</h4>
+          <p>㈜올곧은 2023년 미국에 처음 수출한 냉동김밥 250톤을 모두 판매했습니다. 그해 12월에는 하루 4만 줄을 생산해도 주문을 다 소화하기 어려웠습니다. 다음 납품 결정은 실습을 위한 가정입니다.</p>
+          <details>
+                  <summary>일괄 납품과 분할 납품 비교하기</summary>
+                  <p><strong>실습 조건</strong> · 바이어가 추가 주문 전량을 한 번에 받기를 원한다고 가정합니다. 요청한 날에 전량을 납품하는 안과 날짜를 나누어 납품하는 안을 비교해 보세요.</p>
+                  <p><strong>납기 판단</strong> · 기존 주문에 배정한 물량을 제외하고, 검사와 운송까지 마친 뒤 고객이 받을 수 있는 날짜와 수량을 계산하세요. 나눠 보내려면 고객이 동의한 일정과 추가 비용을 기록하세요.</p>
+                  <p><strong>SWOT 적용</strong> · 급속냉동 기술은 제품의 식감을 유지하는 강점입니다. 이 기술만으로는 납기를 판단하기 어렵습니다. 이미 받은 주문과 공정별 생산 여력을 확인하면 어느 안이 가능할까요?</p>
+                </details>
+                <details>
+                  <summary>영업·생산·품질 담당자의 관점에서 토론하기</summary>
+                  <ul>
+                    <li><strong>영업</strong> · 바이어가 첫 납품일에 반드시 받아야 하는 최소 수량은 얼마입니까?</li>
+                    <li><strong>생산</strong> · 기존 주문을 배정하고 나면 어떤 공정에서 하루 몇 줄을 더 처리할 수 있습니까?</li>
+                    <li><strong>품질</strong> · 생산량을 늘린 뒤에도 식감이 일정한지 어떤 시료와 기록으로 확인하겠습니까?</li>
+                  </ul>
+                  <p>역할을 바꿔 상대가 제시한 가장 중요한 제약을 설명하고, 처음 선택을 유지할지 토론하세요.</p>
+                </details>
+                <details>
+                  <summary>AI의 반론을 검토하고 실행안 작성하기</summary>
+                  <p>AI에 “분할 납품이 오히려 불리해지는 조건을 하나 제시해 줘”라고 요청하세요. 답변에 나온 가정을 주문서·생산계획표·운송 견적으로 어떻게 확인할지 정하세요.</p>
+                  <p><strong>결정 예시</strong> · 추가 운송비와 바이어의 최소 수량을 확인한 뒤 분할 납기를 제안합니다. 일괄 납품이 가능하고 총비용도 낮다면 결정을 재검토합니다.</p>
+                </details>
+          <div class="strategy-next">
+            <a href="#swot-analysis">㈜올곧 SWOT 분석과 출처</a>
+            <a href="./?course=iso-9001&amp;topic=strategy#contact">개인 교육 문의</a>
+            <a href="./?course=organization&amp;focus=iso-9001&amp;topic=strategy#contact">기업·기관 문의</a>
+          </div>
+        </div>
+        <div class="strategy-practice" id="strategy-handover">
+          <span class="strategy-kind">가상 사례 · 업무 인수인계</span>
+          <h4>담당자가 휴가를 가면 왜 업무가 멈출까요?</h4>
+          <p>고객이 접수를 마친 뒤 배송지를 바꿔 달라고 했습니다. 후임자는 매뉴얼에서 신규 접수 방법은 찾았지만, 이미 출고를 준비하는 주문을 누가 변경할 수 있는지는 찾지 못했습니다.</p>
+          <details>
+            <summary>어떤 내용을 인계해야 할까요?</summary>
+            <p>최근 변경 요청 한 건을 골라 숙련자가 출고 상태를 어디서 확인했는지, 누구에게 승인을 요청했는지, 고객에게 언제 답했는지 순서대로 적습니다.</p>
+          </details>
+          <details>
+            <summary>인수인계 효과를 확인하는 심사 질문 보기</summary>
+            <p>“다음 담당자도 같은 조건에서 같은 결정을 내릴 수 있나요?” 출고 전과 출고 후의 가상 주문을 한 건씩 제시하세요. 후임자가 선택한 조치와 근거를 정해 둔 처리 기준과 대조하고, 빠진 절차를 보완합니다.</p>
+          </details>
+          <div class="strategy-next">
+            <a href="./organizational-knowledge/">노하우 전수 실습</a>
+            <a href="./?course=iso-9001&amp;topic=knowledge#contact">개인 교육 문의</a>
+            <a href="./?course=organization&amp;focus=iso-9001&amp;topic=knowledge#contact">기업·기관 문의</a>
+          </div>
+        </div>
+      </div>
+      <div class="strategy-links">
+        <div class="path-links">
+          <a href="./iso-auditor-training/#iso-9001">ISO 9001 품질경영 과정</a>
+          <a href="#quality-pdca">PDCA로 개선하기</a>
+          <a href="#swot-analysis">SWOT 분석 사례</a>
+          <a href="#pestle-analysis">PESTLE 분석 방법론</a>
+        </div>
+        <details><summary>조직 지식·정보화 전략·지속가능성 더 보기</summary><div class="path-links"><a href="./organizational-knowledge/">암묵지와 형식지 · 현장 노하우 전수</a><a href="./ai-learning/ai-planning/">AI 시대의 BPR·ISP·ISMP</a><a href="./ai-learning/ai-planning/#investment">정보화 투자관리 가이드</a><a href="./ai-learning/ai-planning/#esg">ESG·지속가능성</a></div></details>
+      </div>
+            </div>
+          </section>
+          <section aria-labelledby="humanities-path-title">
+            <h3 id="humanities-path-title">인문학</h3>
+            <div><p>AI의 제안이 누군가의 기회에 영향을 준다면, 무엇을 더 확인해야 할까요? 삶의 철학을 다룬 KCLI 도서와 함께 판단의 기준을 세워 봅니다.</p>
+              <div class="path-links"><a href="?topic=judgement#iso-fit">AI 판단과 책임에 관한 교육 상담</a><a href="#humanities">인문학 도서와 읽기 질문</a><a href="./reading/think-like-the-greats/">거인처럼 생각하라 · 10가지 생각법</a><a href="#classic-library">동양 고전 읽기(선택)</a></div>
+            </div>
+          </section>
+          <section aria-labelledby="ai-path-title">
+            <h3 id="ai-path-title">인공지능 첨단기술</h3>
+            <div><p>AI가 문서를 검색하고 답변을 만드는 원리를 익힙니다. AI 논문 102편 종합분석에서는 AI의 업무 완료 여부를 판단하는 방법을 살펴봅니다. State of AI Report 9개 연차판을 비교하고 검색·학습·평가에 쓸 데이터를 검증하는 방법도 배웁니다.</p>
+              <div class="path-links"><a href="?topic=ai-review#iso-fit">AI 보고서 검토 교육 상담</a><a href="./ai-learning/">AI 기술 연결도</a><a href="./ai-learning/#ai-research">AI 연구 브리프</a><a href="./ai-learning/attention-is-all-you-need/">트랜스포머 논문 해설 · Attention Is All You Need</a><a href="./ai-learning/ai-memory/">AI 메모리 공간과 J-스페이스</a><a href="./ai-learning/ai-governance/">AI 거버넌스와 내부감사 · IIA</a><a href="./ai-learning/ai-safety-map/">AI 안전성 연구 동향 · 논문 12,987편</a><a href="./ai-learning/stanford-hai/">Stanford HAI 워크숍 · AI 안전성 평가와 감사</a><a href="./ai-learning/ai-and-effort/">AI 시대, 어떤 수고를 남길 것인가?</a><a href="./ai-learning/#ai-papers-2026">2026 AI 논문 102편 종합분석</a><a href="./ai-learning/#administrative-agent-iso">행정사와 ISO 인증심사원 자격</a><a href="./ai-learning/trend-korea/">트렌드 코리아 2009–2027</a><a href="./ai-learning/state-of-ai/">State of AI Report 트렌드 분석</a><a href="./ai-learning/ai-ready-data/">AI-Ready Data 활용 준비도</a><a href="./ai-learning/ontology/">온톨로지, 국방 M&amp;S 그리고 인공지능</a><a href="./ai-learning/ontology/#open-world">열린 세계와 닫힌 세계 · OWA와 CWA</a><a href="./ai-learning/#ontologybench">OntologyBench 온톨로지 검증 효과</a><a href="./ai-learning/#rl-rsi">강화학습과 RSI 비교</a><a href="./ai-learning/rsi/#architecture">RSI 기술 발전 과정과 아키텍처</a><a href="./ai-learning/rsi/">재귀적 자기개선(RSI) 거버넌스</a><a href="./ai-learning/glossary-2026/">NIA AI 핵심용어 2026</a><a href="./ai-learning/trends-2027/">2027 주제별 트렌드 대시보드</a><a href="./ai-learning/work-design/">AI 시대의 업무 분장</a><a href="./ai-learning/#ai-history">인공지능 발전 연표</a><a href="./ai-learning/#llm-rag-lab">문서 검색 실습</a></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="classic-reader" aria-label="고전으로 읽는 경영전략" role="region">
+  <section id="humanities" class="humanities-feature" aria-labelledby="humanities-title">
+    <div class="container humanities-layout">
+      <div class="reading-copy">
+        <h2 id="humanities-title">AI 시대에 인문학을 읽는 이유</h2>
+        <p>AI가 내놓은 답을 평가하려면 먼저 무엇을 중요하게 여길지 정해야 합니다. 철학을 읽으면 내 선택의 이유를 묻고 설명하는 연습을 할 수 있습니다. 또 다른 사람의 경험을 읽으면서 데이터에 담기지 않은 사정까지 헤아릴 수 있습니다.</p>
+        <div class="reading-question">
+          <h3>함께 생각할 질문</h3>
+          <p>교육 담당자가 AI의 추천을 받아 수강생 한 명을 보충교육 대상으로 정하려 합니다. 접속 기록 외에 당사자에게 무엇을 물어야 할까요? 최종 결정의 이유를 수강생에게 설명할 수 있을까요?</p>
+          <p><a class="auditor-inline-link" href="./reading/think-like-the-greats/">『거인처럼 생각하라』의 10가지 생각법으로 이 사례 읽기</a></p>
+        </div>
+        <a class="auditor-inline-link" href="./ai-learning/#ai-system-architecture">ISO/IEC 42001에서 AI 운영 책임 살펴보기</a>
+      </div>
+      <article class="featured-book">
+        <img src="./assets/life-philosophy-cover.webp" width="320" height="455" loading="lazy" decoding="async" alt="인생을 살아가는 철학과 지혜 전자책 표지">
+        <div>
+          <p class="book-byline">KCLI 출판 · 오명섭 지음</p>
+          <h3>인생을 살아가는 철학과 지혜</h3>
+          <p>항해와 일상에서 마주한 선택을 돌아보는 철학 에세이입니다. 제4부에서는 AI 시대에 배운 지식을 자신의 판단과 행동으로 옮기는 문제를 다룹니다.</p>
+          <a class="auditor-inline-link" href="https://www.yes24.com/product/goods/194632184" target="_top">예스24에서 책 소개·목차 보기</a>
+        </div>
+      </article>
+    </div>
+    <div class="container classic-wrap">
+    <details id="classic-library" class="classic-library">
+    <summary>선택 읽기 · 동양 고전으로 살펴보는 의사결정</summary>
+    <p>손자병법과 병법36계의 원문과 해설을 읽고, 오늘의 업무에 적용할 수 있는 생각과 주의할 점을 토론하는 인문학 자료입니다. ISO 교육과는 별도로 자유롭게 읽으실 수 있습니다.</p>
+    <div class="classic-reader" aria-label="동양 고전 선택 읽기" role="region">
   <nav class="classic-switch" aria-label="고전 선택">
     <a href="#suntzu">손자병법 <span>13편</span></a>
     <a href="#stratagems">병법36계 <span>6계열</span></a>
@@ -844,71 +977,8 @@
     <small data-source="stratagems">계열과 고사는 병법36계 자료를 따릅니다. 전략 원리는 지식그래프의 편집 해석이며, 토론 질문은 KCLI의 교육용 예시입니다.</small>
   </div>
 </div>
-<div class="strategy-practice" id="strategy-case">
-                <h4>미국에서 추가 주문이 오면 전량을 바로 받겠습니까?</h4>
-                <p><strong>중소기업 실제 사례 · ㈜올곧</strong>은 2023년 미국에 처음 수출한 냉동김밥 250톤을 모두 판매했습니다. 12월에는 하루 4만 줄을 만들어도 주문을 다 소화하기 어려웠습니다.</p>
-                <details>
-                  <summary>일괄 납품과 분할 납품 비교하기</summary>
-                  <p><strong>실습 조건</strong> · 바이어가 추가 주문 전량을 한 번에 받기를 원한다고 가정합니다. 요청한 날에 전량을 납품하는 안과 날짜를 나누어 납품하는 안을 비교해 보세요.</p>
-                  <p><strong>고전으로 검토하기</strong> · <a href="#chapter-06">제6편 허실편</a>에서 수요와 생산 여력의 차이를 짚어 보세요. <a href="#stratagem-02">제2계 위위구조</a>의 간접 접근을 응용하면, 생산량을 늘리지 않고 납품 순서를 바꿔 첫 납기를 맞출 수 있을까요?</p>
-                  <p><strong>SWOT 적용</strong> · 급속냉동 기술은 제품의 식감을 유지하는 강점입니다. 이 기술만으로는 납기를 판단하기 어렵습니다. 이미 받은 주문과 공정별 생산 여력을 확인하면 어느 안이 가능할까요?</p>
-                </details>
-                <details>
-                  <summary>영업·생산·품질 담당자의 관점에서 토론하기</summary>
-                  <ul>
-                    <li><strong>영업</strong> · 바이어가 첫 납품일에 반드시 받아야 하는 최소 수량은 얼마입니까?</li>
-                    <li><strong>생산</strong> · 기존 주문을 배정하고 나면 어떤 공정에서 하루 몇 줄을 더 처리할 수 있습니까?</li>
-                    <li><strong>품질</strong> · 생산량을 늘린 뒤에도 식감이 일정한지 어떤 시료와 기록으로 확인하겠습니까?</li>
-                  </ul>
-                  <p>역할을 바꿔 상대가 제시한 가장 중요한 제약을 설명하고, 처음 선택을 유지할지 토론하세요.</p>
-                </details>
-                <details>
-                  <summary>AI의 반론을 검토하고 실행안 작성하기</summary>
-                  <p>AI에 “분할 납품이 오히려 불리해지는 조건을 하나 제시해 줘”라고 요청하세요. 답변에 나온 가정을 주문서·생산계획표·운송 견적으로 어떻게 확인할지 정하세요.</p>
-                  <p><strong>결정 예시</strong> · 추가 운송비와 바이어의 최소 수량을 확인한 뒤 분할 납기를 제안합니다. 일괄 납품이 가능하고 총비용도 낮다면 결정을 재검토합니다.</p>
-                </details>
-              </div>
-              <div class="path-links"><a href="?topic=strategy#iso-fit">전략 실행과 ISO 교육 상담</a><a href="#swot-analysis">㈜올곧 SWOT 분석 사례</a><a href="#pestle-analysis">PESTLE 분석 방법론</a><a href="./organizational-knowledge/">암묵지와 형식지 · 현장 노하우 전수</a><a href="./ai-learning/ai-planning/">AI 시대의 BPR·ISP·ISMP</a><a href="./ai-learning/ai-planning/#investment">정보화 투자관리 가이드</a><a href="./ai-learning/ai-planning/#esg">ESG·지속가능성</a></div>
-            </div>
-          </section>
-          <section aria-labelledby="humanities-path-title">
-            <h3 id="humanities-path-title">인문학</h3>
-            <div><p>AI의 제안이 누군가의 기회에 영향을 준다면, 무엇을 더 확인해야 할까요? 삶의 철학을 다룬 KCLI 도서와 함께 판단의 기준을 세워 봅니다.</p>
-              <div class="path-links"><a href="?topic=judgement#iso-fit">AI 판단과 책임에 관한 교육 상담</a><a href="#humanities">인문학 도서와 읽기 질문</a><a href="./reading/think-like-the-greats/">거인처럼 생각하라 · 10가지 생각법</a></div>
-            </div>
-          </section>
-          <section aria-labelledby="ai-path-title">
-            <h3 id="ai-path-title">인공지능 첨단기술</h3>
-            <div><p>AI가 문서를 검색하고 답변을 만드는 원리를 익힙니다. AI 논문 102편 종합분석에서는 AI의 업무 완료 여부를 판단하는 방법을 살펴봅니다. State of AI Report 9개 연차판을 비교하고 검색·학습·평가에 쓸 데이터를 검증하는 방법도 배웁니다.</p>
-              <div class="path-links"><a href="?topic=ai-review#iso-fit">AI 보고서 검토 교육 상담</a><a href="./ai-learning/">AI 기술 연결도</a><a href="./ai-learning/#ai-research">AI 연구 브리프</a><a href="./ai-learning/attention-is-all-you-need/">트랜스포머 논문 해설 · Attention Is All You Need</a><a href="./ai-learning/ai-memory/">AI 메모리 공간과 J-스페이스</a><a href="./ai-learning/ai-governance/">AI 거버넌스와 내부감사 · IIA</a><a href="./ai-learning/ai-safety-map/">AI 안전성 연구 동향 · 논문 12,987편</a><a href="./ai-learning/stanford-hai/">Stanford HAI 워크숍 · AI 안전성 평가와 감사</a><a href="./ai-learning/ai-and-effort/">AI 시대, 어떤 수고를 남길 것인가?</a><a href="./ai-learning/#ai-papers-2026">2026 AI 논문 102편 종합분석</a><a href="./ai-learning/#administrative-agent-iso">행정사와 ISO 인증심사원 자격</a><a href="./ai-learning/trend-korea/">트렌드 코리아 2009–2027</a><a href="./ai-learning/state-of-ai/">State of AI Report 트렌드 분석</a><a href="./ai-learning/ai-ready-data/">AI-Ready Data 활용 준비도</a><a href="./ai-learning/ontology/">온톨로지, 국방 M&amp;S 그리고 인공지능</a><a href="./ai-learning/ontology/#open-world">열린 세계와 닫힌 세계 · OWA와 CWA</a><a href="./ai-learning/#ontologybench">OntologyBench 온톨로지 검증 효과</a><a href="./ai-learning/#rl-rsi">강화학습과 RSI 비교</a><a href="./ai-learning/rsi/#architecture">RSI 기술 발전 과정과 아키텍처</a><a href="./ai-learning/rsi/">재귀적 자기개선(RSI) 거버넌스</a><a href="./ai-learning/glossary-2026/">NIA AI 핵심용어 2026</a><a href="./ai-learning/trends-2027/">2027 주제별 트렌드 대시보드</a><a href="./ai-learning/work-design/">AI 시대의 업무 분장</a><a href="./ai-learning/#ai-history">인공지능 발전 연표</a><a href="./ai-learning/#llm-rag-lab">문서 검색 실습</a></div>
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="humanities" class="humanities-feature" aria-labelledby="humanities-title">
-    <div class="container humanities-layout">
-      <div class="reading-copy">
-        <h2 id="humanities-title">AI 시대에 인문학을 읽는 이유</h2>
-        <p>AI가 내놓은 답을 평가하려면 먼저 무엇을 중요하게 여길지 정해야 합니다. 철학을 읽으면 내 선택의 이유를 묻고 설명하는 연습을 할 수 있습니다. 또 다른 사람의 경험을 읽으면서 데이터에 담기지 않은 사정까지 헤아릴 수 있습니다.</p>
-        <div class="reading-question">
-          <h3>함께 생각할 질문</h3>
-          <p>교육 담당자가 AI의 추천을 받아 수강생 한 명을 보충교육 대상으로 정하려 합니다. 접속 기록 외에 당사자에게 무엇을 물어야 할까요? 최종 결정의 이유를 수강생에게 설명할 수 있을까요?</p>
-          <p><a class="auditor-inline-link" href="./reading/think-like-the-greats/">『거인처럼 생각하라』의 10가지 생각법으로 이 사례 읽기</a></p>
-        </div>
-        <a class="auditor-inline-link" href="./ai-learning/#ai-system-architecture">ISO/IEC 42001에서 AI 운영 책임 살펴보기</a>
-      </div>
-      <article class="featured-book">
-        <img src="./assets/life-philosophy-cover.webp" width="320" height="455" loading="lazy" decoding="async" alt="인생을 살아가는 철학과 지혜 전자책 표지">
-        <div>
-          <p class="book-byline">KCLI 출판 · 오명섭 지음</p>
-          <h3>인생을 살아가는 철학과 지혜</h3>
-          <p>항해와 일상에서 마주한 선택을 돌아보는 철학 에세이입니다. 제4부에서는 AI 시대에 배운 지식을 자신의 판단과 행동으로 옮기는 문제를 다룹니다.</p>
-          <a class="auditor-inline-link" href="https://www.yes24.com/product/goods/194632184" target="_top">예스24에서 책 소개·목차 보기</a>
-        </div>
-      </article>
+    <p class="classic-bridge"><strong>고전으로 검토하기</strong> · <a href="#chapter-06">제6편 허실편</a>에서 수요와 생산 여력의 차이를 짚어 보세요. <a href="#stratagem-02">제2계 위위구조</a>의 간접 접근을 응용하면, 생산량을 늘리지 않고 납품 순서를 바꿔 첫 납기를 맞출 수 있을까요? <a href="#strategy-case">납기 관리 실습으로 돌아가기</a></p>
+  </details>
     </div>
   </section>
 

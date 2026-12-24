@@ -92,7 +92,7 @@ const trainingFit = (() => {
      '경영전략을 실무 목표로 옮기고 싶습니다. 납기 사례로 프로세스와 성과지표를 함께 설계하는 실습이 있을까요?'],
     ['Strategy · goals and delivery','Why do teams interpret the same delivery goal differently?',
      '“Improve delivery” leaves room for different definitions of success. Trace delays from order to handover and agree on who checks which records.',
-     'I want to translate strategy into operational goals. Can I practise mapping a process and selecting measures for on-time delivery?'],'#swot-analysis','./audit-practice/#swot-analysis');
+     'I want to translate strategy into operational goals. Can I practise mapping a process and selecting measures for on-time delivery?'],'#strategy-case','./reading/#strategy-case');
   add('knowledge',9001,
     ['인수인계 · 노하우 전수','매뉴얼을 넘겼는데 왜 전임자에게 다시 물어볼까요?',
      '예외 상황에서 숙련자가 보는 단서가 문서에 빠질 수 있습니다. 판단 기준을 사례로 남기고 후임자가 같은 근거로 결정할 수 있는지 확인해 보세요.',
