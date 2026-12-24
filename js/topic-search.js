@@ -40,6 +40,9 @@
     add('contact',en ? '#course-inquiries' : '#contact', '연구원 연락처·교육 문의', 'Contact KCLI', '전화 이메일 주소 위치 단체 문의 email phone address inquiries', '교육비 과정 신청 fees');
     add('register','./iqcs-auditor-registration/', 'IQCS 심사원 자격 등록', 'IQCS auditor registration', '심사원보 등록비 자격증 등급 심사원등록 구비 서류 auditor grades registration documents', '인증 교육 자격 비용 fees');
     add('codes','./audit-codes/', '산업분야별 심사코드', 'IAF sector codes', 'iaf 산업분류 업종 코드 심사코드 sector industry scope code', '심사원 등록 auditor');
+    add('organizational-knowledge','./organizational-knowledge/', '암묵지와 형식지 · 조직의 지식과 업무 인수인계', 'Tacit and explicit knowledge at work',
+      '암묵지 형식지 암묵적 지식 명시적 지식 조직지식 지식경영 지식관리 현장 노하우 전수 업무 인수인계 조직 학습 지식 전수 조직 프로세스 표준화 공동화 표출화 연결화 내면화 SECI 인지과업분석 CTA 사후검토 AAR',
+      'organizational knowledge organisational knowledge knowledge transfer knowledge management tacit knowledge explicit knowledge cognitive task analysis mentoring after action review SOP ISO 9001 7.1.6 ' + version(9001));
     add('graph','./iso-knowledge-graph/', 'ISO 품질경영 용어 지식그래프', 'ISO terminology graph', '온톨로지 품질 용어 지식 그래프 knowledge graph ontology vocabulary', '품질경영 자료 quality');
     add('dqms','./dqms/', '국방품질경영체제 인증', 'Defense quality management', 'DQMS 국방품질 군수 방산 defence quality certification', 'ISO 9001 심사');
     add('overseas-certification', '#overseas-certification', '해외인증제도 · KnowTBT', 'Overseas product certification · KnowTBT',

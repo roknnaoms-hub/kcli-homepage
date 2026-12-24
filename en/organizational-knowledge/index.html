@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tacit and explicit knowledge · Sharing expertise at work | KCLI</title>
+  <meta name="description" content="Explore tacit and explicit knowledge in a visual inspection exercise. Learn how to interview an expert, test a handover and measure transfer using evidence from three meta-analyses.">
+  <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/en/organizational-knowledge/">
+  <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/organizational-knowledge/">
+  <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/organizational-knowledge/">
+  <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/organizational-knowledge/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/kcli-mark.svg">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/organizational-knowledge.css?v=eb8ea4af8c">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="../"><img class="brand-mark" src="../../assets/kcli-mark.svg" width="40" height="30" alt=""><span><strong>KCLI</strong><small>Korea Cyber Literacy Institute</small></span></a>
+  <a class="language-switch" href="../../organizational-knowledge/" lang="ko" hreflang="ko">한국어</a>
+</div></header>
+<main id="main" class="km">
+  <div class="container">
+    <nav class="km-menu" aria-label="On this page">
+      <a href="../#learning">← Learning resources</a>
+      <a href="#concepts">Concepts and SECI</a><a href="#process">Workflow</a><a href="#measure">Evaluation</a><a href="#evidence">Research</a>
+    </nav>
+    <div class="km-intro" id="concepts">
+      <div>
+        <p class="eyebrow">Knowledge management</p>
+        <h1>Tacit and explicit knowledge</h1>
+        <p class="question">A dark spot appears in an inspection photo. Why would an expert pause before calling it a defect?</p>
+        <dl class="terms">
+          <div>
+            <dt>Tacit knowledge</dt>
+            <dd>Experience shapes what people notice and do, even when they struggle to explain how. A familiar-looking spot prompts the inspector to pull up an earlier image.</dd>
+          </div>
+          <div>
+            <dt>Explicit knowledge</dt>
+            <dd>People can express this knowledge in words, diagrams or formulas for others to review. One example is a written instruction to move the part and compare the spot with both the frame and the part.</dd>
+          </div>
+        </dl>
+      </div>
+      <section class="experiment" aria-labelledby="experiment-title">
+        <p class="eyebrow">Practice case · Visual inspection</p>
+        <h2 id="experiment-title">What does the spot follow?</h2>
+        <p>The camera stays still as the same part moves to the right. Switch between the two possible outcomes.</p>
+        <fieldset>
+          <legend class="sr-only">Choose a second image</legend>
+          <input type="radio" id="screen" name="tracking" class="sr-only" checked>
+          <label for="screen">Spot stays fixed</label>
+          <input type="radio" id="part-moves" name="tracking" class="sr-only">
+          <label for="part-moves">Spot moves with part</label>
+          <div class="comparison">
+            <svg class="frames" viewBox="0 0 472 153" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+              <path d="M0 18V0H18" fill="none" stroke="#355770" stroke-width="1"/>
+            </pattern>
+            <linearGradient id="metal" x2=".85" y2="1">
+              <stop stop-color="#f5f7f4"/><stop offset=".44" stop-color="#c1d4de"/><stop offset=".7" stop-color="#ebf1f2"/><stop offset="1" stop-color="#a4bdcb"/>
+            </linearGradient>
+            <g id="frame">
+              <rect x="1" y="1" width="216" height="150" rx="7" fill="url(#grid)" stroke="#57758b"/>
+              <path d="M11 27V11H27 M191 11H207V27 M11 125V141H27 M191 141H207V125" fill="none" stroke="#8dabbc" stroke-width="2"/>
+            </g>
+            <g id="part">
+              <path d="M0 16L16 0H124L140 16V84L124 100H16L0 84Z" fill="url(#metal)" stroke="#f8fbfc" stroke-width="1.5"/>
+              <g fill="#153143" stroke="#829cac" stroke-width="2"><circle cx="19" cy="19" r="6"/><circle cx="121" cy="19" r="6"/><circle cx="19" cy="81" r="6"/><circle cx="121" cy="81" r="6"/></g>
+              <rect x="12" y="41" width="26" height="18" rx="9" fill="#17374e" stroke="#8ba6b5" stroke-width="2"/>
+            </g>
+            <g id="spot">
+              <circle r="15" fill="none" stroke="#643e00" stroke-width="4"/><circle r="15" fill="none" stroke="#ffbf42" stroke-width="2.6"/>
+              <circle r="5.3" fill="#101827"/>
+            </g>
+          </defs>
+          <use href="#frame"/><use href="#frame" x="254"/>
+          <use href="#part" x="19" y="26"/><use href="#part" x="313" y="26"/>
+          <path d="M226 76H246M238 68L246 76L238 84" fill="none" stroke="#f5cc70" stroke-width="3"/>
+          <path d="M113 5V147 M367 5V147" stroke="#14718a" stroke-width="2" stroke-dasharray="5 4"/>
+          <use href="#spot" x="113" y="76"/>
+          <use class="fixed" href="#spot" x="367" y="76"/>
+          <use class="travels" href="#spot" x="407" y="76"/>
+        </svg>
+            <div class="frame-labels"><span>First image</span><span>After moving the part</span></div>
+          </div>
+          <div class="explain" aria-live="polite">
+            <p class="fixed"><strong>The spot stays on the dashed line.</strong> Check the imaging setup and background. Photograph a reference sample under the same conditions to see if the spot recurs.</p>
+            <p class="travels"><strong>The spot follows the part to the right.</strong> Look for debris or a surface flaw. Check that location with another inspection method and compare the finding with the acceptance criteria.</p>
+          </div>
+        </fieldset>
+        <p class="caution">Movement is a clue. Hold the decision until you can verify the cause.</p>
+      </section>
+    </div>
+    <section class="model" aria-labelledby="model-title">
+      <h2 id="model-title">Four ways a team can share expertise</h2>
+      <p>Polanyi drew attention to what people know but find difficult to say. The SECI model proposed by Nonaka and colleagues describes how experience and explanation interact.</p>
+      <ol class="seci" role="list">
+        <li><h3><b aria-hidden="true">S</b>Socialisation</h3><small>Tacit → tacit</small><p>The learner watches where the expert pauses as they review images together.</p></li>
+        <li><h3><b aria-hidden="true">E</b>Externalisation</h3><small>Tacit → explicit</small><p>They put a cue into words. “Did the spot move with the part?”</p></li>
+        <li><h3><b aria-hidden="true">C</b>Combination</h3><small>Explicit → explicit</small><p>They combine image pairs, inspection criteria and retest records in a checklist.</p></li>
+        <li><h3><b aria-hidden="true">I</b>Internalisation</h3><small>Explicit → tacit</small><p>The learner practises on unfamiliar images and refines the skill through feedback.</p></li>
+      </ol>
+      <p class="limit"><strong>Limit of the model</strong> SECI is a theory of knowledge creation. Scholars disagree on how far skills can be made explicit. Write down the criteria people can explain and use demonstrations and practice to teach subtle distinctions. <a href="#theory">Theory and critique</a></p>
+    </section>
+    <section id="process" class="km-split" aria-labelledby="process-title">
+      <div>
+        <p class="eyebrow">KCLI practice guide · PDCA</p>
+        <h2 id="process-title">From individual expertise to a team procedure</h2>
+        <p>Can a successor find the evidence, justify a decision and ask for review when uncertain? Adapt these steps to your team.</p>
+        <p><a href="#record-fields">Sample handover record</a></p>
+        <aside class="km-team">
+          <h3>Make room for disagreement</h3>
+          <p>“If you read the same photo differently, what did you notice?” Let the learner speak first at handover. The lead records competing explanations and reports back at the next meeting.</p>
+          <p><a href="https://www.jstor.org/stable/2666999" hreflang="en" lang="en">Edmondson (1999)</a> found an association between team learning behaviour and psychological safety, the sense that it is safe to speak up, across 51 teams at one manufacturer.</p>
+        </aside>
+      </div>
+      <div>
+        <ol class="steps" role="list">
+          <li>
+            <div class="stage"><b>01</b>Plan</div>
+            <div><h3>Choose a decision people disagree on</h3><p>The process owner gathers disputed handovers and retests. Agree on the most serious errors, who will verify the reference decisions and when to stop the trial.</p><p class="output">Output · Scope and baseline errors</p></div>
+          </li>
+          <li>
+            <div class="stage"><b>02</b>Do</div>
+            <div><h3>Reconstruct the turning point</h3><p>Watch the expert demonstrate the task. Replay the record together. Ask what they noticed first and which missing clue would change their decision. Keep examples where another expert disagreed.</p><p class="output">Output · Observations, interpretations and counterexamples</p></div>
+          </li>
+          <li>
+            <div class="stage"><b>03</b>Do</div>
+            <div><h3>Write a rule and rehearse it</h3><p>Draft a checklist of cues, checks, exceptions and reasons to defer a decision. The expert demonstrates typical and exceptional cases. The learner tries both and explains each choice.</p><p class="output">Output · Draft checklist and practice cases</p></div>
+          </li>
+          <li>
+            <div class="stage"><b>04</b>Check</div>
+            <div><h3>Test the handover on unseen cases</h3><p>Another shift tries the checklist without coaching. An assessor compares decisions with independently verified findings. In an after-action review (AAR), use the original records to identify gaps between expectations and results and decide what to change.</p><p class="output">Output · Disagreements and proposed changes</p></div>
+          </li>
+          <li>
+            <div class="stage"><b>05</b>Act</div>
+            <div><h3>Approve, then review on the job</h3><p>The owner approves a procedure only if it meets the agreed criteria. Update the standard operating procedure (SOP) and training materials with an owner, version and review date. Retire outdated copies. Pause and retest after a critical miss or equipment change.</p><p class="output">Output · Approved procedure and review date</p></div>
+          </li>
+        </ol>
+        <details id="record">
+          <summary>Sample handover record · Visual inspection</summary>
+          <dl class="handover" id="record-fields">
+            <div><dt>Observation</dt><dd>The mark stayed in the same place in the frame after the part moved. Retain both originals.</dd></div>
+            <div><dt>Hypothesis and test</dt><dd>The setup or background may explain the mark. Test with a reference sample and record the result.</dd></div>
+            <div><dt>Exception and referral</dt><dd>If automatic alignment obscures the original position, defer the decision. Send the unaligned images to the quality reviewer when available.</dd></div>
+            <div><dt>Verification and revision</dt><dd>Inspection lead · Draft v0.1 · Test on unseen examples next shift. The quality manager decides whether to approve it.</dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
+    <section class="measure km-split" id="measure" aria-labelledby="measure-title">
+      <div>
+        <p class="eyebrow">Evaluation · Illustrative data</p>
+        <h2 id="measure-title">Is higher accuracy enough to adopt the procedure?</h2>
+        <p>Inspectors assessed two different sets of 20 parts. An independent check confirmed five defective and 15 good parts in each set.</p>
+        <p>In a real trial, match difficulty and working conditions. When possible, include a group using the old procedure. Track the same measures on later shifts.</p>
+      </div>
+      <div>
+        <table>
+          <caption>Independent decisions by the learner · Example</caption>
+          <thead><tr><th scope="col">Measure and calculation</th><th scope="col">Before</th><th scope="col">Pilot</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Accuracy<small>Correct decisions ÷ all parts</small></th><td>15/20 <b>75%</b></td><td>18/20 <b>90%</b></td></tr>
+            <tr class="miss"><th scope="row">Miss rate<small>Missed defects ÷ defective parts</small></th><td>0/5 <b>0%</b></td><td>1/5 <b>20%</b></td></tr>
+            <tr><th scope="row">False alarm rate<small>Good parts rejected ÷ good parts</small></th><td>5/15 <b>33.3%</b></td><td>1/15 <b>6.7%</b></td></tr>
+          </tbody>
+        </table>
+        <p class="result"><strong>Three more decisions were correct, but one defect slipped through.</strong> If no misses are acceptable, hold adoption and review the missed case first. A small before-and-after comparison cannot establish cause and effect.</p>
+      </div>
+    </section>
+    <section id="evidence" class="km-research" aria-labelledby="evidence-title">
+      <p class="eyebrow">Empirical evidence · Meta-analyses</p>
+      <h2 id="evidence-title">Which practices does the research support?</h2>
+      <p>These reviews address training design, debriefing and transfer to work. None tested the complete KCLI workflow above.</p>
+      <div class="findings">
+        <article>
+          <h3>Eliciting expert judgement</h3>
+          <p>Instruction designed using cognitive task analysis (CTA) outperformed other approaches on average (Hedges’ <i>g</i> = 0.871). The review included relatively few studies and results varied by method and setting.</p>
+          <p><a href="https://digitalcommons.usu.edu/itls_facpub/346/" hreflang="en" lang="en">Tofel-Grehl &amp; Feldon (2013)</a></p>
+        </article>
+        <article>
+          <h3>Reviewing performance records</h3>
+          <p>Across 61 studies, after-action reviews had a mean effect of <i>d</i> = 0.79 across training outcomes. Matching the review to the individual or team and using objective performance records helped explain differences in effectiveness.</p>
+          <p><a href="https://pubmed.ncbi.nlm.nih.gov/32852990/" hreflang="en" lang="en">Keiser &amp; Arthur (2021)</a></p>
+        </article>
+        <article>
+          <h3>Applying skills on the job</h3>
+          <p>Across 89 studies, support at work was positively associated with training transfer. Ratings from the same source in the same context tended to inflate associations. A practical check is to have another person review work records.</p>
+          <p><a href="https://journals.sagepub.com/doi/10.1177/0149206309352880" hreflang="en" lang="en">Blume et al. (2010)</a></p>
+        </article>
+      </div>
+      <p class="limit"><strong>Reading the effect sizes</strong> Both <i>g</i> and <i>d</i> express mean differences in standard deviation units. They are not percentages. The studies used different tasks and measures, so the estimates cannot rank the two methods.</p>
+      <div id="theory" class="references">
+        <h3>Concepts and methods</h3>
+        <ul>
+          <li><a href="https://press.uchicago.edu/ucp/books/book/chicago/T/bo6035368" hreflang="en" lang="en">Polanyi · The Tacit Dimension</a> · Tacit knowing, University of Chicago Press, 2009 edition</li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S0024630199001156" hreflang="en" lang="en">Nonaka, Toyama &amp; Konno (2000) · SECI, Ba and Leadership</a> · A model of knowledge creation</li>
+          <li><a href="https://doi.org/10.1093/oso/9780199275571.003.0007" hreflang="en" lang="en">Tsoukas (2004) · Do We Really Understand Tacit Knowledge?</a> · Critique of knowledge conversion, Complex Knowledge, chapter 6</li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/9819578/" hreflang="en" lang="en">Militello &amp; Hutton (1998) · Applied Cognitive Task Analysis</a> · Interviews to elicit cognitive demands</li>
+          <li><a href="https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-OrganizationalKnowledge2015.pdf#page=1" hreflang="en" lang="en">ISO 9001 Auditing Practices Group (2016) · Organizational Knowledge</a> · Audit guidance for ISO 9001:2015 (PDF). The KCLI exercise and workflow are educational examples with no certification requirements attached.</li>
+        </ul>
+      </div>
+    </section>
+    <footer>
+      <nav aria-label="Related resources">
+        <a href="../clauses/#iso-9001-clauses">ISO 9001 clauses</a>
+        <a href="../audit-practice/#iso-9001-competence">7.2 Competence assessment</a>
+        <a href="../audit-practice/#quality-pdca">The PDCA cycle</a>
+        <a href="#main">Back to top ↑</a>
+      </nav>
+      <small>Reviewed <time datetime="2026-12-24">24 December 2026</time></small>
+    </footer>
+  </div>
+</main>
+</body>
+</html>
