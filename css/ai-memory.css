@@ -110,3 +110,38 @@ a:focus-visible,.memory summary:focus-visible {outline:3px solid #00716c;outline
   .memory .experiment,.experiment h3,.experiment strong,.memory .experiment a {color:#102a43!important}
   .memory h2 {break-after:avoid}
 }
+
+/* J-space poster and text companion */
+.memory .j-poster {margin:24px auto 32px}
+.memory .j-poster figcaption {margin:0 0 15px}
+.j-poster figcaption strong {display:block;font-size:1.14rem;color:var(--navy)}
+.memory .j-poster img {aspect-ratio:1440/2040;max-width:1100px;margin:auto}
+.memory .j-poster .enlarge {display:block;cursor:zoom-in}
+.memory .j-poster .enlarge:hover img {border-color:#006963}
+.memory .j-notes {padding-top:6px}
+.memory .measure {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:15px 0 25px;font-size:1rem;line-height:1.66}
+.measure>div {border-top:2px solid var(--teal);padding:13px 0}
+.measure strong {display:block;color:var(--navy);margin-bottom:5px;font-size:1.08rem}
+.memory .j-notes details {border-top:1px solid var(--rule);padding-block:10px}
+.j-notes details:last-child {border-bottom:1px solid var(--rule)}
+.j-notes summary {color:var(--teal);font-size:1.08rem;font-weight:700;cursor:pointer;padding:9px 0}
+.j-notes details p,.j-notes details ul {margin:8px 0 15px;max-width:57rem}
+.j-notes details ul {padding-inline-start:22px;list-style:disc}
+.j-notes li+li {margin-top:9px}
+.j-notes .mathbox {display:flex;gap:20px 48px;align-items:center;justify-content:center;flex-wrap:wrap;background:#e8f1f4;padding:22px 12px;max-width:57rem}
+.j-notes math {font-size:clamp(1.05rem,2.25vw,1.36rem);font-family:math,"Times New Roman",serif;letter-spacing:normal}
+@media(max-width:900px){
+  .memory .measure {grid-template-columns:1fr;gap:4px}
+  .memory .j-notes {padding:0}
+  .memory .j-poster {margin-bottom:25px}
+  .memory .j-poster .downloads {flex-shrink:1}
+  .j-poster .downloads a {font-size:.92rem;padding:6px 11px}
+}
+@media(max-width:380px){.j-notes math {font-size:.94rem}.memory .j-poster .downloads a {padding:5px 8px;font-size:.84rem}}
+@media print{
+  .memory .j-poster {break-before:page;break-after:page;margin:0}
+  .memory .j-poster figcaption {display:none}
+  .memory .j-poster img {width:100%;max-height:94vh;object-fit:contain;border:none}
+  .memory .j-notes details {break-inside:avoid}
+  .memory .j-notes details::details-content {content-visibility:visible;display:block}
+}

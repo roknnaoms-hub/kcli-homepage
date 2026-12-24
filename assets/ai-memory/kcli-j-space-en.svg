@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2040" width="1440" height="2040" lang="en" role="img" aria-labelledby="jt jd"><title id="jt">J-space and the language model workspace</title><desc id="jd">In Claude Sonnet 4.5, swapping the intermediate representation of spider for ant shifted the leading answer from 8 to 6. The diagram distinguishes model depth, estimated occupancy and additional variance explained, and qualifies the ablation results.</desc><style>text{font-family:Arial,"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-0.22px}</style>
+<rect x="0" y="0" width="1440" height="2040" rx="0" fill="#f7f9f8"/>
+<rect x="0" y="0" width="1440" height="10" rx="0" fill="#102c41"/>
+<rect x="60" y="0" width="170" height="10" rx="0" fill="#ffca45"/>
+<g transform="translate(53 39) scale(.49)"><g stroke="#142D4B" stroke-width="2.9" stroke-linejoin="miter">
+<polygon fill="#84A76B" points="19.94805771,88.5 29.59422863,52.5 51.99422863,52.5 42.34805771,88.5"/>
+<polygon fill="#4D85C6" points="52.94805771,88.5 69.15898385,28.0 91.55898385,28.0 75.34805771,88.5"/>
+<polygon fill="#7CBFE7" points="85.94805771,88.5 107.65194229,7.5 130.05194229,7.5 108.34805771,88.5"/>
+</g></g>
+<text x="127" y="78" font-size="39" font-weight="700" fill="#102c41" data-limit="110" text-anchor="start" >KCLI</text>
+<path d="M246 48L246 77" stroke="#7995a0" stroke-width="2"/>
+<text x="270" y="74" font-size="24" font-weight="700" fill="#006963" data-limit="540" text-anchor="start" >AI RESEARCH BRIEF</text>
+<text x="1380" y="74" font-size="22" font-weight="700" fill="#435f72" data-limit="530" text-anchor="end" >RESEARCH NOTES   /   24 DEC 2026</text>
+<text x="60" y="166" font-size="62" font-weight="700" fill="#102c41" data-limit="1320" text-anchor="start" style="letter-spacing:-1.9px">J-space and the language model workspace</text>
+<text x="62" y="224" font-size="27" font-weight="400" fill="#1a3a52" data-limit="1320" text-anchor="start" >J-space is a set of internal representations that a model can put into words or use in reasoning.</text>
+<path d="M60 255L1380 255" stroke="#102c41" stroke-width="3"/>
+<text x="60" y="314" font-size="25" font-weight="700" fill="#006963" data-limit="43" text-anchor="start" >01</text>
+<path d="M110 290L110 317" stroke="#c78214" stroke-width="4"/>
+<text x="129" y="314" font-size="32" font-weight="700" fill="#102c41" data-limit="1131" text-anchor="start" >One prompt, two different answers</text>
+<text x="1380" y="313" font-size="20" font-weight="700" fill="#435f72" data-limit="410" text-anchor="end" >CONCEPT SWAP   ·   FIGS. 12–13</text>
+<rect x="60" y="344" width="1320" height="224" rx="14" fill="#ffffff"/>
+<text x="88" y="395" font-size="20" font-weight="700" fill="#006963" data-limit="380" text-anchor="start" >PROMPT  ·  PARAPHRASED</text>
+<text x="88" y="457" font-size="29" font-weight="700" fill="#102c41" data-limit="404" text-anchor="start" >How many legs does a</text>
+<text x="88" y="505" font-size="29" font-weight="700" fill="#102c41" data-limit="404" text-anchor="start" >web-spinning animal have?</text>
+<path d="M501 392L501 520" stroke="#7e99a8" stroke-width="3"/>
+<path d="M465 456L501 456" stroke="#7e99a8" stroke-width="3"/>
+<path d="M501 397L548 397" stroke="#102c41" stroke-width="3.6"/>
+<path d="M555 397l-14 -8v16z" fill="#102c41"/>
+<rect x="575" y="357" width="327" height="80" rx="10" fill="#ffefba"/>
+<g transform="translate(627 397)" fill="#102c41" stroke="#102c41" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" transform="scale(1 1)"><path d="M5 -8L15 -20L24 -24"/><path d="M7 -5L23 -10L30 -7"/><path d="M8 2L24 7L29 15"/><path d="M5 6L17 19L18 26"/></g>
+<g fill="none" transform="scale(-1 1)"><path d="M5 -8L15 -20L24 -24"/><path d="M7 -5L23 -10L30 -7"/><path d="M8 2L24 7L29 15"/><path d="M5 6L17 19L18 26"/></g>
+<ellipse cy="10" rx="11" ry="13"/><circle cy="-8" r="8"/>
+</g>
+<text x="682" y="410" font-size="38" font-weight="700" fill="#102c41" data-limit="201" text-anchor="start" >Spider</text>
+<path d="M931 397L1169 397" stroke="#102c41" stroke-width="3.6"/>
+<path d="M1176 397l-14 -8v16z" fill="#102c41"/>
+<text x="1053" y="385" font-size="22" font-weight="700" fill="#102c41" data-limit="227" text-anchor="middle" >Unmodified</text>
+<text x="1210" y="418" font-size="65" font-weight="700" fill="#102c41" data-limit="53" text-anchor="start" >8</text>
+<text x="1265" y="415" font-size="32" font-weight="700" fill="#102c41" data-limit="96" text-anchor="start" >legs</text>
+<path d="M501 509L548 509" stroke="#af2353" stroke-width="3.6"/>
+<path d="M555 509l-14 -8v16z" fill="#af2353"/>
+<rect x="575" y="469" width="327" height="80" rx="10" fill="#fbe4ed"/>
+<g transform="translate(627 509)" fill="#af2353" stroke="#af2353" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" transform="scale(1 1)"><path d="M4 -6L17 -13L19 -22"/><path d="M5 0L22 -2L27 3"/><path d="M4 5L18 14L19 24"/><path d="M3 -19L7 -28L13 -31" stroke-width="2"/></g>
+<g fill="none" transform="scale(-1 1)"><path d="M4 -6L17 -13L19 -22"/><path d="M5 0L22 -2L27 3"/><path d="M4 5L18 14L19 24"/><path d="M3 -19L7 -28L13 -31" stroke-width="2"/></g>
+<circle cy="-15" r="6"/><ellipse cy="0" rx="4" ry="7"/><ellipse cy="17" rx="8" ry="10"/>
+</g>
+<text x="682" y="522" font-size="38" font-weight="700" fill="#af2353" data-limit="201" text-anchor="start" >Ant</text>
+<path d="M931 509L1169 509" stroke="#af2353" stroke-width="3.6"/>
+<path d="M1176 509l-14 -8v16z" fill="#af2353"/>
+<text x="1053" y="497" font-size="22" font-weight="700" fill="#af2353" data-limit="227" text-anchor="middle" >After swap</text>
+<text x="1210" y="530" font-size="65" font-weight="700" fill="#af2353" data-limit="53" text-anchor="start" >6</text>
+<text x="1265" y="527" font-size="32" font-weight="700" fill="#af2353" data-limit="96" text-anchor="start" >legs</text>
+<text x="60" y="609" font-size="23" font-weight="400" fill="#435f72" data-limit="1320" text-anchor="start" >The prompt stayed the same. Replacing the spider component with the ant component changed the top prediction.</text>
+<rect x="0" y="647" width="1440" height="438" rx="0" fill="#102c41"/>
+<text x="60" y="707" font-size="25" font-weight="700" fill="#88ead8" data-limit="43" text-anchor="start" >02</text>
+<path d="M110 682L110 710" stroke="#ffca45" stroke-width="4"/>
+<text x="129" y="707" font-size="34" font-weight="700" fill="#ffffff" data-limit="900" text-anchor="start" >Where did the signal appear?</text>
+<text x="1380" y="706" font-size="21" font-weight="700" fill="#c3dae7" data-limit="435" text-anchor="end" >Claude Sonnet 4.5   ·   FIGS. 27–30</text>
+<text x="65" y="767" font-size="24" font-weight="700" fill="#ffffff" data-limit="100" text-anchor="middle" >0</text>
+<text x="562.8" y="767" font-size="24" font-weight="700" fill="#ffca45" data-limit="100" text-anchor="middle" >≈ 38</text>
+<text x="1270.2" y="767" font-size="24" font-weight="700" fill="#ffca45" data-limit="100" text-anchor="middle" >≈ 92</text>
+<text x="1375" y="767" font-size="24" font-weight="700" fill="#ffffff" data-limit="100" text-anchor="middle" >100</text>
+<rect x="65" y="789" width="1310" height="26" rx="6" fill="#496a80"/>
+<rect x="562.8" y="789" width="707.4000000000001" height="26" rx="0" fill="#ffca45"/>
+<path d="M65 781L65 823" stroke="#b9d1e3" stroke-width="3"/>
+<path d="M562.8 781L562.8 823" stroke="#ffe594" stroke-width="3"/>
+<path d="M1270.2 781L1270.2 823" stroke="#ffe594" stroke-width="3"/>
+<path d="M1375 781L1375 823" stroke="#b9d1e3" stroke-width="3"/>
+<text x="65" y="859" font-size="23" font-weight="700" fill="#d0e3ed" data-limit="410" text-anchor="start" >Early  ·  weak readout</text>
+<text x="916.5" y="859" font-size="23" font-weight="700" fill="#ffca45" data-limit="475" text-anchor="middle" >Middle  ·  workspace-like signals</text>
+<text x="1379" y="859" font-size="22" font-weight="700" fill="#d0e3ed" data-limit="210" text-anchor="end" >Late  ·  output</text>
+<text x="65" y="909" font-size="23" font-weight="400" fill="#c1d9e7" data-limit="1315" text-anchor="start" >Depth is relative. The researchers mapped 25 evenly spaced layers onto a scale from 0 to 100.</text>
+<path d="M64 937L1376 937" stroke="#4a687a" stroke-width="2"/>
+<path d="M694 961L694 1057" stroke="#4a687a" stroke-width="2"/>
+<text x="63" y="1029" font-size="52" font-weight="700" fill="#88ead8" data-limit="170" text-anchor="start" >≈ 25</text>
+<text x="240" y="986" font-size="22" font-weight="400" fill="#ffffff" data-limit="440" text-anchor="start" >Median count of active J-lens vectors</text>
+<text x="240" y="1020" font-size="22" font-weight="400" fill="#ffffff" data-limit="440" text-anchor="start" >at one position in the workspace band.</text>
+<text x="240" y="1054" font-size="22" font-weight="400" fill="#ffffff" data-limit="440" text-anchor="start" >Several vectors can encode one idea.</text>
+<text x="721" y="1029" font-size="49" font-weight="700" fill="#88ead8" data-limit="163" text-anchor="start" >≤ 10%</text>
+<text x="903" y="986" font-size="22" font-weight="400" fill="#ffffff" data-limit="477" text-anchor="start" >Extra activation variance explained over</text>
+<text x="903" y="1020" font-size="22" font-weight="400" fill="#ffffff" data-limit="477" text-anchor="start" >random controls in five sampled layers.</text>
+<text x="903" y="1054" font-size="22" font-weight="400" fill="#ffffff" data-limit="477" text-anchor="start" >This does not measure memory capacity.</text>
+<text x="60" y="1157" font-size="25" font-weight="700" fill="#006963" data-limit="43" text-anchor="start" >03</text>
+<path d="M110 1133L110 1160" stroke="#c78214" stroke-width="4"/>
+<text x="129" y="1157" font-size="32" font-weight="700" fill="#102c41" data-limit="646" text-anchor="start" >Five tests of a workspace</text>
+<text x="833" y="1157" font-size="25" font-weight="700" fill="#006963" data-limit="43" text-anchor="start" >04</text>
+<path d="M883 1133L883 1160" stroke="#c78214" stroke-width="4"/>
+<text x="902" y="1157" font-size="32" font-weight="700" fill="#102c41" data-limit="481" text-anchor="start" >Suppressing the signals</text>
+<path d="M60 1182L779 1182" stroke="#102c41" stroke-width="3"/>
+<path d="M833 1182L1380 1182" stroke="#102c41" stroke-width="3"/>
+<text x="60" y="1231" font-size="23" font-weight="700" fill="#006963" data-limit="139" text-anchor="start" >Report</text>
+<text x="207" y="1218" font-size="22" font-weight="400" fill="#1a3a52" data-limit="572" text-anchor="start" >Swapping soccer for rugby changed the sport</text>
+<text x="207" y="1248" font-size="22" font-weight="400" fill="#1a3a52" data-limit="572" text-anchor="start" >the model named.</text>
+<path d="M60 1265L779 1265" stroke="#c3d2d9" stroke-width="1.5"/>
+<text x="60" y="1310" font-size="23" font-weight="700" fill="#006963" data-limit="139" text-anchor="start" >Control</text>
+<text x="207" y="1297" font-size="22" font-weight="400" fill="#1a3a52" data-limit="572" text-anchor="start" >While the model copied text and solved 3² − 2,</text>
+<text x="207" y="1327" font-size="22" font-weight="400" fill="#1a3a52" data-limit="572" text-anchor="start" >the lens showed nine, then seven.</text>
+<path d="M60 1344L779 1344" stroke="#c3d2d9" stroke-width="1.5"/>
+<text x="60" y="1389" font-size="23" font-weight="700" fill="#006963" data-limit="139" text-anchor="start" >Reasoning</text>
+<text x="207" y="1376" font-size="22" font-weight="400" fill="#1a3a52" data-limit="572" text-anchor="start" >Replacing a planned rhyme word changed</text>
+<text x="207" y="1406" font-size="22" font-weight="400" fill="#1a3a52" data-limit="572" text-anchor="start" >the line of verse that followed.</text>
+<path d="M60 1423L779 1423" stroke="#c3d2d9" stroke-width="1.5"/>
+<text x="60" y="1468" font-size="23" font-weight="700" fill="#006963" data-limit="139" text-anchor="start" >Flexibility</text>
+<text x="207" y="1455" font-size="22" font-weight="400" fill="#1a3a52" data-limit="572" text-anchor="start" >A France-to-China swap changed separate answers</text>
+<text x="207" y="1485" font-size="22" font-weight="400" fill="#1a3a52" data-limit="572" text-anchor="start" >on capital, language, continent and currency.</text>
+<path d="M60 1502L779 1502" stroke="#c3d2d9" stroke-width="1.5"/>
+<text x="60" y="1547" font-size="23" font-weight="700" fill="#006963" data-limit="139" text-anchor="start" >Selectivity</text>
+<text x="207" y="1534" font-size="22" font-weight="400" fill="#1a3a52" data-limit="572" text-anchor="start" >A swap changed the language the model named,</text>
+<text x="207" y="1564" font-size="22" font-weight="400" fill="#1a3a52" data-limit="572" text-anchor="start" >yet it continued the passage in Spanish.</text>
+<path d="M60 1581L779 1581" stroke="#c3d2d9" stroke-width="1.5"/>
+<text x="833" y="1220" font-size="22" font-weight="400" fill="#1a3a52" data-limit="547" text-anchor="start" >Researchers targeted the ten leading J-lens</text>
+<text x="833" y="1252" font-size="22" font-weight="400" fill="#1a3a52" data-limit="547" text-anchor="start" >directions at each position in selected layers,</text>
+<text x="833" y="1284" font-size="22" font-weight="400" fill="#1a3a52" data-limit="547" text-anchor="start" >sparing likely output tokens.</text>
+<path d="M833 1315L1380 1315" stroke="#c3d2d9" stroke-width="1.5"/>
+<text x="833" y="1352" font-size="25" font-weight="700" fill="#006963" data-limit="547" text-anchor="start" >Largely preserved</text>
+<text x="833" y="1391" font-size="23" font-weight="400" fill="#1a3a52" data-limit="547" text-anchor="start" >Sentiment, multiple-choice questions and</text>
+<text x="833" y="1423" font-size="23" font-weight="400" fill="#1a3a52" data-limit="547" text-anchor="start" >extractive reading stayed near baseline.</text>
+<path d="M833 1446L1380 1446" stroke="#c3d2d9" stroke-width="1.5"/>
+<text x="833" y="1484" font-size="25" font-weight="700" fill="#af2353" data-limit="547" text-anchor="start" >Marked declines</text>
+<text x="833" y="1518" font-size="22" font-weight="400" fill="#1a3a52" data-limit="547" text-anchor="start" >Under strong suppression, accuracy on a specific</text>
+<text x="833" y="1550" font-size="22" font-weight="400" fill="#1a3a52" data-limit="547" text-anchor="start" >two-hop task fell close to zero. Summarisation</text>
+<text x="833" y="1582" font-size="22" font-weight="400" fill="#1a3a52" data-limit="547" text-anchor="start" >and sonnet writing also suffered.</text>
+<rect x="60" y="1610" width="1320" height="233" rx="10" fill="#e4efef"/>
+<text x="86" y="1659" font-size="30" font-weight="700" fill="#102c41" data-limit="1260" text-anchor="start" >What the lens reads and what is stored</text>
+<path d="M86 1681L1354 1681" stroke="#a6c6c7" stroke-width="1.5"/>
+<text x="87" y="1721" font-size="24" font-weight="700" fill="#006963" data-limit="400" text-anchor="start" >J-space</text>
+<text x="87" y="1758" font-size="21.5" font-weight="400" fill="#102c41" data-limit="403" text-anchor="start" >A few J-lens vectors approximate</text>
+<text x="87" y="1789" font-size="21.5" font-weight="400" fill="#102c41" data-limit="403" text-anchor="start" >a component of the residual stream.</text>
+<text x="87" y="1820" font-size="21.5" font-weight="400" fill="#102c41" data-limit="403" text-anchor="start" >It varies by layer and position.</text>
+<path d="M496 1703L496 1822" stroke="#acc8ca" stroke-width="1.5"/>
+<text x="520" y="1721" font-size="24" font-weight="700" fill="#006963" data-limit="400" text-anchor="start" >Context and KV cache</text>
+<text x="520" y="1758" font-size="21.5" font-weight="400" fill="#102c41" data-limit="403" text-anchor="start" >Context supplies the input tokens.</text>
+<text x="520" y="1789" font-size="21.5" font-weight="400" fill="#102c41" data-limit="403" text-anchor="start" >The KV cache reuses keys and values</text>
+<text x="520" y="1820" font-size="21.5" font-weight="400" fill="#102c41" data-limit="403" text-anchor="start" >computed for earlier tokens.</text>
+<path d="M939 1703L939 1822" stroke="#acc8ca" stroke-width="1.5"/>
+<text x="963" y="1721" font-size="24" font-weight="700" fill="#006963" data-limit="400" text-anchor="start" >Weights and records</text>
+<text x="963" y="1758" font-size="21.5" font-weight="400" fill="#102c41" data-limit="403" text-anchor="start" >Weights encode patterns learned in</text>
+<text x="963" y="1789" font-size="21.5" font-weight="400" fill="#102c41" data-limit="403" text-anchor="start" >training. Documents and databases</text>
+<text x="963" y="1820" font-size="21.5" font-weight="400" fill="#102c41" data-limit="403" text-anchor="start" >follow their own retention policies.</text>
+<text x="60" y="1898" font-size="25" font-weight="700" fill="#af2353" data-limit="153" text-anchor="start" >Limits</text>
+<text x="213" y="1898" font-size="24" font-weight="400" fill="#102c41" data-limit="1167" text-anchor="start" >The lens can miss concepts spanning several tokens. Similarities to a human global workspace</text>
+<text x="213" y="1932" font-size="24" font-weight="400" fill="#102c41" data-limit="1167" text-anchor="start" >do not establish consciousness or subjective experience.</text>
+<path d="M60 1960L1380 1960" stroke="#102c41" stroke-width="2.5"/>
+<text x="60" y="1994" font-size="20" font-weight="700" fill="#435f72" data-limit="1320" text-anchor="start" >Gurnee et al. (2026)  ·  Verbalizable Representations Form a Global Workspace in Language Models  ·  arXiv:2607.15495</text>
+<text x="60" y="2023" font-size="19" font-weight="400" fill="#435f72" data-limit="1320" text-anchor="start" >Sources   Anthropic web paper, Figs. 4, 6, 9, 12–13, 18, 20, 22, 24, 27–30, 62   /   Commentaries, pp. 20–22   ·   KCLI</text>
+</svg>

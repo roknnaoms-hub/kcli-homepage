@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-memory/">
   <link rel="icon" type="image/svg+xml" href="../../../assets/kcli-mark.svg">
   <link rel="stylesheet" href="../../../css/styles.css">
-  <link rel="stylesheet" href="../../../css/ai-memory.css?v=6130ffaa06">
+  <link rel="stylesheet" href="../../../css/ai-memory.css?v=7bf734434a">
   <meta property="og:title" content="AI memory and J-space | KCLI">
   <meta property="og:description" content="Follow a question from retrieval to token generation. Compare model weights, the KV cache, the residual stream and J-space, then test a document revision scenario.">
   <meta property="og:image" content="https://roknnaoms-hub.github.io/kcli-homepage/assets/ai-memory/kcli-memory-en.png">
@@ -29,6 +29,7 @@
     <a href="#architecture">Architecture</a>
     <a href="#types">Memory types</a>
     <a href="#j-space">J-space</a>
+    <a href="#j-infographic">Experiment poster</a>
     <a href="#practice">Exercise</a>
     <a href="#sources">Sources</a>
   </nav>
@@ -92,7 +93,50 @@
   <section id="j-space" aria-labelledby="j-title">
     <p class="tag">Evidence and hypotheses</p>
     <h2 id="j-title">What does J-space contribute?</h2>
-    <p class="sub">In Anthropic’s experiments, J-space acted like a shared workspace for concepts a model could verbalise or reuse in reasoning. The Jacobian lens (J-lens) estimates how small changes at an intermediate layer affect later outputs across many contexts. J-space consists of sparse, non-negative combinations of the resulting token vectors. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></p>
+    <p class="sub">The researchers identified concepts a model can verbalise or use in reasoning. The Jacobian lens (J-lens) estimates how small changes in an intermediate state influence outputs at the same and later positions across many contexts. J-space is the set of vectors formed by combining a small number of token-specific J-lens vectors with non-negative weights. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></p>
+    <figure class="j-poster" id="j-infographic" aria-labelledby="poster-title">
+      <figcaption>
+        <p><strong id="poster-title">J-space and the language model workspace</strong>A KCLI diagram based on experiments with Claude Sonnet 4.5. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup> <sup><a href="#ref-2" aria-label="Source 2">[2]</a></sup> <sup><a href="#ref-8" aria-label="Source 8">[8]</a></sup> &nbsp; <a href="#j-notes">Read as text ↓</a></p>
+        <div class="downloads">
+          <a href="../../../assets/ai-memory/kcli-j-space-en.png" target="_blank" rel="noopener">Enlarge ↗</a>
+          <a href="../../../assets/ai-memory/kcli-j-space-en.png" download aria-label="Download J-space PNG">PNG ↓</a>
+          <a href="../../../assets/ai-memory/kcli-j-space-en.svg" download aria-label="Download J-space SVG">SVG ↓</a>
+        </div>
+      </figcaption>
+      <a class="enlarge" href="../../../assets/ai-memory/kcli-j-space-en.png" target="_blank" rel="noopener" aria-label="Open full-size J-space poster in a new tab"><img src="../../../assets/ai-memory/kcli-j-space-en.png" width="2160" height="3060" loading="lazy" decoding="async" alt="Swapping the spider representation for ant changed the leading prediction from 8 to 6. Workspace signals were evident at relative depths of about 38 to 92. A text explanation follows the graphic."></a>
+    </figure>
+    <div class="j-notes" id="j-notes">
+      <h3>How to read the three measurements <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></h3>
+      <div class="measure">
+        <div><strong>About 38–92 · relative depth</strong>Researchers mapped 25 evenly sampled layers to a 0–100 scale. In this band, concepts distinct from the next output persisted. Weak early readings cannot rule out information that the lens misses.</div>
+        <div><strong>About 25 · median active vectors</strong>For a given position, the team estimated when adding another J-lens vector helped reconstruction less than a random control. Several vectors may encode one concept. Occupancy varies by context.</div>
+        <div><strong>At most 10% · extra variance explained</strong>Figure 30 compares five sampled layers. The authors subtracted the fraction of activation variance explained by an equal number of random directions. The difference cannot establish memory capacity or the share of other computations.</div>
+      </div>
+      <details><summary>What changed in the five experiments?</summary>
+        <ul><li><strong>Verbal report</strong> · Swapping the soccer representation for rugby changed the sport the model reported choosing.</li>
+          <li><strong>Directed modulation</strong> · While the model copied an unrelated sentence and calculated 3² − 2, the lens picked up nine and then seven at different layers for the same token position.</li>
+          <li><strong>Internal reasoning</strong> · Replacing the spider component with ant shifted the leading answer from 8 to 6. Changing a planned rhyme word also altered the rest of a line of verse.</li>
+          <li><strong>Flexible generalisation</strong> · The researchers asked four separate questions about the capital, language, continent and currency of France. The same France-to-China intervention in each prompt redirected the answer to China.</li>
+          <li><strong>Selectivity</strong> · A Spanish-to-French swap changed the reported language of a passage to French. When asked to continue the passage, the model still wrote Spanish.</li></ul>
+        <p>See Figures 6, 9, 12–13, 18 and 20 of the web paper and the authors’ overview. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup> <sup><a href="#ref-2" aria-label="Source 2">[2]</a></sup></p>
+      </details>
+      <details><summary>What exactly did the researchers suppress?</summary>
+        <p>At each position of selected layers, the researchers zeroed projections along the ten most active J-lens directions, excluding tokens among the original ten leading output candidates. They varied the layer range to compare three strengths of suppression.</p>
+        <p>Strong suppression brought accuracy on a specific 50-prompt two-hop test close to zero. On summarisation and sonnet writing, the modified Sonnet 4.5 scored below unmodified Haiku 4.5. Sentiment classification, MMLU multiple choice and SQuAD extractive questions stayed close to baseline. See Figures 22–24. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></p>
+      </details>
+      <details><summary>How does the J-lens read a hidden state? · Equations</summary>
+        <p>Jℓ averages the first-order effect of small changes at position t in layer ℓ on the final residual state at t or a later position. The authors averaged Jacobians over positions in 1,000 prompts.</p>
+        <div class="mathbox">
+          <math aria-label="Jacobian averaged across prompts and positions"><msub><mi>J</mi><mi>ℓ</mi></msub><mo>=</mo><msub><mi>𝔼</mi><mrow><mi>t</mi><mo>,</mo><mi>t′</mi><mo>≥</mo><mi>t</mi><mo>,</mo><mtext>prompt</mtext></mrow></msub><mo>[</mo><mfrac><mrow><mo>∂</mo><msub><mi>h</mi><mrow><mtext>final</mtext><mo>,</mo><mi>t′</mi></mrow></msub></mrow><mrow><mo>∂</mo><msub><mi>h</mi><mrow><mi>ℓ</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></mfrac><mo>]</mo></math>
+          <math aria-label="Transform, normalise, project to vocabulary and apply softmax"><mi>lens</mi><mo>(</mo><msub><mi>h</mi><mi>ℓ</mi></msub><mo>)</mo><mo>=</mo><mi>softmax</mi><mo>(</mo><msub><mi>W</mi><mi>U</mi></msub><mi>norm</mi><mo>(</mo><msub><mi>J</mi><mi>ℓ</mi></msub><msub><mi>h</mi><mi>ℓ</mi></msub><mo>)</mo><mo>)</mo></math>
+        </div>
+        <p>The model normalises the transformed state, projects it onto the vocabulary using its output matrix and applies softmax. These scores reflect a tendency across contexts and can differ from next-token probabilities computed through the remaining layers. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></p>
+      </details>
+      <details><summary>How far does the comparison with the human brain go?</summary>
+        <p>The analogy concerns how selected information becomes available to multiple computations. The authors describe roughly 100 times as many components reading or writing some patterns in parts of the network. That local comparison does not measure total connections or processing speed. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup> <sup><a href="#ref-2" aria-label="Source 2">[2]</a></sup></p>
+        <p>Figures 70–71 show a sharp change in the readout as researchers varied the mixing ratio of two concept embeddings. This transition concerns the input mix. It does not establish the same time-dependent ignition seen in human brains. A single Transformer forward pass also works differently from recurrent circuits in the brain. </p><p>The lens can miss multi-token concepts. An external team reported replicating some findings in Qwen 3.6 27B, an open-weight model. These experiments cannot determine whether a model has subjective experience. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup> <sup><a href="#ref-7" aria-label="Source 7">[7]</a></sup> <sup><a href="#ref-9" aria-label="Source 9">[9]</a></sup></p>
+      </details>
+    </div>
     <div class="detail-grid">
       <div class="experiment">
         <h3>When a concept swap changes the answer</h3>
@@ -136,6 +180,8 @@
       <li id="ref-5" lang="en">Lewis et al. · NeurIPS, 2020 · <a href="https://arxiv.org/abs/2005.11401" hreflang="en">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></li>
       <li id="ref-6" lang="en">Bulatov et al. · NeurIPS, 2022 · <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/47e288629a6996a17ce50b90a056a0e1-Abstract.html" hreflang="en">Recurrent Memory Transformer</a></li>
       <li id="ref-7" lang="en">External commentary · PDF, pp. 20–22 · <a href="https://assets.claude.com/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf#page=20" hreflang="en">The J-space and the evidence for cognitive access / Limitations of the J-space</a></li>
+      <li id="ref-8" lang="en">Gurnee et al. · <a href="https://arxiv.org/abs/2607.15495" hreflang="en">arXiv:2607.15495</a> · 16 July 2026</li>
+      <li id="ref-9" lang="en">Nanda · <a href="https://assets.claude.com/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf#page=33" hreflang="en">External commentary and replication on Qwen 3.6 27B</a> · pp. 33, 46–47</li>
     </ol>
   </section>
   <div class="related">

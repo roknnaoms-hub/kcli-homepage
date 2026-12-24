@@ -236,7 +236,7 @@
       '어텐션 어텐션이 전부다 셀프 어텐션 자기 어텐션 멀티헤드 어텐션 교차 어텐션 트랜스포머 구조 원논문 바스와니 transformer self attention multi head attention cross attention query key value QKV Vaswani',
       '인코더 디코더 마스킹 위치 인코딩 기계번역 논문 분석 소프트맥스 scaled dot product softmax positional encoding encoder decoder causal mask BLEU WMT 2014 2017');
     add('ai-memory','./ai-learning/ai-memory/','AI 메모리 공간과 J-스페이스','AI memory and J-space',
-      '인공지능 메모리 공간 인공지능 기억 J 스페이스 제이스페이스 J-space Jspace J-lens J렌즈 야코비안 렌즈 KV 캐시 잔차 스트림 작업기억 외부기억 AI memory spaces KV cache residual stream',
+      '인공지능 메모리 공간 인공지능 기억 J 스페이스 제이스페이스 J-space Jspace J-lens J렌즈 야코비안 렌즈 전역 작업공간 제이 스페이스 거미 개미 실험 global workspace Jacobian lens workspace experiment KV 캐시 잔차 스트림 작업기억 외부기억 AI memory spaces KV cache residual stream',
       '트랜스포머 문맥 가중치 순환 기억 통합 아키텍처 인포그래픽 Non-J-space W-space RMT parametric memory context window architecture infographic');
     add('ai-governance','./ai-learning/ai-governance/','AI 거버넌스와 내부감사 · IIA','AI governance and internal audit · IIA',
       '국제내부감사인협회 인공지능 거버넌스 모범사례 내부통제 AI 감사 모델 거버넌스 독립적 검증 AI Governance Best Practices The Institute of Internal Auditors',

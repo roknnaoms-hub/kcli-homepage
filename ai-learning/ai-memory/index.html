@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-memory/">
   <link rel="icon" type="image/svg+xml" href="../../assets/kcli-mark.svg">
   <link rel="stylesheet" href="../../css/styles.css">
-  <link rel="stylesheet" href="../../css/ai-memory.css?v=6130ffaa06">
+  <link rel="stylesheet" href="../../css/ai-memory.css?v=7bf734434a">
   <meta property="og:title" content="AI 메모리 공간과 J-스페이스 | KCLI">
   <meta property="og:description" content="언어모델이 저장된 지식과 현재 문맥을 이용해 답변을 만드는 과정을 인포그래픽으로 살펴봅니다. 모델 가중치, KV 캐시, 잔차 스트림과 J-스페이스의 차이를 문서 검색 사례로 설명합니다.">
   <meta property="og:image" content="https://roknnaoms-hub.github.io/kcli-homepage/assets/ai-memory/kcli-memory-ko.png">
@@ -29,6 +29,7 @@
     <a href="#architecture">통합 아키텍처</a>
     <a href="#types">기억의 종류</a>
     <a href="#j-space">J-스페이스</a>
+    <a href="#j-infographic">실험 인포그래픽</a>
     <a href="#practice">비교 실습</a>
     <a href="#sources">출처</a>
   </nav>
@@ -92,7 +93,50 @@
   <section id="j-space" aria-labelledby="j-title">
     <p class="tag">연구 결과와 가설</p>
     <h2 id="j-title">J-스페이스는 어떤 역할을 할까요?</h2>
-    <p class="sub">J-스페이스는 모델이 말로 표현하거나 여러 단계의 추론에 활용할 수 있는 개념을 공유하는 작업공간과 비슷한 역할을 합니다. 야코비안 렌즈(J-렌즈)는 중간층의 작은 변화가 이후 토큰의 출력에 미치는 영향을 여러 문맥에 걸쳐 추정합니다. 앤트로픽 연구진은 이렇게 찾은 토큰별 벡터 가운데 몇 개를 골라 각각에 0 이상의 가중치를 곱하고 더해 얻는 벡터의 집합을 J-스페이스로 정의했습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></p>
+    <p class="sub">연구진은 모델의 중간층에서 말로 표현하거나 추론에 활용할 수 있는 개념을 찾았습니다. J-렌즈는 내부 상태의 작은 변화가 같은 위치와 그 이후의 출력에 미치는 영향을 여러 문맥에서 추정합니다. 연구진은 이 렌즈로 얻은 토큰별 벡터 중 소수에 0 이상의 가중치를 곱해 더한 벡터들의 집합을 J-스페이스로 정의했습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></p>
+    <figure class="j-poster" id="j-infographic" aria-labelledby="poster-title">
+      <figcaption>
+        <p><strong id="poster-title">J-스페이스와 언어모델의 작업공간</strong>Claude Sonnet 4.5 연구를 바탕으로 KCLI가 재구성한 그림입니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup> <sup><a href="#ref-2" aria-label="출처 2">[2]</a></sup> <sup><a href="#ref-8" aria-label="출처 8">[8]</a></sup> &nbsp; <a href="#j-notes">글로 읽기 ↓</a></p>
+        <div class="downloads">
+          <a href="../../assets/ai-memory/kcli-j-space-ko.png" target="_blank" rel="noopener">크게 보기 ↗</a>
+          <a href="../../assets/ai-memory/kcli-j-space-ko.png" download aria-label="J-스페이스 인포그래픽 PNG 저장">PNG ↓</a>
+          <a href="../../assets/ai-memory/kcli-j-space-ko.svg" download aria-label="J-스페이스 인포그래픽 SVG 저장">SVG ↓</a>
+        </div>
+      </figcaption>
+      <a class="enlarge" href="../../assets/ai-memory/kcli-j-space-ko.png" target="_blank" rel="noopener" aria-label="J-스페이스 인포그래픽 원본 크기로 열기 · 새 탭"><img src="../../assets/ai-memory/kcli-j-space-ko.png" width="2160" height="3060" loading="lazy" decoding="async" alt="거미에서 개미로 내부 표현을 바꾸자 최상위 예측이 8에서 6으로 달라졌습니다. 상대 깊이 약 38~92에서 작업공간의 특징이 뚜렷했습니다. 그림 아래에 주요 수치와 실험별 결과를 글로 정리했습니다."></a>
+    </figure>
+    <div class="j-notes" id="j-notes">
+      <h3>세 가지 수치를 읽는 법 <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></h3>
+      <div class="measure">
+        <div><strong>약 38~92 · 상대 깊이</strong>연구진은 일정한 간격으로 뽑은 25개 층을 0~100 척도에 배치했습니다. 이 구간에서 다음 출력과 구별되는 개념이 비교적 오래 관찰됐습니다. 초반의 약한 신호만으로 그 층에 정보가 없다고 단정할 수 없습니다.</div>
+        <div><strong>약 25개 · 활성 벡터 수의 중앙값</strong>작업공간 구간에서 한 토큰 위치의 내부 상태를 복원할 때, 벡터를 하나씩 추가했습니다. 복원 오차가 줄어드는 폭이 무작위 대조군보다 작아지는 지점을 기준으로 활성 벡터 수를 추정했습니다. 하나의 개념에 여러 벡터가 쓰일 수 있습니다.</div>
+        <div><strong>10% 이하 · 추가 설명 분산</strong>그림 30에서 작업공간 구간의 5개 층을 비교했습니다. 각 층에서 같은 수의 무작위 벡터로 설명한 활성 분산의 비율을 뺀 결과입니다. 이 차이로 메모리 용량이나 나머지 연산의 비중을 계산할 수 없습니다.</div>
+      </div>
+      <details><summary>다섯 가지 실험에서 무엇이 바뀌었나요?</summary>
+        <ul><li><strong>언어 보고</strong> · ‘축구’ 성분을 ‘럭비’ 성분으로 바꾸자, 모델이 선택했다고 보고한 종목도 달라졌습니다.</li>
+          <li><strong>의도적 조절</strong> · 무관한 문장을 베껴 쓰면서 3² − 2를 계산하도록 지시하자, 같은 토큰 위치의 서로 다른 층에서 9와 7이 차례로 읽혔습니다.</li>
+          <li><strong>내부 추론</strong> · 거미줄을 치는 동물에 관한 질문에서 ‘거미’ 성분을 ‘개미’ 성분으로 교체하자 최상위 예측이 8에서 6으로 바뀌었습니다. 시를 지을 때는 계획한 각운 단어를 바꾸자 이어지는 행이 달라졌습니다.</li>
+          <li><strong>범용성</strong> · 프랑스의 수도·언어·대륙·통화를 각각 묻는 네 문항에 같은 방식으로 ‘프랑스 → 중국’ 교체를 적용했습니다. 각 문항의 답이 중국에 맞게 달라졌습니다.</li>
+          <li><strong>선택성</strong> · 스페인어 지문에서 ‘스페인어 → 프랑스어’ 교체를 적용하자 언어를 묻는 질문에는 프랑스어라고 답했습니다. 지문을 이어 쓰게 하자 스페인어를 유지했습니다.</li></ul>
+        <p>웹 논문 그림 6, 9, 12~13, 18, 20과 연구진의 해설을 참고했습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup> <sup><a href="#ref-2" aria-label="출처 2">[2]</a></sup></p>
+      </details>
+      <details><summary>신호를 얼마나 억제했고, 어떤 과제가 영향을 받았나요?</summary>
+        <p>연구진은 지정한 층의 각 토큰 위치에서 강하게 활성화된 상위 10개 J-렌즈 방향에 대한 투영 성분을 0으로 만들었습니다. 원래 실행에서 상위 10개 출력 후보에 든 토큰은 제외했습니다. 억제를 적용할 층의 범위를 바꿔 세 가지 강도를 비교했습니다.</p>
+        <p>강한 억제 조건에서 50문항으로 구성한 특정 2단계 추론 시험의 정확도가 0에 가까워졌습니다. 요약과 소네트 작성에서는 억제한 Sonnet 4.5의 점수가 개입하지 않은 Haiku 4.5보다 낮았습니다. 반면 감정 분류, MMLU 객관식, SQuAD 지문 발췌형 문답은 대체로 원래 수준을 유지했습니다. 웹 논문 그림 22~24의 실험입니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></p>
+      </details>
+      <details><summary>J-렌즈는 중간 상태를 어떻게 읽나요? · 수식</summary>
+        <p>Jℓ은 ℓ층의 t 위치에서 생긴 작은 변화가 최종층의 같은 위치 또는 뒤쪽 위치에 주는 1차 영향을 나타내는 야코비안을 평균한 행렬입니다. 연구진은 1,000개 프롬프트와 그 안의 여러 토큰 위치를 사용했습니다.</p>
+        <div class="mathbox">
+          <math aria-label="토큰 위치와 프롬프트에 걸쳐 평균한 야코비안"><msub><mi>J</mi><mi>ℓ</mi></msub><mo>=</mo><msub><mi>𝔼</mi><mrow><mi>t</mi><mo>,</mo><mi>t′</mi><mo>≥</mo><mi>t</mi><mo>,</mo><mtext>prompt</mtext></mrow></msub><mo>[</mo><mfrac><mrow><mo>∂</mo><msub><mi>h</mi><mrow><mtext>final</mtext><mo>,</mo><mi>t′</mi></mrow></msub></mrow><mrow><mo>∂</mo><msub><mi>h</mi><mrow><mi>ℓ</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></mfrac><mo>]</mo></math>
+          <math aria-label="렌즈 변환 뒤 정규화, 어휘 투영, 소프트맥스를 순서대로 적용"><mi>lens</mi><mo>(</mo><msub><mi>h</mi><mi>ℓ</mi></msub><mo>)</mo><mo>=</mo><mi>softmax</mi><mo>(</mo><msub><mi>W</mi><mi>U</mi></msub><mi>norm</mi><mo>(</mo><msub><mi>J</mi><mi>ℓ</mi></msub><msub><mi>h</mi><mi>ℓ</mi></msub><mo>)</mo><mo>)</mo></math>
+        </div>
+        <p>중간 상태 hℓ을 변환해 정규화한 뒤 어휘 출력 행렬 W<sub>U</sub>와 소프트맥스를 적용하면 토큰별 점수를 얻습니다. 이 점수는 여러 문맥에 걸친 표현 경향을 보여줍니다. 실제로 나머지 층을 거쳐 계산한 다음 토큰의 확률과는 다를 수 있습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></p>
+      </details>
+      <details><summary>뇌의 전역 작업공간과 어디까지 비교할 수 있나요?</summary>
+        <p>연구진은 일부 정보가 선택되어 여러 후속 계산에 쓰인다는 기능에 주목했습니다. 일부 네트워크 구간에서 특정 표현을 읽고 쓰는 구성 요소가 일반적인 패턴보다 약 100배 많았다는 설명도 이 맥락에 해당합니다. 모델 전체의 연결 수나 처리 속도가 100배라는 뜻으로 확대할 수 없습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup> <sup><a href="#ref-2" aria-label="출처 2">[2]</a></sup></p>
+        <p>웹 논문 그림 70~71에서는 두 개념을 섞은 입력의 비율을 바꿨을 때 판독 결과가 한 개념에서 다른 개념으로 급격하게 전환되는 현상이 나타났습니다. 이 실험에서 측정한 것은 입력 비율에 따른 변화입니다. 사람의 뇌에서 시간이 흐르며 일어나는 점화 현상과 같다고 단정할 수 없습니다. 뇌의 되먹임 회로와 트랜스포머의 한 번의 순전파는 작동 방식도 다릅니다. </p><p>여러 토큰에 걸친 개념은 J-렌즈로 잘 포착되지 않을 수 있습니다. 외부 연구팀도 공개 가중치 모델 Qwen 3.6 27B에서 일부 결과를 재현했다고 보고했지만, 모델이 주관적 경험을 하는지는 이 실험으로 알 수 없습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup> <sup><a href="#ref-7" aria-label="출처 7">[7]</a></sup> <sup><a href="#ref-9" aria-label="출처 9">[9]</a></sup></p>
+      </details>
+    </div>
     <div class="detail-grid">
       <div class="experiment">
         <h3>중간 개념을 바꾸면 답도 바뀔까요?</h3>
@@ -136,6 +180,8 @@
       <li id="ref-5" lang="en">Lewis et al. · NeurIPS, 2020 · <a href="https://arxiv.org/abs/2005.11401" hreflang="en">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></li>
       <li id="ref-6" lang="en">Bulatov et al. · NeurIPS, 2022 · <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/47e288629a6996a17ce50b90a056a0e1-Abstract.html" hreflang="en">Recurrent Memory Transformer</a></li>
       <li id="ref-7" lang="en">External commentary · PDF, pp. 20–22 · <a href="https://assets.claude.com/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf#page=20" hreflang="en">The J-space and the evidence for cognitive access / Limitations of the J-space</a></li>
+      <li id="ref-8" lang="en">Gurnee et al. · <a href="https://arxiv.org/abs/2607.15495" hreflang="en">arXiv:2607.15495</a> · 16 July 2026</li>
+      <li id="ref-9" lang="en">Nanda · <a href="https://assets.claude.com/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf#page=33" hreflang="en">External commentary and replication on Qwen 3.6 27B</a> · pp. 33, 46–47</li>
     </ol>
   </section>
   <div class="related">
