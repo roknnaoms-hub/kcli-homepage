@@ -308,7 +308,14 @@
   // The LMS and the enquiry desk serve multiple standards. Recognise only explicit
   // service requests, so these shared links never displace ordinary course results.
   function serviceFor(query, editions) {
-    if (/^(?:수강신청|교육신청|signup|enrolment|enrollment)$/.test(query.replaceAll(' ',''))) return 'fees';
+    const intent = query.replaceAll(' ', '');
+    if (/^(?:수강신청|교육신청|signup|enrolment|enrollment)$/.test(intent)) return 'fees';
+    // General needs open the workplace finder. Explicit enquiries go to the desk.
+    // A named role, course number or edition still follows its own search path.
+    if (/^(?:iso)?(?:(?:교육|수강)(?:의?필요성|수요|이필요한이유)|(?:training|course)(?:needs?|benefits?))$/.test(intent))
+      return 'training-fit';
+    if (/^(?:iso)?(?:(?:교육|수강|과정)문의|(?:training|course)(?:enquir|inquir)(?:y|ies))$/.test(intent))
+      return 'contact';
     const words = query.split(' ');
     const numbers = words.filter(t => Object.hasOwn(edition, t));
     if (numbers.length !== 1) return;

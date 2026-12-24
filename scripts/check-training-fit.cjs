@@ -6,6 +6,50 @@ const vm = require('node:vm');
 const fit = require('../js/training-fit.js');
 const read = path => fs.readFileSync(path,'utf8');
 
+// Exercise the same change handler used in the browser, not just the data model.
+function exerciseFinder(home,lang) {
+  const card=home.split('<section id="iso-fit"')[1].split('</section>')[0];
+  const nodes=Object.fromEntries(Array.from(card.matchAll(/ id="([^"]+)"/g),m=>[m[1],{}]));
+  const choices=new Map(), handlers={};
+  const groups=Array.from(card.matchAll(/<optgroup\b/g),()=>({
+    append(option){choices.set(option.value,option.text);}
+  }));
+  const links=Array.from(card.matchAll(/<a\b[^>]*data-fit-contact="([^"]+)"[^>]*>/g),
+    m=>({dataset:{fitContact:m[1]}}));
+  const select=nodes['fit-topic'];
+  select.querySelectorAll=q=>q==='optgroup'?groups:[];
+  select.addEventListener=(type,fn)=>{handlers[type]=fn;};
+  function Option(text,value){this.text=text;this.value=value;}
+  const document={
+    documentElement:{lang},getElementById:id=>nodes[id],querySelector:()=>null,
+    querySelectorAll:q=>q==='[data-fit-contact]'?links:[]
+  };
+  nodes['fit-card'].hidden=true;
+  vm.runInNewContext(read('js/training-fit.js'),{
+    document,Option,URLSearchParams,location:{search:''},window:{addEventListener(){}}
+  });
+  assert.equal(nodes['fit-card'].hidden,false,lang+' · show finder');
+  assert.equal(select.value,fit.items[0].key,lang+' · default topic');
+  return item=>{
+    const [label,question,why]=item[lang], context=lang+' · '+item.key;
+    assert.equal(choices.get(item.key),label,context+' · selectable');
+    function check() {
+      assert.equal(nodes['fit-question'].textContent,question,context+' · problem');
+      assert.equal(nodes['fit-why'].textContent,why,context+' · learning rationale');
+      assert(nodes['fit-course'].textContent.includes(fit.standard(item.number)),context+' · standard');
+      assert.equal(nodes['fit-course'].href,fit.course(item),context+' · course');
+      assert.equal(nodes['fit-example'].href,lang==='en'?item.englishExample:item.example,context+' · example');
+      for(const kind of ['individual','group']) {
+        assert.equal(links.find(l=>l.dataset.fitContact===kind)?.href,fit.contact(item,kind==='group'),context+' · '+kind);
+      }
+    }
+    if(item===fit.items[0]) check();
+    select.value=item.key;
+    handlers.change();
+    check();
+  };
+}
+
 function checkFit(full) {
   const base = 'https://roknnaoms-hub.github.io/kcli-homepage/';
   const app = new vm.Script(read('js/app.js'));
@@ -15,7 +59,7 @@ function checkFit(full) {
   for (const p of paths) assert.equal(fit.lookup(p.slug)?.number,Number(p.standard),p.slug);
   for (const key of ['agent','supervisor','safety','military','public','career','auditor','strategy','knowledge','judgement'])
     assert(keys.has(key),key);
-  let destinations=0, drafts=0;
+  let destinations=0, drafts=0, finderSelections=0;
   for (const lang of ['ko','en']) {
     const dir = lang==='ko' ? '' : 'en/';
     const home = read(dir+'index.html');
@@ -41,13 +85,18 @@ function checkFit(full) {
       if (visible) assert.equal(nodes['fit-draft'].textContent,body);
       return {option:input.value,body,visible,subject:mail.searchParams.get('subject')};
     }
-    const asks = new Set();
+    const choose=exerciseFinder(home,lang);
+    const asks=new Set(), reasons=new Set();
     for (const item of fit.items) {
       const parts=item[lang];
       assert(/^[a-z][a-z-]*$/.test(item.key) && parts.length===4 && parts.every(t=>typeof t==='string' && t.trim()));
       const [label,question,why,ask]=parts;
       assert(why!==question && question.includes('?') && ask.includes('?') && !asks.has(ask),item.key);
+      assert(why!==label && why!==ask && !reasons.has(why.trim()),lang+' · topic-specific reason · '+item.key);
+      reasons.add(why.trim());
       asks.add(ask);
+      choose(item);
+      finderSelections++;
       const course='iso-'+item.number;
       const name=fit.standard(item.number);
       assert.equal(options.find(o=>o.value===course)?.dataset.standard,name);
@@ -84,7 +133,7 @@ function checkFit(full) {
       assert(!test.visible && !test.body.includes('unlisted'));
     }
   }
-  return {topics:keys.size, languages:2, drafts, destinations};
+  return {topics:keys.size, languages:2, finderSelections, drafts, destinations};
 }
 module.exports=checkFit;
 if(require.main===module)console.log(JSON.stringify(checkFit(true)));

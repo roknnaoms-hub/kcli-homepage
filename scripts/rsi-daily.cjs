@@ -4,6 +4,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {valid, rank, labels, catalogue, defaults} = require('../js/topic-search.js');
+const {checkLayout,searchFailures} = require('./check-home-policy.cjs');
 const config = 'js/topic-weights.json';
 const read = name => fs.readFileSync(name, 'utf8');
 const languages = ['ko','en'];
@@ -94,6 +95,10 @@ const needs = [
   ["개인정보 수집 최소화", "Collect less personal data", "path-privacy"],
   ["지속가능발전 성과 측정", "Sustainability outcomes", "path-impact"],
   ["나에게 맞는 ISO 교육", "Which ISO course fits my job?", "training-fit"],
+  ["ISO 교육 수요", "ISO training needs", "training-fit"],
+  ["ISO 교육 필요성", "ISO training benefits", "training-fit"],
+  ["ISO 수강 문의", "ISO course inquiry", "contact"],
+  ["ISO 교육 문의", "ISO training enquiry", "contact"],
   ["ISO 교육이 왜 필요한가요", "Why learn ISO?", "training-fit"],
   ["심사원 준비 어디서부터", "How do I become an auditor?", "fit-auditor"],
   ["전역 후 진로", "Career after military service", "fit-career"],
@@ -101,11 +106,15 @@ const needs = [
   ["고객 불만", "Customer complaints", "path-repeat-claims"],
   ["AI 보고서 검토", "Review AI reports", "path-ai-review"],
   ["직무별 교육 상담", "Training for my role", "training-fit"],
+  ["경영 전략", "Strategy exercises", "strategy"],
+  ["ISO 9001 실습", "ISO 9001 exercises", "strategy"],
   ["경영전략", "Business strategy", "strategy"],
   ["고객 응대", "Customer service", "strategy-service"],
   ["납기 관리", "Delivery planning", "strategy-case"],
   ["업무 인수인계", "Staff handovers", "strategy-handover"],
   ["동양 고전", "Optional reading", "classic-library"],
+  ["손자 병법", "Sun Tzu 13 chapters", "suntzu"],
+  ["병법 36계", "36 Stratagems", "stratagems"],
   ["손자병법", "Sun Tzu", "suntzu"],
   ["병법36계", "Thirty-Six Stratagems", "stratagems"],
 ];
@@ -146,22 +155,8 @@ function build(full) {
     assert(html.includes('css/topic-search.css?') && html.includes('name="viewport"'));
     const anchors=labels(main);
     const docs=catalogue(en,anchors);
-    // General strategy searches should lead to practice. Named readings remain searchable.
-    for(const q of en ? ['management strategy','delivery planning'] : ['경영전략','납기 관리']) {
-      assert(!rank(docs,q,defaults).some(d=>['book-suntzu','suntzu','stratagems'].includes(d.id)),q);
-    }
-    if(full || !en) {
-      const page=en ? read('en/reading/index.html') : html;
-      const workshop=page.match(/<section id="management-strategy"[^>]*>([\s\S]*?)<\/section>/);
-      assert(workshop && !/classic-reader|손자병법|병법36계|Sun Tzu|Stratagems/i.test(workshop[1]));
-      for(const key of ['service','case','handover']) {
-        assert(workshop[1].includes('id="strategy-'+key+'"') && workshop[1].includes('href="#strategy-'+key+'"'));
-      }
-      const shelf=page.indexOf('<details id="classic-library"');
-      assert(shelf>page.indexOf('id="humanities"') && shelf>workshop.index);
-      assert.equal((page.slice(shelf).match(/id="chapter-\d+"/g)||[]).length,13);
-      assert.equal((page.slice(shelf).match(/id="stratagem-\d+"/g)||[]).length,36);
-    }
+    const readingPage=en ? (full ? read('en/reading/index.html') : null) : html;
+    checkLayout(lang,html,readingPage,docs);
     const queriesByText=new Map();
     for(const {href,id} of docs) for(const label of anchors.get(href)||[]) {
       const query=label.replace(/[^A-Za-z0-9가-힣 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -199,6 +194,8 @@ function build(full) {
     }
     corpus[lang]=docs;
   }
+  const defaultFailures=searchFailures(corpus,defaults,needs);
+  assert(!defaultFailures.length,'Default search · '+defaultFailures.join(', '));
   return {corpus,checked:checked.size};
 }
 function score(corpus,set,w,langs=languages) {
@@ -290,13 +287,14 @@ function optimize(state,corpus,seed) {
   const training=ledger(base,value(best));
   const before=score(corpus,verify,initial), after=score(corpus,verify,best);
   const fixedBefore=score(corpus,check,initial), fixedAfter=score(corpus,check,best);
-  const accepted=gate(base,value(best)) && gate(before,after) && languages.every(l=>
+  const policyFailures=searchFailures(corpus,best,needs);
+  const accepted=!policyFailures.length && gate(base,value(best)) && gate(before,after) && languages.every(l=>
     safe(score(corpus,verify,initial,[l]),score(corpus,verify,best,[l])) &&
     safe(score(corpus,check,initial,[l]),score(corpus,check,best,[l])));
   const next=accepted ? {schema:1,generation:state.generation+1,weights:best,order:meta.order,q} : state;
   validateState(next);
   const summary=({n,top,hit,mrr,J})=>({n,top,hit,mrr,J});
-  return {next,record:{seed,accepted,configurations:cache.size,weights:initial,candidate:best,
+  return {next,record:{seed,accepted,policyFailures,configurations:cache.size,weights:initial,candidate:best,
     fixedValidation:{before:summary(fixedBefore),after:summary(fixedAfter),...ledger(fixedBefore,fixedAfter)},
     train:{before:summary(base),after:summary(value(best)),...training},
     validation:{before:summary(before),after:summary(after),...ledger(before,after)}}};
@@ -308,10 +306,8 @@ if(require.main===module) {
   const {corpus,checked}=build(full);
   // Block an update before any weight write if a training or enquiry path breaks.
   const trainingEnquiries=require('./check-training-fit.cjs')(full);
-  for(const [ko,en,id] of needs) for(const [lang,q] of [['ko',ko],['en',en]]) {
-    for(const w of [state.weights,defaults])
-      assert.equal(rank(corpus[lang],q,w)[0]?.id,id,lang+' '+q);
-  }
+  const currentFailures=searchFailures(corpus,state.weights,needs);
+  assert(!currentFailures.length,'Current search · '+currentFailures.join(', '));
   const date=new Date(Date.now()+9*3600000).toISOString().slice(0,10).replaceAll('-','');
   const seed=Number(process.env.RSI_SEED || date);
   assert(Number.isSafeInteger(seed) && seed>=0 && seed<=4294967295);
@@ -322,6 +318,6 @@ if(require.main===module) {
     assert.equal(raw,read(config));
     fs.writeFileSync(config,JSON.stringify(next)+'\n');
   }
-  console.log(JSON.stringify({full,checked,trainingEnquiries,topics:languages.map(l=>corpus[l].length),fallback:{n:fallback.n,top:fallback.top,hit:fallback.hit},...record},null,2));
+  console.log(JSON.stringify({full,checked,trainingEnquiries,policyQueries:needs.length*languages.length,topics:languages.map(l=>corpus[l].length),fallback:{n:fallback.n,top:fallback.top,hit:fallback.hit},...record},null,2));
 }
 module.exports={build,gate,score,train,check,optimize,validateState};
