@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI governance and internal audit | IIA · ISO/IEC 42001 | KCLI</title>
+  <meta name="description" content="Explore ten audit questions informed by The IIA’s public overview. Use a KCLI exercise to examine AI changes, evidence and release decisions alongside ISO/IEC 42001.">
+  <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/ai-governance/">
+  <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-governance/">
+  <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/ai-governance/">
+  <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-governance/">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/kcli-mark.svg">
+  <link rel="stylesheet" href="../../../css/styles.css">
+  <link rel="stylesheet" href="../../../css/ai-governance.css?v=c3ac810581">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="../../"><img class="brand-mark" src="../../../assets/kcli-mark.svg" width="40" height="30" alt=""><span><strong>KCLI</strong><small>Korea Cyber Literacy Institute</small></span></a>
+  <a class="language-switch" href="../../../ai-learning/ai-governance/" lang="ko" hreflang="ko">한국어</a>
+</div></header>
+<main id="main" class="guide container">
+  <nav aria-label="Contents"><a href="../#ai-research">AI research briefs</a><a href="#practice">Exercise</a><a href="#questions">10 questions</a><a href="#iso">ISO links</a><a href="#rsi">RSI oversight</a><a href="#sources">Sources</a></nav>
+  <div class="spread">
+    <div class="intro">
+      <div class="lead">
+        <p class="tag">AI research brief &nbsp; / &nbsp; KCLI &nbsp; · &nbsp; <time datetime="2026-12-24">2026.12.24</time></p>
+        <h1>AI governance and <br>internal audit</h1>
+        <p class="deck">When AI changes a search rule, who verifies it and who authorizes release?</p>
+        <p>The Institute of Internal Auditors (IIA) encourages auditors to examine how AI decisions align with organizational objectives and risk appetite throughout the AI lifecycle. Start with one change and compare the test and approval records.</p>
+      </div>
+      <section id="practice" aria-labelledby="case-title">
+        <p class="tag">KCLI exercise · Fictional case</p>
+        <h2 id="case-title">Is this change ready for release?</h2>
+        <fieldset>
+          <legend>Choose a stage to compare evidence and actions.</legend>
+          <input type="radio" id="step1" name="stage" aria-controls="case1" checked><label for="step1">Before release</label>
+          <input type="radio" id="step2" name="stage" aria-controls="case2"><label for="step2">After retesting</label>
+          <input type="radio" id="step3" name="stage" aria-controls="case3"><label for="step3">In service</label>
+          <div class="cases" aria-live="polite">
+            <div class="case" id="case1"><h3><span>Before release · </span>No independent test <b aria-hidden="true">→</b> <strong>Hold the release</strong></h3><p>AI has changed its retrieval method. Only the development team has tested it.</p><p>Ask an independent reviewer to test for withdrawn citations and unsupported answers. Record both results.</p></div>
+            <div class="case" id="case2"><h3><span>After retesting · </span>Tests passed <b aria-hidden="true">→</b> <strong>Request approval</strong></h3><p>An independent reviewer confirmed that the system cites the current edition and abstains when evidence is missing.</p><p>The release owner reviews residual risk and the recovery plan, then records a decision.</p></div>
+            <div class="case" id="case3"><h3><span>In service · </span>Error recurs <b aria-hidden="true">→</b> <strong>Suspend and restore</strong></h3><p>After release, the system cites a withdrawn instruction in a reply to a user.</p><p>Pause the feature and trace affected replies. Restore a verified version, retest and obtain approval to resume.</p></div>
+          </div>
+        </fieldset>
+      </section>
+    </div>
+    <section id="questions" aria-labelledby="q-title">
+      <p class="tag">KCLI questions based on The IIA’s public overview</p>
+      <h2 id="q-title">Ten questions for an AI governance audit</h2>
+      <p>Match documents and system logs for the same change. If a record is missing, note what remains unverified and what evidence to request.</p>
+      <table><thead><tr><th scope="col">Area</th><th scope="col">Audit question</th><th scope="col">Sample evidence</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="num">01</span>Oversight</th><td>Who can introduce, change or halt the use of an AI system?</td><td data-evidence="Sample evidence">Delegated authority and an actual stop decision</td></tr>
+        <tr><th scope="row"><span class="num">02</span>Strategy and risk appetite</th><td>Which errors rule out a use case even if it promises large benefits?</td><td data-evidence="Sample evidence">Business case and risk thresholds</td></tr>
+        <tr><th scope="row"><span class="num">03</span>Internal and external AI</th><td>Which tests does the team repeat when a supplier changes a model?</td><td data-evidence="Sample evidence">Supplier notice and retest results</td></tr>
+        <tr><th scope="row"><span class="num">04</span>Responsible AI</th><td>How do people identify and correct outcomes that disadvantage a group?</td><td data-evidence="Sample evidence">Error analysis by group and appeals records</td></tr>
+        <tr><th scope="row"><span class="num">05</span>Risk management</th><td>Who assessed the impact of a new error and the risk left after treatment?</td><td data-evidence="Sample evidence">Risk register and reassessment</td></tr>
+        <tr><th scope="row"><span class="num">06</span>Data governance</th><td>Who controls document editions and access rights for retrieval?</td><td data-evidence="Sample evidence">Revision history and access logs</td></tr>
+        <tr><th scope="row"><span class="num">07</span>Model governance</th><td>How did answers and citations change on the same questions after an update?</td><td data-evidence="Sample evidence">Versioned test results and operating trends</td></tr>
+        <tr><th scope="row"><span class="num">08</span>Decision controls</th><td>When did the system withhold an unsupported answer and refer it to a person?</td><td data-evidence="Sample evidence">Blocked response and review outcome</td></tr>
+        <tr><th scope="row"><span class="num">09</span>Leadership and skills</th><td>What training or corrective action did management agree on after repeated errors?</td><td data-evidence="Sample evidence">Meeting minutes and training evaluation</td></tr>
+        <tr><th scope="row"><span class="num">10</span>Independent assurance</th><td>Did an auditor independent of operations test the controls using actual records?</td><td data-evidence="Sample evidence">Sampling rationale and records of reperformance</td></tr>
+      </tbody>
+    </table>
+    </section>
+  </div>
+  <div class="spread">
+    <section id="iso" aria-labelledby="iso-title">
+      <p class="tag">KCLI mock audit · AI management system</p>
+      <h2 id="iso-title">Tracing a citation error in an ISO/IEC 42001 exercise</h2>
+      <p>An AI assistant cited a withdrawn instruction. Use this KCLI exercise to trace the error. In an actual audit, assess conformity against applicable criteria and organizational procedures.</p>
+      <table><thead><tr><th scope="col">Topic</th><th scope="col">Audit activity</th><th scope="col">Sample evidence</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Leadership</th><td>Identify who can stop the service and who can restart it.</td><td data-evidence="Sample evidence">Delegated authority</td></tr>
+        <tr><th scope="row">Planning</th><td>Assess the risk and impact of citing a withdrawn rule.</td><td data-evidence="Sample evidence">Risk and impact assessments</td></tr>
+        <tr><th scope="row">Support</th><td>Check the permissions and skills of document reviewers.</td><td data-evidence="Sample evidence">Access list and skills assessment</td></tr>
+        <tr><th scope="row">Operation</th><td>Test retrieval with current and withdrawn editions together.</td><td data-evidence="Sample evidence">Search settings and test log</td></tr>
+        <tr><th scope="row">Performance evaluation</th><td>Review incorrect citations in use and how staff handled them.</td><td data-evidence="Sample evidence">Error trends and internal audit report</td></tr>
+        <tr><th scope="row">Improvement</th><td>Repeat the original test after correcting the retrieval rules.</td><td data-evidence="Sample evidence">Corrective action and retest results</td></tr>
+      </tbody>
+    </table>
+      <div class="links"><a href="../../clauses/#iso-42001-clauses">ISO/IEC 42001 clauses</a><a href="../../#iso-42001-course">Auditor training</a></div>
+      <h3>Related questions in other ISO courses</h3>
+      <dl class="related">
+        <div><dt><a href="../../clauses/#iso-19011-clauses">ISO 19011</a></dt><dd>Audit sampling</dd></div>
+        <div><dt><a href="../../clauses/#iso-27001-clauses">ISO/IEC 27001</a></dt><dd>Document access</dd></div>
+        <div><dt><a href="../../clauses/#iso-27701-clauses">ISO/IEC 27701</a></dt><dd>Personal data in prompts</dd></div>
+        <div><dt><a href="../../clauses/#iso-9001-clauses">ISO 9001</a></dt><dd>Preventing repeat errors</dd></div>
+      </dl>
+    </section>
+    <section id="rsi" aria-labelledby="rsi-title">
+      <p class="tag">KCLI example · Recursive self-improvement (RSI)</p>
+      <h2 id="rsi-title">What records should an AI change leave behind?</h2>
+      <ol>
+        <li><strong>Propose</strong>Record the old and new retrieval rules, expected benefits and risks.</li>
+        <li><strong>Verify</strong>An independent reviewer tests both current and withdrawn editions. Revise and retest any failures.</li>
+        <li><strong>Decide</strong>The release owner reviews results and residual risk, then records the version and rationale for the decision.</li>
+        <li><strong>Monitor</strong>Track incorrect citations. If a stop condition is met, restore a verified version and retest before resuming service.</li>
+      </ol>
+      <div class="links"><a href="../rsi/#approval">RSI approval process</a><a href="../#llm-rag-lab">Try the retrieval lab</a></div>
+    </section>
+    <footer id="sources">
+      <h2>Sources and scope</h2>
+      <p>This brief draws on The IIA’s public description. The full tool is available to members. KCLI wrote the questions, evidence examples and exercises. The Korean paper from 2024 is a separate publication.</p>
+      <ul>
+        <li><a href="https://www.theiia.org/en/content/artificial-intelligence/tools/governance-best-practices/" lang="en" hreflang="en">The IIA · AI Governance Best Practices</a> <time datetime="2026-11-20">2026.11.20</time></li>
+        <li><a href="https://www.theiia.org/en/content/artificial-intelligence/tools/framework-supporting/" lang="en" hreflang="en">The IIA · AI Framework Supporting Tools</a></li>
+        <li><a href="https://www.theiia.org/globalassets/site/resources/research-and-reports/tone-at-the-top/2024/june-2024-tone-at-the-top-korean.pdf" hreflang="ko">The IIA · Tone at the Top, No. 123 (Korean PDF)</a> <time datetime="2024-06">2024.06</time></li>
+        <li><a href="https://www.iso.org/standard/42001" hreflang="en">ISO/IEC 42001:2023 overview</a></li>
+      </ul>
+      <nav aria-label="Return to learning resources"><a href="../#ai-research">AI research briefs</a><a href="../../">KCLI home</a></nav>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

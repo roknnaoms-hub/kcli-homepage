@@ -20,7 +20,7 @@ const train = {
     ['9001 course','c9001'],['27001 clauses','s27001'],['management strategy','strategy'],['continuing education','auditor-cpd'],
     ['sample size','audit-sampling'],['audit findings','audit-findings'],['quality tools','lean-six-sigma-tools'],['audit duration','audit-time'],
     ['AI report','report'],['data readiness','ready'],['auditor registration','register'],['ISO 45001 course','c45001'],
-    ['environmental management','c14001'],['AI governance','rsi'],['privacy course','c27701'],['quality goals','goals']
+    ['environmental management','c14001'],['RSI governance','rsi'],['privacy course','c27701'],['quality goals','goals']
   ]
 };
 const check = {
@@ -32,6 +32,7 @@ const check = {
     ['강의실','login'],['교육 일정','fees'],['전문성 개발','auditor-cpd'],['심사 절차','audit-procedure'],
     ['ISO19011교육시간','safety-core'],['ISO 19011:2026 교육비','safety-tasks'],['2027 ISO 9001','safety-tasks'],
     ['ISO 19011 12시간','class'],['ISO 19011 로그인','login'],['ISO 19011 수료증','certificate'],
+    ['AI 거버넌스','ai-governance'],['국제내부감사인협회','ai-governance'],['IIA','ai-governance'],['AI 내부감사','ai-governance'],
     ['AI 안전성 연구','ai-safety-map'],['12987편','ai-safety-map'],['적대적 강건성','ai-safety-map'],
     ['암묵지','organizational-knowledge'],['형식지','organizational-knowledge'],['지식경영','organizational-knowledge'],['ISO 9001 7.1.6','organizational-knowledge'],['현장 노하우 전수','organizational-knowledge'],
     ['직무별 ISO 교육','iso-jobs'],['행정사','iso-agent'],['행정사 ISO 교육','iso-agent'],['행정사 자격','agent'],['정보시스템감리원','iso-supervisor'],['안전관리자','iso-safety'],
@@ -57,6 +58,7 @@ const check = {
     ['quality practice','goals'],['RAG','rag'],['business continuity','c22301'],['AI training','c42001'],
     ['ISO 19011 hours','safety-core'],['ISO/IEC 27001:2022 fees','safety-tasks'],['2027 ISO 45001 tuition','safety-tasks'],
     ['ISO 19011 classroom','class'],['ISO 19011 sign in','login'],['ISO 19011 certificate','certificate'],
+    ['AI governance','ai-governance'],['AI governance best practices','ai-governance'],['IIA','ai-governance'],['AI internal audit','ai-governance'],
     ['AI safety research','ai-safety-map'],['The shape of AI safety','ai-safety-map'],['adversarial robustness','ai-safety-map'],
     ['tacit knowledge','organizational-knowledge'],['explicit knowledge','organizational-knowledge'],['knowledge transfer','organizational-knowledge'],['SECI','organizational-knowledge'],['AAR','organizational-knowledge'],
     ['ISO training by profession','iso-jobs'],['ISO training for administrative agents','iso-agent'],['IT supervisor','iso-supervisor'],['safety manager','iso-safety'],
