@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="../../../css/styles.css">
   <link rel="stylesheet" href="../../../css/safety-2027.css">
   <script defer src="../../../js/app.js?v=paths-1"></script>
-  <script defer src="../../../js/safety-2027.js"></script>
+  <script defer src="../../../js/safety-2027.js?v=member4"></script>
 </head>
 <body class="member-guide">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -73,6 +73,16 @@
       <p class="tag">ISO 19011 and six specialist courses</p>
       <h2 id="fees-title">Practice tasks and estimated tuition per person</h2>
       <p>Select courses to see the estimated total per person. <strong>These figures are examples for planning purposes.</strong> The proposed fee for ISO/IEC 27701 is KRW 300,000. Confirm fees and availability for each session with KCLI.</p>
+      <article id="package" style="scroll-margin-top:110px;background:#edf8f6;border-left:4px solid #00746b;padding:clamp(16px,3vw,28px);margin:24px 0;border-radius:8px;color:#12344b">
+        <p class="tag">국민안전역량협회 · Member offer</p>
+        <h3>Four-course audit package · KRW 600,000 per person</h3>
+        <p>ISO 19011, ISO 9001, ISO 14001 and ISO 45001 together cost KRW 750,000 at individual rates. Members save KRW 150,000 (20%).</p>
+        <details><summary style="cursor:pointer;font-weight:700;padding:10px 0">Mock audit of a parts manufacturer’s shipping process</summary>
+        <ul><li>ISO 19011 · Sample shipping records and prepare interview questions.</li><li>ISO 9001 · Check that inspection approval preceded release.</li><li>ISO 14001 · Compare waste per 100 shipments before and after packaging reuse.</li><li>ISO 45001 · Check controls where forklift and pedestrian routes intersect.</li></ul>
+        <p>Compare requirements, interview staff, report nonconformities and verify corrective action.</p></details>
+        <label hidden><input type="checkbox" id="member-package" style="width:20px;height:20px;vertical-align:middle"> <strong>Select all four courses and apply member pricing</strong></label>
+        <p>Other courses are priced separately. Removing any package course cancels the discount. <a class="inline" href="#next">Enquire about enrolment</a></p>
+      </article>
       <div class="fee-total" data-tools hidden>
         <span id="estimate">Estimated tuition per person</span>
         <output aria-labelledby="estimate" aria-live="polite"></output>
@@ -82,25 +92,25 @@
         <legend class="sr-only">Choose courses to estimate tuition</legend>
         <div class="fee-list">
           <label class='common'>
-            <span class="line"><input type="checkbox" data-fee="150000" aria-label="ISO 19011:2026 · Core · Auditing management systems · KRW 150,000"><span>ISO 19011:2026</span><span class="price">KRW 150,000</span></span>
+            <span class="line"><input type="checkbox" data-package data-fee="150000" aria-label="ISO 19011:2026 · Core · Auditing management systems · KRW 150,000"><span>ISO 19011:2026</span><span class="price">KRW 150,000</span></span>
             <strong>Core · Auditing management systems</strong>
             <span class="task">At a parts manufacturer, scope the audit from final inspection to dispatch. Sample routine and urgent shipments separately. Justify the sample and prepare questions for each role.</span>
             <span class="result">Deliverable · Audit plan and interview questions</span>
           </label>
           <label>
-            <span class="line"><input type="checkbox" data-fee="200000" aria-label="ISO 9001:2026 · Quality management · KRW 200,000"><span>ISO 9001:2026</span><span class="price">KRW 200,000</span></span>
+            <span class="line"><input type="checkbox" data-package data-fee="200000" aria-label="ISO 9001:2026 · Quality management · KRW 200,000"><span>ISO 9001:2026</span><span class="price">KRW 200,000</span></span>
             <strong>Quality management</strong>
             <span class="task">Compare inspection approval times with dispatch records. After corrective action, draw a fresh sample to check whether any shipments still leave before approval.</span>
             <span class="result">Deliverable · Nonconformity report</span>
           </label>
           <label>
-            <span class="line"><input type="checkbox" data-fee="200000" aria-label="ISO 14001:2026 · Environmental management · KRW 200,000"><span>ISO 14001:2026</span><span class="price">KRW 200,000</span></span>
+            <span class="line"><input type="checkbox" data-package data-fee="200000" aria-label="ISO 14001:2026 · Environmental management · KRW 200,000"><span>ISO 14001:2026</span><span class="price">KRW 200,000</span></span>
             <strong>Environmental management</strong>
             <span class="task">A warehouse wants to cut packaging waste by 15%. A fall from 10 kg to 8 kg per 100 shipments is a 20% reduction. Verify it against dispatch records and weigh tickets.</span>
             <span class="result">Deliverable · Environmental performance review</span>
           </label>
           <label>
-            <span class="line"><input type="checkbox" data-fee="200000" aria-label="ISO 45001:2018 · Occupational health and safety · KRW 200,000"><span>ISO 45001:2018</span><span class="price">KRW 200,000</span></span>
+            <span class="line"><input type="checkbox" data-package data-fee="200000" aria-label="ISO 45001:2018 · Occupational health and safety · KRW 200,000"><span>ISO 45001:2018</span><span class="price">KRW 200,000</span></span>
             <strong>Occupational health and safety</strong>
             <span class="task">Identify crossings between forklift and pedestrian routes at a loading dock. Compare the risk assessment with workers’ accounts and observe whether people follow traffic rules.</span>
             <span class="result">Deliverable · Health and safety audit record</span>
@@ -126,7 +136,7 @@
           </label>
         </div>
       </fieldset>
-      <p>Estimated tuition for the core course plus one specialist course is KRW 350,000 for occupational health and safety, KRW 450,000 for information security or KRW 800,000 for AI management. All seven total KRW 2,000,000 per person.</p>
+      <p>Estimated tuition for the core course plus one specialist course is KRW 350,000 for occupational health and safety, KRW 450,000 for information security or KRW 800,000 for AI management. Without the member discount, all seven total KRW 2,000,000 per person.</p>
       <p>IQCS assessment and registration fees are separate. Selections only calculate an estimate. This page sends no application data.</p>
       <div class="reading">
         <h3>Recommended reading</h3>
