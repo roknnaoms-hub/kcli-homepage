@@ -82,6 +82,30 @@ const check = {
     ['ISO/IEC 27001:2022 login','login'],['ISO 53001 tuition','fees'],['ISO 9001 training cost','safety-tasks']
   ]
 };
+// Synthetic visitor questions, kept out of training. Never use raw visitor data.
+const needs = [
+  ["같은 불만이 반복돼요", "Repeat customer complaints", "path-repeat-claims"],
+  ["AI 보고서를 어디까지 믿어도 될까요?", "Can I trust an AI report?", "path-ai-review"],
+  ["서명 없는 점검표", "Missing inspection signature", "path-evidence"],
+  ["아차사고 재발", "Recurring near misses", "path-near-miss"],
+  ["에너지 절감 효과", "Energy savings", "path-energy"],
+  ["업무 재개 기준", "Service recovery criteria", "path-continuity"],
+  ["인사이동 후 권한 회수", "Revoke access after transfer", "path-access-review"],
+  ["개인정보 수집 최소화", "Collect less personal data", "path-privacy"],
+  ["지속가능발전 성과 측정", "Sustainability outcomes", "path-impact"],
+  ["나에게 맞는 ISO 교육", "Which ISO course fits my job?", "training-fit"],
+  ["ISO 교육이 왜 필요한가요", "Why learn ISO?", "training-fit"],
+  ["심사원 준비 어디서부터", "How do I become an auditor?", "fit-auditor"],
+  ["전역 후 진로", "Career after military service", "fit-career"],
+  ["기업 맞춤 교육 상담", "Group training enquiry", "contact"],
+  ["고객 불만", "Customer complaints", "path-repeat-claims"],
+  ["AI 보고서 검토", "Review AI reports", "path-ai-review"],
+  ["직무별 교육 상담", "Training for my role", "training-fit"],
+];
+for (const [ko,en,id] of needs) {
+  check.ko.push([ko,id]);
+  check.en.push([en,id]);
+}
 // Exercise the shared LMS and enquiry routes independently of the catalogue's aliases.
 for (const n of [9001,14001,45001,22301,27001,27701,42001,53001,19011]) {
   check.ko.push(['ISO '+n+' 교육일정','fees'],['ISO'+n+'로그인','login']);
@@ -259,6 +283,12 @@ if(require.main===module) {
   validateState(state);
   const full=process.argv.includes('--full');
   const {corpus,checked}=build(full);
+  // Block an update before any weight write if a training or enquiry path breaks.
+  const trainingEnquiries=require('./check-training-fit.cjs')(full);
+  for(const [ko,en,id] of needs) for(const [lang,q] of [['ko',ko],['en',en]]) {
+    for(const w of [state.weights,defaults])
+      assert.equal(rank(corpus[lang],q,w)[0]?.id,id,lang+' '+q);
+  }
   const date=new Date(Date.now()+9*3600000).toISOString().slice(0,10).replaceAll('-','');
   const seed=Number(process.env.RSI_SEED || date);
   assert(Number.isSafeInteger(seed) && seed>=0 && seed<=4294967295);
@@ -269,6 +299,6 @@ if(require.main===module) {
     assert.equal(raw,read(config));
     fs.writeFileSync(config,JSON.stringify(next)+'\n');
   }
-  console.log(JSON.stringify({full,checked,topics:languages.map(l=>corpus[l].length),fallback:{n:fallback.n,top:fallback.top,hit:fallback.hit},...record},null,2));
+  console.log(JSON.stringify({full,checked,trainingEnquiries,topics:languages.map(l=>corpus[l].length),fallback:{n:fallback.n,top:fallback.top,hit:fallback.hit},...record},null,2));
 }
 module.exports={build,gate,score,train,check,optimize,validateState};

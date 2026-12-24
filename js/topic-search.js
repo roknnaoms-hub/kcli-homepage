@@ -37,7 +37,7 @@
     add('class','./iso-19011-classroom/', 'ISO 19011 공개 강의실 · 교육 및 평가 절차', 'ISO 19011 classroom preview and assessment', '12시간 인정 12 hours 시험 워크숍 워크샵 필기평가 수료 조건 CBT workshop exam completion 미리보기', '수강 절차 교육 training ' + version(19011));
     add('certificate','./iso-19011-classroom/#cohort-notices','ISO 19011 회차별 수료·수료증 안내','ISO 19011 cohort and certificate information','수료증 재발급 재출력 수강이력 certificate reprint','교육 수료 completion ' + version(19011));
     add('fees','./iso-auditor-training/#course-inquiries', '교육 일정·접수 문의', 'Course dates and enrolment', '수강료 교육비 비용 강의료 가격 교육일정 수강신청 교육 신청 학비 등록금 tuition price cost schedule course fees enrollment sign up', '교육 문의 contact training');
-    add('contact',en ? '#course-inquiries' : '#contact', '연구원 연락처·교육 문의', 'Contact KCLI', '전화 이메일 주소 위치 단체 문의 email phone address inquiries', '교육비 과정 신청 fees');
+    add('contact',en ? '#course-inquiries' : '#contact', '연구원 연락처·교육 문의', 'Contact KCLI', '전화 이메일 주소 위치 단체 문의 교육 상담 기업 기관 맞춤 연수 문의 상담 연락처 email phone address inquiries group training enquiry', '교육비 과정 신청 fees');
     add('register','./iqcs-auditor-registration/', 'IQCS 심사원 자격 등록', 'IQCS auditor registration', '심사원보 등록비 자격증 등급 심사원등록 구비 서류 auditor grades registration documents', '인증 교육 자격 비용 fees');
     add('codes','./audit-codes/', '산업분야별 심사코드', 'IAF sector codes', 'iaf 산업분류 업종 코드 심사코드 sector industry scope code', '심사원 등록 auditor');
     add('organizational-knowledge','./organizational-knowledge/', '암묵지와 형식지 · 조직의 지식과 업무 인수인계', 'Tacit and explicit knowledge at work',
@@ -259,16 +259,24 @@
       '열린 세계와 닫힌 세계 · OWA와 CWA', 'Open and closed world assumptions · OWA and CWA',
       '열린 세계 가정 닫힌 세계 가정 개방 세계 폐쇄 세계 OWA CWA Open World Assumption Closed World Assumption 한빛함 훈련 참가 명단 제412대대 지휘관',
       '온톨로지 OWL 2 SHACL sh:minCount 추론 검증 ontology inference missing data Hanbit roster 412th Battalion commander infographic 인포그래픽');
+    add('training-fit','#iso-fit','나에게 맞는 ISO 교육 추천과 상담','Which ISO course fits my job?',
+      '교육이 필요한 이유 왜 필요한가요 직무별 교육 상담 맞춤교육 내 업무 고민 필요성 어떤 교육을 들어야 수강해야 할까요 관심 분야 why learn ISO benefits career training for my role');
+    add('fit-public','#iso-fit','공직자 · 민원 처리와 답변 품질','Public service and repeat requests',
+      '공무원 민원 응대 처리기한 재접수 행정서비스 품질 civil servants public sector service deadlines');
+    add('fit-career','#iso-fit','전역 후 진로와 품질·심사 경력 전환','Career after military service',
+      '제대군인 경력기술서 이직 전직 준비 재취업 전역 예정자 경험 civilian jobs transition veterans career change');
+    add('fit-auditor','#iso-fit','인증심사원 준비, 어디서부터 시작할까요?','How do I become an auditor?',
+      '첫 과정 입문 순서 처음 심사원이 되려면 start new auditor first steps course order');
     add('path-finder','./paths/',"목적별 교육 찾기","Find training by goal","과정추천 맞춤교육 과정찾기 교육추천 course finder learning paths");
-    add('path-evidence','./paths/evidence/',"서명이 빠진 점검표","An unsigned inspection sheet","심사 증거를 판단하고 싶습니다 Assess audit evidence");
-    add('path-repeat-claims','./paths/repeat-claims/',"같은 불만이 다시 들어온 이유","When a case reopens","반복되는 고객 불만을 줄이고 싶습니다 Reduce repeat complaints");
-    add('path-ai-review','./paths/ai-review/',"AI 초안의 근거 확인","Checking a claim in an AI draft","AI가 작성한 보고서를 검토하고 싶습니다 Review reports drafted by AI");
-    add('path-energy','./paths/energy/',"전력 사용량이 줄어든 달","Lower energy use","환경 개선 효과를 확인하고 싶습니다 Evaluate environmental performance");
-    add('path-near-miss','./paths/near-miss/',"다시 보고된 아차사고","A recurring near miss","현장의 안전 개선을 확인하고 싶습니다 Check workplace safety improvements");
-    add('path-continuity','./paths/continuity/',"서버 복구와 업무 재개","When service actually resumes","업무 중단에 대비하고 싶습니다 Prepare for business disruption ISO 22301:2019 BIA MTPD RTO RPO 업무영향분석 사업영향분석 최대허용중단기간 목표복구시간 목표복구시점 복구목표시간 복구목표시점 업무연속성 재난대응 복구 가이드 인포그래픽 모의훈련 business impact analysis maximum tolerable period of disruption recovery time objective recovery point objective disaster recovery guide");
-    add('path-access-review','./paths/access-review/',"부서 이동 후 남은 권한","Access after a transfer","정보 접근권한을 점검하고 싶습니다 Review information access");
-    add('path-privacy','./paths/privacy/',"신청서에 남은 필수 항목","A reused sign-up form","개인정보 수집 항목을 검토하고 싶습니다 Review personal data collection");
-    add('path-impact','./paths/impact/',"교육 횟수와 현장 변화","Training and workplace outcomes","지속가능발전 목표의 성과를 보고 싶습니다 Assess progress on sustainability goals");
+    add('path-evidence','./paths/evidence/',"서명이 빠진 점검표","An unsigned inspection sheet","심사 증거를 판단하고 싶습니다 Assess audit evidence 서명 없는 서명 누락 미서명 점검표 미실시 missing inspection signature incomplete checklist");
+    add('path-repeat-claims','./paths/repeat-claims/',"같은 불만이 다시 들어온 이유","When a case reopens","반복되는 고객 불만을 줄이고 싶습니다 Reduce repeat complaints 불만 반복 재접수 재문의 고객 불만 반복 민원 complaint handling recurring repeat customer complaints");
+    add('path-ai-review','./paths/ai-review/',"AI 초안의 근거 확인","Checking a claim in an AI draft","AI가 작성한 보고서를 검토하고 싶습니다 Review reports drafted by AI 보고서 검토 신뢰성 오류 근거 확인 믿어도 검증 승인 hallucination check AI reports trust source verification");
+    add('path-energy','./paths/energy/',"전력 사용량이 줄어든 달","Lower energy use","환경 개선 효과를 확인하고 싶습니다 Evaluate environmental performance 에너지 절감 효과 생산량 전력 소비량 energy savings electricity use per unit");
+    add('path-near-miss','./paths/near-miss/',"다시 보고된 아차사고","A recurring near miss","현장의 안전 개선을 확인하고 싶습니다 Check workplace safety improvements 아차사고 재발 안전 조치 효과 현장 위험 recurring near misses safety follow up");
+    add('path-continuity','./paths/continuity/',"서버 복구와 업무 재개","When service actually resumes","업무 중단에 대비하고 싶습니다 Prepare for business disruption ISO 22301:2019 BIA MTPD RTO RPO 업무영향분석 사업영향분석 최대허용중단기간 목표복구시간 목표복구시점 복구목표시간 복구목표시점 업무연속성 재난대응 복구 가이드 인포그래픽 모의훈련 business impact analysis maximum tolerable period of disruption recovery time objective recovery point objective disaster recovery guide 업무 재개 기준 장애 서비스 중단 복구 service recovery criteria");
+    add('path-access-review','./paths/access-review/',"부서 이동 후 남은 권한","Access after a transfer","정보 접근권한을 점검하고 싶습니다 Review information access 인사이동 후 접근권한 회수 이전 부서 퇴사자 계정 revoke staff permissions access after transfer");
+    add('path-privacy','./paths/privacy/',"신청서에 남은 필수 항목","A reused sign-up form","개인정보 수집 항목을 검토하고 싶습니다 Review personal data collection 개인정보 수집 최소화 신청서 필수항목 수집 목적 collect less personal data data minimisation form fields");
+    add('path-impact','./paths/impact/',"교육 횟수와 현장 변화","Training and workplace outcomes","지속가능발전 목표의 성과를 보고 싶습니다 Assess progress on sustainability goals 지속가능발전 성과 측정 SDGs 실적 교육 효과 sustainability outcomes training effectiveness");
     add('safety-2027','./iso-auditor-training/safety-2027/', '2027년 ISO 교육안', '2027 ISO Training Plan', '2027 ISO 교육안 2027년 교육계획 인증심사원 자격과정 공통과정 전문과정 6개 분야 안전교육 강사 auditor courses training programme', '공통 전문 core specialist');
     add('safety-core','./iso-auditor-training/safety-2027/#core',
       '2027년 ISO 19011 공통과정 · 교육시간과 평가', '2027 ISO 19011 core course · Hours and assessment',
@@ -381,6 +389,9 @@
   function linkFor(topic, title = topic.title) {
     const link = document.createElement('a');
     link.href = topic.href;
+    if (['fit-career','fit-auditor','fit-public'].includes(topic.id)) {
+      link.href = '?topic=' + topic.id.slice(4) + '#iso-fit';
+    }
     if (topic.id === 'login') link.target = '_top';
     link.textContent = title;
     return link;
@@ -392,6 +403,8 @@
       ['iso-lean-six-sigma','린 6시그마','Lean Six Sigma'],
       ['rsi','RSI','RSI']
     ] : [
+      ['training-fit','내게 맞는 ISO 교육','Find my course'],
+      ['contact','KCLI 교육 상담','Contact KCLI'],
       ['courses','교육과정 비교','Compare courses'],
       ['resources','학습자료','Resources'],
       ['login','수강생 로그인','Student sign-in']
@@ -428,6 +441,9 @@
       if (!briefs || menu.querySelector('a[href="' + topic.href + '"]')) continue;
       const link = document.createElement('a');
       link.href = topic.href;
+    if (['fit-career','fit-auditor','fit-public'].includes(topic.id)) {
+      link.href = '?topic=' + topic.id.slice(4) + '#iso-fit';
+    }
       link.className = briefs.className;
       link.textContent = topic.title;
       briefs.after(link);

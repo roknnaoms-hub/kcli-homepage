@@ -24,8 +24,9 @@
   <link rel="icon" type="image/svg+xml" href="../assets/kcli-mark.svg">
   <link rel="stylesheet" href="../css/styles.css?v=quality-goals-1">
   <link rel="stylesheet" href="./home.css?v=global2">
-  <script src="../js/app.js?v=paths-1" defer></script>
-  <script src="../js/home-language.js?v=cda6750cb7" defer></script>
+  <script src="../js/training-fit.js?v=f1c4fd8ad2" defer></script>
+  <script src="../js/app.js?v=fit1" defer></script>
+  <script src="../js/home-language.js?v=fit1" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,8 +43,9 @@
   </script>
   <link rel="stylesheet" href="../css/topic-search.css?v=b8f059a782">
   <link rel="stylesheet" href="../css/overseas-certification.css">
-  <script src="../js/topic-search.js?v=7a13294305" defer></script>
+  <script src="../js/topic-search.js?v=95fe3cf42c" defer></script>
   <script src="../js/iso19011-schedule.js" defer></script>
+  <link rel="stylesheet" href="../css/training-fit.css?v=fit1">
 </head>
 <body class="english-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -89,40 +91,63 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero fit-shell" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div>
         <p class="hero-identity">Seoul, Republic of Korea</p>
         <h1 id="hero-title">ISO auditor<br><span>training in Seoul</span></h1>
-        <p class="hero-theme"><a href="#quality-goals">Setting goals and managing quality in the AI era</a></p>
-        <p class="hero-lead">At the Korea Cyber Literacy Institute, you learn to turn an ISO requirement into an audit question, weigh the evidence and explain your findings in an audit report.</p>
+        <p class="hero-lead">Choose a challenge you face at work. See which ISO course could help and start an enquiry with a question about your situation.</p>
+        <section id="iso-fit" aria-label="Find ISO training for your work">
+          <div id="fit-fallback"><a href="./paths/">Find training by workplace example</a> · <a href="#contact">Contact KCLI</a></div>
+          <div id="fit-card" hidden>
+            <label for="fit-topic">What would you like to work on?</label>
+            <select id="fit-topic" aria-controls="fit-result">
+              <optgroup label="Workplace challenges"></optgroup>
+              <optgroup label="Roles and careers"></optgroup>
+              <optgroup label="Management and knowledge"></optgroup>
+            </select>
+            <div id="fit-result" aria-live="polite" aria-atomic="true">
+              <h2 id="fit-question"></h2>
+              <p id="fit-why"></p>
+              <div class="fit-study"><a id="fit-course"></a><a id="fit-example"></a></div>
+            </div>
+            <div class="fit-actions">
+              <a data-fit-contact="individual" href="#contact">Individual enquiry</a>
+              <a data-fit-contact="group" href="#contact">Group enquiry</a>
+            </div>
+            <div class="fit-call"><span>Review a draft before sending.</span><a href="tel:+821087684192">Call +82 10 8768 4192</a></div>
+          </div>
+        </section>
         <p class="hero-theme" data-iso-notice hidden><a href="./iso-19011-classroom/#cohort-notices"></a></p>
         <div class="hero-actions">
           <a class="button primary" href="#course-options">Explore ISO courses</a>
           <a class="button hero-secondary" href="#southeast-asia">Southeast Asia training</a>
         </div>
         <p class="hero-theme" data-path-entry><a href="./paths/">Find training by goal →</a></p>
-        <div class="topic-finder" id="topic-search" role="search" aria-label="Search courses and resources" hidden>
-          <label for="topic-query">Search courses and resources</label>
-          <div class="topic-bar">
-            <input type="search" id="topic-query" maxlength="80" placeholder="ISO 9001, sampling, RSI" autocomplete="off" spellcheck="false" aria-controls="topic-links" enterkeyhint="search">
-            <button type="button" aria-label="Search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg></button>
-          </div>
-          <p class="sr-only" role="status" aria-live="polite"></p>
-          <div class="topic-links" id="topic-links" hidden></div>
-        </div>
-        <div class="training-plan">
-          <a href="./iso-auditor-training/safety-2027/">2027 ISO Training Plan</a>
-          <a class="plan-hours" href="./iso-auditor-training/safety-2027/#core"><strong>ISO 19011 core course</strong><span>10 h online · 6 h in person · <b>16 hours total</b></span></a>
-        </div>
-        <p class="provider-line">IQCS-designated training provider · <a href="#iqcs-registration">KRT0184</a></p>
       </div>
+      <div class="fit-resources">
       <figure class="hero-photo">
         <picture>
           <source media="(max-width: 760px)" srcset="../assets/kcli-auditor-hero-mobile.webp">
           <img src="../assets/kcli-auditor-hero.webp" width="1200" height="900" fetchpriority="high" alt="Two people reviewing audit documents together at a table">
         </picture>
       </figure>
+        <div class="topic-finder" id="topic-search" role="search" aria-label="Search courses and resources" hidden>
+          <label for="topic-query">Search courses and resources</label>
+          <div class="topic-bar">
+            <input type="search" id="topic-query" maxlength="80" placeholder="Repeat complaints, AI reports, ISO 9001" autocomplete="off" spellcheck="false" aria-controls="topic-links" enterkeyhint="search">
+            <button type="button" aria-label="Search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg></button>
+          </div>
+          <p class="sr-only" role="status" aria-live="polite"></p>
+          <div class="topic-links" id="topic-links" hidden></div>
+        </div>
+        <p class="hero-theme"><a href="#quality-goals">Setting goals and managing quality in the AI era</a></p>
+        <div class="training-plan">
+          <a href="./iso-auditor-training/safety-2027/">2027 ISO Training Plan</a>
+          <a class="plan-hours" href="./iso-auditor-training/safety-2027/#core"><strong>ISO 19011 core course</strong><span>10 h online · 6 h in person · <b>16 hours total</b></span></a>
+        </div>
+        <p class="provider-line">IQCS-designated training provider · <a href="#iqcs-registration">KRT0184</a></p>
+      </div>
     </div>
   </section>
 
@@ -200,25 +225,25 @@
           <section>
             <h3>Public officials</h3>
             <div><p>Review a fictional public enquiries register. Identify on-time replies and cases reopened because the answer was incomplete. Choose measures for both timeliness and response quality, then use one case to explain your assessment.</p>
-              <div class="path-links"><a href="./audit-practice/#iso-9001-performance">ISO 9001 performance evaluation example</a></div>
+              <div class="path-links"><a href="./audit-practice/#iso-9001-performance">ISO 9001 performance evaluation example</a><a href="?topic=public#iso-fit">Discuss training for this role</a></div>
             </div>
           </section>
           <section>
             <h3>Active-duty service members</h3>
             <div><p>Officers and NCOs use ISO 9001 to set training goals and ISO 19011 to check the evidence. Compare the two records to decide who needs a make-up session and what to change before the next class.</p>
-              <div class="path-links"><a href="./military-pdca/">Why officers and NCOs learn PDCA through ISO training</a><a href="./audit-practice/#quality-pdca">Plan an improvement with PDCA</a></div>
+              <div class="path-links"><a href="./military-pdca/">Why officers and NCOs learn PDCA through ISO training</a><a href="./audit-practice/#quality-pdca">Plan an improvement with PDCA</a><a href="?topic=military#iso-fit">Discuss training for this role</a></div>
             </div>
           </section>
           <section>
             <h3>Transitioning service members and veterans</h3>
             <div><p>Choose a task you carried out, such as coordinating training or improving an inspection checklist. Write a one-page account for a civilian quality role covering your responsibility, the criteria you used, your action and the result you verified.</p>
-              <div class="path-links"><a href="./audit-practice/#iso-19011-guide">Working with audit evidence and records</a></div>
+              <div class="path-links"><a href="./audit-practice/#iso-19011-guide">Working with audit evidence and records</a><a href="?topic=career#iso-fit">Discuss training for this role</a></div>
             </div>
           </section>
           <section>
             <h3>Private-sector professionals and jobseekers</h3>
             <div><p>Group sample customer enquiries by the reason for repeat contact. Choose one change to address the most frequent cause, then define measures for both response time and repeat enquiries.</p>
-              <div class="path-links"><a href="./audit-practice/#lean-six-sigma-tools">Pareto charts and quality tools</a></div>
+              <div class="path-links"><a href="./audit-practice/#lean-six-sigma-tools">Pareto charts and quality tools</a><a href="?topic=repeat-claims#iso-fit">Discuss training for this role</a></div>
             </div>
           </section>
         </div>
@@ -271,19 +296,19 @@
           <section>
             <h3>Management strategy</h3>
             <div><p>Use Sun Tzu and the Thirty-Six Stratagems to develop alternatives, then use SWOT to compare them. Consider how Allgot could meet US demand for frozen gimbap from the perspectives of sales, production and quality staff.</p>
-              <div class="path-links"><a href="./reading/#suntzu">Sun Tzu · 13 chapters</a><a href="./reading/#stratagems">36 Stratagems · 6 groups</a><a href="./reading/#strategy-case">Delivery case</a><a href="./audit-practice/#swot-analysis">Allgot SWOT case study</a><a href="./audit-practice/#pestle-analysis">PESTLE analysis</a><a href="./organizational-knowledge/">Tacit and explicit knowledge at work</a><a href="./ai-learning/ai-planning/">AI projects · BPR, ISP and ISMP</a><a href="./ai-learning/ai-planning/#investment">IT investment guide</a><a href="./ai-learning/ai-planning/#esg">ESG and sustainability</a></div>
+              <div class="path-links"><a href="?topic=strategy#iso-fit">Discuss strategy and ISO training</a><a href="./reading/#suntzu">Sun Tzu · 13 chapters</a><a href="./reading/#stratagems">36 Stratagems · 6 groups</a><a href="./reading/#strategy-case">Delivery case</a><a href="./audit-practice/#swot-analysis">Allgot SWOT case study</a><a href="./audit-practice/#pestle-analysis">PESTLE analysis</a><a href="./organizational-knowledge/">Tacit and explicit knowledge at work</a><a href="./ai-learning/ai-planning/">AI projects · BPR, ISP and ISMP</a><a href="./ai-learning/ai-planning/#investment">IT investment guide</a><a href="./ai-learning/ai-planning/#esg">ESG and sustainability</a></div>
             </div>
           </section>
           <section>
             <h3>Humanities</h3>
             <div><p>When an AI recommendation affects a learner, what might the data leave out? KCLI’s book on philosophy and everyday judgement explores how people take responsibility for decisions.</p>
-              <div class="path-links"><a href="./reading/#humanities">Featured book and reading question</a><a href="./reading/think-like-the-greats/">Think Like the Greats · Ten ways of thinking</a></div>
+              <div class="path-links"><a href="?topic=judgement#iso-fit">Discuss human oversight of AI</a><a href="./reading/#humanities">Featured book and reading question</a><a href="./reading/think-like-the-greats/">Think Like the Greats · Ten ways of thinking</a></div>
             </div>
           </section>
           <section>
             <h3>AI technologies</h3>
             <div><p>Explore machine learning and document retrieval. Compare nine editions of the State of AI Report and learn how to check data for search, training and evaluation.</p>
-              <div class="path-links"><a href="./ai-learning/">AI learning hub</a><a href="./ai-learning/#ai-research">AI research briefs</a><a href="./ai-learning/attention-is-all-you-need/">Attention Is All You Need · Transformer paper</a><a href="./ai-learning/ai-memory/">AI memory and J-space</a><a href="./ai-learning/ai-governance/">AI governance and internal audit · IIA</a><a href="./ai-learning/ai-safety-map/">AI safety research · 12,987 papers</a><a href="./ai-learning/#ai-history">History of AI</a><a href="./ai-learning/trend-korea/">Trend Korea 2009–2027</a><a href="./ai-learning/state-of-ai/">State of AI Report trends</a><a href="./ai-learning/ai-ready-data/">AI-Ready Data assessment</a><a href="./ai-learning/open-world/">Open and closed world assumptions</a><a href="./ai-learning/#rl-rsi">Reinforcement learning and RSI</a><a href="./ai-learning/rsi/#architecture">RSI history and architecture</a><a href="./ai-learning/rsi/">RSI governance</a><a href="../ai-learning/glossary-2026/" hreflang="ko">NIA AI Glossary 2026 (Korean)</a><a href="../ai-learning/trends-2027/" hreflang="ko">2027 Trends Dashboard (Korean)</a><a href="./ai-learning/work-design/">Sharing work between AI and experts</a><a href="./ai-learning/#llm-rag-lab">Document retrieval lab</a></div>
+              <div class="path-links"><a href="?topic=ai-review#iso-fit">Discuss AI report reviews</a><a href="./ai-learning/">AI learning hub</a><a href="./ai-learning/#ai-research">AI research briefs</a><a href="./ai-learning/attention-is-all-you-need/">Attention Is All You Need · Transformer paper</a><a href="./ai-learning/ai-memory/">AI memory and J-space</a><a href="./ai-learning/ai-governance/">AI governance and internal audit · IIA</a><a href="./ai-learning/ai-safety-map/">AI safety research · 12,987 papers</a><a href="./ai-learning/#ai-history">History of AI</a><a href="./ai-learning/trend-korea/">Trend Korea 2009–2027</a><a href="./ai-learning/state-of-ai/">State of AI Report trends</a><a href="./ai-learning/ai-ready-data/">AI-Ready Data assessment</a><a href="./ai-learning/open-world/">Open and closed world assumptions</a><a href="./ai-learning/#rl-rsi">Reinforcement learning and RSI</a><a href="./ai-learning/rsi/#architecture">RSI history and architecture</a><a href="./ai-learning/rsi/">RSI governance</a><a href="../ai-learning/glossary-2026/" hreflang="ko">NIA AI Glossary 2026 (Korean)</a><a href="../ai-learning/trends-2027/" hreflang="ko">2027 Trends Dashboard (Korean)</a><a href="./ai-learning/work-design/">Sharing work between AI and experts</a><a href="./ai-learning/#llm-rag-lab">Document retrieval lab</a></div>
             </div>
           </section>
         </div>
@@ -356,6 +381,13 @@
             <option value="organization">Group training and partnerships</option>
             <option value="knowledge">AI and knowledge partnerships</option>
           </select>
+          <div id="fit-preview" hidden>
+            <strong id="fit-summary"></strong>
+            <p id="fit-draft"></p>
+            <button type="button" id="copy-draft">Copy enquiry</button>
+            <button type="button" id="clear-draft">Clear topic</button>
+            <span id="draft-status" role="status"></span>
+          </div>
           <label for="enquiry-country">Country or region (optional)</label>
           <select id="enquiry-country"><option value="">Select a country or region</option><option>Malaysia</option><option>Brunei</option><option>Cambodia</option><option>Indonesia</option><option>Laos</option><option>Myanmar</option><option>Philippines</option><option>Singapore</option><option>Thailand</option><option>Timor-Leste</option><option>Viet Nam</option><option>Republic of Korea</option><option>Other</option></select>
           <label for="enquiry-timezone">Time zone (optional)</label>
@@ -364,7 +396,7 @@
             <a id="inquiry-mail" href="mailto:roknaoms@naver.com?subject=KCLI%20training%20enquiry">Draft email</a>
             <button type="button" id="copy-email" hidden>Copy email address</button>
           </div>
-          <p id="inquiry-status" role="status">Review and send the draft in your email app. KCLI will confirm the arrangements with you.</p>
+          <p id="inquiry-status" role="status">Review and send the draft in your email app. Opening a draft does not send an enquiry or enrol you.</p>
         </div>
       <address>
         <div><strong>Email</strong><a href="mailto:roknaoms@naver.com?subject=KCLI%20international%20training%20enquiry">roknaoms@naver.com</a></div>

@@ -149,6 +149,17 @@ const inquiryPrompts = isEnglish ? {
   organization: ['기업·기관 교육 협력 문의', '기관명: \n희망 교육 주제: \n참여 대상·인원: \n희망 일정·방식: \n기대 결과: '],
   knowledge: ['AI·지식정보 분야 협력 문의', '기관명: \n협력 주제: \n현재 업무 현안: \n희망 일정: \n문의사항: ']
 };
+// Only editorial topics can prefill an enquiry. Never echo a query or a URL parameter.
+const inquiryParams = new URLSearchParams(location.search);
+const initialTopic = typeof trainingFit === 'undefined' ? null : trainingFit.lookup(inquiryParams.get('topic'));
+let selectedFocus = inquiryParams.get('focus');
+let activeFit = initialTopic && inquiryType && (
+  inquiryType.value === 'iso-' + initialTopic.number ||
+  (inquiryType.value === 'organization' && selectedFocus === 'iso-' + initialTopic.number)
+) ? initialTopic : null;
+const preview = document.getElementById('fit-preview');
+const draftStatus = document.getElementById('draft-status');
+let currentDraft = '';
 function updateInquiry() {
   if (!inquiryType || !inquiryMail) return;
   const standard = inquiryType.selectedOptions[0]?.dataset.standard;
@@ -163,21 +174,78 @@ function updateInquiry() {
   const timezone = document.getElementById('enquiry-timezone')?.value.trim();
   const region = isEnglish ? [country && 'Country or region: ' + country, timezone && 'Time zone: ' + timezone].filter(Boolean) : [];
   // Only a standard from the existing course selector may enter a group draft.
-  const focus = new URLSearchParams(location.search).get('focus');
+  const focus = selectedFocus;
   const subjectArea = inquiryType.value === 'organization' && Array.from(inquiryType.options)
     .find(item => item.value === focus)?.dataset.standard;
-  if (subjectArea) region.push((isEnglish ? 'Requested course: ' : '관심 규격: ') + subjectArea);
-  const draft = [...region, body].join('\n');
-  inquiryMail.href = 'mailto:roknaoms@naver.com?subject=' + encodeURIComponent('[KCLI] ' + subject) + '&body=' + encodeURIComponent(draft);
+  if (subjectArea && !activeFit) region.push((isEnglish ? 'Requested course: ' : '관심 규격: ') + subjectArea);
+  const group = inquiryType.value === 'organization';
+  const topic = activeFit?.[isEnglish ? 'en' : 'ko'];
+  let mailSubject = subject;
+  currentDraft = [...region, body].join('\n');
+  if (topic) {
+    const name = trainingFit.standard(activeFit.number);
+    const kind = group ? (isEnglish ? 'Group training' : '기업·기관 교육') : (isEnglish ? 'Individual training' : '개인 교육');
+    mailSubject = kind + ' · ' + name + ' · ' + topic[0];
+    const ask = group
+      ? (isEnglish ? 'Could you suggest a group workshop, possible dates and a quote?' : '기업·기관 대상 실습 구성과 가능한 일정, 견적을 안내해 주세요.')
+      : (isEnglish ? 'Which course would you recommend? Please include upcoming dates and fees.' : '제게 맞는 과정과 다음 교육 일정, 교육비를 안내해 주세요.');
+    const extra = group
+      ? (isEnglish ? 'Group size and preferred dates (optional): ' : '참여 인원과 희망 일정(선택)　')
+      : (isEnglish ? 'Experience and preferred dates (optional): ' : '관련 경험과 희망 일정(선택)　');
+    currentDraft = [isEnglish ? 'Hello KCLI,' : 'KCLI 담당자님, 안녕하세요.', mailSubject, '', topic[3], ask, '', ...region, extra].join('\n');
+  }
+  if (preview) {
+    preview.hidden = !topic;
+    document.getElementById('fit-summary').textContent = topic ? (isEnglish ? 'Enquiry draft' : '문의 초안') : '';
+    document.getElementById('fit-draft').textContent = topic ? currentDraft : '';
+    draftStatus.textContent = '';
+  }
+  inquiryMail.href = 'mailto:roknaoms@naver.com?subject=' + encodeURIComponent('[KCLI] ' + mailSubject) + '&body=' + encodeURIComponent(currentDraft);
 }
-inquiryType?.addEventListener('change', updateInquiry);
+function clearFit() {
+  activeFit = null;
+  selectedFocus = null;
+  if (inquiryParams.has('topic') && window.history?.replaceState) {
+    const url = new URL(location.href);
+    url.searchParams.delete('topic');
+    url.searchParams.delete('focus');
+    url.searchParams.set('course',inquiryType.value);
+    window.history.replaceState(window.history.state,'',url);
+  }
+  updateInquiry();
+}
+inquiryType?.addEventListener('change', () => {
+  if (activeFit && (inquiryType.value === 'organization' || inquiryType.value === 'iso-' + activeFit.number)) {
+    selectedFocus = 'iso-' + activeFit.number;
+    updateInquiry();
+  } else clearFit();
+});
+document.getElementById('clear-draft')?.addEventListener('click', () => {
+  clearFit();
+  inquiryType.focus();
+});
+document.getElementById('copy-draft')?.addEventListener('click', async () => {
+  const text = currentDraft;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (text === currentDraft) draftStatus.textContent = isEnglish ? 'Draft copied. Paste it into your email.' : '복사했습니다. 메일에 붙여 넣어 주세요.';
+  } catch {
+    if (text !== currentDraft) return;
+    const range = document.createRange();
+    range.selectNodeContents(document.getElementById('fit-draft'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    draftStatus.textContent = isEnglish ? 'Copy the selected text manually.' : '선택한 문구를 직접 복사해 주세요.';
+  }
+});
 document.getElementById('enquiry-country')?.addEventListener('change', updateInquiry);
 document.getElementById('enquiry-timezone')?.addEventListener('input', updateInquiry);
 document.querySelectorAll('a[data-course]').forEach((link) => {
   link.addEventListener('click', () => {
     if (!inquiryType) return;
     inquiryType.value = link.dataset.course;
-    updateInquiry();
+    clearFit();
   });
 });
 updateInquiry();

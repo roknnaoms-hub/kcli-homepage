@@ -1,0 +1,59 @@
+/* Scoped course finder and the matching draft in the existing contact area. */
+#iso-fit, #contact, #course-inquiries { scroll-margin-top: 6.5rem; }
+#iso-fit { color:var(--navy); word-break:keep-all; overflow-wrap:anywhere; }
+.fit-shell [hidden], #fit-preview[hidden], #fit-card[hidden] { display:none !important; }
+.fit-shell .hero-grid { align-items:start; gap:clamp(28px,4.2vw,62px); }
+.fit-shell .hero-lead { margin:14px 0 20px; max-width:34rem; line-height:1.65; }
+.fit-shell .hero-identity { margin-bottom:12px; }
+.fit-shell .hero-actions { margin-top:18px; }
+.fit-shell .hero-photo img { aspect-ratio:1.67; object-position:60% 43%; }
+.fit-shell .topic-finder, .fit-shell .training-plan { max-width:none; }
+.fit-shell .hero-credentials { margin-top:12px; }
+#fit-card { background:white; padding:clamp(16px,2vw,26px); border-radius:16px; border:1px solid #cad5dc; box-shadow:0 8px 24px rgba(7,29,56,.045); }
+#fit-card label { display:block; font-size:1rem; font-weight:800; }
+#fit-card select { margin-top:.55rem; width:100%; min-height:48px; padding:9px 10px; border:1px solid #91aabc; border-radius:8px; background:#edf4f7; color:#113c5c; font:inherit; font-weight:700; cursor:pointer; }
+#fit-question { font-size:clamp(1.15rem,1.55vw,1.4rem); line-height:1.4; margin:1rem 0 .45rem; color:#071d38; letter-spacing:-.035em; text-wrap:pretty; }
+#fit-why { margin:0; line-height:1.65; color:#40586a; font-size:.975rem; }
+.fit-study, .fit-return { display:flex; flex-wrap:wrap; gap:0 1.25rem; align-items:center; }
+.fit-study a, .fit-return a, .fit-call a, #fit-fallback a { display:inline-flex; align-items:center; min-height:44px; color:#18577c; font-weight:700; font-size:.92rem; text-decoration:underline; text-underline-offset:4px; }
+.fit-study a:first-child::after { content:'→'; padding-left:5px; }
+.fit-return { margin:12px 0; padding:8px 14px; border-left:3px solid #bf861e; background:#edf4f7; color:#102a43; line-height:1.45; }
+.fit-return strong { flex-basis:100%; font-size:.95rem; }
+.fit-actions { display:flex; align-items:stretch; gap:9px; margin-top:6px; }
+.fit-actions a { display:flex; align-items:center; justify-content:center; min-height:48px; flex:1; padding:9px; font-weight:750; font-size:.95rem; line-height:1.4; text-align:center; border:1px solid #91aabc; border-radius:8px; background:white; }
+.fit-actions a:first-child { background:var(--navy); border-color:var(--navy); color:#fff; }
+.fit-actions a:first-child::after { content:'→'; margin-left:.5em; color:var(--lime); }
+.fit-actions a:hover, .fit-actions a:focus-visible { background:#18577c; color:white; }
+.fit-call { display:flex; align-items:center; justify-content:space-between; gap:0 .8rem; flex-wrap:wrap; color:#425c71; font-size:.89rem; margin:.35rem 0 -.55rem; }
+.fit-call a { font-weight:750; }
+#iso-fit :is(a,select):focus-visible, .fit-return a:focus-visible, #fit-preview button:focus-visible { outline:3px solid #277ba9; outline-offset:3px; }
+#fit-preview { width:100%; max-width:44rem; text-align:left; border-radius:10px; background:#edf4f7; color:#102a43; padding:16px 18px; margin:12px 0; overflow-wrap:anywhere; }
+#fit-preview p { margin:6px 0; color:#20425a; font-size:.97rem; line-height:1.55; }
+#fit-preview #fit-draft { white-space:pre-line; text-wrap:pretty; }
+#fit-preview button { min-height:44px; padding:6px 12px; margin:5px 10px 0 0; cursor:pointer; border-radius:6px; color:var(--navy); background:white; border:1px solid #7895aa; font-size:.9rem; font-weight:700; }
+#fit-preview button:hover { background:#fff3cb; }
+#fit-preview span { font-size:.88rem; }
+@media(max-width:760px) {
+  .fit-shell .hero-grid { gap:20px; }
+  .fit-shell .hero-photo img { aspect-ratio:1.85; }
+  .fit-shell .hero-lead { font-size:.97rem; margin:12px 0 15px; }
+  .fit-actions a { font-size:.9rem; }
+  .fit-call { margin-bottom:0; }
+  #fit-preview { margin:10px 0; }
+
+}
+@media(max-width:410px) {
+  .fit-shell .hero-grid { width:calc(100% - 32px); }
+  #fit-card { padding:15px; }
+  .fit-actions { gap:6px; }
+  .fit-actions a { padding:8px 5px; }
+  .fit-study { gap:.1rem 1rem; }
+  .fit-study a { font-size:.86rem; }
+  .fit-call { justify-content:center; text-align:center; }
+  .fit-call a { font-size:.87rem; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+#fit-preview:lang(ko) p { word-break:keep-all; }
+html:has(#contact:target, #iso-fit:target, .fit-return) { scroll-behavior:auto; }
+#contact:target { scroll-margin-top:6rem; }
+#fit-card .fit-study a { line-height:1.45; }

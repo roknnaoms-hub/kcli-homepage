@@ -1,46 +1,91 @@
 [
   {
-    "slug":"evidence","standard":"19011","category":"audit","date":"2026-12-19",
+    "slug":"evidence","standard":"19011","category":"audit","date":"2026-12-24",
+    "fit":{
+      "ko":["심사 실무 · 증거와 판단","서명이 없으면 점검도 안 한 걸까요?","서명 누락과 점검 누락은 후속 조치가 다릅니다. 서명 요건, 설비 이력과 면담 내용을 대조해 확인한 사실만 심사보고서에 쓰는 연습을 해 보세요.","심사에서 확인한 사실과 추정을 구분하고 싶습니다. 면담과 기록을 대조해 심사보고서를 작성해 볼 수 있을까요?"],
+      "en":["Auditing · evidence","Does a missing signature mean nobody inspected the equipment?","A missing signature and a missed inspection call for different actions. Compare the signing rule, equipment log and interview notes before writing a finding.","I want to distinguish evidence from assumptions. Can I practise comparing interviews with records and writing an audit finding?"],
+      "keywords":"서명 없는 서명 누락 미서명 점검표 미실시 missing inspection signature incomplete checklist"
+    },
     "ko":["심사 증거를 판단하고 싶습니다","서명이 빠진 점검표","점검표 한 장에 서명이 없습니다. 보고서에 ‘점검을 실시하지 않았다’고 적어도 될까요?","서명 누락과 점검 미실시를 구분합니다. 서명 요건을 먼저 확인하고, 설비 이력과 담당자 면담으로 실제 점검 여부를 대조합니다."],
     "en":["Assess audit evidence","An unsigned inspection sheet","One inspection sheet has no signature. Can you conclude that nobody inspected the equipment?","Separate a missing signature from a missed inspection. Check whether a signature was required, then compare equipment records with the operator’s account."]
   },
   {
-    "slug":"repeat-claims","standard":"9001","category":"audit","date":"2026-12-19",
+    "slug":"repeat-claims","standard":"9001","category":"audit","date":"2026-12-24",
+    "fit":{
+      "ko":["품질 · 반복되는 고객 불만","답변은 빨라졌는데 왜 같은 불만이 다시 들어올까요?","응답 시간만 보면 해결하지 못한 문제가 가려집니다. ISO 9001 교육에서는 업무 절차와 성과를 함께 봅니다. 최초 답변과 재접수 사유를 대조해 어느 단계를 고칠지 찾아보세요.","반복되는 고객 불만의 원인을 찾고 개선 효과를 확인하는 방법을 배우고 싶습니다. 재접수 기록을 분석하는 실습이 있을까요?"],
+      "en":["Quality · repeat complaints","Why do customers call back even when we reply faster?","A fast response can leave the problem unresolved. ISO 9001 training connects processes to results. Compare the first reply with the reason for reopening the case to see which step needs work.","I want to identify causes of repeat complaints and check whether changes work. Can I practise analysing reopened cases?"],
+      "keywords":"불만 반복 재접수 재문의 고객 불만 반복 민원 complaint handling recurring repeat customer complaints"
+    },
     "ko":["반복되는 고객 불만을 줄이고 싶습니다","같은 불만이 다시 들어온 이유","고객 문의에 답하는 시간은 줄었지만 같은 문제로 다시 전화하는 고객이 늘었습니다. 어떤 기록을 더 보시겠습니까?","최초 문의와 재접수 내역을 연결해 답변 누락과 제품 결함을 구분합니다. 응답시간과 함께 같은 이유로 다시 접수된 비율을 살핍니다."],
     "en":["Reduce repeat complaints","When a case reopens","First responses are faster, yet more customers call back about the same issue. Which records would you review?","Match each repeat call to the original ticket. Separate incomplete answers from product faults and compare response time with the proportion of cases reopened for the same reason."]
   },
   {
-    "slug":"ai-review","standard":"42001","category":"digital","date":"2026-12-19",
+    "slug":"ai-review","standard":"42001","category":"digital","date":"2026-12-24",
+    "fit":{
+      "ko":["인공지능 · AI 보고서 검토","AI가 쓴 보고서에 내 이름으로 결재해도 될까요?","일부 자료만 읽은 AI가 “모든 협력사”라고 쓸 수 있습니다. 원문과 결론을 대조해 사람이 수정할 문장과 승인 근거를 기록하는 법을 익혀 보세요.","AI 보고서에서 근거가 부족한 문장을 찾고 싶습니다. 검토 기준과 승인 기록을 만드는 실습이 있을까요?"],
+      "en":["AI · reviewing reports","Would you sign a report written by AI?","An AI draft can say “all suppliers” after seeing just a few records. Compare the claim with the source, revise the wording and document why you approve it.","I want to spot unsupported statements in AI reports. Can I practise defining review criteria and recording approval decisions?"],
+      "keywords":"보고서 검토 신뢰성 오류 근거 확인 믿어도 검증 승인 hallucination check AI reports trust source verification"
+    },
     "ko":["AI가 작성한 보고서를 검토하고 싶습니다","AI 초안의 근거 확인","AI가 ‘모든 협력사가 평가를 마쳤다’고 썼습니다. 원본에는 일부 협력사의 결과만 있습니다. 어느 문장까지 승인하시겠습니까?","대상 명단과 결과가 있는 명단을 대조합니다. 확인된 범위만 문장에 남기고 미확인 대상을 표시한 뒤, 사람이 수정한 이유와 승인 근거를 기록합니다."],
     "en":["Review reports drafted by AI","Checking a claim in an AI draft","An AI draft says all suppliers were assessed. The source covers only some suppliers. What would you approve?","Compare the supplier register with the assessments. Limit the statement to verified cases, flag missing evidence and record the reviewer’s reason for the edit and approval."]
   },
   {
-    "slug":"energy","standard":"14001","category":"operations","date":"2026-12-19",
+    "slug":"energy","standard":"14001","category":"operations","date":"2026-12-24",
+    "fit":{
+      "ko":["환경 · 에너지 절감 효과","전력 사용량이 줄면 설비 교체 효과가 입증될까요?","생산량이 줄어도 전력 사용량은 감소합니다. 가동 조건을 맞춰 총사용량과 제품 한 개당 사용량을 비교하면 개선 효과를 설명하기 쉬워집니다.","생산량 변화와 에너지 절감 효과를 구분하고 싶습니다. 환경 성과지표를 선정하고 검토하는 방법을 배울 수 있을까요?"],
+      "en":["Environment · energy savings","Did the new equipment really save energy?","Lower output can also cut electricity use. Learn to compare total consumption and energy per unit under similar operating conditions.","I want to separate energy savings from changes in output. Can I learn to select and review environmental indicators?"],
+      "keywords":"에너지 절감 효과 생산량 전력 소비량 energy savings electricity use per unit"
+    },
     "ko":["환경 개선 효과를 확인하고 싶습니다","전력 사용량이 줄어든 달","전력 사용량과 생산량이 함께 줄었습니다. 새 설비의 효과를 어떻게 확인하시겠습니까?","제품 구성과 가동시간이 비슷한 기간을 골라 총사용량과 제품 한 단위당 사용량을 함께 비교합니다. 계량기 교체 여부도 확인합니다."],
     "en":["Evaluate environmental performance","Lower energy use","Electricity use and output both fell. How would you assess the effect of new equipment?","Compare total use and use per unit for periods with similar operating hours and product mixes. Check whether the meter changed."]
   },
   {
-    "slug":"near-miss","standard":"45001","category":"operations","date":"2026-12-19",
+    "slug":"near-miss","standard":"45001","category":"operations","date":"2026-12-24",
+    "fit":{
+      "ko":["안전보건 · 아차사고 재발","통로를 정리했는데 왜 야간조에서 또 사고가 날 뻔했을까요?","낮에 찍은 사진에는 밤의 작업 조건이 보이지 않습니다. 교대조 의견과 현장 기록을 대조해 조치 후에도 남은 위험을 찾는 연습을 해 보세요.","같은 장소에서 아차사고가 반복되는 이유를 파악하고 싶습니다. 조치 전후의 위험을 비교하는 실습이 있을까요?"],
+      "en":["Workplace safety · near misses","Why did another near miss occur after the walkway was cleared?","Daytime photos miss night-shift conditions. Compare observations with feedback from each shift to identify risks that remain after a change.","I want to understand recurring near misses. Can I practise reviewing risk before and after corrective action?"],
+      "keywords":"아차사고 재발 안전 조치 효과 현장 위험 recurring near misses safety follow up"
+    },
     "ko":["현장의 안전 개선을 확인하고 싶습니다","다시 보고된 아차사고","통로 개선 조치를 완료한 뒤 같은 장소에서 아차사고가 다시 보고됐습니다. 어떤 증거가 필요할까요?","완료 사진과 실제 작업 시간대의 통행 모습을 대조합니다. 교대조별 의견과 후속 점검 기록을 확인해 남은 위험을 파악합니다."],
     "en":["Check workplace safety improvements","A recurring near miss","After a walkway was improved, another near miss occurred there. What evidence would you seek?","Compare completion photos with traffic during work. Review feedback from different shifts and follow-up records to identify remaining risks."]
   },
   {
-    "slug":"continuity","standard":"22301","category":"operations","date":"2026-12-23",
+    "slug":"continuity","standard":"22301","category":"operations","date":"2026-12-24",
+    "fit":{
+      "ko":["업무연속성 · 장애와 복구","서버는 켜졌는데 주문을 전달할 수 없다면 복구된 걸까요?","시스템 가동 시각만으로는 고객이 언제 서비스를 다시 쓸 수 있는지 알기 어렵습니다. 주문부터 출하까지 꼭 필요한 단계와 업무 재개 기준을 정해 보세요.","시스템 복구와 실제 업무 재개를 구분하고 싶습니다. 업무영향분석과 복구 목표 설정을 모의훈련으로 배울 수 있을까요?"],
+      "en":["Continuity · service recovery","The server is back, but can dispatch receive orders?","Server uptime alone cannot tell you when customers have service again. Map the steps from order to dispatch and set criteria for resuming work.","I want to distinguish a system restart from business recovery. Does the course cover impact analysis and recovery objectives through an exercise?"],
+      "keywords":"업무 재개 기준 장애 서비스 중단 복구 service recovery criteria"
+    },
     "ko":["업무 중단에 대비하고 싶습니다","서버 복구와 업무 재개","09시에 주문 접수가 중단됐습니다. 09시 40분에 서버가 켜졌지만 출하팀에 주문이 전달되지 않습니다. 업무 재개 시각을 어떻게 판단할까요?","서버가 켜진 시각과 주문 접수부터 출하팀 인계까지 확인한 시각을 구분합니다. 정해진 처리량과 오류 기준을 충족한 시각을 기록하고, 복원된 데이터의 공백은 별도로 판정합니다."],
     "en":["Prepare for business disruption","When service actually resumes","Orders stopped at 09:00. The server came back online at 09:40, but dispatch still could not receive orders. When should the team record that service resumed?","Record the restart separately. Verify the entire process from intake to dispatch and record when the team meets the agreed volume and error limits. Check the restored data separately."]
   },
   {
-    "slug":"access-review","standard":"27001","category":"digital","date":"2026-12-19",
+    "slug":"access-review","standard":"27001","category":"digital","date":"2026-12-24",
+    "fit":{
+      "ko":["정보보안 · 접근권한 관리","인사이동 후에도 이전 부서의 자료가 보인다면요?","새 권한을 줬다는 기록만으로는 이전 권한이 사라졌는지 알 수 없습니다. 발령일과 권한 회수 기록을 대조하고 예외 승인 기한을 확인해 보세요.","인사이동 후 남는 접근권한을 점검하고 싶습니다. 권한 회수와 예외 승인 기록을 검토하는 실습이 있을까요?"],
+      "en":["Security · access rights","Can transferred staff still see their old department’s files?","Granting new permissions tells you little about old ones. Compare transfer dates with revocation records and check when approved exceptions expire.","I want to review access after staff transfers. Can I practise checking revocations and approved exceptions?"],
+      "keywords":"인사이동 후 접근권한 회수 이전 부서 퇴사자 계정 revoke staff permissions access after transfer"
+    },
     "ko":["정보 접근권한을 점검하고 싶습니다","부서 이동 후 남은 권한","부서를 옮긴 직원의 이전 업무 권한이 남아 있습니다. 어떤 기록으로 적정성을 판단하시겠습니까?","인사 발령일과 권한 변경일을 맞춰 봅니다. 인수인계를 위한 예외가 있다면 승인 범위, 만료일과 종료 확인 기록을 확인합니다."],
     "en":["Review information access","Access after a transfer","Someone who changed departments still has permissions from the previous role. What would you check?","Compare transfer dates with permission changes. For any handover exception, check approval scope, expiry and evidence of closure."]
   },
   {
-    "slug":"privacy","standard":"27701","category":"digital","date":"2026-12-19",
+    "slug":"privacy","standard":"27701","category":"digital","date":"2026-12-24",
+    "fit":{
+      "ko":["개인정보 · 신청서 항목 검토","자료 한 부를 보내는 데 이 정보가 다 필요할까요?","예전 신청서를 그대로 쓰면 지금은 쓰지 않는 정보까지 받을 수 있습니다. 항목마다 사용 목적과 보관 기준을 짝지어 검토하는 방법을 익혀 보세요.","신청서에서 불필요한 개인정보 항목을 찾고 싶습니다. 수집 목적과 보관 기준을 함께 검토하는 방법을 배울 수 있을까요?"],
+      "en":["Privacy · application forms","Do we need all these details to send a guide?","Reusing an old form can bring along fields you no longer use. Practise matching each field to a current purpose and a retention rule.","I want to identify unnecessary personal data on forms. Can I learn how to review each field against its purpose and retention criteria?"],
+      "keywords":"개인정보 수집 최소화 신청서 필수항목 수집 목적 collect less personal data data minimisation form fields"
+    },
     "ko":["개인정보 수집 항목을 검토하고 싶습니다","신청서에 남은 필수 항목","행사 안내에 쓰던 신청서를 자료 신청용으로 재사용합니다. 이전 필수 항목을 모두 유지해도 될까요?","항목별로 수집 목적과 실제 사용 업무를 연결해 봅니다. 용도가 사라진 항목은 제외 대상으로 표시하고 보관 기준과 담당자를 확인합니다."],
     "en":["Review personal data collection","A reused sign-up form","An event registration form is now used to request a guide. Should every old field remain required?","Match each field to its purpose and actual use. Flag fields that no longer serve a purpose, then check retention criteria and responsibility."]
   },
   {
-    "slug":"impact","standard":"53001","category":"audit","date":"2026-12-19",
+    "slug":"impact","standard":"53001","category":"audit","date":"2026-12-24",
+    "fit":{
+      "ko":["지속가능발전 · 성과 측정","협력사 교육 횟수가 늘면 현장도 달라졌을까요?","횟수만으로는 현장의 변화를 설명하기 어렵습니다. 교육 전후에 같은 협력사의 개선 이행 기록을 비교해 목표와 성과를 연결해 보세요.","지속가능발전 목표와 실제 성과를 연결하고 싶습니다. 협력사 교육 전후의 변화를 확인할 지표를 설계해 볼 수 있을까요?"],
+      "en":["Sustainability · outcomes","Did more supplier workshops change workplace practice?","Workshop counts alone cannot show an improvement. Compare follow-up actions at the same suppliers before and after training to assess progress towards a goal.","I want to link sustainability goals to outcomes. Can I practise designing indicators for changes after supplier training?"],
+      "keywords":"지속가능발전 성과 측정 SDGs 실적 교육 효과 sustainability outcomes training effectiveness"
+    },
     "ko":["지속가능발전 목표의 성과를 보고 싶습니다","교육 횟수와 현장 변화","협력사 대상 교육 횟수가 늘었습니다. 교육이 현장 변화로 이어졌다고 판단하려면 무엇을 더 확인해야 할까요?","교육 횟수와 현장 성과를 구분합니다. 같은 협력사의 교육 전후 개선 이행 기록을 비교하고 다른 변화 요인도 적습니다."],
     "en":["Assess progress on sustainability goals","Training and workplace outcomes","More supplier workshops took place. What evidence could show a change in workplace practice?","Separate sessions delivered from outcomes. Compare action completion at the same suppliers before and after training and record other possible explanations."]
   }

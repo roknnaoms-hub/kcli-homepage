@@ -17,6 +17,27 @@ const homeSections = {
   'job-safety': 'job-safety', 'policy-2027': 'policy-2027',
   'overseas-certification': 'overseas-certification', 'quality-goals': 'quality-goals', 'learning-hub': 'learning', contact: 'contact', education: 'course-options', approach: 'approach' };
 function matchHomepageLanguage() {
+  if (['#iso-fit','#contact','#course-inquiries',''].includes(location.hash) && typeof trainingFit !== 'undefined') {
+    const en = document.documentElement.lang === 'en';
+    const url = new URL(en ? '../' : './en/', location.href);
+    if (location.hash === '#contact' || location.hash === '#course-inquiries') {
+      url.hash = 'contact';
+      if (activeFit) {
+        url.search = trainingFit.contact(activeFit, inquiryType.value === 'organization').split('#')[0];
+      } else if (inquiryType?.value && inquiryType.value !== 'regional') {
+        url.searchParams.set('course', inquiryType.value);
+        if (inquiryType.value === 'organization' && Array.from(inquiryType.options).some(o=>o.value === selectedFocus && o.dataset.standard)) url.searchParams.set('focus',selectedFocus);
+      }
+    } else {
+      const selected = document.getElementById('fit-topic')?.value;
+      if (location.hash || selected !== trainingFit.items[0].key) {
+        if (trainingFit.lookup(selected)) url.searchParams.set('topic',selected);
+        url.hash = 'iso-fit';
+      }
+    }
+    homeLanguageLink.href = url.href;
+    return;
+  }
   if (document.documentElement.lang === 'en') {
     const korean = new URL('../', location.href);
     if (['#quality-goals', '#overseas-certification', '#job-agent', '#job-supervisor', '#job-safety', '#policy-2027'].includes(location.hash)) korean.hash = location.hash;
@@ -44,6 +65,9 @@ function matchHomepageLanguage() {
 if (homeLanguageLink) {
   matchHomepageLanguage();
   window.addEventListener('hashchange', matchHomepageLanguage);
+  document.getElementById('fit-topic')?.addEventListener('change', matchHomepageLanguage);
+  document.getElementById('inquiry-type')?.addEventListener('change', matchHomepageLanguage);
+  document.getElementById('clear-draft')?.addEventListener('click', matchHomepageLanguage);
 }
 
 // The Korean course notes have their own page; the English notes live in Audit practice.
@@ -192,6 +216,8 @@ if (!englishHome) {
     const list = document.createElement('div');
     list.className = 'path-links';
     for (const [href, label] of links) list.append(makeLink(href, label));
+    if (id.startsWith('job-')) list.append(makeLink('?topic=' + id.slice(4) + '#iso-fit',
+      englishHome ? 'Discuss training for this role' : '이 직무에 맞는 교육 상담'));
     body.append(paragraph, list);
     section.append(heading, body);
     if (id === 'policy-2027') strategy?.after(section);
