@@ -12,11 +12,14 @@ const topicPages = {
   'audit-time': 'audit-practice',
   'iso-clauses': 'clauses', 'auditor-registration': 'iqcs-auditor-registration'
 };
-const homeSections = { 'overseas-certification': 'overseas-certification', 'quality-goals': 'quality-goals', 'learning-hub': 'learning', contact: 'contact', education: 'course-options', approach: 'approach' };
+const homeSections = {
+  'job-agent': 'job-agent', 'job-supervisor': 'job-supervisor',
+  'job-safety': 'job-safety', 'policy-2027': 'policy-2027',
+  'overseas-certification': 'overseas-certification', 'quality-goals': 'quality-goals', 'learning-hub': 'learning', contact: 'contact', education: 'course-options', approach: 'approach' };
 function matchHomepageLanguage() {
   if (document.documentElement.lang === 'en') {
     const korean = new URL('../', location.href);
-    if (['#quality-goals', '#overseas-certification'].includes(location.hash)) korean.hash = location.hash;
+    if (['#quality-goals', '#overseas-certification', '#job-agent', '#job-supervisor', '#job-safety', '#policy-2027'].includes(location.hash)) korean.hash = location.hash;
     homeLanguageLink.href = korean.href;
     return;
   }
@@ -134,3 +137,77 @@ if (!englishHome) {
     cycle.append(exercise);
   }
 }
+
+// The public homepages share these learning paths and use different strategy links.
+(() => {
+  const workshop = document.querySelector('#quality-goals .related-paths');
+  if (!workshop) return;
+  const resources = document.getElementById(englishHome ? 'learning' : 'learning-hub');
+  const strategy = resources?.querySelector('a[href="./organizational-knowledge/"]')?.closest('section');
+  const rows = englishHome ? [
+    ['job-agent', "Administrative agents",
+      "An amended notice may change the documents a client needs. Use ISO 9001 and ISO 19011 to match each requirement to evidence, spot omissions and explain what the client needs to provide.",
+      [["./iso-at-work/#agent", "Check a revised notice"], ["./paths/privacy/", "Review a reused form"]]],
+    ['job-supervisor', "Information systems supervisors",
+      "A passing test can leave part of a requirement unchecked. Use ISO 19011 and ISO/IEC 27001 to trace each requirement to test and retest records, explain a finding and identify remaining risks.",
+      [["./iso-at-work/#supervisor", "Trace a requirement"], ["./audit-roles/", "Compare audit roles"]]],
+    ['job-safety', "Safety managers",
+      "A completion photo shows little about risk during a shift. Use ISO 45001 and ISO 19011 to compare worker feedback with observations, identify remaining hazards and prioritise follow-up.",
+      [["./iso-at-work/#safety", "Check a safety measure"], ["./iso-45001-case/", "ISO 45001 audit case"]]],
+    ['policy-2027', "Korea’s 2027 economic policy",
+      "The government forecasts 3.9% real GDP growth in 2027. It plans to help households through jobs, finance and housing, and to invest in semiconductors, AI and the green transition.",
+      [["./economic-policy-2027/", "Outlook and policy priorities"], ["./economic-policy-2027/#growth", "Three growth drivers"]]]
+  ] : [
+    ['job-agent', "행정사",
+      "공고가 바뀌면 어제 준비한 서류도 다시 확인해야 합니다. ISO 9001과 ISO 19011을 활용해 신청 요건과 증빙을 짝지으면 누락을 미리 찾고, 의뢰인에게 보완이 필요한 이유를 설명할 수 있습니다.",
+      [["./iso-at-work/#agent", "공고와 증빙 대조하기"], ["./ai-learning/#administrative-agent-iso", "행정사와 ISO 인증심사원 자격"]]],
+    ['job-supervisor', "정보시스템감리원",
+      "시험 결과가 ‘통과’여도 일부 요구사항이 빠질 수 있습니다. ISO 19011과 ISO/IEC 27001을 활용해 요구사항부터 시험 기록과 재시험 결과까지 추적하면, 감리 의견의 근거와 남은 위험을 명확히 제시할 수 있습니다.",
+      [["./iso-at-work/#supervisor", "요구사항 추적표 만들기"], ["./audit-roles/", "감리원과 ISO 인증심사원 비교"]]],
+    ['job-safety', "안전관리자",
+      "조치 완료 사진만으로는 작업 중 위험이 줄었는지 알기 어렵습니다. ISO 45001과 ISO 19011을 활용해 근로자 의견과 현장 기록을 대조하면, 남은 위험을 찾아 후속 조치의 우선순위를 정할 수 있습니다.",
+      [["./iso-at-work/#safety", "개선 효과 재점검하기"], ["./iso-45001-case/", "ISO 45001 안전보건 심사 사례"]]],
+    ['policy-2027', "2027년 경제정책방향",
+      "정부는 2027년 실질 GDP가 3.9% 성장할 것으로 전망합니다. 일자리·서민금융·주거를 통해 성장의 효과를 가계로 넓히고, 반도체·AI 투자와 녹색전환으로 미래 성장동력을 키울 계획입니다.",
+      [["./economic-policy-2027/", "경제전망과 3대 정책방향 요약"], ["./economic-policy-2027/#growth", "3대 성장동력 추진계획"]]]
+  ];
+  function makeLink(href, label) {
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = label;
+    return a;
+  }
+  for (const [id, title, text, links] of rows) {
+    if (document.getElementById(id)) continue;
+    const section = document.createElement('section');
+    section.id = id;
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    if (!englishHome && id === 'job-supervisor') {
+      heading.replaceChildren('정보시스템', document.createElement('wbr'), '감리원');
+    }
+    const body = document.createElement('div');
+    const paragraph = document.createElement('p');
+    paragraph.textContent = text;
+    const list = document.createElement('div');
+    list.className = 'path-links';
+    for (const [href, label] of links) list.append(makeLink(href, label));
+    body.append(paragraph, list);
+    section.append(heading, body);
+    if (id === 'policy-2027') strategy?.after(section);
+    else workshop.append(section);
+  }
+  const guide = englishHome ? 'ISO training by profession' : '직무별 ISO 교육의 필요성과 장점';
+  const policy = englishHome ? 'Korea’s 2027 economic policy' : '2027년 경제정책방향';
+  const menu = document.getElementById('site-nav');
+  function insertLink(container, after, href, label) {
+    if (!container || container.querySelector('a[href="' + href + '"]')) return;
+    const anchor = container.querySelector('a[href="' + after + '"]');
+    if (anchor) anchor.after(makeLink(href, label));
+  }
+  insertLink(menu, '#quality-goals', './iso-at-work/', guide);
+  insertLink(menu, englishHome ? './reading/#management-strategy' : '#pestle-analysis',
+    './economic-policy-2027/', policy);
+  insertLink(learningLinks, './military-pdca/', './iso-at-work/', guide);
+  if (homeLanguageLink) matchHomepageLanguage();
+})();

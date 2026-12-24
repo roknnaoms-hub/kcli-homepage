@@ -161,6 +161,20 @@
       add(id,practice+'#'+id,'ISO '+number+' 교재 시각자료','ISO '+number+' textbook visuals',
         '도해 교재 그림 학습자료 diagrams textbook illustrations',version(number));
     }
+    add('iso-jobs','./iso-at-work/','직무별 ISO 교육의 필요성과 장점','ISO training by profession',
+      '직업별 직종별 직무별 교육 필요성 이점 실무 professional benefits ISO training by role','행정사 정보시스템감리원 안전관리자');
+    add('iso-agent','./iso-at-work/#agent','행정사 ISO 교육 · 신청서와 증빙 검토','ISO training for administrative agents',
+      '행정사 교육 인허가 서류 보완요청 정정공고 신청서 증빙 요건대조표 administrative agent documents applications','ISO 9001 19011 quality');
+    add('iso-supervisor','./iso-at-work/#supervisor','정보시스템감리원 ISO 교육 · 요구사항 추적과 재시험','ISO training for information systems supervisors',
+      '정보시스템 감리원 감리 교육 과업 이행 추적표 시험 결과 시정조치 IT supervision IT supervisor requirements traceability retest','ISO 19011 ISO IEC 27001 보안');
+    add('iso-safety','./iso-at-work/#safety','안전관리자 ISO 교육 · 위험성평가와 개선 효과 확인','ISO training for safety managers',
+      '산업안전관리자 안전 관리자 교육 안전보건관리자 아차사고 근로자 참여 위험요인 재점검 safety manager occupational health risk assessment','ISO 45001 ISO 19011');
+    add('economy-2027','./economic-policy-2027/','2027년 경제정책방향 · 경제전망과 3대 성장동력','Korea’s 2027 economic policy and outlook',
+      '2027 27년도 경제정책 방향 경제전망 민생 안정 일자리 서민금융 주거 실질 GDP 성장률 물가 고용 정책 요약 Korean economy economic policy growth forecast inflation jobs',
+      '3대 메가프로젝트 한국형 녹색대전환 K-GX 7대 SEED');
+    add('growth-2027','./economic-policy-2027/#growth','3대 성장동력 · 메가프로젝트, K-GX, 7대 SEED','Three growth drivers · megaprojects, K-GX and SEED',
+      '2027년 3대 성장동력 육성과제 중점 추진계획 3대 메가프로젝트 반도체 피지컬 AI 데이터센터 AIDC 한국형 녹색대전환 KGX 7대 SEED 프로젝트 growth drivers green transition physical AI semiconductor',
+      '경제정책방향 미래산업');
     add('audit-roles','./audit-roles/','ISO 인증심사원·CISA·정보시스템감리원 비교','ISO auditors, CISA and Korean IT supervision compared',
       'CISA ISACA IT 감사 정보시스템 감사사 국제공인정보시스템감사사 정보시스템감리사 감리원 수석감리원 감리 유사자격 감리원증 자격 인정 CPE 계속교육 IT audit roles Korean information systems supervision certification auditor',
       'ISO 19011 27001 42001 내부통제 퇴직자 계정 생성형 AI 사례 audit controls access review');
