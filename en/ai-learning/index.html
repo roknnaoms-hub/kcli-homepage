@@ -8,8 +8,9 @@
   <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/"><link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/"><link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/"><link rel="icon" type="image/svg+xml" href="../../assets/kcli-mark.svg">
   <title>AI technologies | Learning map, history and ISO/IEC 42001 | KCLI</title>
   <link rel="stylesheet" href="../../css/styles.css?v=kcli-mark-20261116">
-  <link rel="stylesheet" href="../../css/ml-guide.css?v=281266c38a">
+  <link rel="stylesheet" href="../../css/ml-guide.css?v=884deca2ad">
   <link rel="stylesheet" href="../../css/llm-guide.css?v=ai-learning-20261116">
+  <script src="../../js/iris-clustering.js?v=854d8b1027" defer></script>
   <script src="./rag-lab.js" defer></script>
 </head>
 <body>
@@ -43,8 +44,8 @@
         <a class="auditor-inline-link" href="./state-of-ai/">State of AI Report trends</a>
         <a class="auditor-inline-link" href="./ai-ready-data/">AI-Ready Data assessment</a>
         <a class="auditor-inline-link" href="../audit-practice/#ai-pdca">PDCA for AI-assisted quality control</a>
-        <a class="auditor-inline-link" href="#ml-dataset">Supervised learning · iris classification</a>
-        <a class="auditor-inline-link" href="#ml-clustering">Unsupervised learning · clustering irises</a>
+        <a class="auditor-inline-link" href="#ml-dataset">Supervised learning dataset · iris classification</a>
+        <a class="auditor-inline-link" href="#ml-clustering">Unsupervised learning · iris cluster analysis</a>
         <a class="auditor-inline-link" href="#rl-taxonomy">Reinforcement learning taxonomy</a>
         <a class="auditor-inline-link" href="#rl-rsi">Reinforcement learning and RSI</a>
         <a class="auditor-inline-link" href="./rsi/#architecture">RSI history and architecture</a>
@@ -283,18 +284,18 @@
         <h2 id="ml-methods-title">Three approaches to learning</h2>
         <div class="ml-card-grid ml-methods">
           <article>
-            <h3>Supervised learning</h3>
+            <h3><a href="#ml-dataset">Supervised learning</a></h3>
             <p class="ml-signal">Inputs paired with known labels</p>
             <p>Learn the relationship between inputs and outputs to predict a category or numerical value for a new input.</p>
             <p class="ml-example"><strong>Example</strong> Classify an iris species or predict the service life of a component.</p>
-            <a class="auditor-inline-link" href="#ml-dataset">Iris classification exercise</a>
+            <a class="auditor-inline-link" href="#ml-dataset">Supervised learning dataset · iris classification</a>
           </article>
           <article>
-            <h3>Unsupervised learning</h3>
+            <h3><a href="#ml-clustering">Unsupervised learning</a></h3>
             <p class="ml-signal">Unlabelled observations</p>
             <p>Find groups or underlying structure in observations. Common approaches include clustering and dimensionality reduction.</p>
             <p class="ml-example"><strong>Example</strong> Group customers by usage pattern and interpret the characteristics of each group.</p>
-            <a class="auditor-inline-link" href="#ml-clustering">Iris clustering example</a>
+            <a class="auditor-inline-link" href="#ml-clustering">Iris cluster analysis exercise</a>
           </article>
           <article>
             <h3>Reinforcement learning</h3>
@@ -378,9 +379,58 @@
       </section>
 
       <section id="ml-clustering" class="ml-dataset" aria-labelledby="ml-clustering-title">
-        <h2 id="ml-clustering-title">Unsupervised learning · clustering irises</h2>
-        <p>Hide the species labels for <a class="auditor-inline-link" href="#ml-dataset">training samples 1, 51 and 101</a>. Use only petal length and width. If you group the closest pair first, which two samples form the first cluster?</p>
-        <p class="ml-data-check"><strong>Samples 51 and 101</strong> are closest. Plotting the two measurements as coordinates puts them about 1.70 cm apart in a straight line. Reveal the labels and you will see that they belong to different species. Similar measurements do not guarantee a shared species.</p>
+        <h2 id="ml-clustering-title">Unsupervised learning · iris cluster analysis</h2>
+        <p class="ml-intro">Group irises by similar measurements with the species names hidden. <strong>K-means</strong> assigns each sample to its nearest centre, then moves each centre to the mean of its group. It repeats until group membership stops changing.</p>
+        <p><a class="auditor-inline-link" href="#ml-dataset">The iris dataset</a> supplies the 90 training samples. Keep three clusters and switch between petals and sepals.</p>
+        <p class="iris-status" role="status" aria-live="polite"></p>
+        <noscript><p class="ml-data-check">Enable JavaScript to change the inputs. The example below also works without JavaScript.</p></noscript>
+        <div class="iris-lab" hidden>
+          <div class="iris-controls">
+            <div class="iris-choice" role="group" aria-labelledby="iris-part-label">
+              <strong id="iris-part-label">Features</strong>
+              <div>
+                <label><input type="radio" name="iris-part" value="petal" checked><span>Petal</span></label>
+                <label><input type="radio" name="iris-part" value="sepal"><span>Sepal</span></label>
+              </div>
+            </div>
+            <div class="iris-choice" role="group" aria-labelledby="iris-k-label">
+              <strong id="iris-k-label">Clusters (K)</strong>
+              <div>
+                <label><input type="radio" name="iris-k" value="2"><span>2</span></label>
+                <label><input type="radio" name="iris-k" value="3" checked><span>3</span></label>
+                <label><input type="radio" name="iris-k" value="4"><span>4</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="iris-view">
+            <figure>
+              <h3 class="iris-plot-title">Iris clusters</h3>
+              <svg role="img" aria-label="Iris clusters"></svg>
+              <figcaption>Colours and shapes identify clusters. Each × marks a centre. Identical measurements overlap.</figcaption>
+            </figure>
+            <div class="iris-results">
+              <label class="iris-toggle"><input class="iris-reveal" type="checkbox">Compare with actual species</label>
+              <table><caption></caption><thead><tr></tr></thead><tbody></tbody></table>
+              <p class="iris-note"></p>
+            </div>
+          </div>
+        </div>
+        <details>
+          <summary>How the clusters are calculated and interpreted</summary>
+          <p>We use Euclidean distance in centimetres without scaling. Each sample takes a turn as the first centre. For each additional centre we choose the point farthest from its nearest existing centre. Of the 90 runs we keep the one with the smallest sum of squared distances to the assigned centres.</p>
+          <p>Letters start at A in order of increasing mean length. We use species names only after clustering. Choosing three clusters does not guarantee that each cluster represents one species.</p>
+        </details>
+        <details>
+          <summary>Hierarchical clustering · which two of the three samples merge first?</summary>
+          <p>Agglomerative clustering starts with one cluster per sample and merges nearby clusters.</p>
+          <p>Hide the species labels for <a class="auditor-inline-link" href="#ml-dataset">training samples 1, 51 and 101</a>. Use only petal length and width. If you group the closest pair first, which two samples form the first cluster?</p>
+          <p class="ml-data-check"><strong>Samples 51 and 101</strong> are closest. Plotting the two measurements as coordinates puts them about 1.70 cm apart in a straight line. Reveal the labels and you will see that they belong to different species. Similar measurements do not guarantee a shared species.</p>
+        </details>
+        <div class="iris-foot">
+          <a class="auditor-inline-link" href="#ml-dataset">Supervised learning dataset · iris classification</a>
+          <a class="auditor-inline-link" href="https://developers.google.com/machine-learning/clustering/kmeans/overview" hreflang="en">Google · How K-means works</a>
+          <a class="auditor-inline-link" href="https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering" hreflang="en">scikit-learn · Hierarchical clustering</a>
+        </div>
       </section>
 
       <section id="rl-taxonomy" aria-labelledby="rl-taxonomy-title">

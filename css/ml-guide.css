@@ -212,3 +212,61 @@
   .rl-branch dl { display: block; }
   .rl-branch dd + dt { margin-top: .4rem; }
 }
+
+/* Iris exercise. Use the same measurements as the labelled scatter plots. */
+.ml-methods h3 a { color: var(--navy-2); text-decoration: underline; text-underline-offset: .22em; }
+.ml-methods h3 a:hover { color: #00655d; }
+#ml-clustering { border-top: 3px solid #14756d; }
+.iris-lab { margin-top: 1.1rem; }
+.iris-controls, .iris-choice, .iris-foot { display: flex; flex-wrap: wrap; align-items: center; }
+.iris-controls { gap: 12px 32px; padding: 14px 16px; background: #edf4f8; border-radius: 7px; }
+.iris-choice { gap: 6px 14px; font-size: .94rem; font-weight: 700; }
+.iris-choice > div { display: flex; gap: 3px; }
+.iris-choice label { position: relative; }
+.iris-choice input { position: absolute; inset: 0; margin: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.iris-choice span { min-width: 44px; min-height: 42px; padding: .4rem .8rem; display: grid; place-items: center; border: 1px solid #adbfcb; border-radius: 5px; background: white; }
+.iris-choice input:checked + span { color: white; background: var(--navy-2); border-color: var(--navy-2); }
+.iris-choice input:focus-visible + span { outline: 3px solid #08746c; outline-offset: 2px; }
+.iris-view { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(345px, 1fr); gap: clamp(16px, 3vw, 36px); margin: 22px 0 12px; }
+.iris-view figure { margin: 0; min-width: 0; }
+.iris-view svg { display: block; width: 100%; height: auto; overflow: visible; }
+.iris-view line { stroke: #d5e1ea; }
+.iris-view text { fill: #465e73; font-size: 12px; font-variant-numeric: tabular-nums; }
+.iris-view .iris-axis { font-weight: 700; font-size: 13px; }
+.iris-0 { color: #1b62ab; }
+.iris-1 { color: #b85313; }
+.iris-2 { color: #007664; }
+.iris-3 { color: #8046a4; }
+.iris-dot { fill: currentColor; stroke: #fff; stroke-width: .9; opacity: .87; }
+.iris-centre { stroke-linecap: round; fill: none; }
+.iris-view figcaption { margin-top: .7rem; font-size: .92rem; color: #405b71; }
+.iris-results { min-width: 0; align-self: start; }
+.iris-toggle { display: flex; align-items: center; gap: .55rem; min-height: 44px; color: #0b3564; font-weight: 700; cursor: pointer; }
+.iris-toggle input { width: 1.15rem; height: 1.15rem; flex-shrink: 0; margin: 0; accent-color: #006b65; }
+.iris-results table { width: 100%; border-collapse: collapse; text-align: center; font-variant-numeric: tabular-nums; font-size: .94rem; }
+.iris-results caption { text-align: left; padding-block: .5rem; color: #405b71; font-weight: 700; }
+.iris-results thead { background: #edf4f8; font-size: .88rem; }
+.iris-results :is(th,td) { padding: .55rem .25rem; border-bottom: 1px solid var(--line); }
+.iris-results tbody th { white-space: nowrap; }
+.iris-results tbody span { font-size: 1rem; }
+.iris-results .iris-note { margin-top: 1rem; border-left: 3px solid #08746c; padding: .55rem .75rem; background: #e9f6f2; font-size: .94rem; }
+#ml-clustering details { margin-top: .8rem; border-top: 1px solid var(--line); }
+#ml-clustering summary { color: var(--navy-2); cursor: pointer; padding-block: .75rem; font-weight: 700; }
+#ml-clustering details p + p { margin-top: .65rem; }
+.iris-foot { margin-top: .85rem; gap: 6px 22px; font-size: .9rem; color: var(--navy-2); }
+.iris-foot a { padding-block: .4rem; }
+@media (max-width: 850px) {
+  .iris-view { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 450px) {
+  .iris-controls { padding: .8rem; gap: .55rem; }
+  .iris-choice { font-size: .9rem; justify-content: space-between; width: 100%; }
+  .iris-choice span { padding: .3rem .5rem; }
+  .iris-results :is(td,th) { padding-inline: 2px; }
+  .iris-results thead { font-size: .8rem; }
+}
+@media (forced-colors: active) {
+  .iris-choice input:checked + span { outline: 3px solid Highlight; }
+}
+/* Keep deep links below the exercise stable while its data is loading. */
+:root:has(.iris-lab[hidden]):has(#ml-clustering ~ :target, #ml-clustering ~ * :target) { scroll-behavior: auto; }

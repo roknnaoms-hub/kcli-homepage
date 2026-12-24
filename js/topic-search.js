@@ -200,10 +200,10 @@
       '위험 등급 승인권한 작업절차 인간 감독 후속 모델 7 steps risk levels human oversight successor model');
     add('rsi-audit','./ai-learning/rsi/#audit','RSI 심사 질문과 증거 예시','RSI audit questions and evidence',
       '감사 체크리스트 독립 평가 변경 이력 추적성 비상 중단 복구 audit checklist traceability evaluation');
-    add('ml-dataset','./ai-learning/#ml-dataset','지도학습 · 붓꽃 분류','Supervised learning · iris classification',
-      '지도 학습 데이터 실습 붓꽃 데이터셋 산점도 정답 라벨 iris dataset data exercise scatter plots');
-    add('ml-clustering','./ai-learning/#ml-clustering','비지도학습 · 붓꽃 군집화','Unsupervised learning · clustering irises',
-      '비지도 학습 비 지도 학습 군집 분석 클러스터링 iris clustering');
+    add('ml-dataset','./ai-learning/#ml-dataset','지도학습 데이터셋 · 붓꽃 분류','Supervised learning dataset · iris classification',
+      '지도 학습 지도학습 붓꽃 분류 데이터 실습 붓꽃 데이터셋 산점도 정답 라벨 iris dataset data exercise scatter plots');
+    add('ml-clustering','./ai-learning/#ml-clustering','비지도학습 · 붓꽃 군집분석','Unsupervised learning · iris cluster analysis',
+      '비지도 학습 비 지도 학습 군집 분석 붓꽃 군집화 클러스터링 K-평균 K-means Kmeans 계층적 군집분석 iris clustering clustering irises hierarchical clustering');
     add('rl-taxonomy','./ai-learning/#rl-taxonomy','강화학습(RL) 기술 분류도','Reinforcement learning (RL) taxonomy',
       '강화 학습 기술 분류도 강화학습 분류도 강화학습 알고리즘 분류 체계 모델 프리 모델 기반 가치 기반 정책 최적화 액터 크리틱 SARSA Q-learning DQN DRQN REINFORCE PPO PPO-Clip SAC Dyna-Q MuZero Dreamer QGF Q-Guided Flow',
       'model free model based actor critic algorithms on-policy off-policy 온폴리시 오프폴리시 온라인 학습 오프라인 학습 누적보상 분포강화학습 C51 QR-DQN IQN DSAC 선박 냉각수 펌프 distributional RL');

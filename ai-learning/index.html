@@ -8,8 +8,9 @@
   <link rel="icon" type="image/svg+xml" href="../assets/kcli-mark.svg">
   <title>인공지능 첨단기술 | AI 기술 연결도·발전 연표·ISO/IEC 42001 | KCLI</title>
   <link rel="stylesheet" href="../css/styles.css?v=kcli-mark-20261116">
-  <link rel="stylesheet" href="../css/ml-guide.css?v=281266c38a">
+  <link rel="stylesheet" href="../css/ml-guide.css?v=884deca2ad">
   <link rel="stylesheet" href="../css/llm-guide.css?v=ai-learning-20261116">
+  <script src="../js/iris-clustering.js?v=854d8b1027" defer></script>
   <script src="../js/rag-lab.js" defer></script>
   <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/">
   <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/">
@@ -87,8 +88,8 @@
         <a class="auditor-inline-link" href="./state-of-ai/">State of AI Report 트렌드 분석</a>
         <a class="auditor-inline-link" href="./ai-ready-data/">AI-Ready Data 활용 준비도</a>
         <a class="auditor-inline-link" href="../#ai-pdca">인공지능 시대의 PDCA 품질관리</a>
-        <a class="auditor-inline-link" href="#ml-dataset">지도학습 · 붓꽃 분류</a>
-        <a class="auditor-inline-link" href="#ml-clustering">비지도학습 · 붓꽃 군집화</a>
+        <a class="auditor-inline-link" href="#ml-dataset">지도학습 데이터셋 · 붓꽃 분류</a>
+        <a class="auditor-inline-link" href="#ml-clustering">비지도학습 · 붓꽃 군집분석</a>
         <a class="auditor-inline-link" href="#rl-taxonomy">강화학습 기술 분류도</a>
         <a class="auditor-inline-link" href="#rl-rsi">강화학습과 RSI 비교</a>
         <a class="auditor-inline-link" href="./rsi/#architecture">RSI 기술 발전 과정과 아키텍처</a>
@@ -460,18 +461,18 @@
         <h2 id="ml-methods-title">지도학습·비지도학습·강화학습 개요</h2>
         <div class="ml-card-grid ml-methods">
           <article>
-            <h3>지도학습</h3>
+            <h3><a href="#ml-dataset">지도학습</a></h3>
             <p class="ml-signal">입력과 정답 라벨</p>
             <p>입력과 정답의 관계를 학습해 새 입력의 범주를 분류하거나 수치를 예측합니다.</p>
             <p class="ml-example"><strong>예시</strong> 붓꽃 종 분류 또는 부품의 수명 예측</p>
-            <a class="auditor-inline-link" href="#ml-dataset">붓꽃 분류 데이터 실습</a>
+            <a class="auditor-inline-link" href="#ml-dataset">지도학습 데이터셋 · 붓꽃 분류</a>
           </article>
           <article>
-            <h3>비지도학습</h3>
+            <h3><a href="#ml-clustering">비지도학습</a></h3>
             <p class="ml-signal">라벨이 없는 관측값</p>
             <p>관측값에서 비슷한 집단이나 주요 구조를 찾습니다. 군집화와 차원 축소가 대표적입니다.</p>
             <p class="ml-example"><strong>예시</strong> 이용 패턴이 비슷한 고객을 묶고 각 집단의 특징을 해석</p>
-            <a class="auditor-inline-link" href="#ml-clustering">붓꽃 군집화 예시</a>
+            <a class="auditor-inline-link" href="#ml-clustering">붓꽃 군집분석 실습</a>
           </article>
           <article>
             <h3>강화학습</h3>
@@ -555,9 +556,58 @@
       </section>
 
       <section id="ml-clustering" class="ml-dataset" aria-labelledby="ml-clustering-title">
-        <h2 id="ml-clustering-title">비지도학습 · 붓꽃 군집화</h2>
-        <p><a class="auditor-inline-link" href="#ml-dataset">훈련 표본 1, 51, 101</a>의 종 이름을 가리고 꽃잎 길이와 너비만 비교해 보세요. 가장 가까운 두 표본부터 묶는다면 어떤 쌍이 첫 군집을 이룰까요?</p>
-        <p class="ml-data-check"><strong>51번과 101번</strong>이 가장 가깝습니다. 두 측정값을 좌표로 삼으면 두 점 사이의 직선거리는 약 1.70 cm입니다. 종 이름을 다시 확인하면 두 표본은 서로 다른 종입니다. 측정값이 비슷해도 같은 종이라고 단정할 수 없습니다.</p>
+        <h2 id="ml-clustering-title">비지도학습 · 붓꽃 군집분석</h2>
+        <p class="ml-intro">붓꽃의 종 이름을 가리고 길이와 너비가 비슷한 표본을 묶어 봅니다. <strong>K-평균(K-means)</strong>은 각 표본을 가장 가까운 중심에 배정한 뒤, 모인 표본의 평균으로 중심을 옮깁니다. 소속이 바뀌지 않을 때까지 이 과정을 반복합니다.</p>
+        <p><a class="auditor-inline-link" href="#ml-dataset">붓꽃 데이터셋</a>에서 훈련 표본 90개만 사용합니다. 군집 수를 3으로 두고 꽃잎과 꽃받침을 번갈아 선택해 보세요.</p>
+        <p class="iris-status" role="status" aria-live="polite"></p>
+        <noscript><p class="ml-data-check">군집 수와 측정 항목을 바꾸려면 자바스크립트를 켜세요. 아래 예시에서는 세 표본을 직접 비교할 수 있습니다.</p></noscript>
+        <div class="iris-lab" hidden>
+          <div class="iris-controls">
+            <div class="iris-choice" role="group" aria-labelledby="iris-part-label">
+              <strong id="iris-part-label">측정 부위</strong>
+              <div>
+                <label><input type="radio" name="iris-part" value="petal" checked><span>꽃잎</span></label>
+                <label><input type="radio" name="iris-part" value="sepal"><span>꽃받침</span></label>
+              </div>
+            </div>
+            <div class="iris-choice" role="group" aria-labelledby="iris-k-label">
+              <strong id="iris-k-label">군집 수 K</strong>
+              <div>
+                <label><input type="radio" name="iris-k" value="2"><span>2</span></label>
+                <label><input type="radio" name="iris-k" value="3" checked><span>3</span></label>
+                <label><input type="radio" name="iris-k" value="4"><span>4</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="iris-view">
+            <figure>
+              <h3 class="iris-plot-title">붓꽃 군집 산점도</h3>
+              <svg role="img" aria-label="붓꽃 군집 산점도"></svg>
+              <figcaption>색과 모양은 군집을, ×는 군집의 중심을 나타냅니다. 측정값이 같은 점은 겹칩니다.</figcaption>
+            </figure>
+            <div class="iris-results">
+              <label class="iris-toggle"><input class="iris-reveal" type="checkbox">실제 종과 비교</label>
+              <table><caption></caption><thead><tr></tr></thead><tbody></tbody></table>
+              <p class="iris-note"></p>
+            </div>
+          </div>
+        </div>
+        <details>
+          <summary>K-평균 계산 방법과 결과 해석</summary>
+          <p>길이와 너비를 cm 단위 그대로 사용해 유클리드 거리를 계산합니다. 각 표본을 한 번씩 첫 중심으로 삼고, 나머지 중심은 기존 중심까지의 최단 거리가 가장 큰 표본에서 차례로 고릅니다. 90회 중 각 표본과 소속 군집 중심 사이의 거리 제곱합이 가장 작은 결과를 표시합니다.</p>
+          <p>A부터 평균 길이가 짧은 순서로 군집 이름을 붙입니다. 종 이름은 군집을 만든 뒤 비교할 때만 사용합니다. 군집 수를 3으로 정해도 세 종이 그대로 분리된다는 보장은 없습니다.</p>
+        </details>
+        <details>
+          <summary>계층적 군집분석 예시 · 세 표본 중 어느 둘을 먼저 묶을까요?</summary>
+          <p>병합형 계층적 군집분석에서는 표본 하나를 군집 하나로 보고 가까운 군집부터 합칩니다.</p>
+          <p><a class="auditor-inline-link" href="#ml-dataset">훈련 표본 1, 51, 101</a>의 종 이름을 가리고 꽃잎 길이와 너비만 비교해 보세요. 가장 가까운 두 표본부터 묶는다면 어떤 쌍이 첫 군집을 이룰까요?</p>
+          <p class="ml-data-check"><strong>51번과 101번</strong>이 가장 가깝습니다. 두 측정값을 좌표로 삼으면 두 점 사이의 직선거리는 약 1.70 cm입니다. 종 이름을 다시 확인하면 두 표본은 서로 다른 종입니다. 측정값이 비슷해도 같은 종이라고 단정할 수 없습니다.</p>
+        </details>
+        <div class="iris-foot">
+          <a class="auditor-inline-link" href="#ml-dataset">지도학습 데이터셋 · 붓꽃 분류</a>
+          <a class="auditor-inline-link" href="https://developers.google.com/machine-learning/clustering/kmeans/overview" hreflang="en">Google · K-평균 원리</a>
+          <a class="auditor-inline-link" href="https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering" hreflang="en">scikit-learn · 계층적 군집분석</a>
+        </div>
       </section>
 
       <section id="rl-taxonomy" aria-labelledby="rl-taxonomy-title">
