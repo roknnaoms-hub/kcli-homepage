@@ -1,0 +1,142 @@
+/* KCLI teaching notes and policy briefs */
+body { background: #fbfaf6; }
+.container { max-width: 1070px; }
+.language-switch, .brief a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .23em;
+}
+.language-switch { padding: .7rem 0; }
+.brief {
+  --secondary: #40586a;
+  --accent: #106359;
+  --rule: #cbd6d8;
+  color: var(--navy);
+  padding: 109px 0 48px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.78;
+  font-size: 1.06rem;
+}
+.brief:lang(en) { word-break: normal; }
+.brief a:hover, .language-switch:hover, summary:hover { color: #865108; }
+:focus-visible { outline: 3px solid #ab6400; outline-offset: 4px; }
+.brief h1, .brief h2, .brief h3, .brief p, .brief dl, .brief dd { margin: 0; }
+.brief h1, .brief h2 { text-wrap: balance; }
+.trail, .footlinks, .contents, .links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem 1.5rem;
+}
+.trail, .footlinks { justify-content: space-between; font-size: .94rem; }
+.trail span, .note, .origin { color: var(--secondary); font-size: .9rem; }
+.opening, .chapter {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.55fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.35rem, 5vw, 4.4rem);
+}
+.opening { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; }
+.opening h1 {
+  font-size: clamp(2.2rem, 4.35vw, 3.65rem);
+  line-height: 1.2;
+  letter-spacing: -.056em;
+}
+.opening:lang(en) h1 { font-size: clamp(2.2rem, 4.15vw, 3.45rem); letter-spacing: -.04em; }
+.opening p { font-size: clamp(1.08rem, 1.7vw, 1.32rem); color: #2c475e; }
+.contents {
+  background: var(--navy);
+  padding: .63rem clamp(1rem, 3vw, 2.3rem);
+  gap: .15rem clamp(1.1rem, 3.5vw, 3.25rem);
+  border-radius: 7px;
+}
+.contents a { padding: .55rem 0; font-size: 1rem; color: white; text-decoration: none; }
+.contents a:hover, .contents a:focus-visible { color: #f1d68e; text-decoration: underline; }
+.chapter + .chapter, .footlinks { border-top: 1px solid var(--rule); }
+.chapter .eyebrow {
+  font-size: 1rem;
+  text-transform: none;
+  color: var(--accent);
+  font-weight: 750;
+  margin: 0 0 .85rem;
+  letter-spacing: .015em;
+  line-height: 1.45;
+}
+.chapter h2 {
+  font-size: clamp(1.52rem, 2.4vw, 2rem);
+  letter-spacing: -.04em;
+  line-height: 1.42;
+}
+.copy { color: #233f56; min-width: 0; }
+.copy h3, .copy dt, .copy strong, .copy summary { color: var(--navy); font-weight: 750; }
+.copy h3, .copy dt { line-height: 1.52; font-size: 1.13rem; }
+.copy h3 { margin: 1.75rem 0 .45rem; }
+.copy .pair { color: var(--accent); font-size: .94rem; font-weight: 700; margin-bottom: .7rem; }
+.brief .items { margin-top: 1.2rem; }
+.items div { border-top: 1px solid var(--rule); padding: 1.15rem 0; }
+.items dd { margin-top: .28rem; }
+.origin { display: block; margin: .42rem 0; }
+.copy a { display: inline-block; color: #0c584f; }
+.links { margin: .85rem 0 0; gap: .25rem 1.25rem; font-size: .98rem; }
+.links a { padding-block: .35rem; }
+.exercise, .insight { padding: clamp(1.15rem, 2.5vw, 1.9rem); background: #eaf2f2; border-left: 4px solid var(--accent); }
+.insight { margin-top: 1.55rem; }
+.insight strong { display: block; margin-bottom: .35rem; }
+.exercise h3 { margin: 0 0 .45rem; }
+.exercise details { margin-top: 1rem; border-top: 1px solid #b0c8c7; }
+.exercise summary { cursor: pointer; padding-top: .9rem; }
+.exercise details p { margin-top: .65rem; }
+.exercise .entry { background: #fff; padding: .8rem 1rem; font-size: .96rem; }
+.entry strong { display: block; margin-bottom: .3rem; }
+.brief table {
+  border-collapse: collapse;
+  color: var(--navy);
+  margin: 1.6rem 0 .7rem;
+  width: 100%;
+  table-layout: fixed;
+  line-height: 1.45;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.brief caption { text-align: left; padding-bottom: .55rem; font-weight: 700; }
+.brief td, .brief th {
+  text-align: right;
+  padding: .78rem .85rem;
+  border-bottom: 1px solid var(--rule);
+}
+.brief th:first-child { text-align: left; width: 40%; }
+.brief thead { border-top: 2px solid var(--navy); background: #ecf0f2; }
+.brief tbody th { font-weight: 500; }
+.brief td:last-child, .brief thead th:last-child { color: #0c584f; background: #e1f0eb; font-weight: 750; }
+.footlinks { padding-top: 1.6rem; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .opening, .chapter { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; padding-block: 2rem; }
+  .chapter .eyebrow { margin-bottom: .45rem; }
+  .brief { max-width: 740px; margin-inline: auto; font-size: 1rem; }
+  .opening h1 { font-size: clamp(2.15rem, 7vw, 3.1rem); }
+}
+@media (max-width: 760px) {
+  .brief { padding-top: 90px; }
+}
+@media (max-width: 520px) {
+  .trail { gap: .25rem; align-items: start; flex-direction: column; }
+  .trail span, .note, .origin { font-size: .86rem; }
+  .contents { justify-content: flex-start; gap: .15rem 1.25rem; }
+  .contents a { font-size: .93rem; }
+  .brief table { font-size: .875rem; }
+  .brief th:first-child { width: 35%; }
+  .brief td, .brief th { padding: .72rem .28rem; }
+  .footlinks { flex-direction: column; align-items: start; gap: 1.05rem; }
+  .header-inner .brand { gap: .42rem; }
+  .header-inner .brand small { font-size: .61rem; letter-spacing: .01em; }
+}
+@media print {
+  .brief { padding: 0; font-size: 10.5pt; }
+  .trail, .contents, .footlinks { display: none; }
+  .chapter, .opening { display: block; padding-block: 1rem; }
+  .chapter h2, .opening h1 { margin-bottom: .7rem; break-after: avoid; }
+  .exercise, .insight, .items div, table { break-inside: avoid; }
+  .exercise details::details-content { content-visibility: visible; }
+}
