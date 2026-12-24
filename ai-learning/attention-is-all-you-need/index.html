@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attention Is All You Need · 트랜스포머 논문 해설 | KCLI</title>
+  <meta name="description" content="2017년 트랜스포머 논문을 인코더·디코더 구조, Q·K·V 계산 실습, 기계번역 성능으로 분석합니다. 학회판과 arXiv v7의 BLEU 점수를 대조하고 GPT-2와의 차이를 살펴봅니다.">
+  <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/attention-is-all-you-need/">
+  <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/attention-is-all-you-need/">
+  <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/attention-is-all-you-need/">
+  <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/attention-is-all-you-need/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/kcli-mark.svg">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/attention.css?v=0acd579439">
+  <script defer src="../../js/attention-lab.js?v=2762844668"></script>
+  <meta property="og:title" content="트랜스포머 논문 해설 · Attention Is All You Need | KCLI">
+  <meta property="og:description" content="2017년 트랜스포머 논문을 인코더·디코더 구조, Q·K·V 계산 실습, 기계번역 성능으로 분석합니다. 학회판과 arXiv v7의 BLEU 점수를 대조하고 GPT-2와의 차이를 살펴봅니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/attention-is-all-you-need/">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 이동</a>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="../../"><img class="brand-mark" src="../../assets/kcli-mark.svg" width="40" height="30" alt=""><span><strong>KCLI</strong><small>한국사이버리터러시연구원</small></span></a>
+  <a class="language-switch" href="../../en/ai-learning/attention-is-all-you-need/" lang="en" hreflang="en">English</a>
+</div></header>
+<main class="paper container" id="main">
+  <nav aria-label="본문 목차">
+    <a href="../#ai-research">← AI 연구 브리프</a>
+    <a href="#architecture">구조도</a>
+    <a href="#equation">핵심 수식</a>
+    <a href="#attention-lab">계산 실습</a>
+    <a href="#results">실험 결과</a>
+    <a href="#limits">의의와 한계</a>
+    <a href="#sources">원문</a>
+  </nav>
+  <div class="lead">
+    <div>
+      <p class="tag">KCLI &nbsp; / &nbsp; AI 논문 해설 &nbsp; · &nbsp; <time datetime="2026-12-24">2026.12.24</time></p>
+      <h1 lang="en">Attention Is All You Need</h1>
+      <p class="by" lang="en">Ashish Vaswani et al. &nbsp; · &nbsp; NIPS 2017</p>
+      <p class="intro">문장 앞의 단어가 뒤의 단어를 해석하는 데 어떻게 쓰일까요?</p>
+      <p>2017년 연구진은 단어 사이의 관계를 어텐션으로 직접 계산하는 번역 모델인 트랜스포머를 제안했습니다. 문장 속 멀리 떨어진 단어도 한 층에서 정보를 주고받고, 학습할 때 여러 위치를 병렬로 처리할 수 있습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></p>
+      <div class="links">
+        <a href="https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf" hreflang="en">학회판 원문 PDF ↗</a>
+        <a href="#attention-lab">가중치 계산해 보기 ↓</a>
+      </div>
+    </div>
+    <figure class="sample">
+      <figcaption>문맥에 따라 달라지는 port의 의미</figcaption>
+      <svg viewBox="0 0 435 220" role="img" aria-labelledby="port-title port-desc">
+        <title id="port-title">두 문장에서 port의 의미 비교</title>
+        <desc id="port-desc">배가 입항하는 문장에서 port는 항구를, 서버 설정 문장에서 port는 통신 포트를 뜻합니다.</desc>
+        <g fill="none" stroke="#6bdece" stroke-width="2.4" stroke-linecap="round">
+          <path d="M78 39 Q167 -26 258 39"/><path d="M152 156 Q196 95 240 156"/>
+        </g>
+        <g fill="#6bdece"><circle cx="78" cy="39" r="4"/><circle cx="258" cy="39" r="4"/><circle cx="152" cy="156" r="4"/><circle cx="240" cy="156" r="4"/></g>
+        <g><text x="5" y="70">The</text><text x="54" y="70" font-weight="700">ship</text><text x="111" y="70">entered the</text><text class="hit" x="238" y="70">port.</text>
+        <text x="298" y="70" style="font-size:19px;fill:#85e9d9">→ 항구</text></g>
+        <path d="M5 105H428" stroke="#3f5b71"/>
+        <g><text x="5" y="188">Check the</text><text x="119" y="188" font-weight="700">server’s</text><text class="hit" x="218" y="188">port.</text>
+        <text x="282" y="188" style="font-size:18px;fill:#85e9d9">→ 통신 포트</text></g>
+      </svg>
+      <p>ship과 server가 각각 의미를 구별하는 단서입니다. 선은 이 관계를 설명하기 위해 그렸으며 실제 모델에서 측정한 가중치는 표시하지 않았습니다.</p>
+    </figure>
+  </div>
+
+  <section id="architecture" aria-labelledby="arch-title">
+    <p class="tag">01 &nbsp; / &nbsp; 모델 구조</p>
+    <h2 id="arch-title">원문을 읽고 번역문을 만드는 두 단계</h2>
+    <p class="explain">당시 번역 모델도 어텐션을 사용했습니다. 이 논문의 핵심은 순환 연산이나 합성곱 없이 어텐션만으로 문장 내 위치 사이에 정보를 전달한 점입니다. 원 논문의 기본 모델은 인코더와 디코더에 각각 6개 층을 쌓았습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></p>
+    <figure class="stage">
+      <div class="row">
+        <div class="lane">인코더<small>원문과 위치 정보</small></div>
+        <div>자기 어텐션</div>
+        <div>순방향 신경망</div>
+        <div class="encoded cross">원문의 문맥을 반영한 벡터</div>
+      </div>
+      <div class="join"><div><span>교차 어텐션에 K와 V 제공</span></div></div>
+      <div class="row">
+        <div class="lane">디코더<small>이전 출력과 위치 정보</small></div>
+        <div>미래를 가린 자기 어텐션</div>
+        <div class="cross">교차 어텐션</div>
+        <div>순방향 신경망</div>
+        <div>다음 토큰 확률</div>
+      </div>
+      <figcaption>원 논문 그림 1을 바탕으로 KCLI가 정리한 흐름도입니다. 각 층에서 어텐션과 순방향 신경망을 반복하고, 마지막 디코더 출력에 선형 변환과 소프트맥스를 적용합니다.</figcaption>
+    </figure>
+    <div class="pair">
+      <div><h3>세 어텐션이 보는 범위</h3>
+      <p>인코더는 원문 전체를 참조합니다. 학습할 때는 정답 번역문을 오른쪽으로 한 칸 옮겨 디코더에 입력합니다. 미래 위치를 가리면 디코더는 앞서 나온 단어만 보고 다음 단어를 예측합니다. 교차 어텐션은 디코더의 현재 질의로 인코더의 출력에서 필요한 정보를 가져옵니다.</p></div>
+      <div><h3>어텐션과 함께 필요한 연산</h3>
+      <p>원 논문은 사인과 코사인으로 만든 위치 정보를 토큰 임베딩에 더합니다. 각 위치의 순방향 신경망은 표현을 변환합니다. 각 하위 층에서는 입력을 출력에 더한 뒤 층 정규화를 적용합니다.</p></div>
+    </div>
+  </section>
+
+  <section id="equation" aria-labelledby="eq-title">
+    <p class="tag">02 &nbsp; / &nbsp; 원 논문 식 (1)</p>
+    <h2 id="eq-title">질의와 키로 비중을 정하고 값을 합칩니다</h2>
+    <p class="explain">질의(Query, Q)는 현재 위치에서 찾는 정보입니다. 각 위치의 키(Key, K)를 질의와 비교해 점수를 구합니다. 소프트맥스는 각 행의 점수를 합이 1인 가중치로 바꿉니다. 각 위치의 값(Value, V)에 해당 가중치를 곱한 다음 모두 더합니다. 모델은 학습한 선형 변환으로 Q, K, V를 만듭니다.</p>
+    <div class="math" role="math" aria-label="Q와 K의 전치행렬을 곱해 키 차원의 제곱근으로 나누고, 각 행에 소프트맥스를 적용한 다음 V를 곱합니다.">
+      <span>Attention(Q, K, V) =</span>
+      <span class="term">softmax&thinsp;( <span class="frac"><b>QK<sup>T</sup></b><span>√d<sub>k</sub></span></span> )&thinsp;V</span>
+    </div>
+    <div class="pair">
+      <div><h3>왜 키 차원의 제곱근으로 나눌까요?</h3><p>질의와 키의 각 성분이 서로 독립이고 평균 0, 분산 1이라면 내적의 분산은 키 차원 d<sub>k</sub>입니다. √d<sub>k</sub>로 나누면 분산이 1이 되어, 지나치게 큰 점수가 소프트맥스의 기울기를 작게 만드는 현상을 줄입니다.</p></div>
+      <div><h3>여러 헤드를 쓰는 이유</h3><p>기본 모델은 512차원 표현을 각 헤드에서 서로 다른 64차원의 질의·키·값으로 변환합니다. 8개 헤드가 병렬로 계산한 결과를 이어 붙여 다시 변환하므로 같은 문장을 여러 관점에서 참조할 수 있습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></p></div>
+    </div>
+    <div class="lab" id="attention-lab" role="group" aria-labelledby="lab-title">
+      <h3 id="lab-title">실습 · 두 번째 위치에서 미래를 가려 보세요</h3>
+      <p>세 어절을 각각 한 위치로 둔 가상 예시입니다. 두 번째 위치의 질의 q = (x, 1)에서 x를 바꿔 보세요. 키는 2차원이고 값은 계산을 쉽게 하기 위해 한 개의 수로 설정했습니다.</p>
+      <div class="controls" hidden>
+        <label for="query-x">q = <span id="q-label">(−2, 1)</span><input type="range" min="-3" max="3" step=".5" value="-2" id="query-x" aria-label="질의의 첫 번째 성분 x"></label>
+        <label for="mask"><input type="checkbox" id="mask">미래 위치 가리기</label>
+        <button type="button" id="reset">초기화</button>
+      </div>
+      <noscript><p>아래는 q = (−2, 1)일 때의 계산입니다. 값을 변경하려면 자바스크립트를 켜세요.</p></noscript>
+      <table class="data">
+        <caption>어텐션 헤드 하나에 가상 수치를 적용한 예시</caption>
+        <thead><tr><th scope="col">위치</th><th scope="col">점수</th><th scope="col" class="weights">가중치</th><th scope="col">기여값</th></tr></thead>
+        <tbody>
+          <tr data-key="1,0" data-value="2"><th scope="row">1 · 배가<small>K = (1, 0)<br>V = 2</small></th><td class="scaled">-1.414</td><td><span class="track" aria-hidden="true"><span class="fill" style="width:3.8079%"></span></span><span class="percent">3.8%</span></td><td class="part">0.076</td></tr>
+          <tr data-key="0,1" data-value="4"><th scope="row">2 · 항구에<small>K = (0, 1)<br>V = 4</small></th><td class="scaled">0.707</td><td><span class="track" aria-hidden="true"><span class="fill" style="width:31.7663%"></span></span><span class="percent">31.8%</span></td><td class="part">1.271</td></tr>
+          <tr data-key="-1,0" data-value="8"><th scope="row">3 · 왔다<small>K = (-1, 0)<br>V = 8</small></th><td class="scaled">1.414</td><td><span class="track" aria-hidden="true"><span class="fill" style="width:64.4257%"></span></span><span class="percent">64.4%</span></td><td class="part">5.154</td></tr>
+        </tbody>
+      </table>
+      <div class="out" role="status" aria-live="polite" aria-atomic="true">
+        <strong>출력 = <output id="weighted-sum">6.501</output></strong>
+        <span id="mask-note">두 번째 위치에서 세 번째 위치까지 참조한 결과입니다.</span>
+      </div>
+      <p class="note">점수는 q와 각 키의 내적을 √2로 나눈 값입니다. 마스크는 미래 위치의 점수를 소프트맥스 적용 전에 −∞로 바꿉니다. 기여값은 가중치와 V의 곱입니다. 출력은 반올림 전 기여값을 모두 더해 계산합니다.</p>
+    </div>
+  </section>
+
+  <section class="results" id="results" aria-labelledby="result-title">
+    <p class="tag">03 &nbsp; / &nbsp; 원 논문 표 2·3</p>
+    <h2 id="result-title">번역 성능은 얼마나 달라졌을까요?</h2>
+    <p class="explain">BLEU는 번역 결과와 참조 번역에서 연속된 단어 묶음이 얼마나 일치하는지 평가하고, 지나치게 짧은 번역에 감점을 적용합니다. 아래 점수는 같은 언어쌍과 평가 조건 안에서 비교합니다. 28.4점을 정확도 28.4%로 해석하면 안 됩니다. <sup><a href="#ref-3" aria-label="출처 3">[3]</a></sup></p>
+    <table>
+      <caption>2017년 학회판 표 2에서 발췌 · WMT 2014 번역 시험 세트(newstest2014) · 단위 BLEU</caption>
+      <thead><tr><th scope="col">모델</th><th scope="col">영어 → 독일어</th><th scope="col">영어 → 프랑스어</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">MoE</th><td>26.03</td><td>40.56</td></tr>
+        <tr><th scope="row">ConvS2S 앙상블</th><td>26.36</td><td>41.29</td></tr>
+        <tr><th scope="row">Transformer Base</th><td>27.3</td><td>38.1</td></tr>
+        <tr><th scope="row">Transformer Big</th><td>28.4</td><td>41.0</td></tr>
+      </tbody>
+    </table>
+    <p class="note">학회판의 수치를 기준으로 계산하면 독일어 번역에서 Big은 ConvS2S 앙상블보다 <strong>2.04 BLEU</strong> 높습니다. 프랑스어 번역에서는 기존 단일 모델 MoE보다 <strong>0.44 BLEU</strong> 높지만 ConvS2S 앙상블의 41.29점에는 미치지 못했습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></p>
+    <div class="versions">
+      <strong>프랑스어 번역 점수의 판본별 차이</strong>
+      <p>2017년 <a href="https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=8" hreflang="en">학회판 PDF 8쪽</a>의 표 2와 6.1절은 모두 41.0입니다. <a href="https://arxiv.org/pdf/1706.03762v7#page=8" hreflang="en">arXiv v7의 같은 쪽</a>에는 표 2가 41.8, 6.1절이 41.0으로 다릅니다. 이 해설은 비교 기준을 학회판 표 2로 통일했습니다. 두 수치의 차이를 성능 향상으로 해석할 근거는 없습니다.</p>
+    </div>
+    <div class="pair">
+      <div><h3>학습 시간은 어떤 환경에서 측정했을까요?</h3>
+      <p>저자들은 NVIDIA P100 GPU 8개로 기본 모델을 10만 단계에 걸쳐 12시간, 대형 모델을 30만 단계에 걸쳐 3.5일 동안 학습했다고 보고했습니다. 모델 크기와 학습 단계 수가 함께 달라져 시간 차이를 구조 하나의 효과로 볼 수 없습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></p></div>
+      <div><h3>헤드가 많을수록 성능이 좋을까요?</h3>
+      <p>표 3의 영어→독일어 개발 세트(newstest2013)에서 헤드 1개는 24.9점, 8개와 16개는 각각 25.8점, 32개는 25.4점이었습니다. 계산량을 비슷하게 맞추려고 헤드별 차원도 함께 조정했습니다. 시험 세트와 구별해서 읽어야 합니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></p></div>
+    </div>
+  </section>
+  <section id="limits" aria-labelledby="limits-title">
+    <p class="tag">04 &nbsp; / &nbsp; KCLI 해설</p>
+    <h2 id="limits-title">오늘날 언어모델에 적용할 때 살펴볼 점</h2>
+    <dl class="compare">
+      <div><dt>학습과 생성의 차이</dt>
+      <dd>학습 시에는 정답 문장을 알고 있어 마스크로 미래 위치를 가린 채 여러 위치를 한꺼번에 계산합니다. 자동 회귀 생성에서는 앞에서 선택한 토큰이 다음 단계의 입력이 되므로 순차적으로 진행합니다. KV 캐시는 이전 키와 값을 보관해 중복 계산을 줄입니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup> <sup><a href="#ref-6" aria-label="출처 6">[6]</a></sup></dd></div>
+      <div><dt>긴 입력의 비용</dt>
+      <dd>원 논문 표 1에서 길이 n, 표현 차원 d에 대한 전체 자기 어텐션의 위치 간 연산량은 O(n²d)입니다. 두 위치를 잇는 최대 경로는 O(1)이지만, 입력 길이가 두 배면 모든 위치 쌍의 수는 네 배가 됩니다. 실제 실행 시간은 구현과 장비에 따라 달라집니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></dd></div>
+      <div><dt>GPT-2와의 차이</dt>
+      <dd>2017년 번역 모델은 인코더가 원문을 읽고 디코더가 그 출력을 교차 어텐션으로 참조합니다. 디코더 전용 모델인 GPT-2는 입력과 이어 쓸 문장을 하나의 토큰열로 처리하며 인과적 자기 어텐션으로 다음 토큰을 예측합니다. <sup><a href="#ref-4" aria-label="출처 4">[4]</a></sup></dd></div>
+      <div><dt>어텐션과 J-스페이스</dt>
+      <dd>어텐션 가중치는 특정 헤드가 각 위치의 값을 어떤 비중으로 섞는지 보여줍니다. J-렌즈는 잔차 스트림의 내부 표현을 조사하는 후속 연구 도구입니다. 두 분석의 대상은 다르며, 가중치 하나만으로 답변의 원인이나 사실성을 확정할 수 없습니다. <sup><a href="#ref-5" aria-label="출처 5">[5]</a></sup> <sup><a href="#ref-7" aria-label="출처 7">[7]</a></sup> <a href="../ai-memory/#j-space">J-스페이스 실험 해설 →</a></dd></div>
+    </dl>
+    <p class="versions"><strong>학습 점검</strong> &nbsp;AI가 폐지된 지침의 특정 문구에 높은 어텐션 가중치를 줬다면 그 문구를 심사 근거로 채택해도 될까요? 먼저 문서의 유효 상태와 적용 범위를 확인한 뒤 답변을 현행 원문과 대조해 보세요. <a href="../ai-memory/#practice">개정판 비교 실습 →</a></p>
+  </section>
+  <section id="sources" class="sources" aria-labelledby="source-title">
+    <h2 id="source-title">논문 원문과 참고자료</h2>
+    <p class="explain">모델 구조는 학회판 3절, 계산량은 표 1, 학습 환경은 5.2절, 번역 시험과 개발 세트는 표 2와 표 3에서 확인할 수 있습니다.</p>
+    <ol>
+      <li id="ref-1" lang="en">Vaswani et al. · NIPS 2017 · <a href="https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf" hreflang="en">Attention Is All You Need · Proceedings PDF</a></li>
+      <li id="ref-2" lang="en">Vaswani et al. · arXiv v7, 2023 · <a href="https://arxiv.org/pdf/1706.03762v7#page=8" hreflang="en">Attention Is All You Need · Table 2 and §6.1</a></li>
+      <li id="ref-3" lang="en">Papineni et al. · ACL 2002 · <a href="https://aclanthology.org/P02-1040/" hreflang="en">BLEU · A Method for Automatic Evaluation of Machine Translation</a></li>
+      <li id="ref-4" lang="en">Hugging Face · 2020 · <a href="https://huggingface.co/blog/warm-starting-encoder-decoder" hreflang="en">Leveraging Pre-trained Language Model Checkpoints for Encoder-Decoder Models</a></li>
+      <li id="ref-5" lang="en">Jain &amp; Wallace · NAACL 2019 · <a href="https://aclanthology.org/N19-1357/" hreflang="en">Attention is not Explanation</a></li>
+      <li id="ref-6" lang="en">Hugging Face · Transformers · <a href="https://huggingface.co/docs/transformers/en/cache_explanation" hreflang="en">How caching works</a></li>
+      <li id="ref-7" lang="en">Gurnee et al. · Anthropic, 2026 · <a href="https://transformer-circuits.pub/2026/workspace/" hreflang="en">Verbalizable Representations Form a Global Workspace in Language Models</a></li>
+    </ol>
+  </section>
+  <div class="further">
+    <a href="../#ai-history">인공지능 발전연표</a>
+    <a href="../#llm-architecture">LLM 디코더 구조</a>
+    <a href="../ai-memory/">AI 메모리와 J-스페이스</a>
+    <a href="#main">맨 위로 ↑</a>
+  </div>
+</main>
+</body>
+</html>

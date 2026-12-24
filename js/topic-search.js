@@ -232,6 +232,9 @@
     add('trend-korea','./ai-learning/trend-korea/','트렌드 코리아 2009–2027 소비 트렌드 분석','Trend Korea 2009–2027 consumer trends','김난도 트렌드코리아 소비트렌드 키워드 안목자본 휴먼엣지 권태사회 라이프 ROI 해봄경제 바이브 워킹 저장인류 190개 Rando Kim Nan Do Kim Alpha Sheep human edge taste capital vibe working consumer trends','2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 데이터셋 dataset');
     add('report','./ai-learning/state-of-ai/','State of AI Report 동향 분석','State of AI Report trends','인공지능 동향 연차 보고서 트렌드 trends annual report','AI 연구');
     add('rag','./ai-learning/#llm-rag-lab','RAG 문서 검색 실습','RAG retrieval exercise','근거 검토 문서검색 검색증강생성 retrieval augmented generation evidence','AI 실습 LLM');
+    add('attention-paper','./ai-learning/attention-is-all-you-need/','트랜스포머 논문 해설 · Attention Is All You Need','Attention Is All You Need · Transformer paper',
+      '어텐션 어텐션이 전부다 셀프 어텐션 자기 어텐션 멀티헤드 어텐션 교차 어텐션 트랜스포머 구조 원논문 바스와니 transformer self attention multi head attention cross attention query key value QKV Vaswani',
+      '인코더 디코더 마스킹 위치 인코딩 기계번역 논문 분석 소프트맥스 scaled dot product softmax positional encoding encoder decoder causal mask BLEU WMT 2014 2017');
     add('ai-memory','./ai-learning/ai-memory/','AI 메모리 공간과 J-스페이스','AI memory and J-space',
       '인공지능 메모리 공간 인공지능 기억 J 스페이스 제이스페이스 J-space Jspace J-lens J렌즈 야코비안 렌즈 KV 캐시 잔차 스트림 작업기억 외부기억 AI memory spaces KV cache residual stream',
       '트랜스포머 문맥 가중치 순환 기억 통합 아키텍처 인포그래픽 Non-J-space W-space RMT parametric memory context window architecture infographic');

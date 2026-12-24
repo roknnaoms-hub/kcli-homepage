@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attention Is All You Need · Transformer paper guide | KCLI</title>
+  <meta name="description" content="Explore the 2017 Transformer paper through its architecture, a hands-on attention calculation, translation results across editions and a comparison with GPT-2.">
+  <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/attention-is-all-you-need/">
+  <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/attention-is-all-you-need/">
+  <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/attention-is-all-you-need/">
+  <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/attention-is-all-you-need/">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/kcli-mark.svg">
+  <link rel="stylesheet" href="../../../css/styles.css">
+  <link rel="stylesheet" href="../../../css/attention.css?v=0acd579439">
+  <script defer src="../../../js/attention-lab.js?v=2762844668"></script>
+  <meta property="og:title" content="Attention Is All You Need · Transformer paper | KCLI">
+  <meta property="og:description" content="Explore the 2017 Transformer paper through its architecture, a hands-on attention calculation, translation results across editions and a comparison with GPT-2.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/attention-is-all-you-need/">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="../../"><img class="brand-mark" src="../../../assets/kcli-mark.svg" width="40" height="30" alt=""><span><strong>KCLI</strong><small>Korea Cyber Literacy Institute</small></span></a>
+  <a class="language-switch" href="../../../ai-learning/attention-is-all-you-need/" lang="ko" hreflang="ko">한국어</a>
+</div></header>
+<main class="paper container" id="main">
+  <nav aria-label="On this page">
+    <a href="../#ai-research">← AI research briefs</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#equation">Equation</a>
+    <a href="#attention-lab">Exercise</a>
+    <a href="#results">Results</a>
+    <a href="#limits">Implications</a>
+    <a href="#sources">Sources</a>
+  </nav>
+  <div class="lead">
+    <div>
+      <p class="tag">KCLI &nbsp; / &nbsp; PAPER GUIDE &nbsp; · &nbsp; <time datetime="2026-12-24">2026.12.24</time></p>
+      <h1 lang="en">Attention Is All You Need</h1>
+      <p class="by" lang="en">Ashish Vaswani et al. &nbsp; · &nbsp; NIPS 2017</p>
+      <p class="intro">How can a word at the start of a sentence shape the meaning of a later word?</p>
+      <p>In 2017, the authors introduced the Transformer for machine translation. Attention lets distant words exchange information in a single layer and allows many positions to be processed in parallel during training. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></p>
+      <div class="links">
+        <a href="https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf" hreflang="en">Proceedings PDF ↗</a>
+        <a href="#attention-lab">Calculate the weights ↓</a>
+      </div>
+    </div>
+    <figure class="sample">
+      <figcaption>One word, two contexts</figcaption>
+      <svg viewBox="0 0 435 220" role="img" aria-labelledby="port-title port-desc">
+        <title id="port-title">Two meanings of port</title>
+        <desc id="port-desc">In a sentence about a ship, port means harbour. In one about a server, it means a network port.</desc>
+        <g fill="none" stroke="#6bdece" stroke-width="2.4" stroke-linecap="round">
+          <path d="M78 39 Q167 -26 258 39"/><path d="M152 156 Q196 95 240 156"/>
+        </g>
+        <g fill="#6bdece"><circle cx="78" cy="39" r="4"/><circle cx="258" cy="39" r="4"/><circle cx="152" cy="156" r="4"/><circle cx="240" cy="156" r="4"/></g>
+        <g><text x="5" y="70">The</text><text x="54" y="70" font-weight="700">ship</text><text x="111" y="70">entered the</text><text class="hit" x="238" y="70">port.</text>
+        <text x="298" y="70" style="font-size:19px;fill:#85e9d9">→ harbour</text></g>
+        <path d="M5 105H428" stroke="#3f5b71"/>
+        <g><text x="5" y="188">Check the</text><text x="119" y="188" font-weight="700">server’s</text><text class="hit" x="218" y="188">port.</text>
+        <text x="282" y="188" style="font-size:18px;fill:#85e9d9">→ network port</text></g>
+      </svg>
+      <p>“Ship” and “server” give clues to the meaning of “port”. The arcs illustrate those clues. They are not measured attention weights.</p>
+    </figure>
+  </div>
+
+  <section id="architecture" aria-labelledby="arch-title">
+    <p class="tag">01 &nbsp; / &nbsp; ARCHITECTURE</p>
+    <h2 id="arch-title">How the encoder and decoder work together</h2>
+    <p class="explain">Earlier translation models already used attention. The Transformer uses attention alone to pass information between positions, dispensing with recurrence and convolution. The original base model uses six encoder layers and six decoder layers. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></p>
+    <figure class="stage">
+      <div class="row">
+        <div class="lane">Encoder<small>Source + position</small></div>
+        <div>Self-attention</div>
+        <div>Feed-forward network</div>
+        <div class="encoded cross">Contextual source vectors</div>
+      </div>
+      <div class="join"><div><span>Keys and values for cross-attention</span></div></div>
+      <div class="row">
+        <div class="lane">Decoder<small>Prior output + position</small></div>
+        <div>Masked self-attention</div>
+        <div class="cross">Cross-attention</div>
+        <div>Feed-forward network</div>
+        <div>Next-token probabilities</div>
+      </div>
+      <figcaption>KCLI schematic based on Figure 1. Each layer repeats the attention and feed-forward operations. A linear projection and softmax convert the final decoder output to token probabilities.</figcaption>
+    </figure>
+    <div class="pair">
+      <div><h3>Three ways to attend</h3>
+      <p>Encoder self-attention can use the entire source. Training shifts the target by one position and masks future positions in decoder self-attention. Cross-attention then uses a query from the decoder to draw on the encoded source.</p></div>
+      <div><h3>What else the model needs</h3>
+      <p>The authors add sine and cosine position signals to token embeddings. A feed-forward network transforms each position independently. Each sublayer adds its input back to its output before layer normalisation.</p></div>
+    </div>
+  </section>
+
+  <section id="equation" aria-labelledby="eq-title">
+    <p class="tag">02 &nbsp; / &nbsp; EQUATION (1)</p>
+    <h2 id="eq-title">Queries and keys determine how to mix values</h2>
+    <p class="explain">A query (Q) describes what a position seeks. Each key (K) is compared with the query to give a score. Softmax converts each row of scores into weights that sum to one. Multiplying each value (V) by its weight and summing gives the output. Learned linear projections produce all three.</p>
+    <div class="math" role="math" aria-label="Attention equals the row-wise softmax of Q times K transpose divided by the square root of the key dimension, times V.">
+      <span>Attention(Q, K, V) =</span>
+      <span class="term">softmax&thinsp;( <span class="frac"><b>QK<sup>T</sup></b><span>√d<sub>k</sub></span></span> )&thinsp;V</span>
+    </div>
+    <div class="pair">
+      <div><h3>Why divide by the square root of the key dimension?</h3><p>With independent, zero-mean, unit-variance components, a query–key dot product has variance d<sub>k</sub>. Dividing by √d<sub>k</sub> restores unit variance and helps keep softmax away from regions with tiny gradients.</p></div>
+      <div><h3>Why use several heads?</h3><p>Each of the eight heads in the base model projects a 512-dimensional representation to its own 64-dimensional queries, keys and values. The model concatenates the heads’ parallel results and projects them back, allowing different relationships to contribute. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></p></div>
+    </div>
+    <div class="lab" id="attention-lab" role="group" aria-labelledby="lab-title">
+      <h3 id="lab-title">Exercise · Mask the future from position 2</h3>
+      <p>This example uses three illustrative positions. Change x in the query q = (x, 1) at position 2. The keys have two dimensions and the values are scalars to keep the arithmetic visible.</p>
+      <div class="controls" hidden>
+        <label for="query-x">q = <span id="q-label">(−2, 1)</span><input type="range" min="-3" max="3" step=".5" value="-2" id="query-x" aria-label="First query component x"></label>
+        <label for="mask"><input type="checkbox" id="mask">Mask the future</label>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <noscript><p>The table shows q = (−2, 1). Enable JavaScript to change the inputs.</p></noscript>
+      <table class="data">
+        <caption>Illustrative single head · synthetic values</caption>
+        <thead><tr><th scope="col">Position</th><th scope="col">Score</th><th scope="col" class="weights">Weight</th><th scope="col">Weighted V</th></tr></thead>
+        <tbody>
+          <tr data-key="1,0" data-value="2"><th scope="row">1 · Ships<small>K = (1, 0)<br>V = 2</small></th><td class="scaled">-1.414</td><td><span class="track" aria-hidden="true"><span class="fill" style="width:3.8079%"></span></span><span class="percent">3.8%</span></td><td class="part">0.076</td></tr>
+          <tr data-key="0,1" data-value="4"><th scope="row">2 · enter<small>K = (0, 1)<br>V = 4</small></th><td class="scaled">0.707</td><td><span class="track" aria-hidden="true"><span class="fill" style="width:31.7663%"></span></span><span class="percent">31.8%</span></td><td class="part">1.271</td></tr>
+          <tr data-key="-1,0" data-value="8"><th scope="row">3 · port<small>K = (-1, 0)<br>V = 8</small></th><td class="scaled">1.414</td><td><span class="track" aria-hidden="true"><span class="fill" style="width:64.4257%"></span></span><span class="percent">64.4%</span></td><td class="part">5.154</td></tr>
+        </tbody>
+      </table>
+      <div class="out" role="status" aria-live="polite" aria-atomic="true">
+        <strong>Output = <output id="weighted-sum">6.501</output></strong>
+        <span id="mask-note">Position 2 can see position 3.</span>
+      </div>
+      <p class="note">The score is the dot product of q and a key divided by √2. Masking sets future scores to −∞ before softmax. The output sums the products of each weight and V before rounding.</p>
+    </div>
+  </section>
+
+  <section class="results" id="results" aria-labelledby="result-title">
+    <p class="tag">03 &nbsp; / &nbsp; TABLES 2 AND 3</p>
+    <h2 id="result-title">What changed in translation quality?</h2>
+    <p class="explain">BLEU measures overlap between sequences of words in a translation and in reference translations. It penalises overly short outputs. Compare scores within the same language pair and evaluation setup. A BLEU score of 28.4 does not mean 28.4% accuracy. <sup><a href="#ref-3" aria-label="Source 3">[3]</a></sup></p>
+    <table>
+      <caption>Selected results from the 2017 proceedings, Table 2 · WMT 2014 · newstest2014 · BLEU</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">English → German</th><th scope="col">English → French</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">MoE</th><td>26.03</td><td>40.56</td></tr>
+        <tr><th scope="row">ConvS2S ensemble</th><td>26.36</td><td>41.29</td></tr>
+        <tr><th scope="row">Transformer Base</th><td>27.3</td><td>38.1</td></tr>
+        <tr><th scope="row">Transformer Big</th><td>28.4</td><td>41.0</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Using the proceedings values, Big surpassed the ConvS2S ensemble on German by <strong>2.04 BLEU</strong>. On French it exceeded the single MoE model by <strong>0.44 BLEU</strong>. The ConvS2S ensemble scored higher at 41.29. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></p>
+    <div class="versions">
+      <strong>French scores across editions</strong>
+      <p>The 2017 <a href="https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=8" hreflang="en">proceedings PDF, page 8</a> reports 41.0 in both Table 2 and §6.1. In <a href="https://arxiv.org/pdf/1706.03762v7#page=8" hreflang="en">arXiv v7, page 8</a>, Table 2 gives 41.8 while §6.1 gives 41.0. We use the proceedings table throughout. This discrepancy alone cannot establish a performance gain.</p>
+    </div>
+    <div class="pair">
+      <div><h3>Which hardware produced the timings?</h3>
+      <p>The authors report using eight NVIDIA P100 GPUs for 100,000 steps in 12 hours for Base and 300,000 steps in 3.5 days for Big. Model size and step count both changed, so the time difference cannot isolate the cost of a single design choice. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></p></div>
+      <div><h3>Do more heads always help?</h3>
+      <p>On the English-to-German development set (newstest2013), Table 3 reports 24.9 BLEU for one head, 25.8 for both eight and sixteen heads, and 25.4 for thirty-two. The authors also changed head dimensions to keep computation comparable. These results use a different split from the test scores above. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></p></div>
+    </div>
+  </section>
+  <section id="limits" aria-labelledby="limits-title">
+    <p class="tag">04 &nbsp; / &nbsp; KCLI COMMENTARY</p>
+    <h2 id="limits-title">What carries over to language models?</h2>
+    <dl class="compare">
+      <div><dt>Training and generation</dt>
+      <dd>During training the target sequence is available, so masked positions can be processed in parallel. During autoregressive generation, each selected token becomes an input for the next step. A KV cache stores earlier keys and values to avoid recomputing them. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup> <sup><a href="#ref-6" aria-label="Source 6">[6]</a></sup></dd></div>
+      <div><dt>Costs for long inputs</dt>
+      <dd>Table 1 gives O(n²d) for the pairwise operation in full self-attention with length n and width d. The maximum path length is O(1), yet doubling n quadruples the number of position pairs. Runtime depends on hardware and implementation. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></dd></div>
+      <div><dt>Comparison with GPT-2</dt>
+      <dd>The 2017 translation model uses cross-attention to read a separate encoder’s output. GPT-2 uses a decoder-only architecture. It treats the prompt and continuation as one sequence and predicts the next token using causal self-attention. <sup><a href="#ref-4" aria-label="Source 4">[4]</a></sup></dd></div>
+      <div><dt>Attention and J-space</dt>
+      <dd>An attention weight specifies how a head mixes values across positions. The J-lens is a later research tool for studying representations in the residual stream. A weight alone cannot establish why a model answered as it did or whether its answer is true. <sup><a href="#ref-5" aria-label="Source 5">[5]</a></sup> <sup><a href="#ref-7" aria-label="Source 7">[7]</a></sup> <a href="../ai-memory/#j-space">Explore J-space →</a></dd></div>
+    </dl>
+    <p class="versions"><strong>Apply the idea</strong> &nbsp;A model assigns high attention to a superseded instruction. Can you use it as audit evidence? Check its validity and scope, then compare the answer with the current source. <a href="../ai-memory/#practice">Compare editions →</a></p>
+  </section>
+  <section id="sources" class="sources" aria-labelledby="source-title">
+    <h2 id="source-title">Paper and references</h2>
+    <p class="explain">See §3 for the model, Table 1 for complexity, §5.2 for training, and Tables 2 and 3 for test and development results.</p>
+    <ol>
+      <li id="ref-1" lang="en">Vaswani et al. · NIPS 2017 · <a href="https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf" hreflang="en">Attention Is All You Need · Proceedings PDF</a></li>
+      <li id="ref-2" lang="en">Vaswani et al. · arXiv v7, 2023 · <a href="https://arxiv.org/pdf/1706.03762v7#page=8" hreflang="en">Attention Is All You Need · Table 2 and §6.1</a></li>
+      <li id="ref-3" lang="en">Papineni et al. · ACL 2002 · <a href="https://aclanthology.org/P02-1040/" hreflang="en">BLEU · A Method for Automatic Evaluation of Machine Translation</a></li>
+      <li id="ref-4" lang="en">Hugging Face · 2020 · <a href="https://huggingface.co/blog/warm-starting-encoder-decoder" hreflang="en">Leveraging Pre-trained Language Model Checkpoints for Encoder-Decoder Models</a></li>
+      <li id="ref-5" lang="en">Jain &amp; Wallace · NAACL 2019 · <a href="https://aclanthology.org/N19-1357/" hreflang="en">Attention is not Explanation</a></li>
+      <li id="ref-6" lang="en">Hugging Face · Transformers · <a href="https://huggingface.co/docs/transformers/en/cache_explanation" hreflang="en">How caching works</a></li>
+      <li id="ref-7" lang="en">Gurnee et al. · Anthropic, 2026 · <a href="https://transformer-circuits.pub/2026/workspace/" hreflang="en">Verbalizable Representations Form a Global Workspace in Language Models</a></li>
+    </ol>
+  </section>
+  <div class="further">
+    <a href="../#ai-history">AI timeline</a>
+    <a href="../#llm-architecture">LLM decoder</a>
+    <a href="../ai-memory/">AI memory and J-space</a>
+    <a href="#main">Back to top ↑</a>
+  </div>
+</main>
+</body>
+</html>

@@ -39,6 +39,7 @@
         <a class="auditor-inline-link" href="./ai-planning/#esg">ESG and sustainability</a>
         <a class="auditor-inline-link" href="#ai-history">History of AI</a>
         <a class="auditor-inline-link" href="#ai-research">AI research briefs</a>
+        <a class="auditor-inline-link" href="./attention-is-all-you-need/">Attention Is All You Need · Transformer paper</a>
         <a class="auditor-inline-link" href="./ai-memory/">AI memory and J-space</a>
         <a class="auditor-inline-link" href="./ai-governance/">AI governance and internal audit · IIA</a>
         <a class="auditor-inline-link" href="./ai-safety-map/">AI safety research · 12,987 papers</a>
@@ -109,7 +110,7 @@
             </div>
           </li>
           <li><time datetime="2012">2012</time><div><h3>Classifying images with deep learning</h3><p>AlexNet used a convolutional neural network and a large image dataset to reduce the error rate in the ImageNet classification competition. <a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html">AlexNet paper</a></p></div></li>
-          <li><time datetime="2017">2017</time><div><h3>Learning relationships in context</h3><p>Researchers proposed an attention-based architecture for machine translation. Many large language models now use this architecture. <a href="https://arxiv.org/abs/1706.03762">Transformer paper</a></p></div></li>
+          <li><time datetime="2017">2017</time><div><h3>Learning relationships in context</h3><p>Researchers proposed an attention-based architecture for machine translation. Many large language models now use this architecture. <a href="https://arxiv.org/abs/1706.03762">Transformer paper</a> · <a href="./attention-is-all-you-need/">Paper guide and experiment</a></p></div></li>
           <li><time datetime="2020">2020</time><div><h3>Combining retrieval and generation</h3><p>The RAG study explored answering knowledge-intensive questions by supplying a generative model with information retrieved from external documents. <a href="https://arxiv.org/abs/2005.11401">RAG paper</a></p></div></li>
           <li><time datetime="2022">2022</time><div><h3>Using tools and observing their results</h3><p>ReAct showed how a language model can use information from its environment to guide subsequent reasoning and actions. <a href="https://arxiv.org/abs/2210.03629">ReAct paper</a></p></div></li>
           <li><time datetime="2023">2023</time><div><h3>A management system standard for AI</h3><p>ISO/IEC 42001 set out requirements for establishing, operating and continually improving an AI management system. <a href="https://www.iso.org/standard/42001">ISO standard overview</a></p></div></li>
@@ -139,6 +140,16 @@
           <time datetime="2026-12-24">24 December 2026</time>
         </div>
         <div class="ml-card-grid brief-grid">
+          <article id="attention-paper" aria-labelledby="attention-paper-title" style="grid-column:1/-1;grid-row:auto;display:block;scroll-margin-top:5rem">
+            <p class="brief-series" lang="en">Vaswani et al. · NIPS 2017 · Transformer</p>
+            <h3 id="attention-paper-title">Attention Is All You Need · Transformer paper</h3>
+            <p>Why does “port” refer to a harbour in one sentence and a network endpoint in another? Trace how the encoder and decoder use context, then calculate how masking a future position changes attention weights.</p>
+            <div class="brief-links">
+              <a class="ml-download" href="./attention-is-all-you-need/">Paper guide and architecture</a>
+              <a class="auditor-inline-link" href="./attention-is-all-you-need/#attention-lab">Q, K and V exercise</a>
+              <a class="auditor-inline-link" href="./attention-is-all-you-need/#results">Results across versions</a>
+            </div>
+          </article>
           <article id="ai-memory" aria-labelledby="memory-title" style="grid-column:1/-1;grid-row:auto;display:block;scroll-margin-top:5rem">
             <p class="brief-series" lang="en">KCLI · AI memory architecture · 2026.12.24</p>
             <h3 id="memory-title">AI memory and J-space</h3>
@@ -565,6 +576,7 @@
             <p class="ai-diagram-note">Append the chosen token to the context and repeat until a stop token or length limit is reached.</p>
           </figure>
           <p class="ai-diagram-note">RAG adds retrieved text to the input context at inference time. The model weights stay fixed during this process.</p>
+          <p><a class="auditor-inline-link" href="./attention-is-all-you-need/#architecture">Compare the encoder and decoder in the 2017 paper</a></p>
           <a class="auditor-inline-link" href="./ai-memory/#architecture">AI memory and J-space · Architecture infographic</a>
         </section>
 
