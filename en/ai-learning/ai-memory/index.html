@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI memory and J-space | KCLI</title>
+  <meta name="description" content="Follow a question from retrieval to token generation. Compare model weights, the KV cache, the residual stream and J-space, then test a document revision scenario.">
+  <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/ai-memory/">
+  <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-memory/">
+  <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/ai-memory/">
+  <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-memory/">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/kcli-mark.svg">
+  <link rel="stylesheet" href="../../../css/styles.css">
+  <link rel="stylesheet" href="../../../css/ai-memory.css?v=6130ffaa06">
+  <meta property="og:title" content="AI memory and J-space | KCLI">
+  <meta property="og:description" content="Follow a question from retrieval to token generation. Compare model weights, the KV cache, the residual stream and J-space, then test a document revision scenario.">
+  <meta property="og:image" content="https://roknnaoms-hub.github.io/kcli-homepage/assets/ai-memory/kcli-memory-en.png">
+  <meta property="og:image:alt" content="A question and retrieved evidence form the context. The Transformer uses model weights and cached keys and values to select a token and append it to the context. The detail shows one residual vector split into its J-space component and the remainder.">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="../../"><img class="brand-mark" src="../../../assets/kcli-mark.svg" width="40" height="30" alt=""><span><strong>KCLI</strong><small>Korea Cyber Literacy Institute</small></span></a>
+  <a class="language-switch" href="../../../ai-learning/ai-memory/" lang="ko" hreflang="ko">한국어</a>
+</div></header>
+<main class="memory container" id="main">
+  <nav aria-label="On this page">
+    <a href="../#ai-research">← AI research briefs</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#types">Memory types</a>
+    <a href="#j-space">J-space</a>
+    <a href="#practice">Exercise</a>
+    <a href="#sources">Sources</a>
+  </nav>
+  <div class="mast">
+    <p class="tag">KCLI &nbsp; / &nbsp; AI RESEARCH BRIEF &nbsp; · &nbsp; <time datetime="2026-12-24">2026.12.24</time></p>
+    <h1>AI memory and J-space</h1>
+    <p>If an AI answers correctly after reading a revised policy, will it remember the change? In a later conversation, the system may need to supply the policy again or retrieve it from a repository.</p>
+  </div>
+  <figure id="architecture">
+    <picture>
+      <source media="screen and (max-width: 760px)" srcset="../../../assets/ai-memory/kcli-memory-en-mobile.svg" width="480" height="1536">
+      <img src="../../../assets/ai-memory/kcli-memory-en.svg" width="1440" height="974" fetchpriority="high" alt="A question and retrieved evidence form the context. The Transformer uses model weights and cached keys and values to select a token and append it to the context. The detail shows one residual vector split into its J-space component and the remainder.">
+    </picture>
+    <figcaption>
+      <p>KCLI teaching diagram of a language model using retrieval and a KV cache. The lower panel shows how researchers analyse one hidden state. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup> <sup><a href="#ref-4" aria-label="Source 4">[4]</a></sup> <sup><a href="#ref-5" aria-label="Source 5">[5]</a></sup></p>
+      <div class="downloads">
+        <a href="../../../assets/ai-memory/kcli-memory-en.png" download>Save PNG ↓</a>
+        <a href="../../../assets/ai-memory/kcli-memory-en.svg" download>Save SVG ↓</a>
+      </div>
+    </figcaption>
+  </figure>
+
+  <section id="types" aria-labelledby="types-title">
+    <p class="tag">Location and duration</p>
+    <h2 id="types-title">Where does information persist, and for how long?</h2>
+    <p class="sub">Weights and repositories retain knowledge. Context determines what is available now. The cache and residual stream support computation. These roles overlap, so their capacities cannot simply be added.</p>
+    <dl>
+      <div>
+        <dt>Model weights</dt>
+        <dd>Training encodes patterns and factual associations across parameters. During ordinary inference the model can use a new document while its weights stay fixed. <sup><a href="#ref-3" aria-label="Source 3">[3]</a></sup></dd>
+        <dd>Persist with the model version</dd>
+      </div>
+      <div>
+        <dt>External memory</dt>
+        <dd>A repository or knowledge graph can hold documents and revisions. Retrieval-augmented generation (RAG) adds selected passages to the input. <sup><a href="#ref-5" aria-label="Source 5">[5]</a></sup></dd>
+        <dd>Subject to retention and deletion rules</dd>
+      </div>
+      <div>
+        <dt>Input context</dt>
+        <dd>The question, prior turns and retrieved evidence supplied as tokens form the context. The context window bounds what the model can use at once. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></dd>
+        <dd>Available while tokens remain in context</dd>
+      </div>
+      <div>
+        <dt>KV cache</dt>
+        <dd>Attention layers cache keys and values for prior tokens. Reusing them avoids repeating the same calculations for each new token. <sup><a href="#ref-4" aria-label="Source 4">[4]</a></sup></dd>
+        <dd>Reusable until eviction or reset</dd>
+      </div>
+      <div>
+        <dt>Residual stream</dt>
+        <dd>At each token position, successive layers read and update a vector. Researchers estimate the J-space component of that vector. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></dd>
+        <dd>Changes by token position and layer</dd>
+      </div>
+      <div>
+        <dt>Recurrent memory</dt>
+        <dd>A Recurrent Memory Transformer (RMT) passes information between segments through special memory tokens. This requires a model designed to do so. <sup><a href="#ref-6" aria-label="Source 6">[6]</a></sup></dd>
+        <dd>Carried across segments in an RMT</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="j-space" aria-labelledby="j-title">
+    <p class="tag">Evidence and hypotheses</p>
+    <h2 id="j-title">What does J-space contribute?</h2>
+    <p class="sub">In Anthropic’s experiments, J-space acted like a shared workspace for concepts a model could verbalise or reuse in reasoning. The Jacobian lens (J-lens) estimates how small changes at an intermediate layer affect later outputs across many contexts. J-space consists of sparse, non-negative combinations of the resulting token vectors. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></p>
+    <div class="detail-grid">
+      <div class="experiment">
+        <h3>When a concept swap changes the answer</h3>
+        <p>Asked how many legs a web-spinning animal has, Claude answered <strong>eight</strong>. The J-lens detected the intermediate concept of a spider even though neither the prompt nor the answer named it.</p>
+        <p>When researchers replaced the spider representation with the one for an ant, the answer became <strong>six</strong>. In this task the intermediate representation affected the next calculation. <a style="color:#a5eaff" href="#ref-2">Experiment [2]</a></p>
+      </div>
+      <div>
+        <h3>One vector, two components</h3>
+        <p class="formula"><i>h</i> = <i>h</i><sub>J</sub> + <i>r</i></p>
+        <p>Subtracting the estimated J-space component from the state at one position and layer leaves the non-J-space remainder, <i>r</i>. This decomposition cannot tell us how many memory stores exist or how much they hold. <sup><a href="#ref-1" aria-label="Source 1">[1]</a></sup></p>
+        <p class="hypothesis"><strong>Hypothesis · W-space</strong><br>External commentators proposed W-space as a hypothetical global workspace. How closely J-space approximates it remains open. The experiment does not settle whether an AI is conscious. <sup><a href="#ref-7" aria-label="Source 7">[7]</a></sup> <sup><a href="#ref-2" aria-label="Source 2">[2]</a></sup></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice" id="practice" aria-labelledby="practice-title">
+    <p class="tag">KCLI practice scenario · Document control</p>
+    <h2 id="practice-title">Who reviews the exercise report?</h2>
+    <fieldset>
+      <legend>Choose the evidence supplied with the same question. Each selection shows a prepared example response.</legend>
+      <input type="radio" name="evidence" id="current" aria-controls="case-current" checked><label for="current">Current v2</label>
+      <input type="radio" name="evidence" id="past" aria-controls="case-past"><label for="past">Superseded v1</label>
+      <input type="radio" name="evidence" id="missing" aria-controls="case-missing"><label for="missing">No evidence</label>
+      <div class="answers" aria-live="polite">
+        <div class="answer" id="case-current"><h3>The operations coordinator reviews the report.</h3><p>The current Exercise Operations Guide v2, page 3, names the reviewer. Cite both the edition and the page.</p></div>
+        <div class="answer" id="case-past"><h3>Withhold the outdated answer.</h3><p>Page 3 of v1 names the instructor. The system supplied superseded evidence. Retrieve the current edition before naming a reviewer.</p></div>
+        <div class="answer" id="case-missing"><h3>The reviewer is unknown.</h3><p>The question does not name a reviewer. Check the current guide or ask its owner before relying on a general pattern learned in training.</p></div>
+      </div>
+    </fieldset>
+    <p>The same model can give different answers as its context changes. Compare the retrieved edition, the passage actually supplied to the model and the evidence cited in its answer.</p>
+    <p class="sub"><a href="../#llm-rag-lab">Try the retrieval ranking and edition filter →</a></p>
+  </section>
+
+  <section id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources and further reading</h2>
+    <ol class="ref-list">
+      <li id="ref-1" lang="en">Gurnee et al. · Anthropic, 2026 · <a href="https://transformer-circuits.pub/2026/workspace/" hreflang="en">Verbalizable Representations Form a Global Workspace in Language Models</a></li>
+      <li id="ref-2" lang="en">Anthropic, 2026 · <a href="https://www.anthropic.com/research/global-workspace" hreflang="en">A global workspace in language models</a></li>
+      <li id="ref-3" lang="en">Geva et al. · EMNLP, 2021 · <a href="https://aclanthology.org/2021.emnlp-main.446/" hreflang="en">Transformer Feed-Forward Layers Are Key-Value Memories</a></li>
+      <li id="ref-4" lang="en">Hugging Face · Transformers · <a href="https://huggingface.co/docs/transformers/en/cache_explanation" hreflang="en">How caching works</a></li>
+      <li id="ref-5" lang="en">Lewis et al. · NeurIPS, 2020 · <a href="https://arxiv.org/abs/2005.11401" hreflang="en">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></li>
+      <li id="ref-6" lang="en">Bulatov et al. · NeurIPS, 2022 · <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/47e288629a6996a17ce50b90a056a0e1-Abstract.html" hreflang="en">Recurrent Memory Transformer</a></li>
+      <li id="ref-7" lang="en">External commentary · PDF, pp. 20–22 · <a href="https://assets.claude.com/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf#page=20" hreflang="en">The J-space and the evidence for cognitive access / Limitations of the J-space</a></li>
+    </ol>
+  </section>
+  <div class="related">
+    <a href="../#llm-architecture">Transformer decoder</a>
+    <a href="../ai-governance/">AI governance and internal audit</a>
+    <a href="../rsi/">Recursive self-improvement</a>
+    <a href="#main">Back to top ↑</a>
+  </div>
+</main>
+</body>
+</html>

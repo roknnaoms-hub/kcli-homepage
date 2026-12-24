@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 메모리 공간과 J-스페이스 | KCLI</title>
+  <meta name="description" content="언어모델이 저장된 지식과 현재 문맥을 이용해 답변을 만드는 과정을 인포그래픽으로 살펴봅니다. 모델 가중치, KV 캐시, 잔차 스트림과 J-스페이스의 차이를 문서 검색 사례로 설명합니다.">
+  <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-memory/">
+  <link rel="alternate" hreflang="ko" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-memory/">
+  <link rel="alternate" hreflang="en" href="https://roknnaoms-hub.github.io/kcli-homepage/en/ai-learning/ai-memory/">
+  <link rel="alternate" hreflang="x-default" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/ai-memory/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/kcli-mark.svg">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/ai-memory.css?v=6130ffaa06">
+  <meta property="og:title" content="AI 메모리 공간과 J-스페이스 | KCLI">
+  <meta property="og:description" content="언어모델이 저장된 지식과 현재 문맥을 이용해 답변을 만드는 과정을 인포그래픽으로 살펴봅니다. 모델 가중치, KV 캐시, 잔차 스트림과 J-스페이스의 차이를 문서 검색 사례로 설명합니다.">
+  <meta property="og:image" content="https://roknnaoms-hub.github.io/kcli-homepage/assets/ai-memory/kcli-memory-ko.png">
+  <meta property="og:image:alt" content="검색으로 찾은 근거와 질문이 입력 문맥을 이룹니다. 트랜스포머는 가중치와 KV 캐시를 이용해 다음 토큰을 선택하고 문맥에 더합니다. 아래 확대도는 한 층의 잔차 스트림 벡터를 J-스페이스 성분과 나머지 성분으로 분해합니다.">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 이동</a>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="../../"><img class="brand-mark" src="../../assets/kcli-mark.svg" width="40" height="30" alt=""><span><strong>KCLI</strong><small>한국사이버리터러시연구원</small></span></a>
+  <a class="language-switch" href="../../en/ai-learning/ai-memory/" lang="en" hreflang="en">English</a>
+</div></header>
+<main class="memory container" id="main">
+  <nav aria-label="본문 목차">
+    <a href="../#ai-research">← AI 연구 브리프</a>
+    <a href="#architecture">통합 아키텍처</a>
+    <a href="#types">기억의 종류</a>
+    <a href="#j-space">J-스페이스</a>
+    <a href="#practice">비교 실습</a>
+    <a href="#sources">출처</a>
+  </nav>
+  <div class="mast">
+    <p class="tag">KCLI &nbsp; / &nbsp; AI RESEARCH BRIEF &nbsp; · &nbsp; <time datetime="2026-12-24">2026.12.24</time></p>
+    <h1>AI 메모리 공간과 J-스페이스</h1>
+    <p>AI가 새 지침을 읽고 정확히 답하면 그 내용을 계속 기억할까요? 모델이 이번 답변에 활용한 정보도 다음 대화에서는 문서에서 다시 찾아야 할 수 있습니다.</p>
+  </div>
+  <figure id="architecture">
+    <picture>
+      <source media="screen and (max-width: 760px)" srcset="../../assets/ai-memory/kcli-memory-ko-mobile.svg" width="480" height="1536">
+      <img src="../../assets/ai-memory/kcli-memory-ko.svg" width="1440" height="974" fetchpriority="high" alt="검색으로 찾은 근거와 질문이 입력 문맥을 이룹니다. 트랜스포머는 가중치와 KV 캐시를 이용해 다음 토큰을 선택하고 문맥에 더합니다. 아래 확대도는 한 층의 잔차 스트림 벡터를 J-스페이스 성분과 나머지 성분으로 분해합니다.">
+    </picture>
+    <figcaption>
+      <p>KCLI 교육용 개념도입니다. 문서 검색과 KV 캐시를 사용하는 언어모델을 예로 들었습니다. 아래쪽은 연구자가 내부 상태를 분석하는 방법을 보여줍니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup> <sup><a href="#ref-4" aria-label="출처 4">[4]</a></sup> <sup><a href="#ref-5" aria-label="출처 5">[5]</a></sup></p>
+      <div class="downloads">
+        <a href="../../assets/ai-memory/kcli-memory-ko.png" download>PNG 저장 ↓</a>
+        <a href="../../assets/ai-memory/kcli-memory-ko.svg" download>SVG 저장 ↓</a>
+      </div>
+    </figcaption>
+  </figure>
+
+  <section id="types" aria-labelledby="types-title">
+    <p class="tag">정보의 위치와 유지 기간</p>
+    <h2 id="types-title">무엇이 어디에 얼마나 오래 남을까요?</h2>
+    <p class="sub">가중치와 저장소에는 지식이 남습니다. 입력 문맥은 지금 참조할 범위를 정하고, 캐시와 잔차 스트림은 계산을 돕습니다. 이 분류에는 서로 겹치는 역할이 있어 용량을 더할 수 없습니다.</p>
+    <dl>
+      <div>
+        <dt>모델 가중치 <span lang="en">Model weights</span></dt>
+        <dd>학습하면서 조정한 매개변수에 언어 패턴과 지식의 일부가 분산되어 있습니다. 새 문서를 입력하면 그 문서를 바탕으로 답할 수 있지만, 일반적인 추론 중에는 가중치가 그대로 유지됩니다. <sup><a href="#ref-3" aria-label="출처 3">[3]</a></sup></dd>
+        <dd>같은 모델 버전을 사용하는 동안 유지</dd>
+      </div>
+      <div>
+        <dt>외부 기억 <span lang="en">External memory</span></dt>
+        <dd>문서 저장소나 지식그래프에 원문과 개정 이력을 보관합니다. 검색증강생성(RAG)은 질문과 관련된 자료를 찾아 문맥에 넣는 방법입니다. <sup><a href="#ref-5" aria-label="출처 5">[5]</a></sup></dd>
+        <dd>저장소의 보존·삭제 정책에 따름</dd>
+      </div>
+      <div>
+        <dt>입력 문맥 <span lang="en">Input context</span></dt>
+        <dd>질문, 앞선 대화, 검색 결과 중 이번 계산에 제공된 토큰입니다. 문맥 창은 한 번에 참조할 수 있는 범위를 정합니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></dd>
+        <dd>해당 입력이 문맥에 포함된 동안</dd>
+      </div>
+      <div>
+        <dt>KV 캐시 <span lang="en">KV cache</span></dt>
+        <dd>어텐션 층에서 앞선 토큰의 키(Key)와 값(Value)을 계산해 두고 다음 토큰을 만들 때 재사용합니다. 같은 입력을 다시 계산하는 비용을 줄입니다. <sup><a href="#ref-4" aria-label="출처 4">[4]</a></sup></dd>
+        <dd>캐시가 유지되는 동안 재사용</dd>
+      </div>
+      <div>
+        <dt>잔차 스트림 <span lang="en">Residual stream</span></dt>
+        <dd>각 토큰 위치에서 층들이 읽고 갱신하는 벡터입니다. 아래에서 살펴볼 J-스페이스 성분도 이 벡터에서 추정합니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></dd>
+        <dd>위치와 층에 따라 바뀌는 계산 상태</dd>
+      </div>
+      <div>
+        <dt>순환 기억 <span lang="en">Recurrent memory</span></dt>
+        <dd>순환 메모리 트랜스포머(RMT)는 특수한 메모리 토큰으로 앞 구간의 정보를 다음 구간에 전달합니다. 이런 구조를 채택한 모델에서만 작동합니다. <sup><a href="#ref-6" aria-label="출처 6">[6]</a></sup></dd>
+        <dd>해당 모델의 입력 구간 사이에 전달</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="j-space" aria-labelledby="j-title">
+    <p class="tag">연구 결과와 가설</p>
+    <h2 id="j-title">J-스페이스는 어떤 역할을 할까요?</h2>
+    <p class="sub">J-스페이스는 모델이 말로 표현하거나 여러 단계의 추론에 활용할 수 있는 개념을 공유하는 작업공간과 비슷한 역할을 합니다. 야코비안 렌즈(J-렌즈)는 중간층의 작은 변화가 이후 토큰의 출력에 미치는 영향을 여러 문맥에 걸쳐 추정합니다. 앤트로픽 연구진은 이렇게 찾은 토큰별 벡터 가운데 몇 개를 골라 각각에 0 이상의 가중치를 곱하고 더해 얻는 벡터의 집합을 J-스페이스로 정의했습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></p>
+    <div class="detail-grid">
+      <div class="experiment">
+        <h3>중간 개념을 바꾸면 답도 바뀔까요?</h3>
+        <p>거미줄을 만드는 동물의 다리 수를 묻자 Claude는 <strong>8개</strong>라고 답했습니다. 질문과 답변 어디에도 ‘거미’라는 동물 이름은 없었지만 중간층에서 그 개념이 관찰됐습니다.</p>
+        <p>연구진이 ‘거미’에 해당하는 내부 표현을 ‘개미’로 교체하자 같은 질문에 <strong>6개</strong>라고 답했습니다. 이 과제에서는 중간 표현이 후속 계산에 영향을 주었습니다. <a style="color:#a5eaff" href="#ref-2">실험 원문 [2]</a></p>
+      </div>
+      <div>
+        <h3>하나의 벡터, 두 성분</h3>
+        <p class="formula"><i>h</i> = <i>h</i><sub>J</sub> + <i>r</i></p>
+        <p>한 위치와 층의 내부 상태 <i>h</i>에서 J-스페이스 성분의 추정값 <i>h</i><sub>J</sub>를 빼면 나머지 성분 <i>r</i>(Non-J-space)이 남습니다. 이 분해만으로 독립된 기억장치의 수나 용량을 알 수는 없습니다. <sup><a href="#ref-1" aria-label="출처 1">[1]</a></sup></p>
+        <p class="hypothesis"><strong>연구 가설 · W-스페이스</strong><br>외부 논평에서 제시한 가상의 전역 작업공간입니다. J-렌즈가 그 기능을 얼마나 포착하는지는 열린 질문입니다. 이 실험으로 AI의 의식 여부를 판정할 수도 없습니다. <sup><a href="#ref-7" aria-label="출처 7">[7]</a></sup> <sup><a href="#ref-2" aria-label="출처 2">[2]</a></sup></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice" id="practice" aria-labelledby="practice-title">
+    <p class="tag">KCLI 가상 실습 · 문서 개정 관리</p>
+    <h2 id="practice-title">실습 결과 보고서는 누가 검토합니까?</h2>
+    <fieldset>
+      <legend>같은 질문에 제공할 근거를 선택해 보세요. 각 조건에 맞춰 미리 작성한 답변 예시가 표시됩니다.</legend>
+      <input type="radio" name="evidence" id="current" aria-controls="case-current" checked><label for="current">현행판 v2</label>
+      <input type="radio" name="evidence" id="past" aria-controls="case-past"><label for="past">이전 판 v1</label>
+      <input type="radio" name="evidence" id="missing" aria-controls="case-missing"><label for="missing">근거 없음</label>
+      <div class="answers" aria-live="polite">
+        <div class="answer" id="case-current"><h3>운영 담당자가 검토합니다.</h3><p>실습 운영 안내 v2의 3쪽에 검토자가 명시되어 있습니다. 문서가 현행판인지 확인하고 판 번호와 쪽수를 함께 제시합니다.</p></div>
+        <div class="answer" id="case-past"><h3>이전 판의 답변은 보류합니다.</h3><p>실습 운영 안내 v1의 3쪽에는 강사라고 적혀 있습니다. 폐지된 지침이 문맥에 들어왔습니다. 현행판을 다시 검색해 검토자를 확인합니다.</p></div>
+        <div class="answer" id="case-missing"><h3>검토자를 확인할 수 없습니다.</h3><p>질문에는 검토자 이름이 없습니다. 가중치에 담긴 일반적인 업무 관행만으로 추측하지 말고, 현행 문서나 담당 부서에 확인합니다.</p></div>
+      </div>
+    </fieldset>
+    <p>같은 모델도 입력 문맥에 따라 답이 달라질 수 있습니다. 검토할 때는 검색된 문서의 판 번호, 실제로 전달된 구절, 최종 답변의 근거를 차례로 대조하세요.</p>
+    <p class="sub"><a href="../#llm-rag-lab">검색 순위와 개정판 필터 직접 실습하기 →</a></p>
+  </section>
+
+  <section id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">원문과 참고자료</h2>
+    <ol class="ref-list">
+      <li id="ref-1" lang="en">Gurnee et al. · Anthropic, 2026 · <a href="https://transformer-circuits.pub/2026/workspace/" hreflang="en">Verbalizable Representations Form a Global Workspace in Language Models</a></li>
+      <li id="ref-2" lang="en">Anthropic, 2026 · <a href="https://www.anthropic.com/research/global-workspace" hreflang="en">A global workspace in language models</a></li>
+      <li id="ref-3" lang="en">Geva et al. · EMNLP, 2021 · <a href="https://aclanthology.org/2021.emnlp-main.446/" hreflang="en">Transformer Feed-Forward Layers Are Key-Value Memories</a></li>
+      <li id="ref-4" lang="en">Hugging Face · Transformers · <a href="https://huggingface.co/docs/transformers/en/cache_explanation" hreflang="en">How caching works</a></li>
+      <li id="ref-5" lang="en">Lewis et al. · NeurIPS, 2020 · <a href="https://arxiv.org/abs/2005.11401" hreflang="en">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></li>
+      <li id="ref-6" lang="en">Bulatov et al. · NeurIPS, 2022 · <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/47e288629a6996a17ce50b90a056a0e1-Abstract.html" hreflang="en">Recurrent Memory Transformer</a></li>
+      <li id="ref-7" lang="en">External commentary · PDF, pp. 20–22 · <a href="https://assets.claude.com/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf#page=20" hreflang="en">The J-space and the evidence for cognitive access / Limitations of the J-space</a></li>
+    </ol>
+  </section>
+  <div class="related">
+    <a href="../#llm-architecture">트랜스포머 디코더</a>
+    <a href="../ai-governance/">AI 거버넌스와 내부감사</a>
+    <a href="../rsi/">재귀적 자기개선(RSI)</a>
+    <a href="#main">맨 위로 ↑</a>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1536" viewBox="0 0 480 1536" role="img" lang="en" aria-labelledby="title desc">
+<title id="title">AI memory architecture · KCLI</title><desc id="desc">A question and retrieved evidence form the context. The model uses its weights and cached attention keys and values to generate a token. The J-lens estimates the J-space component of a residual activation.</desc>
+<defs><style>text{font-family:Arial,"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em}</style>
+<marker id="flow" markerWidth="12" markerHeight="12" refX="9.5" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path fill="#1f5da3" d="M0 0L11 6L0 12Z"/></marker>
+<marker id="aux" markerWidth="12" markerHeight="12" refX="9.5" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path fill="#006c68" d="M0 0L11 6L0 12Z"/></marker>
+</defs>
+<rect x="0" y="0" width="480" height="1536" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="480" height="135" rx="0" fill="#0a2444" stroke="none" stroke-width="1.5"/>
+<g transform="translate(16 12) scale(.35)"><g stroke="#142D4B" stroke-width="2.9" stroke-linejoin="miter">
+<polygon fill="#84A76B" points="19.94805771,88.5 29.59422863,52.5 51.99422863,52.5 42.34805771,88.5"/>
+<polygon fill="#4D85C6" points="52.94805771,88.5 69.15898385,28.0 91.55898385,28.0 75.34805771,88.5"/>
+<polygon fill="#7CBFE7" points="85.94805771,88.5 107.65194229,7.5 130.05194229,7.5 108.34805771,88.5"/>
+</g></g>
+<text x="73" y="39" font-size="16" font-weight="700" fill="#c6def2" text-anchor="start">KCLI   /   AI RESEARCH BRIEF</text>
+<text x="22" y="82" font-size="33" font-weight="700" fill="#ffffff" text-anchor="start">AI memory architecture</text>
+<text x="23" y="114" font-size="19" font-weight="400" fill="#c6def2" text-anchor="start">Text generation and J-space</text>
+<text x="22" y="177" font-size="20" font-weight="700" fill="#006c68" text-anchor="start">01</text>
+<text x="62" y="177" font-size="22" font-weight="700" fill="#0a2444" text-anchor="start">Generating a reply</text>
+<rect x="22" y="201" width="391" height="91" rx="14" fill="#ffffff" stroke="#bbd5d7" stroke-width="1.5"/>
+<g transform="translate(39 227.5) scale(0.8)" fill="none" stroke="#006c68" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="9" rx="17" ry="6"/><path d="M7 9v27c0 8 34 8 34 0V9M7 22c0 8 34 8 34 0"/><circle cx="15" cy="19" r="1"/><circle cx="15" cy="32" r="1"/></g>
+<text x="93" y="243.5" font-size="23" font-weight="700" fill="#006c68" text-anchor="start" data-limit="309">External sources</text>
+<text x="93" y="270.5" font-size="18" font-weight="400" fill="#395572" text-anchor="start" data-limit="310">RAG retrieves relevant passages</text>
+<rect x="22" y="329" width="391" height="91" rx="14" fill="#e4effd" stroke="#bed5ee" stroke-width="1.5"/>
+<g transform="translate(39 355.5) scale(0.8)" fill="none" stroke="#1f5da3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h38v27H24l-12 9v-9H5ZM13 15h22M13 24h15"/></g>
+<text x="93" y="371.5" font-size="23" font-weight="700" fill="#0a2444" text-anchor="start" data-limit="309">Input context</text>
+<text x="93" y="398.5" font-size="18" font-weight="400" fill="#395572" text-anchor="start" data-limit="310">Question and retrieved evidence</text>
+<path fill="none" stroke="#006c68" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M217 294V324" marker-end="url(#aux)"/>
+<path fill="none" stroke="#1f5da3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M217 422V452" marker-end="url(#flow)"/>
+<rect x="22" y="457" width="391" height="310" rx="14" fill="#dce8f8" stroke="none" stroke-width="1.5"/>
+<rect x="22" y="457" width="391" height="91" rx="14" fill="#0a2444" stroke="#0a2444" stroke-width="1.5"/>
+<g transform="translate(39 483.5) scale(0.8)" fill="none" stroke="#66edd6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14L24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+<text x="93" y="499.5" font-size="23" font-weight="700" fill="#ffffff" text-anchor="start" data-limit="309">Transformer</text>
+<text x="93" y="526.5" font-size="18" font-weight="400" fill="#c6def2" text-anchor="start" data-limit="310">Layers update the hidden state</text>
+<rect x="31" y="562" width="373" height="91" rx="14" fill="#ffffff" stroke="#bbd5d7" stroke-width="1.5"/>
+<g transform="translate(48 588.5) scale(0.8)" fill="none" stroke="#006c68" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11L24 23 8 37M24 6L40 17 24 23 40 34 24 42M8 11L24 6M8 37L24 42M24 6v36"/><circle cx="8" cy="11" r="3.5" fill="#fff"/><circle cx="8" cy="37" r="3.5" fill="#fff"/><circle cx="24" cy="6" r="3.5" fill="#fff"/><circle cx="24" cy="23" r="3.5" fill="#fff"/><circle cx="24" cy="42" r="3.5" fill="#fff"/><circle cx="40" cy="17" r="3.5" fill="#fff"/><circle cx="40" cy="34" r="3.5" fill="#fff"/></g>
+<text x="102" y="604.5" font-size="23" font-weight="700" fill="#006c68" text-anchor="start" data-limit="291">Model weights</text>
+<text x="102" y="631.5" font-size="18" font-weight="400" fill="#395572" text-anchor="start" data-limit="292">Knowledge learned in training</text>
+<rect x="31" y="663" width="373" height="91" rx="14" fill="#ffffff" stroke="#bbd5d7" stroke-width="1.5"/>
+<g transform="translate(48 689.5) scale(0.8)" fill="none" stroke="#006c68" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="38" height="15" rx="3"/><rect x="5" y="28" width="38" height="15" rx="3"/><path d="M13 10v5m7-5v5m-7 18v5m7-5v5M33 13h3M33 36h3"/></g>
+<text x="102" y="705.5" font-size="23" font-weight="700" fill="#006c68" text-anchor="start" data-limit="291">KV cache</text>
+<text x="102" y="732.5" font-size="18" font-weight="400" fill="#395572" text-anchor="start" data-limit="292">Reuse earlier keys and values</text>
+<path fill="none" stroke="#1f5da3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M217 769V799" marker-end="url(#flow)"/>
+<rect x="22" y="804" width="391" height="91" rx="14" fill="#e4effd" stroke="#bed5ee" stroke-width="1.5"/>
+<g transform="translate(39 830.5) scale(0.8)" fill="none" stroke="#1f5da3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M35 17V6H6v36h29V31M20 24h24m-8-8 8 8-8 8"/></g>
+<text x="93" y="846.5" font-size="23" font-weight="700" fill="#0a2444" text-anchor="start" data-limit="309">Next token</text>
+<text x="93" y="873.5" font-size="18" font-weight="400" fill="#395572" text-anchor="start" data-limit="310">Select from model probabilities</text>
+<path fill="none" stroke="#1f5da3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M416 850H451V375H419" marker-end="url(#flow)"/>
+<text x="22" y="932" font-size="19" font-weight="700" fill="#1f5da3" text-anchor="start" data-limit="437">Append the token and repeat until done.</text>
+<text x="22" y="993" font-size="20" font-weight="700" fill="#006c68" text-anchor="start">02</text>
+<text x="62" y="993" font-size="22" font-weight="700" fill="#0a2444" text-anchor="start">Inside the Transformer</text>
+<rect x="22" y="1016" width="436" height="448" rx="16" fill="#0a2444" stroke="none" stroke-width="1.5"/>
+<g transform="translate(40 1039) scale(0.74)" fill="none" stroke="#66edd6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="19" r="15"/><path d="M31 30L44 43M12 20h16m-8-8v16"/></g>
+<text x="89" y="1066" font-size="26" font-weight="700" fill="#ffffff" text-anchor="start">Residual stream</text>
+<text x="43" y="1103" font-size="19" font-weight="400" fill="#c6def2" text-anchor="start" data-limit="393">The J-lens analyses a layer’s state.</text>
+<g transform="translate(42 1114) scale(0.61)">
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 45 C118 130 150 -26 235 3 S374 135 465 90 S573 10 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 47 C118 126 150 -19 235 8 S374 128.5 465 86 S573 16 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 49 C118 122 150 -12 235 13 S374 122 465 82 S573 22 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 51 C118 118 150 -5 235 18 S374 115.5 465 78 S573 28 642 57"/>
+<path fill="none" stroke="#66edd6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M0 53 C118 114 150 2 235 23 S374 109 465 74 S573 34 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 55 C118 110 150 9 235 28 S374 102.5 465 70 S573 40 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 57 C118 106 150 16 235 33 S374 96 465 66 S573 46 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 59 C118 102 150 23 235 38 S374 89.5 465 62 S573 52 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 61 C118 98 150 30 235 43 S374 83 465 58 S573 58 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 63 C118 94 150 37 235 48 S374 76.5 465 54 S573 64 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 65 C118 90 150 44 235 53 S374 70 465 50 S573 70 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 67 C118 86 150 51 235 58 S374 63.5 465 46 S573 76 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 69 C118 82 150 58 235 63 S374 57 465 42 S573 82 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 71 C118 78 150 65 235 68 S374 50.5 465 38 S573 88 642 57"/>
+<path fill="none" stroke="#ffcf68" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M0 73 C118 74 150 72 235 73 S374 44 465 34 S573 94 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 75 C118 70 150 79 235 78 S374 37.5 465 30 S573 100 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 77 C118 66 150 86 235 83 S374 31 465 26 S573 106 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 79 C118 62 150 93 235 88 S374 24.5 465 22 S573 112 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 81 C118 58 150 100 235 93 S374 18 465 18 S573 118 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 83 C118 54 150 107 235 98 S374 11.5 465 14 S573 124 642 57"/>
+<path fill="none" stroke="#4cb9e0" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M0 85 C118 50 150 114 235 103 S374 5 465 10 S573 130 642 57"/>
+<circle cx="235" cy="73" r="6" fill="#ffcf68" stroke="#0a2444" stroke-width="2"/>
+<circle cx="235" cy="23" r="6" fill="#66edd6" stroke="#0a2444" stroke-width="2"/>
+<circle cx="465" cy="34" r="6" fill="#ffcf68" stroke="#0a2444" stroke-width="2"/>
+<circle cx="465" cy="74" r="6" fill="#66edd6" stroke="#0a2444" stroke-width="2"/>
+</g>
+<text x="43" y="1228" font-size="24" font-weight="700" fill="#66edd6" text-anchor="start">J-space component</text>
+<text x="43" y="1260" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start" data-limit="393">Concepts available for verbal report</text>
+<text x="43" y="1289" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">and multi-step reasoning</text>
+<path fill="none" stroke="#385274" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" d="M43 1311H435"/>
+<text x="43" y="1354" font-size="24" font-weight="700" fill="#bcd4ff" text-anchor="start">Non-J-space component</text>
+<text x="43" y="1390" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start" data-limit="393">What remains after subtracting the</text>
+<text x="43" y="1419" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">estimated J-space component</text>
+<text x="23" y="1506" font-size="17" font-weight="700" fill="#395572" text-anchor="start">KCLI    /    2026.12.24</text>
+</svg>

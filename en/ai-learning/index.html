@@ -39,6 +39,7 @@
         <a class="auditor-inline-link" href="./ai-planning/#esg">ESG and sustainability</a>
         <a class="auditor-inline-link" href="#ai-history">History of AI</a>
         <a class="auditor-inline-link" href="#ai-research">AI research briefs</a>
+        <a class="auditor-inline-link" href="./ai-memory/">AI memory and J-space</a>
         <a class="auditor-inline-link" href="./ai-governance/">AI governance and internal audit · IIA</a>
         <a class="auditor-inline-link" href="./ai-safety-map/">AI safety research · 12,987 papers</a>
         <a class="auditor-inline-link" href="./undercurrents/">AI and the labour market</a>
@@ -138,6 +139,16 @@
           <time datetime="2026-12-24">24 December 2026</time>
         </div>
         <div class="ml-card-grid brief-grid">
+          <article id="ai-memory" aria-labelledby="memory-title" style="grid-column:1/-1;grid-row:auto;display:block;scroll-margin-top:5rem">
+            <p class="brief-series" lang="en">KCLI · AI memory architecture · 2026.12.24</p>
+            <h3 id="memory-title">AI memory and J-space</h3>
+            <p>Does a model remember a document after it reads it? Compare weights, context, the KV cache and J-space, then see how a revised document changes an answer.</p>
+            <div class="brief-links">
+              <a class="ml-download" href="./ai-memory/">View the architecture infographic</a>
+              <a class="auditor-inline-link" href="./ai-memory/#j-space">J-lens experiment</a>
+              <a class="auditor-inline-link" href="./ai-memory/#practice">Compare document editions</a>
+            </div>
+          </article>
           <article id="ai-governance" aria-labelledby="governance-title" style="grid-column:1/-1;grid-row:auto;display:block;scroll-margin-top:5rem">
             <p class="brief-series" lang="en">The IIA · AI Governance Best Practices · 2026.11.20</p>
             <h3 id="governance-title">AI governance and internal audit</h3>
@@ -554,6 +565,7 @@
             <p class="ai-diagram-note">Append the chosen token to the context and repeat until a stop token or length limit is reached.</p>
           </figure>
           <p class="ai-diagram-note">RAG adds retrieved text to the input context at inference time. The model weights stay fixed during this process.</p>
+          <a class="auditor-inline-link" href="./ai-memory/#architecture">AI memory and J-space · Architecture infographic</a>
         </section>
 
         <section id="llm-rag" class="llm-block" aria-labelledby="llm-rag-title">

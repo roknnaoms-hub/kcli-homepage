@@ -1,0 +1,112 @@
+/* KCLI AI research brief. Both languages use the same layout. */
+body { background:#f7f8f6; }
+.site-header {position:static; background:#fff}
+.skip-link:not(:focus) {clip-path:inset(50%)}
+.header-inner {height:74px}
+.language-switch {font-weight:700; padding:10px 0 10px 8px}
+.memory {--teal:#006963; --rule:#c3d0d9; overflow-wrap:anywhere; padding-bottom:54px; font-size:1.04rem; line-height:1.76}
+:lang(ko).memory {word-break:keep-all; letter-spacing:-.018em}
+.memory a,.language-switch {text-decoration:underline;text-underline-offset:.23em;text-decoration-thickness:1px;color:#15578c}
+.memory a:hover,.language-switch:hover {text-decoration-thickness:2px; color:#053451}
+a:focus-visible,.memory summary:focus-visible {outline:3px solid #00716c;outline-offset:4px}
+.memory [id] {scroll-margin-top:24px}
+.memory nav,.downloads,.related {display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px}
+.memory nav {padding:12px 0; border-bottom:1px solid var(--rule);font-size:.93rem}
+.memory nav a,.related a {display:inline-flex;align-items:center;min-height:40px;font-weight:700;text-decoration:none}
+.memory nav a:first-child {color:var(--teal);margin-right:auto}
+.memory nav a:hover,.related a:hover {text-decoration:underline}
+.memory h1,.memory h2,.memory h3,.memory p,.memory figure,.memory dl {margin:0}
+.memory h1,.memory h2,.memory h3 {color:var(--navy);line-height:1.32;text-wrap:balance;letter-spacing:-.042em}
+.memory h1 {font-size:clamp(1.94rem,4.1vw,3.35rem)}
+.memory h2 {font-size:clamp(1.45rem,2.65vw,2.05rem);margin:4px 0 16px}
+.memory h3 {font-size:1.2rem;margin:0 0 9px}
+.memory .tag {color:var(--teal);font-size:.83rem;font-weight:700;letter-spacing:.025em;display:flex;align-items:center;gap:10px}
+.memory .tag:before {content:"";width:22px;height:3px;background:#bd7c19}
+.mast {padding:clamp(25px,4vw,45px) 0 24px}
+.mast .tag {margin-bottom:8px}
+.mast p:last-child {max-width:54rem;margin-top:14px;color:#294961;font-size:clamp(1.06rem,1.7vw,1.22rem);text-wrap:pretty}
+.memory picture,.memory img {display:block;width:100%;height:auto}
+.memory figure img {border-radius:12px;border:1px solid #c2d2df;aspect-ratio:1440/974}
+.memory figcaption {display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:14px;font-size:.95rem;color:#385670}
+.memory figcaption p {max-width:46rem}
+.downloads {flex-shrink:0;gap:8px}
+.downloads a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 14px;border-radius:7px;border:1px solid #90a6ba;color:var(--navy);font-weight:700;text-decoration:none}
+.downloads a:first-child {background:var(--navy);color:#fff;border-color:var(--navy)}
+.downloads a:hover {background:#075c68;color:white}
+.memory section {border-top:2px solid var(--navy);padding-top:23px;margin-top:clamp(36px,5vw,64px)}
+.memory .sub {color:#39556c;max-width:54rem;margin-top:10px}
+.memory dl {margin-top:23px;border-bottom:1px solid var(--rule)}
+.memory dl>div {display:grid;grid-template-columns:1fr 2.25fr 1.1fr;gap:12px 25px;padding:19px 6px;border-top:1px solid var(--rule);align-items:start}
+.memory dt {font-weight:700}
+.memory dt span {display:block;font-size:.85rem;letter-spacing:.005em;color:var(--teal)}
+.memory dd {margin:0}
+.memory dd:last-child {color:#3d5c71;font-size:.95rem}
+.memory sup {font-size:.76em;line-height:1}
+.detail-grid {display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,3vw,45px);margin-top:24px}
+.memory .experiment {background:#0a2444;color:#eef6ff;padding:clamp(20px,3vw,32px);border-radius:13px}
+.experiment h3 {color:#78efda}
+.experiment strong {color:#ffdb86}
+.memory .experiment p+p {margin-top:15px}
+.memory .formula {font:700 1.35rem/1.3 Georgia,serif;color:var(--teal);margin:8px 0}
+.memory .hypothesis {margin-top:16px;padding-top:16px;border-top:1px dashed #a8b9c7}
+.memory .hypothesis strong {color:#864908}
+.memory .practice {background:#e6f1f0;border-top:3px solid var(--teal);padding:clamp(18px,3vw,34px)}
+.memory fieldset {border:0;padding:0;margin:10px 0 16px;min-width:0}
+.memory legend {padding:0;margin-bottom:14px}
+.memory input {position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%)}
+.memory label {border:1px solid #809cab;border-radius:6px;background:white;color:var(--navy);display:inline-flex;align-items:center;cursor:pointer;min-height:46px;padding:8px 16px;margin:0 5px 8px 0;font-weight:700}
+.memory label:hover {border-color:var(--teal)}
+.memory input:focus-visible+label {outline:3px solid #0e6189;outline-offset:3px}
+.memory input:checked+label {background:var(--teal);color:white;border-color:var(--teal)}
+.memory input:checked+label::before {content:'✓';padding-right:6px}
+.memory .answer {margin-top:10px;background:white;border-left:4px solid var(--teal);padding:18px 22px;display:none}
+#current:checked~.answers #case-current,#past:checked~.answers #case-past,#missing:checked~.answers #case-missing {display:block}
+.memory .answer h3 {font-size:1.12rem}
+.memory .ref-list {list-style:decimal-leading-zero;padding:0 0 0 36px;margin:0;line-height:1.5}
+.memory .ref-list li {padding:10px 0 10px 6px;color:#3a5871}
+.memory .ref-list li::marker {font-weight:700;color:var(--teal)}
+.memory .ref-list li:target {background:#fff1c6}
+.memory .ref-list a {font-weight:600}
+.memory .related {border-top:1px solid var(--rule);padding-top:18px;margin-top:30px}
+@media(max-width:960px) {
+  .memory figcaption {align-items:flex-start;flex-direction:column}
+  .memory dl>div {grid-template-columns:minmax(138px,1fr) 2fr;gap:6px 20px}
+  .memory dd:last-child {grid-column:2}
+}
+@media(max-width:760px) {
+  .memory {font-size:1rem}
+  .memory,.header-inner {width:calc(100% - 32px)}
+  .header-inner {height:64px}
+  .memory nav {gap:0 16px;padding-block:6px;font-size:.87rem}
+  .memory nav a:first-child {margin-right:0}
+  .memory figure picture {max-width:490px;margin-inline:auto}
+  .memory figure img {aspect-ratio:480/1536}
+  .detail-grid {grid-template-columns:1fr}
+  .memory label {padding:8px 11px;font-size:.94rem}
+  .memory .answer {padding:16px}
+}
+@media(max-width:540px) {
+  .memory dl>div {display:block;padding:18px 0}
+  .memory dt {font-size:1.08rem;margin-bottom:6px}
+  .memory dt span {display:inline;margin-left:8px}
+  .memory dd:last-child {margin-top:6px}
+  .memory .related {display:grid;gap:0}
+  .brand small {letter-spacing:0}
+}
+@media(max-width:369px) {
+  .brand small {display:none}
+  .memory label {display:flex;justify-content:center;margin-right:0}
+}
+@media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
+@media print {
+  body {background:white}
+  .memory {width:100%;font-size:10.5pt;padding:0}
+  .site-header,.skip-link,.memory nav,.downloads,.memory fieldset label,.memory input,.related {display:none}
+  .memory figure,.memory dl>div,.detail-grid,.memory .answer,.memory .ref-list li {break-inside:avoid}
+  .memory figure picture {max-width:none}
+  .memory figure img {aspect-ratio:1440/974}
+  .memory .answer {display:block}
+  .memory .experiment {border:1px solid #bed0db;background:white}
+  .memory .experiment,.experiment h3,.experiment strong,.memory .experiment a {color:#102a43!important}
+  .memory h2 {break-after:avoid}
+}
