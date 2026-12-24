@@ -218,6 +218,9 @@
     add('trend-korea','./ai-learning/trend-korea/','트렌드 코리아 2009–2027 소비 트렌드 분석','Trend Korea 2009–2027 consumer trends','김난도 트렌드코리아 소비트렌드 키워드 안목자본 휴먼엣지 권태사회 라이프 ROI 해봄경제 바이브 워킹 저장인류 190개 Rando Kim Nan Do Kim Alpha Sheep human edge taste capital vibe working consumer trends','2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 데이터셋 dataset');
     add('report','./ai-learning/state-of-ai/','State of AI Report 동향 분석','State of AI Report trends','인공지능 동향 연차 보고서 트렌드 trends annual report','AI 연구');
     add('rag','./ai-learning/#llm-rag-lab','RAG 문서 검색 실습','RAG retrieval exercise','근거 검토 문서검색 검색증강생성 retrieval augmented generation evidence','AI 실습 LLM');
+    add('ai-safety-map','./ai-learning/ai-safety-map/','AI 안전성 연구 동향 · 논문 12,987편','AI safety research · 12,987 papers',
+      '인공지능 안전성 AI 안전 연구지도 AI 안전성 논문 12987편 14개 분야 LLM 안전성 환각 사실성 적대적 강건성 목표 정렬 분포 외 탐지 The shape of AI safety Altun',
+      '에이전트 안전 OOD RLHF 답변 보류 LLM safety survey hallucination factuality adversarial robustness alignment uncertainty');
     add('research','./ai-learning/#ai-research','AI 연구 브리프','AI research briefs','논문 인공지능 연구 동향 AI papers research','AI 보고서 자료');
     if (!en) {
       add('stanford-hai','./ai-learning/stanford-hai/','Stanford HAI 워크숍 · AI 안전성 평가와 감사','Building Credible AI Safety Evaluation and Auditing','스탠퍼드 스탠포드 스탠퍼드대 HAI 워크숍 워크샵 보고서 인포그래픽 AI 신뢰성 표준 독립 평가 조사 실증 인증 인정 신뢰도 PACT AI trustworthiness reliability workshop','ISO/IEC 42001 42005 42006 17025 24028 25059 23894 42119-2 AIMS 심사 증거');
