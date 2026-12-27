@@ -208,6 +208,8 @@
     add('ai','./ai-learning/','인공지능 기술 연결도','AI learning hub','인공지능 학습 AI기술 머신러닝 딥러닝 machine learning deep learning','AI 연구');
     add('ai-history','./ai-learning/#ai-history','인공지능 발전 연표','History of AI','AI 발전연표 AI 역사 타임라인 AI timeline');
     add('turing-1950','./ai-learning/#turing-1950','1950년 튜링 시험 · 모방 게임','1950 Turing test · The imitation game','앨런 튜링 튜링 테스트 튜링테스트 튜링시험 모방게임 Alan Turing Computing Machinery and Intelligence');
+    add('ai-winter-1','./ai-learning/#ai-winter-1','1차 인공지능 겨울 · 전문가 시스템','First AI winter · Expert systems','1차 AI 겨울 인공지능의 겨울 AI winter 1970s 라이트힐 R1 해결책 연구비 위축 Lighthill');
+    add('ai-winter-2','./ai-learning/#ai-winter-2','2차 인공지능 겨울 · 통계적 기계학습','Second AI winter · Statistical learning','2차 AI 겨울 인공지능의 겨울 AI winter 1980s 1990s 통계적 기계번역 해결책 규칙 유지비 machine translation');
     add('agi-1997','./ai-learning/#agi-1997','AGI · 범용인공지능의 의미와 초기 용례','AGI · Artificial general intelligence and its origins',
       '1997 범용 인공지능 범용 AI 인공일반지능 일반인공지능 AGI란 뜻 정의 용어 유래 마크 구브루드 Mark Gubrud general AI meaning definition origins','AGI 역사 발전연표 history timeline');
     add('agi-2024','./ai-learning/#agi-2024','AGI 평가 · 성능과 범용성','AGI assessment · Performance and generality',
@@ -419,7 +421,7 @@
     group('credentials','심사원 등록과 역량','Auditor registration and skills','register codes audit-roles auditor-competence auditor-cpd');
     group('systems','국방품질과 해외인증','Defence quality and certification','dqms overseas-certification');
     root('인공지능과 RSI','Artificial intelligence and RSI');
-    group('history','AI 발전 연표 · 튜링 시험, AGI, 피지컬 AI','AI history · Turing test, AGI and physical AI','ai ai-history turing-1950 agi-1997 physical-ai-2023 agi-2024 physical-ai-2025 agi-2026');
+    group('history','AI 발전 연표 · 튜링 시험부터 피지컬 AI까지','AI history · From the Turing test to physical AI','ai ai-history turing-1950 ai-winter-1 ai-winter-2 agi-1997 physical-ai-2023 agi-2024 physical-ai-2025 agi-2026');
     group('learning','지도·비지도·강화학습','Machine learning','ml-dataset ml-clustering rl-taxonomy rl-rsi');
     group('models','생성형 AI와 피지컬 AI','Generative and physical AI','attention-paper rag ai-memory physical-ai');
     group('rsi','재귀적 자기개선(RSI)','Recursive self-improvement','rsi rsi-architecture rsi-controls rsi-approval rsi-audit');
