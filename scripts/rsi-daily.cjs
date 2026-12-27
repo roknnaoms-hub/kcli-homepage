@@ -3,7 +3,7 @@
 // Standard output is the evaluation record. --write updates one local JSON only on acceptance.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const {valid, rank, labels, catalogue, defaults} = require('../js/topic-search.js');
+const {ontology, valid, rank, labels, catalogue, defaults} = require('../js/topic-search.js');
 const {checkLayout,searchFailures} = require('./check-home-policy.cjs');
 const config = 'js/topic-weights.json';
 const read = name => fs.readFileSync(name, 'utf8');
@@ -144,7 +144,7 @@ function validateState(s) {
   }
 }
 function build(full) {
-  const corpus={};
+  const corpus={}, hierarchy={};
   const map=read('sitemap.xml');
   const checked=new Set();
   for(const lang of languages) {
@@ -155,6 +155,29 @@ function build(full) {
     assert(html.includes('css/topic-search.css?') && html.includes('name="viewport"'));
     const anchors=labels(main);
     const docs=catalogue(en,anchors);
+    const {roots,groups}=ontology(en);
+    const seen=new Set();
+    let edges=0;
+    assert.equal(new Set(roots.map(r=>r.title)).size,roots.length);
+    for(const root of roots) {
+      assert(root.title.trim() && root.children.length);
+      for(const group of root.children) {
+        assert(group.title.trim() && group.ids.length && group.related.length,group.id);
+        assert.equal(new Set(group.related).size,group.related.length);
+        for(const id of group.ids) {
+          assert(!seen.has(id),lang+' duplicate parent for '+id);
+          seen.add(id);
+        }
+        for(const key of group.related) {
+          assert(key!==group.id && groups.get(key)?.related.includes(group.id),group.id+' invalid relation '+key);
+          edges++;
+        }
+      }
+    }
+    assert.deepEqual(seen,new Set(docs.map(d=>d.id)),lang+' catalogue and hierarchy differ');
+    assert(roots.findIndex(r=>r.children.includes(groups.get('strategy'))) <
+      roots.findIndex(r=>r.children.includes(groups.get('sun'))));
+    hierarchy[lang]={roots:roots.length,concepts:groups.size,resources:seen.size,relations:edges/2};
     const readingPage=en ? (full ? read('en/reading/index.html') : null) : html;
     checkLayout(lang,html,readingPage,docs);
     const queriesByText=new Map();
@@ -196,7 +219,7 @@ function build(full) {
   }
   const defaultFailures=searchFailures(corpus,defaults,needs);
   assert(!defaultFailures.length,'Default search · '+defaultFailures.join(', '));
-  return {corpus,checked:checked.size};
+  return {corpus,hierarchy,checked:checked.size};
 }
 function score(corpus,set,w,langs=languages) {
   let rr=0, top=0, hit=0, count=0;
@@ -303,7 +326,7 @@ if(require.main===module) {
   const raw=read(config),state=JSON.parse(raw);
   validateState(state);
   const full=process.argv.includes('--full');
-  const {corpus,checked}=build(full);
+  const {corpus,checked,hierarchy}=build(full);
   // Block an update before any weight write if a training or enquiry path breaks.
   const trainingEnquiries=require('./check-training-fit.cjs')(full);
   const currentFailures=searchFailures(corpus,state.weights,needs);
@@ -318,6 +341,6 @@ if(require.main===module) {
     assert.equal(raw,read(config));
     fs.writeFileSync(config,JSON.stringify(next)+'\n');
   }
-  console.log(JSON.stringify({full,checked,trainingEnquiries,policyQueries:needs.length*languages.length,topics:languages.map(l=>corpus[l].length),fallback:{n:fallback.n,top:fallback.top,hit:fallback.hit},...record},null,2));
+  console.log(JSON.stringify({full,checked,hierarchy,trainingEnquiries,policyQueries:needs.length*languages.length,topics:languages.map(l=>corpus[l].length),fallback:{n:fallback.n,top:fallback.top,hit:fallback.hit},...record},null,2));
 }
 module.exports={build,gate,score,train,check,optimize,validateState};

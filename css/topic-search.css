@@ -77,3 +77,22 @@
   .training-plan .plan-hours { font-size: .86rem; }
   .training-plan { font-size: .87rem; }
 }
+
+#topic-tree {max-width:30rem;margin-top:12px;font-size:.94rem;line-height:1.5;text-align:left;color:var(--navy);overflow-wrap:anywhere}
+#topic-tree>details {background:white;border-radius:12px;border:1px solid #bdcdd8}
+#topic-tree summary {display:flex;align-items:center;gap:9px;min-height:46px;padding:9px 12px;cursor:pointer;font-weight:700;list-style:none}
+#topic-tree summary::-webkit-details-marker {display:none}
+#topic-tree summary::before {content:'+';font-size:1.2rem}
+#topic-tree details[open]>summary::before {content:'−'}
+#topic-tree summary small {margin-left:auto;font-size:.8rem;font-weight:500;font-variant-numeric:tabular-nums}
+#topic-tree>details>summary {background:var(--navy-2);color:white;border-radius:10px}
+#topic-tree>details>summary::before {color:var(--lime)}
+#topic-tree details details {border-top:1px solid #e1e8ee}
+#topic-tree details details details {margin-left:14px;border-left:2px solid #adc5d6}
+#topic-tree details details[open]>summary,#topic-tree details details summary:hover {background:#edf5fa;color:#104975}
+#topic-tree a {display:block;padding:11px 16px;min-height:44px;border-top:1px solid #edf1f5}
+#topic-tree a:hover {text-decoration:underline}
+#topic-tree div {display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:12px;font-size:.82rem;color:#465f74}
+#topic-tree button {background:white;color:#17496c;border:1px solid #adc5d6;border-radius:8px;cursor:pointer;min-height:44px;padding:6px 9px}
+#topic-tree :focus-visible {outline:3px solid #d49214;outline-offset:-3px}
+.topic-links a small {display:block;color:#496178;font-weight:500;margin-bottom:4px}

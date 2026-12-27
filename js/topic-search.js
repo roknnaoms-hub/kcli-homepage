@@ -384,8 +384,123 @@
     return hits.sort((a,b) => b.score - a.score).slice(0,5);
   }
 
+  // Each resource has one primary parent. Related concepts are symmetric, non-hierarchical links.
+  function ontology(en) {
+    const roots = [];
+    const groups = new Map();
+    const root = (ko, english) => roots.push({title:en ? english : ko, children:[]});
+    function group(id,ko,english,ids) {
+      if (groups.has(id)) throw Error('Duplicate concept '+id);
+      const node = {id,title:en ? english : ko,ids:ids.split(' '),related:[]};
+      roots.at(-1).children.push(node);
+      groups.set(id,node);
+    }
+    root('ISO 교육과 수강','ISO training');
+    group('fit','목적별 과정 선택','Choose a course','training-fit fit-public fit-career fit-auditor courses path-finder');
+    group('roles','직무별 활용','Professional roles','iso-jobs iso-agent iso-supervisor iso-safety military-pdca'+(en?'':' agent'));
+    group('classroom','강의실·일정·수료','Classroom and schedules','login class certificate fees contact handbooks resources');
+    group('workshop','2027 교육과 모의심사','2027 workshops','safety-2027 safety-core safety-tasks safety-case');
+    root('ISO 표준과 적용 사례','ISO standards and cases');
+    group('guide','표준 조항과 심사 지침','Clauses and guidance','clauses s19011 iso-19011-guide iso-19011-visuals path-evidence');
+    group('quality','9001 품질경영','9001 Quality','c9001 s9001 iso-9001-visuals turtle-diagram iso-9001-competence iso-9001-concession iso-9001-performance path-repeat-claims');
+    group('environment','14001 환경경영','14001 Environment','c14001 s14001 path-energy');
+    group('safety','45001 안전보건','45001 Health and safety','c45001 s45001 case path-near-miss');
+    group('continuity','22301 업무연속성','22301 Continuity','c22301 s22301 path-continuity');
+    group('security','27001 정보보호','27001 Information security','c27001 s27001 path-access-review');
+    group('privacy','27701 개인정보','27701 Privacy','c27701 s27701 path-privacy');
+    group('aims','42001 인공지능경영','42001 AI management','c42001 s42001 ai-management path-ai-review');
+    group('sdg','53001 지속가능발전','53001 Sustainability','c53001 s53001 esg path-impact');
+    root('심사 실무와 자격','Auditing and qualifications');
+    group('principles','용어와 원칙','Terms and principles','audit-glossary audit-principles principles-comparison quality-principles');
+    group('audit','심사 계획부터 발견사항까지','Planning and evidence','audit-procedure audit-time audit-information audit-sampling audit-findings');
+    group('credentials','심사원 등록과 역량','Auditor registration and skills','register codes audit-roles auditor-competence auditor-cpd');
+    group('systems','국방품질과 해외인증','Defence quality and certification','dqms overseas-certification');
+    root('인공지능과 RSI','Artificial intelligence and RSI');
+    group('history','AI 발전과 AGI','AI milestones and AGI','ai ai-history agi-1997 agi-2024 agi-2026');
+    group('learning','지도·비지도·강화학습','Machine learning','ml-dataset ml-clustering rl-taxonomy rl-rsi');
+    group('models','생성형 AI와 피지컬 AI','Generative and physical AI','attention-paper rag ai-memory physical-ai');
+    group('rsi','재귀적 자기개선(RSI)','Recursive self-improvement','rsi rsi-architecture rsi-controls rsi-approval rsi-audit');
+    group('trust','AI 안전성과 거버넌스','AI safety and governance','ai-governance ai-safety-map ai-pdca'+(en?'':' stanford-hai'));
+    group('research','연구와 산업 동향','Research and industry','research report undercurrents'+(en?'':' science effort papers'));
+    root('온톨로지와 지식관리','Ontology and knowledge management');
+    group('ontology','지식표현과 지식그래프','Knowledge representation','graph open-world'+(en?'':' ontology-basics ontology hanbit-vibration'));
+    group('data','조직 지식과 데이터 준비','Organizational knowledge and data','organizational-knowledge ready');
+    group('planning','정보화 기획과 투자','IT planning and investment','ai-planning investment');
+    root('품질개선과 경영전략','Quality improvement and strategy');
+    group('improve','PDCA와 린 6시그마','PDCA and Lean Six Sigma','quality-pdca iso-lean-six-sigma lean-six-sigma-tools');
+    group('strategy','경영전략 실습과 환경분석','Strategy exercises and analysis','strategy strategy-service strategy-case strategy-handover swot-analysis pestle-analysis');
+    group('policy','경제정책과 트렌드','Economy and trends','economy-2027 growth-2027 trend-korea');
+    root('인문학 선택 읽기','Optional humanities');
+    group('books','사고와 변화','Thinking and change','after-change think-like-the-greats classic-library');
+    const series = (key,n) => Array.from({length:n},(_,i)=>key+'-'+String(i+1).padStart(2,'0')).join(' ');
+    group('sun','손자병법 13편','The Art of War','suntzu book-suntzu '+series('chapter',13));
+    group('tactics','병법36계','Thirty-Six Stratagems','stratagems '+series('stratagem',36));
+    root('연구원 소개','About KCLI');
+    group('institute','운영방침·목표·실적','Policies, goals and history','policies goals history faq');
+    for (const pair of [
+      'fit roles','classroom workshop','guide audit','quality improve','environment sdg','safety workshop',
+      'continuity security','security privacy','aims trust','principles guide','credentials roles','systems quality',
+      'history research','learning rsi','models ontology','rsi trust','ontology data','planning strategy',
+      'policy research','books strategy','sun tactics','institute improve','data planning','audit rsi'
+    ]) {
+      const [a,b]=pair.split(' ');
+      groups.get(a).related.push(b);
+      groups.get(b).related.push(a);
+    }
+    return {roots,groups};
+  }
+
+  function browse(en,docs,box,linkFor) {
+    const {roots,groups}=ontology(en);
+    const byId=new Map(docs.map(d=>[d.id,d]));
+    const paths=new Map(), panels=new Map();
+    function panel(parent,label,count) {
+      const item=document.createElement('details');
+      const title=document.createElement('summary');
+      title.textContent=label;
+      const badge=document.createElement('small');
+      badge.textContent=count;
+      title.append(badge);
+      item.append(title);
+      parent.append(item);
+      return item;
+    }
+    const nav=document.createElement('nav');
+    nav.id='topic-tree';
+    const name=en?'Browse by topic':'주제별 찾아보기';
+    nav.setAttribute('aria-label',name);
+    const tree=panel(nav,name,docs.length);
+    for(const root of roots) {
+      const branch=panel(tree,root.title,root.children.reduce((n,g)=>n+g.ids.length,0));
+      for(const g of root.children) {
+        const leaf=panel(branch,g.title,g.ids.length);
+        panels.set(g.id,leaf);
+        for(const id of g.ids) {
+          paths.set(id,root.title+' › '+g.title);
+          if(byId.has(id)) leaf.append(linkFor(byId.get(id)));
+        }
+        const more=document.createElement('div');
+        more.textContent=en?'Related':'관련 주제';
+        for(const key of g.related) {
+          const button=document.createElement('button');
+          button.type='button';
+          button.textContent=groups.get(key).title;
+          button.onclick=()=>{
+            const next=panels.get(key);
+            next.parentElement.open=next.open=true;
+            next.firstElementChild.focus({preventScroll:true});
+            next.firstElementChild.scrollIntoView({block:'center'});
+          };
+          more.append(button);
+        }
+        leaf.append(more);
+      }
+    }
+    box.after(nav);
+    return paths;
+  }
   if (typeof module === 'object' && module.exports) {
-    module.exports = { valid, defaults, catalogue, labels, rank };
+    module.exports = { valid, defaults, catalogue, labels, rank, ontology };
     return;
   }
   const box = document.getElementById('topic-search');
@@ -490,6 +605,7 @@
       firstQuestion.after(discussion);
     }
   }
+  const paths=browse(en,docs,box,linkFor);
   let weights = defaults;
   function hide() {
     results.hidden = true;
@@ -502,7 +618,15 @@
     const hits = rank(docs, field.value, weights);
     results.replaceChildren();
     shortcuts.hidden = true;
-    for (const hit of hits) results.append(linkFor(hit));
+    for (const hit of hits) {
+      const link=linkFor(hit);
+      const label=document.createElement('div');
+      const path=document.createElement('small');
+      path.textContent=paths.get(hit.id);
+      label.append(path,hit.title);
+      link.replaceChildren(label);
+      results.append(link);
+    }
     if (!hits.length) {
       const tip = document.createElement('span');
       tip.textContent = en ? 'No results. Try a standard number or a shorter term.' : '검색 결과가 없습니다. 규격 번호나 짧은 주제어를 입력해 주세요.';
