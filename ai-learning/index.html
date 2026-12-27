@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="인공지능 발전 연표에서 범용인공지능(AGI) 연구의 흐름을 살펴봅니다. 기술 연결도를 따라 머신러닝, 딥러닝, LLM, RAG, 에이전트와 ISO/IEC 42001의 관계를 익히고 데이터 분석과 문서 검색을 실습합니다.">
+  <meta name="description" content="인공지능 발전 연표에서 피지컬 AI와 범용인공지능(AGI) 연구의 흐름을 살펴봅니다. 기술 연결도를 따라 머신러닝, 딥러닝, LLM, RAG, 에이전트와 ISO/IEC 42001의 관계를 익히고 데이터 분석과 문서 검색을 실습합니다.">
   <link rel="canonical" href="https://roknnaoms-hub.github.io/kcli-homepage/ai-learning/">
   <link rel="icon" type="image/svg+xml" href="../assets/kcli-mark.svg">
   <title>인공지능 첨단기술 | AI 기술 연결도·발전 연표·ISO/IEC 42001 | KCLI</title>
@@ -139,10 +139,12 @@
 
       <section id="ai-history" class="ai-history" aria-labelledby="history-title">
         <h2 id="history-title">인공지능 발전 연표</h2>
-        <p class="ml-intro">지식을 규칙으로 표현하던 연구에서 데이터 학습, 언어 생성, 외부 도구 사용으로 연구 주제가 넓어졌습니다. 주요 연구와 표준이 각각 어떤 문제를 다뤘는지 살펴보세요.</p>
-        <nav class="ai-management-links" aria-label="범용인공지능 연구 연표 바로가기">
+        <p class="ml-intro">지식을 규칙으로 표현하던 연구에서 데이터 학습, 언어 생성, 외부 도구 사용과 로봇 제어로 연구 주제가 넓어졌습니다. 주요 연구와 표준이 각각 어떤 문제를 다뤘는지 살펴보세요.</p>
+        <nav class="ai-management-links" aria-label="AGI와 피지컬 AI 연표 바로가기">
           <a class="auditor-inline-link" href="#agi-1997">1997 · AGI의 의미</a>
+          <a class="auditor-inline-link" href="#physical-ai-2023">2023 · 피지컬 AI RT-2</a>
           <a class="auditor-inline-link" href="#agi-2024">2024 · 성능과 범용성</a>
+          <a class="auditor-inline-link" href="#physical-ai-2025">2025 · 피지컬 AI 로봇 제어</a>
           <a class="auditor-inline-link" href="#agi-2026">2026 · 10가지 인지 능력</a>
         </nav>
         <ol class="milestones">
@@ -160,6 +162,7 @@
           <li><time datetime="2017">2017</time><div><h3>Transformer가 문맥의 관계를 학습하다</h3><p>기계번역 연구에서 어텐션을 중심으로 한 구조를 제안했습니다. 오늘날 여러 대규모 언어모델이 이 구조를 활용합니다. <a href="https://arxiv.org/abs/1706.03762">Transformer 논문</a> · <a href="./attention-is-all-you-need/">논문 해설과 계산 실습</a></p></div></li>
           <li><time datetime="2020">2020</time><div><h3>RAG가 검색과 생성을 결합하다</h3><p>외부 문서에서 찾은 정보를 생성 모델에 제공해 지식이 필요한 질문에 답하는 방법을 연구했습니다. <a href="https://arxiv.org/abs/2005.11401">RAG 논문</a></p></div></li>
           <li><time datetime="2022">2022</time><div><h3>언어모델이 도구를 쓰고 결과를 관찰하다</h3><p>ReAct 연구는 모델이 외부 환경에서 얻은 정보를 다음 판단과 행동에 반영하는 방법을 제시했습니다. <a href="https://arxiv.org/abs/2210.03629">ReAct 논문</a></p></div></li>
+          <li id="physical-ai-2023"><time datetime="2023-07-28">2023</time><div><h3>피지컬 AI · 말과 영상을 로봇 행동으로</h3><p>Google DeepMind의 RT-2는 웹 자료와 로봇 시연 데이터로 학습한 시각·언어·행동(VLA) 모델입니다. 카메라 영상과 작업 지시를 입력받아 로봇 팔과 집게를 어떻게 움직일지 출력합니다. <a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/">RT-2 연구 소개</a></p></div></li>
           <li><time datetime="2023">2023</time><div><h3>AI 운영을 위한 경영시스템 표준 발행</h3><p>ISO/IEC 42001은 조직이 AI 경영시스템을 수립·운영하고 지속적으로 개선하기 위한 요구사항을 제시했습니다. <a href="https://www.iso.org/standard/42001">ISO 표준 안내</a></p></div></li>
           <li id="agi-2024">
             <time datetime="2024-07">2024</time>
@@ -169,6 +172,7 @@
             </div>
           </li>
           <li><time datetime="2024">2024</time><div><h3>AI와 외부 도구의 연결 방식을 공유하다</h3><p>MCP가 공개되면서 AI 애플리케이션이 공통 규약을 통해 자료와 도구를 연결하는 방법이 제시됐습니다. <a href="https://www.anthropic.com/news/model-context-protocol">MCP 발표</a></p></div></li>
+          <li id="physical-ai-2025"><time datetime="2025-03-12">2025</time><div><h3>피지컬 AI · 작업 중 변화에 대응하는 로봇</h3><p>Google DeepMind는 Gemini Robotics가 작업 도중 물체의 위치나 사람의 지시가 바뀌면 동작을 조정하는 모습을 공개했습니다. <a href="https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/">Gemini Robotics</a></p><p>같은 해 UC Berkeley 연구진은 시뮬레이션에서 학습한 보행 정책을 실제 휴머노이드에 적용했습니다. <a href="./physical-ai/">버클리 로봇의 보행 원리와 심사 실습</a></p></div></li>
           <li id="agi-2026">
             <time datetime="2026-03-17">2026</time>
             <div>

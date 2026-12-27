@@ -211,6 +211,8 @@
       '1997 범용 인공지능 범용 AI 인공일반지능 일반인공지능 AGI란 뜻 정의 용어 유래 마크 구브루드 Mark Gubrud general AI meaning definition origins','AGI 역사 발전연표 history timeline');
     add('agi-2024','./ai-learning/#agi-2024','AGI 평가 · 성능과 범용성','AGI assessment · Performance and generality',
       '2024 ICML Levels of AGI Morris 모리스 수준 단계 평가 기준 범용인공지능 general intelligence capabilities');
+    add('physical-ai-2023','./ai-learning/#physical-ai-2023','피지컬 AI 연표 · RT-2','Physical AI timeline · RT-2','시각 언어 행동 VLA RT2 vision language action');
+    add('physical-ai-2025','./ai-learning/#physical-ai-2025','피지컬 AI 연표 · Gemini Robotics','Physical AI timeline · Gemini Robotics','로봇 제어 휴머노이드 robot control humanoid');
     add('agi-2026','./ai-learning/#agi-2026','AGI 연구 · 10가지 인지 능력','AGI research · Ten cognitive abilities',
       '2026 구글 딥마인드 10가지 인지능력 학습 기억 추론 범용인공지능 Google DeepMind cognitive framework memory reasoning');
     add('rsi','./ai-learning/rsi/','RSI · 재귀적 자기개선과 AI 거버넌스','RSI governance · Recursive self-improvement','RSI 자기개선 감독 AI governance','인공지능 research');
@@ -416,7 +418,7 @@
     group('credentials','심사원 등록과 역량','Auditor registration and skills','register codes audit-roles auditor-competence auditor-cpd');
     group('systems','국방품질과 해외인증','Defence quality and certification','dqms overseas-certification');
     root('인공지능과 RSI','Artificial intelligence and RSI');
-    group('history','AI 발전과 AGI','AI milestones and AGI','ai ai-history agi-1997 agi-2024 agi-2026');
+    group('history','AI 발전 연표 · AGI와 피지컬 AI','AI history · AGI and physical AI','ai ai-history agi-1997 physical-ai-2023 agi-2024 physical-ai-2025 agi-2026');
     group('learning','지도·비지도·강화학습','Machine learning','ml-dataset ml-clustering rl-taxonomy rl-rsi');
     group('models','생성형 AI와 피지컬 AI','Generative and physical AI','attention-paper rag ai-memory physical-ai');
     group('rsi','재귀적 자기개선(RSI)','Recursive self-improvement','rsi rsi-architecture rsi-controls rsi-approval rsi-audit');
