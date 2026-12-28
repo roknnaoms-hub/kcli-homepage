@@ -227,6 +227,8 @@
       '위험 등급 승인권한 작업절차 인간 감독 후속 모델 7 steps risk levels human oversight successor model');
     add('rsi-audit','./ai-learning/rsi/#audit','RSI 심사 질문과 증거 예시','RSI audit questions and evidence',
       '감사 체크리스트 독립 평가 변경 이력 추적성 비상 중단 복구 audit checklist traceability evaluation');
+    add('ml-digits','./ai-learning/digits/','손글씨 숫자 분류기','Handwritten digit classifier',
+      '손글씨 숫자분류 손글씨숫자 인식 필기 이미지 불러오기 지도학습 신경망 실습 handwriting digits image classification');
     add('ml-dataset','./ai-learning/#ml-dataset','지도학습 데이터셋 · 붓꽃 분류','Supervised learning dataset · iris classification',
       '지도 학습 지도학습 붓꽃 분류 데이터 실습 붓꽃 데이터셋 산점도 정답 라벨 iris dataset data exercise scatter plots');
     add('ml-clustering','./ai-learning/#ml-clustering','비지도학습 · 붓꽃 군집분석','Unsupervised learning · iris cluster analysis',

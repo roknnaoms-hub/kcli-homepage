@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>손글씨 숫자 분류기 | KCLI 지도학습 실습</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e4b;background:#f2f6fa;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
+header{background:#102d4e;color:white}nav,main{width:min(960px,92%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{padding:16px 0}nav a{color:white;text-decoration:none}nav a:first-child{font-size:22px;font-weight:900;letter-spacing:2px}
+main{padding:32px 0}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(27px,5vw,40px);letter-spacing:-.05em}h2{font-size:19px}small,b{color:#057269;font-weight:750}p{color:#466079}
+article{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}section,details{background:white;border:1px solid #dae4ed;padding:clamp(15px,3vw,26px);border-radius:18px}
+button{font:inherit;font-weight:650;cursor:pointer;color:#143d63;background:#eef4f9;border:1px solid #d3e1ed;border-radius:10px;min-height:44px;padding:6px 12px}button:hover,button:focus-visible{outline:2px solid teal}#open{background:#086c65;color:white;flex:1}#pad{display:block;width:min(100%,268px);margin:16px auto;border:2px dashed #a9c3d6;border-radius:14px;touch-action:none;cursor:crosshair}
+#examples{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}#examples button{padding:0}section p,details{font-size:14px}#top{background:#e6f6f3;padding:14px 18px;border-radius:12px;margin:16px 0}#pixel{width:78px;image-rendering:pixelated}strong{display:block;color:#05695f;font-size:52px;line-height:1.15}figure{margin:0;text-align:center;font-size:12px}
+#scores div{display:grid;grid-template-columns:20px 1fr 62px;align-items:center;text-align:right;gap:12px;font-size:14px;line-height:2;font-variant-numeric:tabular-nums}i{background:#ecf1f6;border-radius:8px;overflow:hidden}em{display:block;background:#87a8cb;height:10px}#scores .best{color:#05695f;font-weight:bold}.best em{background:#078477}summary{cursor:pointer;font-weight:bold}details p{margin:12px 0 0}a{color:#075d8a}
+@media(max-width:740px){article{grid-template-columns:1fr}main{padding:18px 0}#pad{width:190px}nav{font-size:14px}}
+</style>
+<header><nav><a href="../../">KCLI</a><a href="../#ml-methods">← 지도학습으로 돌아가기</a></nav></header>
+<main>
+<small>AI 실습실　/　지도학습</small>
+<h1>손글씨 숫자 분류기</h1>
+<p>숫자 한 자리를 불러오거나 직접 써 보세요. 획이 달라지면 모델의 판단도 달라질까요?</p>
+<article>
+<section>
+<h2>01　숫자 입력</h2>
+<div class="row"><button id="open">이미지 불러오기</button><button id="clear">지우기</button></div>
+<input id="file" hidden type="file" accept="image/png,image/jpeg,image/webp">
+<canvas id="pad" width="320" height="320" aria-label="숫자 한 자리 그리기 또는 이미지 미리보기"></canvas>
+<p>단색 배경에 쓴 숫자만 잘라 사용하세요. PNG, JPG, WebP 파일은 이 기기에서만 처리합니다.</p>
+<h2>예제 선택</h2><div id="examples"></div>
+</section>
+<section>
+<h2>02　분류 결과</h2>
+<div class="row" id="top"><div aria-live="polite"><b>예측 숫자</b><strong id="answer">–</strong><span id="status">모델 준비 중</span></div><figure><canvas id="pixel" width="12" height="12"></canvas><figcaption>12 × 12 입력</figcaption></figure></div>
+<div id="scores"></div>
+<p>막대는 숫자별 모델 점수입니다. 가장 높은 점수도 실제 정답률을 보장하지 않습니다.</p>
+</section>
+</article>
+<details><summary>모델은 손글씨를 어떻게 구분하나요?</summary>
+<p>배경과 획의 밝기 차이를 구하고 숫자 영역을 잘라 12 × 12 격자에 맞춥니다. 신경망은 144개 밝기 값을 두 은닉층(96개, 48개 뉴런)에 통과시킨 뒤 소프트맥스로 열 개의 점수를 계산합니다.</p>
+<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html">scikit-learn Digits</a>의 앞 1,500개 손글씨를 변형한 자료와 합성 획으로 학습했습니다. 예제는 학습에서 제외한 표본입니다. 숫자가 여러 개이거나 그림자와 무늬가 있으면 잘못 분류할 수 있습니다.</p>
+<p>예제 3과 8의 점수를 비교해 보세요. 직접 쓴 3의 왼쪽 획을 조금씩 닫으면서 8의 점수가 어떻게 변하는지 관찰해 보세요.</p>
+</details></main>
+<script src="lab.js"></script>
+</html>
