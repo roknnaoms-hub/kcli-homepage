@@ -4,6 +4,7 @@ const pad=$('pad'),ctx=pad.getContext('2d',{willReadFrequently:true}),pixel=$('p
 let layers, photo=false, generation=0, pointer=null;
 function report(message,values){
  const best=values?values.indexOf(Math.max(...values)):-1;
+ $('live').textContent=best<0?'숫자를 맞춰 주세요':('예측 '+best+'　·　점수 '+(values[best]*100).toFixed(1)+'%');
  $('answer').textContent=best<0?'–':best;
  $('status').textContent=message;
  if(!values)pixel.clearRect(0,0,12,12);
@@ -13,6 +14,7 @@ function report(message,values){
  }).join('');
 }
 function clearPad(){
+ stopCamera();
  generation++;photo=false;pointer=null;ctx.fillStyle='white';ctx.fillRect(0,0,320,320);
  report(layers?'입력 대기 중':'모델 준비 중');
 }
@@ -25,7 +27,7 @@ function predict(x){
  const peak=Math.max(...x),exp=x.map(v=>Math.exp(v-peak)),sum=exp.reduce((a,b)=>a+b);
  return exp.map(v=>v/sum);
 }
-function classify(){
+function classify(cameraMode=false){
  if(!layers)return;
  const data=ctx.getImageData(0,0,320,320).data;
  const gray=new Float32Array(320*320),edges=[];
@@ -35,6 +37,18 @@ function classify(){
   if(i<320||i>=319*320||i%320===0||i%320===319)edges.push(gray[i]);
  }
  const bg=edges.sort((a,b)=>a-b)[edges.length>>1];
+ if(cameraMode){
+  // Estimate the paper brightness from both side margins of each row.
+  for(let y=0;y<320;y++){
+   const a=y*320;
+   let left=0,right=0;
+   for(let i=0;i<10;i++){left+=gray[a+i]/10;right+=gray[a+319-i]/10;}
+   for(let x=0;x<320;x++){
+    const delta=left+(right-left)*x/319-gray[a+x];
+    gray[a+x]=bg+Math.max(0,delta-24);
+   }
+  }
+ }
  let peak=0;
  for(let i=0;i<gray.length;i++)peak=Math.max(peak,gray[i]=Math.abs(gray[i]-bg));
  let l=320,t=320,r=-1,b=-1,count=0;
@@ -43,6 +57,7 @@ function classify(){
   const x=i%320,y=Math.floor(i/320);
   l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);count++;
  }
+ if(cameraMode&&(peak<38||count<330||b-t<75||count>54000))return report('틀 안에 숫자 하나를 크게 비춰 주세요');
  if(count<50||Math.max(r-l,b-t)<24)return report('숫자를 더 크게 입력하세요');
  const W=r-l+1,H=b-t+1,k=12/Math.max(W,H);
  const w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k));
@@ -68,7 +83,7 @@ function show(img){
  classify();
 }
 $('clear').onclick=clearPad;
-$('open').onclick=()=>$('file').click();
+$('open').onclick=()=>{if(active)clearPad();$('file').click();};
 $('file').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
  clearPad();const id=generation;
@@ -92,11 +107,61 @@ pad.onpointerdown=e=>{
 };
 pad.onpointermove=e=>{if(pointer===e.pointerId){ctx.lineTo(...point(e));ctx.stroke();}};
 pad.onlostpointercapture=e=>{if(pointer===e.pointerId){pointer=null;classify();}};
+const video=$('video'),camera=$('camera'),freeze=$('freeze'),notice=$('notice');
+let active=false,timer,stream,session=0;
+function stopCamera(){
+ session++;active=false;clearInterval(timer);
+ if(stream)stream.getTracks().forEach(track=>track.stop());
+ stream=null;video.srcObject=null;
+ $('feed').hidden=true;pad.hidden=false;freeze.disabled=true;
+ camera.textContent='카메라 켜기 · 실시간 인식';
+ notice.textContent='';
+}
+function frame(){
+ const w=video.videoWidth,h=video.videoHeight;
+ if(!active||!w||!h||video.readyState<2)return;
+ const side=Math.min(w,h)*.72;
+ ctx.drawImage(video,(w-side)/2,(h-side)/2,side,side,0,0,320,320);
+ photo=true;classify(true);freeze.disabled=false;
+}
+camera.onclick=async()=>{
+ if(active){clearPad();return;}
+ clearPad();
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
+  notice.textContent='Chrome에서 HTTPS 실습 페이지를 직접 열거나 이미지 불러오기를 이용하세요.';return;
+ }
+ active=true;const id=session;
+ pad.hidden=true;$('feed').hidden=false;
+ camera.textContent='카메라 끄기';
+ notice.textContent='카메라 사용을 허용해 주세요.';
+ try{
+  const input=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+  if(id!==session){input.getTracks().forEach(t=>t.stop());return;}
+  stream=input;
+  input.getVideoTracks()[0].onended=()=>{
+   if(id===session){clearPad();notice.textContent='카메라 연결이 종료되었습니다.';}
+  };
+  video.srcObject=input;
+  await video.play();
+  if(id!==session)return;
+  notice.textContent='숫자 전체가 초록색 틀 안에 들어오도록 맞춰 주세요. 결과를 고정하면 카메라가 꺼집니다.';
+  frame();timer=setInterval(frame,300);
+ }catch(error){
+  if(id!==session)return;
+  clearPad();
+  notice.textContent=error.name==='NotAllowedError'?'Chrome 사이트 설정과 안드로이드 앱 권한에서 카메라를 허용한 뒤 다시 시도하세요.':error.name==='NotFoundError'?'카메라를 찾을 수 없습니다. 이미지 불러오기를 이용하세요.':'카메라를 열 수 없습니다. 카메라를 사용하는 다른 앱을 닫고 다시 시도하세요.';
+ }
+};
+freeze.onclick=()=>{stopCamera();notice.textContent='마지막 인식 화면을 고정하고 카메라를 껐습니다.';};
+function hideCamera(){if(active)clearPad();}
+window.addEventListener('pagehide',hideCamera);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hideCamera();});
 clearPad();
 $('open').disabled=true;
 fetch('model.json').then(r=>r.json()).then(model=>{
  layers=model.layers.map(([s,w,b])=>[s,new Int8Array(Uint8Array.from(atob(w),c=>c.charCodeAt(0)).buffer),b]);
  $('open').disabled=false;
+ $('camera').disabled=false;
  model.samples.forEach((a,i)=>{
   const btn=document.createElement('button');btn.textContent=i;
   btn.onclick=()=>{
