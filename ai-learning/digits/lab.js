@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const pad=$('pad'),ctx=pad.getContext('2d',{willReadFrequently:true}),pixel=$('pixel').getContext('2d');
-let layers, photo=false, generation=0, pointer=null;
+let layers,previous, photo=false, generation=0, pointer=null;
 function report(message,values){
  const best=values?values.indexOf(Math.max(...values)):-1;
  $('live').textContent=best<0?'숫자를 맞춰 주세요':('예측 '+best+'　·　점수 '+(values[best]*100).toFixed(1)+'%');
@@ -18,11 +18,23 @@ function clearPad(){
  generation++;photo=false;pointer=null;ctx.fillStyle='white';ctx.fillRect(0,0,320,320);
  report(layers?'입력 대기 중':'모델 준비 중');
 }
-function predict(x){
+function logits(x,layers){
  for(const [s,w,b] of layers){
   const y=b.slice();
   for(let i=0;i<x.length;i++)for(let j=0;j<y.length;j++)y[j]+=x[i]*s*w[i*y.length+j];
   x=y.length===10?y:y.map(v=>Math.max(0,v));
+ }
+ return x;
+}
+function predict(input){
+ const a=logits(input,layers),b=logits(input,previous);
+ // Combine the two networks for the 5/6 distinction, preserving other classes.
+ const x=b.slice();
+ if([5,6].includes(b.indexOf(Math.max(...b))) && [5,6].includes(a.indexOf(Math.max(...a)))){
+  const margin=((a[6]-a[5])+(b[6]-b[5]))/2;
+  const top=Math.max(b[5],b[6]);
+  x[5]=top-Math.max(0,margin);
+  x[6]=top+Math.min(0,margin);
  }
  const peak=Math.max(...x),exp=x.map(v=>Math.exp(v-peak)),sum=exp.reduce((a,b)=>a+b);
  return exp.map(v=>v/sum);
@@ -158,8 +170,9 @@ window.addEventListener('pagehide',hideCamera);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hideCamera();});
 clearPad();
 $('open').disabled=true;
-fetch('model.json').then(r=>r.json()).then(model=>{
- layers=model.layers.map(([s,w,b])=>[s,new Int8Array(Uint8Array.from(atob(w),c=>c.charCodeAt(0)).buffer),b]);
+fetch('model.json?v=ensemble1').then(r=>r.json()).then(model=>{
+ const unpack=list=>list.map(([s,w,b])=>[s,new Int8Array(Uint8Array.from(atob(w),c=>c.charCodeAt(0)).buffer),b]);
+ layers=unpack(model.layers);previous=unpack(model.previous);
  $('open').disabled=false;
  $('camera').disabled=false;
  model.samples.forEach((a,i)=>{
