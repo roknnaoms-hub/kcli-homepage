@@ -228,6 +228,7 @@
       '위험 등급 승인권한 작업절차 인간 감독 후속 모델 7 steps risk levels human oversight successor model');
     add('rsi-audit','./ai-learning/rsi/#audit','RSI 심사 질문과 증거 예시','RSI audit questions and evidence',
       '감사 체크리스트 독립 평가 변경 이력 추적성 비상 중단 복구 audit checklist traceability evaluation');
+    add('defense-ai',en?'../ai-learning/defense-ai/':'./ai-learning/defense-ai/','통신이 끊겨도 믿을 수 있는 국방 AI','Reliable offline defense AI (Korean)','국방AI 경량 모델 오프라인 엣지 AI 지도학습 비지도학습 강화학습 장비 정비 신뢰성 인포그래픽');
     add('ml-digits','./ai-learning/digits/','손글씨 숫자 분류기','Handwritten digit classifier',
       '손글씨 숫자분류 손글씨숫자 인식 필기 이미지 불러오기 지도학습 신경망 실습 handwriting digits image classification');
     add('ml-dataset','./ai-learning/#ml-dataset','지도학습 데이터셋 · 붓꽃 분류','Supervised learning dataset · iris classification',
@@ -426,7 +427,7 @@
     group('systems','국방품질과 해외인증','Defence quality and certification','dqms overseas-certification');
     root('인공지능과 RSI','Artificial intelligence and RSI');
     group('history','AI 발전 연표 · 튜링 시험부터 피지컬 AI까지','AI history · From the Turing test to physical AI','ai ai-history turing-1950 ai-winter-1 ai-winter-2 agi-1997 physical-ai-2023 agi-2024 physical-ai-2025 agi-2026');
-    group('learning','지도·비지도·강화학습','Machine learning','ml-dataset ml-clustering rl-taxonomy rl-rsi');
+    group('learning','지도·비지도·강화학습','Machine learning','ml-dataset ml-clustering rl-taxonomy rl-rsi defense-ai');
     group('models','생성형 AI와 피지컬 AI','Generative and physical AI','attention-paper rag ai-memory physical-ai');
     group('rsi','재귀적 자기개선(RSI)','Recursive self-improvement','rsi rsi-architecture rsi-controls rsi-approval rsi-audit');
     group('trust','AI 안전성과 거버넌스','AI safety and governance','ai-governance ai-safety-map ai-pdca'+(en?'':' stanford-hai'));

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>통신이 끊겨도 믿을 수 있는 국방 AI | KCLI 기술 칼럼</title>
+<meta name="description" content="일선 부대의 장비 정비를 예로 들어 경량 AI 모델의 선택과 오프라인 검증 방법을 살펴봅니다.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102540;background:#f1f6f9;font:17px/1.8 system-ui,sans-serif;word-break:keep-all}header{background:#081d37;color:white}nav,main,header div{max-width:1150px;margin:auto;padding:22px 5%}nav{display:flex;gap:24px;align-items:center}nav a{color:white;text-decoration:none}nav a:first-child{font-weight:900;font-size:22px;color:#60efd3}header div{padding-bottom:34px}small{color:#77e6d4;font-weight:700}h1,h2{line-height:1.35;letter-spacing:-.04em}h1{font-size:clamp(31px,4vw,48px);margin:10px 0}main{display:grid;grid-template-columns:1fr 1fr;gap:4%;padding-block:36px}article{grid-column:1;grid-row:1}figure{margin:0}img{width:100%;height:auto;display:block}a{color:#00625e;text-underline-offset:4px}h2{font-size:23px;margin:26px 0 8px}h2:first-child,p{margin-top:0}strong{color:#006660}figcaption{display:flex;justify-content:space-between;padding:12px 0;font-size:16px}li{margin-bottom:8px}ul{padding-left:20px}@media(max-width:800px){main{display:block;padding-top:20px}figure{margin-bottom:24px}}
+</style></head><body>
+<header><nav><a href="../../">KCLI</a><a href="../">AI 학습자료</a></nav><div><small>기술 칼럼　/　2026. 12. 29.</small><h1>통신이 끊겨도 믿을 수 있는 국방 AI</h1>일선 부대를 위한 경량 모델</div></header>
+<main><figure><a href="KCLI_Defense_AI.png"><img src="KCLI_Defense_AI.png" width="1024" height="1536" alt="국방 AI 인포그래픽 원본 열기. 국가 연구와 현장 실무의 역할, 세 가지 학습법과 현장 검증 항목을 본문에서 설명합니다."></a><figcaption><a href="KCLI_Defense_AI.png">원본 확대</a><a href="KCLI_Defense_AI.png" download>인포그래픽 다운로드 (PNG)</a></figcaption></figure>
+<article><h2>통신이 끊긴 정비 현장을 떠올려 봅니다</h2>
+<p>발전기의 진동이 갑자기 커졌습니다. 외부 서버에 연결할 수 없고 단말기 배터리도 부족합니다. 정비 담당자에게 필요한 정보는 어느 부품을 먼저 점검해야 하는지, 그 판단을 얼마나 믿을 수 있는지입니다.</p>
+<p>초거대 언어 모델 연구는 국가 R&amp;D에서 장기적으로 추진하고, 일선 부대에서는 보유 장비로 실행할 수 있는 경량 모델부터 검토하자는 것이 제 생각입니다. 최근 머신러닝의 기본을 다시 공부하는 이유이기도 합니다.</p>
+<h2>정비 업무에 적용해 본 세 가지 학습법</h2>
+<p><strong>지도학습</strong>　진동 기록과 실제 정비 결과를 짝지어 학습하면 새로 측정한 진동에서 고장 유형을 분류할 수 있습니다.</p>
+<p><strong>비지도학습</strong>　고장 기록이 드물다면 평소 진동 패턴에서 벗어나는 구간을 찾습니다. 부하가 달라져도 진동은 변하므로 담당자가 원인을 확인합니다.</p>
+<p><strong>강화학습</strong>　모의환경에서 정비 순서를 바꿔 가며 장비 대기 시간을 줄이는 방법을 학습합니다. 기존 정비 일정과 비교하고 필수 점검 기한을 지키는지도 확인합니다.</p>
+<h2>현장 투입 전에 무엇을 확인할까요?</h2>
+<ul><li>통신을 차단하고 실제 단말기에서 응답 시간과 전력·메모리 사용량을 측정합니다.</li><li>학습에 쓰지 않은 장비의 기록으로 오경보와 놓친 고장을 따로 집계합니다.</li><li>센서 값이 누락되면 판단을 보류하고 담당자에게 수동 점검을 안내하는지 확인합니다.</li></ul>
+<p><strong>경량화는 설계 목표입니다. 신뢰성은 현장에서 검증해야 합니다.</strong></p>
+<a href="../#ml-methods">세 가지 학습법의 원리 살펴보기 →</a></article></main></body></html>
