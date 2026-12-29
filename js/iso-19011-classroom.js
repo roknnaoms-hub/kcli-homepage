@@ -3,13 +3,13 @@ const local = (ko, en) => english ? en : ko;
 const catalogUrl = new URL('../iso-19011-classroom/lessons.json', import.meta.url);
 const lessonLabel = id => local(`${id}교시`, `Lesson ${id}`);
 
-const lessonCount = 12;
+const lessonCount = 10;
 const legacyLessonCount = 14;
 const completionPercent = 90;
 const saveInterval = 2500;
 const storeName = 'progress';
 const statusLabels = {
-  pending: local('영상 준비 중', 'Not published'),
+  pending: local('로그인 후 수강', 'Sign in to study'),
   checking: local('재생 확인 중', 'Checking playback'),
   unavailable: local('상태 확인 필요', 'Unavailable'),
   unwatched: local('미시청', 'Not started'),
@@ -118,7 +118,7 @@ async function loadCatalog() {
   const response = await fetch(catalogUrl, { cache: 'no-cache' });
   if (!response.ok) throw new Error('Failed to load lesson catalog');
   const entries = await response.json();
-  if (!Array.isArray(entries) || ![lessonCount, legacyLessonCount].includes(entries.length)) {
+  if (!Array.isArray(entries) || ![lessonCount, 12, legacyLessonCount].includes(entries.length)) {
     throw new Error('Invalid lesson catalog');
   }
   const catalog = new Map(entries.map(entry => [entry.id, entry]));
@@ -207,7 +207,7 @@ function displayProgress() {
   completedCount.textContent = String(completed);
   completedMeter.value = completed;
   const availableCount = document.getElementById('available-count');
-  const availableText = catalogLoaded ? lessons.filter(lesson => lesson.mediaState === 'ready').length + ' / ' + lessonCount + local('교시 공개', ' lessons available') : local('공개 상태 확인 필요', 'Availability unknown');
+  const availableText = catalogLoaded && lessons.every(item => item.mediaState === 'pending') ? local('온라인 10교시 · 로그인 후 수강', '10 online lessons · Sign in to study') : catalogLoaded ? lessons.filter(lesson => lesson.mediaState === 'ready').length + ' / ' + lessonCount + local('교시 공개', ' lessons available') : local('공개 상태 확인 필요', 'Availability unknown');
   if (availableCount.textContent !== availableText) availableCount.textContent = availableText;
   updateExportState();
 }
@@ -322,8 +322,8 @@ function selectLesson(lesson, moveFocus = false) {
         video.load();
       }
       showPlayerMessage(
-        lesson.mediaState === 'unavailable' ? local(`${lesson.id}교시 영상 확인 필요`, `Lesson ${lesson.id} is unavailable`) : local(`${lesson.id}교시 영상 준비 중`, `Lesson ${lesson.id} has no published preview`),
-        lesson.mediaState === 'unavailable' ? local('잠시 후 다시 접속해 주세요.', 'Please try this lesson again later.') : local('영상이 등록되면 재생할 수 있습니다.', 'The preview will be playable when a video is published.')
+        lesson.mediaState === 'unavailable' ? local(`${lesson.id}교시 영상 확인 필요`, `Lesson ${lesson.id} is unavailable`) : local(`${lesson.id}교시 · 로그인 후 수강`, `Lesson ${lesson.id} · Sign in to study`),
+        lesson.mediaState === 'unavailable' ? local('잠시 후 다시 접속해 주세요.', 'Please try this lesson again later.') : local('강의 목록에서 교시를 선택하면 공식 강의실로 이동합니다.', 'Choose a lesson to open the official classroom.')
       );
     }
     displayProgress();
@@ -339,13 +339,22 @@ function addLessonControls(lesson) {
   lesson.button = item.querySelector('button');
   lesson.listStatus = item.querySelector('.classroom-status');
   item.querySelector('.classroom-lesson-name').textContent = lesson.name;
-  lesson.button.addEventListener('click', () => selectLesson(lesson, true));
+  const openLesson = () => {
+    if (lesson.mediaState !== 'pending') return selectLesson(lesson, true);
+    const url = new URL('https://kcli-iso19011-records.roknaoms.chatgpt.site/classroom');
+    url.searchParams.set('course', '19011');
+    url.searchParams.set('audio', 'ko');
+    url.searchParams.set('lesson', String(lesson.id));
+    if (english) url.searchParams.set('lang', 'en');
+    window.location.assign(url.href);
+  };
+  lesson.button.addEventListener('click', openLesson);
   lessonList.append(item);
 
   const row = recordTemplate.content.cloneNode(true);
   const recordLink = row.querySelector('button');
   recordLink.textContent = lessonLabel(lesson.id);
-  recordLink.addEventListener('click', () => selectLesson(lesson, true));
+  recordLink.addEventListener('click', openLesson);
   lesson.meter = row.querySelector('progress');
   lesson.meter.setAttribute('aria-label', local(`${lesson.id}교시 재생 비율`, `Lesson ${lesson.id} percentage watched`));
   lesson.percent = row.querySelector('.classroom-record-progress span');
