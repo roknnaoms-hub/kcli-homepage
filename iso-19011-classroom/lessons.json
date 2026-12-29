@@ -1,14 +1,62 @@
 [
-  { "id": 1, "title": "", "videoUrl": "" },
-  { "id": 2, "title": "", "videoUrl": "" },
-  { "id": 3, "title": "", "videoUrl": "" },
-  { "id": 4, "title": "", "videoUrl": "" },
-  { "id": 5, "title": "", "videoUrl": "" },
-  { "id": 6, "title": "", "videoUrl": "" },
-  { "id": 7, "title": "", "videoUrl": "" },
-  { "id": 8, "title": "", "videoUrl": "" },
-  { "id": 9, "title": "", "videoUrl": "" },
-  { "id": 10, "title": "", "videoUrl": "" },
-  { "id": 11, "title": "", "videoUrl": "" },
-  { "id": 12, "title": "", "videoUrl": "" }
+  {
+    "id": 1,
+    "title": "심사 지침의 목적과 2026년 개정",
+    "titleEn": "Purpose of the audit guidelines and the 2026 revision",
+    "videoUrl": ""
+  },
+  {
+    "id": 2,
+    "title": "심사 용어와 일곱 가지 심사원칙",
+    "titleEn": "Audit terminology and seven principles of auditing",
+    "videoUrl": ""
+  },
+  {
+    "id": 3,
+    "title": "심사프로그램의 목표와 설계",
+    "titleEn": "Audit programme objectives and design",
+    "videoUrl": ""
+  },
+  {
+    "id": 4,
+    "title": "심사프로그램 이행과 개선",
+    "titleEn": "Implementing and improving the audit programme",
+    "videoUrl": ""
+  },
+  {
+    "id": 5,
+    "title": "개별 심사의 착수와 준비",
+    "titleEn": "Initiating and preparing an audit",
+    "videoUrl": ""
+  },
+  {
+    "id": 6,
+    "title": "한빛정밀 실습과 현장 심사 시작",
+    "titleEn": "Hanbit Precision case study and opening the on-site audit",
+    "videoUrl": ""
+  },
+  {
+    "id": 7,
+    "title": "증거 검증과 심사 결론",
+    "titleEn": "Verifying evidence and drawing audit conclusions",
+    "videoUrl": ""
+  },
+  {
+    "id": 8,
+    "title": "종료회의와 보고, 후속조치",
+    "titleEn": "Closing meeting, reporting and follow-up",
+    "videoUrl": ""
+  },
+  {
+    "id": 9,
+    "title": "심사원과 심사팀의 역량",
+    "titleEn": "Auditor and audit team competence",
+    "videoUrl": ""
+  },
+  {
+    "id": 10,
+    "title": "심사원 평가와 과정 종합",
+    "titleEn": "Auditor evaluation and course review",
+    "videoUrl": ""
+  }
 ]
