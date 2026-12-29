@@ -173,6 +173,7 @@
       '정보시스템 감리원 감리 교육 과업 이행 추적표 시험 결과 시정조치 IT supervision IT supervisor requirements traceability retest','ISO 19011 ISO IEC 27001 보안');
     add('iso-safety','./iso-at-work/#safety','안전관리자 ISO 교육 · 위험성평가와 개선 효과 확인','ISO training for safety managers',
       '산업안전관리자 안전 관리자 교육 안전보건관리자 아차사고 근로자 참여 위험요인 재점검 safety manager occupational health risk assessment','ISO 45001 ISO 19011');
+    add('mgi-2026',en?'../mgi-2026/':'./mgi-2026/','맥킨지 글로벌 연구소(MGI) 2026 주요 연구 10선과 대한민국 대응전략','McKinsey Global Institute 2026 · Ten studies and Korea (Korean)','맥킨지 매킨지 MGI McKinsey 세계경제 경제전망 AI 반도체 무역 공급망 에너지 인포그래픽','경제정책과 트렌드');
     add('world-ahead-2027',en?'../world-ahead-2027/?v=png2':'./world-ahead-2027/?v=png2','이코노미스트 2027 세계경제 대전망과 대한민국 대응전략','The Economist · The World Ahead 2027 and Korea (Korean)','세계대전망 세계경제전망 이코노미스트 경제전망 10대 의제 한국 대응전략 IMF 한국은행 반도체 공급망 인포그래픽','경제정책과 트렌드');
     add('economy-2027','./economic-policy-2027/','2027년 경제정책방향 · 경제전망과 3대 성장동력','Korea’s 2027 economic policy and outlook',
       '2027 27년도 경제정책 방향 경제전망 민생 안정 일자리 서민금융 주거 실질 GDP 성장률 물가 고용 정책 요약 Korean economy economic policy growth forecast inflation jobs',
@@ -437,7 +438,7 @@
     root('품질개선과 경영전략','Quality improvement and strategy');
     group('improve','PDCA와 린 6시그마','PDCA and Lean Six Sigma','quality-pdca iso-lean-six-sigma lean-six-sigma-tools');
     group('strategy','경영전략 실습과 환경분석','Strategy exercises and analysis','strategy strategy-service strategy-case strategy-handover swot-analysis pestle-analysis');
-    group('policy','경제정책과 트렌드','Economy and trends','economy-2027 world-ahead-2027 growth-2027 trend-korea');
+    group('policy','경제정책과 트렌드','Economy and trends','economy-2027 world-ahead-2027 mgi-2026 growth-2027 trend-korea');
     root('인문학 선택 읽기','Optional humanities');
     group('books','사고와 변화','Thinking and change','after-change think-like-the-greats classic-library');
     const series = (key,n) => Array.from({length:n},(_,i)=>key+'-'+String(i+1).padStart(2,'0')).join(' ');
