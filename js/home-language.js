@@ -17,6 +17,11 @@ const homeSections = {
   'job-safety': 'job-safety', 'policy-2027': 'policy-2027',
   'overseas-certification': 'overseas-certification', 'quality-goals': 'quality-goals', 'learning-hub': 'learning', contact: 'contact', education: 'course-options', approach: 'approach' };
 function matchHomepageLanguage() {
+  if (location.hash === '#shorts') {
+    const path = document.documentElement.lang === 'en' ? '../' : './en/';
+    homeLanguageLink.href = new URL(path + '#shorts', location.href).href;
+    return;
+  }
   if (['#iso-fit','#contact','#course-inquiries',''].includes(location.hash) && typeof trainingFit !== 'undefined') {
     const en = document.documentElement.lang === 'en';
     const url = new URL(en ? '../' : './en/', location.href);
