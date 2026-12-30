@@ -138,7 +138,7 @@
       ['9001','품질경영','Quality management','QMS 품질관리'],
       ['14001','환경경영','Environmental management','EMS 환경'],
       ['45001','안전보건경영','Occupational health and safety','OH&S 안전 산업안전'],
-      ['22301','비즈니스 연속성','Business continuity','BCMS 업무연속성 재난'],
+      ['22301','비즈니스 연속성','Business continuity','BCMS 업무연속성 재난 business continuity management'],
       ['27001','정보보호','Information security','ISMS 정보보안'],
       ['27701','개인정보보호','Privacy management','PIMS 개인정보 privacy'],
       ['42001','인공지능경영','AI management','AIMS AI경영 인공지능 artificial intelligence'],
@@ -243,7 +243,7 @@
     add('ml-dataset','./ai-learning/#ml-dataset','지도학습 데이터셋 · 붓꽃 분류','Supervised learning dataset · iris classification',
       '지도 학습 지도학습 붓꽃 분류 데이터 실습 붓꽃 데이터셋 산점도 정답 라벨 iris dataset data exercise scatter plots');
     add('ml-clustering','./ai-learning/#ml-clustering','비지도학습 · 붓꽃 군집분석','Unsupervised learning · iris cluster analysis',
-      '비지도 학습 비 지도 학습 군집 분석 붓꽃 군집화 클러스터링 K-평균 K-means Kmeans 계층적 군집분석 iris clustering clustering irises hierarchical clustering');
+      '비지도 학습 비 지도 학습 군집 분석 붓꽃 군집화 클러스터링 K-평균 K-means Kmeans 계층적 군집분석 iris clustering clustering irises hierarchical clustering 실습 exercise');
     add('rl-taxonomy','./ai-learning/#rl-taxonomy','강화학습(RL) 기술 분류도','Reinforcement learning (RL) taxonomy',
       '강화 학습 기술 분류도 강화학습 분류도 강화학습 알고리즘 분류 체계 모델 프리 모델 기반 가치 기반 정책 최적화 액터 크리틱 SARSA Q-learning DQN DRQN REINFORCE PPO PPO-Clip SAC Dyna-Q MuZero Dreamer QGF Q-Guided Flow',
       'model free model based actor critic algorithms on-policy off-policy 온폴리시 오프폴리시 온라인 학습 오프라인 학습 누적보상 분포강화학습 C51 QR-DQN IQN DSAC 선박 냉각수 펌프 distributional RL');
@@ -297,7 +297,7 @@
       '첫 과정 입문 순서 처음 심사원이 되려면 start new auditor first steps course order');
     add('path-finder','./paths/',"목적별 교육 찾기","Find training by goal","과정추천 맞춤교육 과정찾기 교육추천 course finder learning paths");
     add('path-evidence','./paths/evidence/',"서명이 빠진 점검표","An unsigned inspection sheet","심사 증거를 판단하고 싶습니다 Assess audit evidence 서명 없는 서명 누락 미서명 점검표 미실시 missing inspection signature incomplete checklist");
-    add('path-repeat-claims','./paths/repeat-claims/',"같은 불만이 다시 들어온 이유","When a case reopens","반복되는 고객 불만을 줄이고 싶습니다 Reduce repeat complaints 불만 반복 재접수 재문의 고객 불만 반복 민원 complaint handling recurring repeat customer complaints");
+    add('path-repeat-claims','./paths/repeat-claims/',"같은 불만이 다시 들어온 이유","When a case reopens","반복되는 고객 불만을 줄이고 싶습니다 Reduce repeat complaints 불만 반복 재접수 재문의 고객 불만 반복 민원 complaint handling recurring repeat repeated customer customers complaints");
     add('path-ai-review','./paths/ai-review/',"AI 초안의 근거 확인","Checking a claim in an AI draft","AI가 작성한 보고서를 검토하고 싶습니다 Review reports drafted by AI 보고서 검토 신뢰성 오류 근거 확인 믿어도 검증 승인 hallucination check AI reports trust source verification");
     add('path-energy','./paths/energy/',"전력 사용량이 줄어든 달","Lower energy use","환경 개선 효과를 확인하고 싶습니다 Evaluate environmental performance 에너지 절감 효과 생산량 전력 소비량 energy savings electricity use per unit");
     add('path-near-miss','./paths/near-miss/',"다시 보고된 아차사고","A recurring near miss","현장의 안전 개선을 확인하고 싶습니다 Check workplace safety improvements 아차사고 재발 안전 조치 효과 현장 위험 recurring near misses safety follow up");
@@ -371,7 +371,9 @@
     const name = readingKey(raw.slice(0,80));
     const reading = docs.find(d => d.names?.includes(name));
     if (reading) return [{...reading, score: 1}];
-    const query = clean(raw.slice(0,80));
+    const query = clean(raw.slice(0,80))
+      .replace(/(첫\s*번째|두\s*번째)\s*(ai|인공지능)\s*겨울/g,
+        (_,ordinal,topic)=>(ordinal.startsWith('첫')?'1차 ':'2차 ')+topic+' 겨울');
     // Keep explicit editions together when several standards share one result.
     const editions = Array.from(raw.slice(0,80).normalize('NFKC').matchAll(/(\d{4,5})\s*:\s*(\d{4})/g),
       ([, standard, year]) => standard + year);
@@ -383,9 +385,12 @@
     if (shorts && numbered) return docs.filter(d=>d.id==='short-'+numbered[1].padStart(2,'0')).map(d=>({...d,score:1}));
     const service = serviceFor(query, editions);
     if (service) return docs.filter(d => d.id === service).map(d => ({...d, score:1}));
-    const tokens = [...new Set(query.split(' '))].slice(0,10);
+    // Drop an introductory question only when an English subject remains.
+    const subject = query.replace(/^how (?:to|do i|can i) (?:use|apply|find) (?=[a-z])/, '');
+    const tokens = [...new Set(subject.split(' '))].slice(0,10);
     const topics = tokens.filter(t => t === 'rsi' || t === 'agi');
-    const phrase = flat(query);
+    const phrase = flat(subject);
+    const training = tokens.includes('training') && !tokens.some(t=>/^(?:shorts?|episode|쇼츠)$/.test(t));
     const hits = [];
     for (const d of docs) {
       if (d.names) continue;
@@ -411,6 +416,12 @@
           !tokens.some(t => d.fields.some(f => f.words.includes(t)))) continue;
       if (tokens.some(t => /^\d{4,5}$/.test(t) && !d.fields.some(f=>numberMatch(f, t)))) continue;
       score += 8 * matched;
+      // Prefer a matching standard over incidental mentions of training in a video.
+      if (training && /^c[0-9]+$/.test(d.id) && matched>=2) {
+        if (matched===tokens.length) score+=2;
+        else if (tokens.includes('auditor') && matched===tokens.length-1 &&
+                 tokens.some(t=>t!=='training' && t!=='iso' && d.fields[0].words.includes(t))) score++;
+      }
       if (d.fields[0].flat.startsWith(phrase)) score += 2;
       else if (tokens.length > 1 && d.fields[0].flat.includes(phrase)) score++;
       if (d.fields[0].flat === phrase) score += 8;

@@ -202,6 +202,15 @@ function build(full) {
         continue;
       }
       // English topics may point to shared Korean pages one level up.
+      // A numbered short is a query on this home page, never a file path.
+      if (id.startsWith('short-')) {
+        const number=id.slice(6);
+        assert(/^(?:0[1-9]|[12]\d|30)$/.test(number),id);
+        assert.equal(href,'?short='+number+'#shorts');
+        assert(main.includes('id="shorts"') && html.includes('js/shorts.js?'),lang+' shorts');
+        checked.add(dir+href);
+        continue;
+      }
       assert(/^(?:(?:\.\/|\.\.\/)(?:[a-z0-9-]+\/)+(?:\?v=[a-zA-Z0-9-]+)?)?(?:#[a-z0-9-]+)?$/.test(href) && href,href);
       assert(en || !href.startsWith('../'),href);
       const [part,hash]=href.split('#');
