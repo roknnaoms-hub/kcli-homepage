@@ -19,7 +19,10 @@ const homeSections = {
 function matchHomepageLanguage() {
   if (location.hash === '#shorts') {
     const path = document.documentElement.lang === 'en' ? '../' : './en/';
-    homeLanguageLink.href = new URL(path + '#shorts', location.href).href;
+    const destination = new URL(path + '#shorts', location.href);
+    const episode = new URLSearchParams(location.search).get('short');
+    if (/^(0[1-9]|[12]\d|30)$/.test(episode)) destination.searchParams.set('short',episode);
+    homeLanguageLink.href = destination.href;
     return;
   }
   if (['#iso-fit','#contact','#course-inquiries',''].includes(location.hash) && typeof trainingFit !== 'undefined') {

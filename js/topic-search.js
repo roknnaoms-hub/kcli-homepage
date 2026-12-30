@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   // Use the verified title-first ranking before the config loads and if it fails.
+  const shorts = typeof module === 'object' && module.exports
+    ? require('./shorts-data.js') : window.KCLIShorts;
   const defaults = [3, 2, 2];
   function valid(w) {
     return Array.isArray(w) && w.length === 3 && w.every(n => Number.isInteger(n) && n >= 1 && n <= 6);
@@ -313,6 +315,15 @@
     add('military-pdca','./military-pdca/','장교·부사관의 PDCA 관리능력 함양','PDCA for military officers and NCOs',
       '현역 군인 군 간부 군인교육 장교 및 부사관 부대 교육관리 ISO 교육 필요성 관리능력 함양 지휘관 인수인계 사후검토 출석부 이수대장 non-commissioned officers noncommissioned officer NCO active duty service members',
       '교육훈련 보충교육 점검표 시정조치 재발 방지 ISO 9001 ISO 19011 training records handover after action review');
+    if (shorts) {
+      add('shorts', '#shorts', 'KCLI 지식 쇼츠', 'KCLI Knowledge Shorts', '쇼츠 지식쇼츠 쇼트 shorts 영상 short videos');
+      for (const ep of shorts.episodes) {
+        const id = 'short-' + ep.no;
+        const alias = ['쇼츠', 'shorts', 'episode', Number(ep.no)+'편', ...ep.concept, ep.caption].join(' ');
+        add(id, '?short='+ep.no+'#shorts', '쇼츠 '+ep.no+'편 · '+ep.title[0],
+          'Shorts '+ep.no+' · '+ep.title[1], alias, ep.courses.join(' '));
+      }
+    }
     return docs;
   }
   // Only labels for known destinations affect scores. Never take a URL from a query.
@@ -365,6 +376,11 @@
     const editions = Array.from(raw.slice(0,80).normalize('NFKC').matchAll(/(\d{4,5})\s*:\s*(\d{4})/g),
       ([, standard, year]) => standard + year);
     if (!query) return [];
+    if (shorts && /^(?:kcli )?(?:지식 ?쇼츠|쇼츠|knowledge shorts|shorts)$/.test(query)) {
+      return docs.filter(d=>d.id==='shorts').map(d=>({...d,score:1}));
+    }
+    const numbered = /^(?:kcli )?(?:지식 |knowledge )?(?:쇼츠|shorts?|episode|ep) ?(0?[1-9]|[12]\d|30)(?:편)?$/.exec(query);
+    if (shorts && numbered) return docs.filter(d=>d.id==='short-'+numbered[1].padStart(2,'0')).map(d=>({...d,score:1}));
     const service = serviceFor(query, editions);
     if (service) return docs.filter(d => d.id === service).map(d => ({...d, score:1}));
     const tokens = [...new Set(query.split(' '))].slice(0,10);
@@ -456,6 +472,18 @@
     const series = (key,n) => Array.from({length:n},(_,i)=>key+'-'+String(i+1).padStart(2,'0')).join(' ');
     group('sun','손자병법 13편','The Art of War','suntzu book-suntzu '+series('chapter',13));
     group('tactics','병법36계','Thirty-Six Stratagems','stratagems '+series('stratagem',36));
+    if (shorts) {
+      root('KCLI 지식 쇼츠','KCLI Knowledge Shorts');
+      group('short-home','전체 쇼츠 검색','Search all shorts','shorts');
+      shorts.groups.forEach(([ko,english,related], i) => {
+        const id = 'short-group-'+i;
+        group(id,ko,english,shorts.episodes.filter(ep=>ep.group===i).map(ep=>'short-'+ep.no).join(' '));
+        groups.get(id).related.push(related);
+        groups.get(related).related.push(id);
+      });
+      groups.get('short-home').related.push('fit');
+      groups.get('fit').related.push('short-home');
+    }
     root('연구원 소개','About KCLI');
     group('institute','운영방침·목표·실적','Policies, goals and history','policies goals history faq');
     for (const pair of [
