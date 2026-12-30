@@ -11,7 +11,9 @@ document.querySelectorAll('a[href]').forEach((link) => {
 
 const forwardedHosts = new Set(['kcli.ai.kr', 'www.kcli.ai.kr']);
 const framed = window.self !== window.top;
-const insecureAlias = location.protocol === 'http:' && forwardedHosts.has(location.hostname);
+// GitHub Pages redirects its project URL back to www, including before TLS is ready.
+// Only the apex still uses the legacy HTTP forwarder.
+const insecureAlias = location.protocol === 'http:' && location.hostname === 'kcli.ai.kr';
 if (framed || insecureAlias) {
   const english = isEnglish;
   const officialHome = 'https://roknnaoms-hub.github.io/kcli-homepage/';
