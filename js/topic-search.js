@@ -215,7 +215,7 @@
     ];
     for (const [id,...fields] of auditTopics) add(id, practice+'#'+id, ...fields);
     add('ai','./ai-learning/','인공지능 기술 연결도','AI learning hub','인공지능 학습 AI기술 머신러닝 딥러닝 machine learning deep learning','AI 연구');
-    add('ai-history','./ai-learning/#ai-history','인공지능 발전 연표','History of AI','AI 발전연표 AI 역사 타임라인 AI timeline');
+    add('ai-history','./ai-learning/#ai-history','인공지능 발전 연표','AI timeline · History of AI','AI 발전연표 AI 역사 타임라인 AI timeline');
     add('turing-1950','./ai-learning/#turing-1950','1950년 튜링 시험 · 모방 게임','1950 Turing test · The imitation game','앨런 튜링 튜링 테스트 튜링테스트 튜링시험 모방게임 Alan Turing Computing Machinery and Intelligence');
     add('ai-winter-1','./ai-learning/#ai-winter-1','1차 인공지능 겨울 · 전문가 시스템','First AI winter · Expert systems','1차 AI 겨울 인공지능의 겨울 AI winter 1970s 라이트힐 R1 해결책 연구비 위축 Lighthill');
     add('ai-winter-2','./ai-learning/#ai-winter-2','2차 인공지능 겨울 · 통계적 기계학습','Second AI winter · Statistical learning','2차 AI 겨울 인공지능의 겨울 AI winter 1980s 1990s 통계적 기계번역 해결책 규칙 유지비 machine translation');
@@ -223,9 +223,9 @@
       '1997 범용 인공지능 범용 AI 인공일반지능 일반인공지능 AGI란 뜻 정의 용어 유래 마크 구브루드 Mark Gubrud general AI meaning definition origins','AGI 역사 발전연표 history timeline');
     add('agi-2024','./ai-learning/#agi-2024','AGI 평가 · 성능과 범용성','AGI assessment · Performance and generality',
       '2024 ICML Levels of AGI Morris 모리스 수준 단계 평가 기준 범용인공지능 general intelligence capabilities');
-    add('physical-ai-2023','./ai-learning/#physical-ai-2023','피지컬 AI 연표 · RT-2','Physical AI timeline · RT-2','시각 언어 행동 VLA RT2 vision language action');
-    add('physical-ai-2025','./ai-learning/#physical-ai-2025','피지컬 AI 연표 · Gemini Robotics','Physical AI timeline · Gemini Robotics','로봇 제어 휴머노이드 robot control humanoid');
-    add('agi-2026','./ai-learning/#agi-2026','AGI 연구 · 10가지 인지 능력','AGI research · Ten cognitive abilities',
+    add('physical-ai-2023','./ai-learning/#physical-ai-2023','RT-2 · 피지컬 AI 연표','Physical AI timeline · RT-2','시각 언어 행동 VLA RT2 vision language action');
+    add('physical-ai-2025','./ai-learning/#physical-ai-2025','Gemini Robotics · 피지컬 AI 연표','Physical AI timeline · Gemini Robotics','로봇 제어 휴머노이드 robot control humanoid');
+    add('agi-2026','./ai-learning/#agi-2026','AGI 2026 연구 · 10가지 인지 능력','AGI research · Ten cognitive abilities',
       '2026 구글 딥마인드 10가지 인지능력 학습 기억 추론 범용인공지능 Google DeepMind cognitive framework memory reasoning');
     add('rsi','./ai-learning/rsi/','RSI · 재귀적 자기개선과 AI 거버넌스','RSI governance · Recursive self-improvement','RSI 자기개선 감독 AI governance','인공지능 research');
     add('rsi-architecture','./ai-learning/rsi/#architecture','RSI 기술 발전 과정과 아키텍처','History and architecture of RSI','RSI 기술 발전경과 발전연표 인포그래픽 기술 아키텍처 다윈 괴델 머신 DGM Darwin Gödel Machine AlphaEvolve MASS 자기개선 루프 모델 미세 조정 LoRA infographic timeline architecture','Sakana AI 내부 외부 이중 루프 탐색 학습 dual loop history');
@@ -236,7 +236,7 @@
     add('rsi-audit','./ai-learning/rsi/#audit','RSI 심사 질문과 증거 예시','RSI audit questions and evidence',
       '감사 체크리스트 독립 평가 변경 이력 추적성 비상 중단 복구 audit checklist traceability evaluation');
     add('defense-ai',en?'../ai-learning/defense-ai/':'./ai-learning/defense-ai/','통신이 끊겨도 믿을 수 있는 국방 AI','Reliable offline defense AI (Korean)','국방AI 경량 모델 오프라인 엣지 AI 지도학습 비지도학습 강화학습 장비 정비 신뢰성 인포그래픽');
-    add('ml-digits','./ai-learning/digits/','손글씨 숫자 분류기','Handwritten digit classifier',
+    add('ml-digits',en?'../ai-learning/digits/':'./ai-learning/digits/','손글씨 숫자 분류기','Handwritten digit classifier (Korean)',
       '손글씨 숫자분류 손글씨숫자 인식 필기 이미지 불러오기 지도학습 신경망 실습 handwriting digits image classification');
     add('ml-dataset','./ai-learning/#ml-dataset','지도학습 데이터셋 · 붓꽃 분류','Supervised learning dataset · iris classification',
       '지도 학습 지도학습 붓꽃 분류 데이터 실습 붓꽃 데이터셋 산점도 정답 라벨 iris dataset data exercise scatter plots');
@@ -256,6 +256,10 @@
     add('attention-paper','./ai-learning/attention-is-all-you-need/','트랜스포머 논문 해설 · Attention Is All You Need','Attention Is All You Need · Transformer paper',
       '어텐션 어텐션이 전부다 셀프 어텐션 자기 어텐션 멀티헤드 어텐션 교차 어텐션 트랜스포머 구조 원논문 바스와니 transformer self attention multi head attention cross attention query key value QKV Vaswani',
       '인코더 디코더 마스킹 위치 인코딩 기계번역 논문 분석 소프트맥스 scaled dot product softmax positional encoding encoder decoder causal mask BLEU WMT 2014 2017');
+    add('manufacturing-ai',en?'../manufacturing-ai/':'./manufacturing-ai/','제조 AI 대시보드','Manufacturing AI dashboard (Korean)',
+      '제조AI 제조데이터 정책 불량 검출 비전 검사 manufacturing data quality inspection');
+    add('manufacturing-ai-audit',en?'../manufacturing-ai-audit/':'./manufacturing-ai-audit/','제조 AI 심사 · 피지컬 AI 인증심사와 내부심사','Manufacturing AI and physical AI audits (Korean)',
+      '제조 AI 심사 피지컬 AI 심사 로봇 안전 내부심사 인증심사 manufacturing AI audit physical AI audit');
     add('physical-ai','./ai-learning/physical-ai/','피지컬 AI 통합 아키텍처 · Berkeley Humanoid Lite','Physical AI architecture · Berkeley Humanoid Lite','버클리 휴머노이드 라이트 로봇 액추에이터 PPO VLA sim-to-real robotics 인포그래픽','강화학습 센서 보행');
     add('ai-memory','./ai-learning/ai-memory/','AI 메모리 공간과 J-스페이스','AI memory and J-space',
       '인공지능 메모리 공간 인공지능 기억 J 스페이스 제이스페이스 J-space Jspace J-lens J렌즈 야코비안 렌즈 전역 작업공간 제이 스페이스 거미 개미 실험 global workspace Jacobian lens workspace experiment KV 캐시 잔차 스트림 작업기억 외부기억 AI memory spaces KV cache residual stream',
@@ -434,8 +438,8 @@
     group('systems','국방품질과 해외인증','Defence quality and certification','dqms overseas-certification');
     root('인공지능과 RSI','Artificial intelligence and RSI');
     group('history','AI 발전 연표 · 튜링 시험부터 피지컬 AI까지','AI history · From the Turing test to physical AI','ai ai-history turing-1950 ai-winter-1 ai-winter-2 agi-1997 physical-ai-2023 agi-2024 physical-ai-2025 agi-2026');
-    group('learning','지도·비지도·강화학습','Machine learning','ml-dataset ml-clustering rl-taxonomy rl-rsi defense-ai');
-    group('models','생성형 AI와 피지컬 AI','Generative and physical AI','agi-chronicles attention-paper rag ai-memory physical-ai');
+    group('learning','지도·비지도·강화학습','Machine learning','ml-dataset ml-digits ml-clustering rl-taxonomy rl-rsi defense-ai');
+    group('models','생성형 AI와 피지컬 AI','Generative and physical AI','agi-chronicles attention-paper rag ai-memory physical-ai manufacturing-ai manufacturing-ai-audit');
     group('rsi','재귀적 자기개선(RSI)','Recursive self-improvement','rsi rsi-architecture rsi-controls rsi-approval rsi-audit');
     group('trust','AI 안전성과 거버넌스','AI safety and governance','ai-governance ai-safety-map ai-pdca'+(en?'':' stanford-hai'));
     group('research','연구와 산업 동향','Research and industry','research agentic-ai-education report undercurrents'+(en?'':' science effort papers'));
@@ -568,7 +572,7 @@
   }
   // Keep the learning menus and search results on the same destinations.
   const menus = document.querySelectorAll('#learning-hub .path-links, #learning .path-links, #ai-learning-resources .ai-management-links');
-  const methods = ['ml-dataset', 'ml-clustering', 'rl-taxonomy'].map(id => docs.find(topic => topic.id === id));
+  const methods = ['ml-dataset', 'ml-digits', 'ml-clustering', 'rl-taxonomy'].map(id => docs.find(topic => topic.id === id));
   for (const menu of menus) {
     const comparison = menu.querySelector('a[href="./ai-learning/#rl-rsi"]');
     if (!comparison) continue;

@@ -26,6 +26,7 @@ const train = {
 };
 const check = {
   ko: [
+    ['제조 AI','manufacturing-ai'],['제조 AI 심사','manufacturing-ai-audit'],['숫자 인식','ml-digits'],['에이전틱 AI','agentic-ai-education'],['피지컬 AI','physical-ai'],
     ['교육비','fees'],['로그인','login'],['심사원 자격','register'],['심사 샘플링','audit-sampling'],
     ['심사원수','audit-time'],['문서검토','audit-information'],['ISO9001','c9001'],['ISO 14001 조항','s14001'],
     ['개인정보보호 교육','c27701'],['인공지능경영 교육','c42001'],['지식그래프','graph'],['국방품질','dqms'],
@@ -75,6 +76,7 @@ const check = {
     ['iris classification','ml-dataset'],['K-means','ml-clustering'],
     ['RL','rl-taxonomy'],['reinforcement learning','rl-taxonomy'],['RL taxonomy','rl-taxonomy'],['DQN','rl-taxonomy'],['MuZero','rl-taxonomy'],
     ['AI timeline','ai-history'],
+    ['manufacturing AI','manufacturing-ai'],['manufacturing AI audit','manufacturing-ai-audit'],['handwritten digit classifier','ml-digits'],['agentic AI education','agentic-ai-education'],
     ['AGI','agi-1997'],['artificial general intelligence','agi-1997'],['Levels of AGI','agi-2024'],['AGI cognitive abilities','agi-2026'],
     ['audit glossary','audit-glossary'],['auditor handbooks','handbooks'],['turtle diagram','turtle-diagram'],
     ['ISO 9001 textbook','iso-9001-visuals'],['ISO 19011 textbook','iso-19011-visuals'],
@@ -199,9 +201,11 @@ function build(full) {
         assert(html.includes('href="'+href+'" target="_top"'));
         continue;
       }
-      assert(/^(?:\.\/(?:[a-z0-9-]+\/)+)?(?:#[a-z0-9-]+)?$/.test(href) && href);
+      // English topics may point to shared Korean pages one level up.
+      assert(/^(?:(?:\.\/|\.\.\/)(?:[a-z0-9-]+\/)+(?:\?v=[a-zA-Z0-9-]+)?)?(?:#[a-z0-9-]+)?$/.test(href) && href,href);
+      assert(en || !href.startsWith('../'),href);
       const [part,hash]=href.split('#');
-      const path=dir+part.replace(/^\.\//,'');
+      const path=require('node:path').posix.join(dir,part.split('?')[0]).replace(/^\.$/,'');
       if(part) assert(map.includes('/kcli-homepage/'+path+'</loc>'),path+' missing from sitemap');
       if(!part || full) {
         const target=part ? read(path+'index.html') : html;
