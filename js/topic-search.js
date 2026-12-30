@@ -176,6 +176,7 @@
     add('g-valley',en?'../g-valley/':'./g-valley/','G밸리의 역사와 산업 변화','G-Valley industrial history (Korean)','G밸리 지밸리 G-Valley G Valley 금천 가산디지털단지 구로공단 서울디지털산업단지 지식산업센터 산업관광 체험교육 인포그래픽');
     add('agi-chronicles',en?'../ai-learning/agi-chronicles/':'./ai-learning/agi-chronicles/','『The AGI Chronicles』가 던지는 질문 · 2026년 인공지능의 현주소와 2027년 전망','The AGI Chronicles · AI in 2026 and outlook for 2027 (Korean)','케빈 루스 Kevin Roose AGI 범용인공지능 기술적 특이점 AI 의식 인포그래픽 에이전트 Morris Butlin','AI 연구 브리프');
     add('mgi-2026',en?'../mgi-2026/':'./mgi-2026/','맥킨지 글로벌 연구소(MGI) 2026 주요 연구 10선과 대한민국 대응전략','McKinsey Global Institute 2026 · Ten studies and Korea (Korean)','맥킨지 매킨지 MGI McKinsey 세계경제 경제전망 AI 반도체 무역 공급망 에너지 인포그래픽','경제정책과 트렌드');
+    add('business-outlook-2027',en?'../business-outlook-2027/':'./business-outlook-2027/','2027년 기업 경영전망과 AI 생산성','2027 Business Outlook and AI Productivity (Korean)','경총 한국경영자총협회 기업경영전망 경제전망 투자 채용 긴축경영 확대경영 인공지능 AI 도입 생산성 인포그래픽','경제정책과 트렌드');
     add('world-ahead-2027',en?'../world-ahead-2027/?v=png2':'./world-ahead-2027/?v=png2','이코노미스트 2027 세계경제 대전망과 대한민국 대응전략','The Economist · The World Ahead 2027 and Korea (Korean)','세계대전망 세계경제전망 이코노미스트 경제전망 10대 의제 한국 대응전략 IMF 한국은행 반도체 공급망 인포그래픽','경제정책과 트렌드');
     add('economy-2027','./economic-policy-2027/','2027년 경제정책방향 · 경제전망과 3대 성장동력','Korea’s 2027 economic policy and outlook',
       '2027 27년도 경제정책 방향 경제전망 민생 안정 일자리 서민금융 주거 실질 GDP 성장률 물가 고용 정책 요약 Korean economy economic policy growth forecast inflation jobs',
@@ -441,7 +442,7 @@
     root('품질개선과 경영전략','Quality improvement and strategy');
     group('improve','PDCA와 린 6시그마','PDCA and Lean Six Sigma','quality-pdca iso-lean-six-sigma lean-six-sigma-tools');
     group('strategy','경영전략 실습과 환경분석','Strategy exercises and analysis','strategy strategy-service strategy-case strategy-handover swot-analysis pestle-analysis');
-    group('policy','경제정책과 트렌드','Economy and trends','economy-2027 world-ahead-2027 mgi-2026 g-valley growth-2027 trend-korea');
+    group('policy','경제정책과 트렌드','Economy and trends','economy-2027 business-outlook-2027 world-ahead-2027 mgi-2026 g-valley growth-2027 trend-korea');
     root('인문학 선택 읽기','Optional humanities');
     group('books','사고와 변화','Thinking and change','after-change think-like-the-greats classic-library');
     const series = (key,n) => Array.from({length:n},(_,i)=>key+'-'+String(i+1).padStart(2,'0')).join(' ');
