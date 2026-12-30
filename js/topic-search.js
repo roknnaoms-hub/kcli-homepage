@@ -174,6 +174,10 @@
     add('iso-safety','./iso-at-work/#safety','안전관리자 ISO 교육 · 위험성평가와 개선 효과 확인','ISO training for safety managers',
       '산업안전관리자 안전 관리자 교육 안전보건관리자 아차사고 근로자 참여 위험요인 재점검 safety manager occupational health risk assessment','ISO 45001 ISO 19011');
     add('g-valley',en?'../g-valley/':'./g-valley/','G밸리의 역사와 산업 변화','G-Valley industrial history (Korean)','G밸리 지밸리 G-Valley G Valley 금천 가산디지털단지 구로공단 서울디지털산업단지 지식산업센터 산업관광 체험교육 인포그래픽');
+    add('agentic-ai-education',en?'../ai-learning/agentic-ai-education/':'./ai-learning/agentic-ai-education/',
+      '에이전틱 AI 시대, 교육의 대전환','Education in the age of agentic AI (Korean)',
+      '에이전틱AI 글로벌인재포럼 2026 라파엘 레이프 라이프 김성근 MIT 포스텍 인지적 항복 학습의 착각 협력학습 agentic AI education Rafael Reif',
+      'AI 연구 브리프 직관력 창의력 판단력 근거 검증 인포그래픽');
     add('agi-chronicles',en?'../ai-learning/agi-chronicles/':'./ai-learning/agi-chronicles/','『The AGI Chronicles』가 던지는 질문 · 2026년 인공지능의 현주소와 2027년 전망','The AGI Chronicles · AI in 2026 and outlook for 2027 (Korean)','케빈 루스 Kevin Roose AGI 범용인공지능 기술적 특이점 AI 의식 인포그래픽 에이전트 Morris Butlin','AI 연구 브리프');
     add('mgi-2026',en?'../mgi-2026/':'./mgi-2026/','맥킨지 글로벌 연구소(MGI) 2026 주요 연구 10선과 대한민국 대응전략','McKinsey Global Institute 2026 · Ten studies and Korea (Korean)','맥킨지 매킨지 MGI McKinsey 세계경제 경제전망 AI 반도체 무역 공급망 에너지 인포그래픽','경제정책과 트렌드');
     add('business-outlook-2027',en?'../business-outlook-2027/':'./business-outlook-2027/','2027년 기업 경영전망과 AI 생산성','2027 Business Outlook and AI Productivity (Korean)','경총 한국경영자총협회 기업경영전망 경제전망 투자 채용 긴축경영 확대경영 인공지능 AI 도입 생산성 인포그래픽','경제정책과 트렌드');
@@ -434,7 +438,7 @@
     group('models','생성형 AI와 피지컬 AI','Generative and physical AI','agi-chronicles attention-paper rag ai-memory physical-ai');
     group('rsi','재귀적 자기개선(RSI)','Recursive self-improvement','rsi rsi-architecture rsi-controls rsi-approval rsi-audit');
     group('trust','AI 안전성과 거버넌스','AI safety and governance','ai-governance ai-safety-map ai-pdca'+(en?'':' stanford-hai'));
-    group('research','연구와 산업 동향','Research and industry','research report undercurrents'+(en?'':' science effort papers'));
+    group('research','연구와 산업 동향','Research and industry','research agentic-ai-education report undercurrents'+(en?'':' science effort papers'));
     root('온톨로지와 지식관리','Ontology and knowledge management');
     group('ontology','지식표현과 지식그래프','Knowledge representation','graph open-world'+(en?'':' ontology-basics ontology hanbit-vibration'));
     group('data','조직 지식과 데이터 준비','Organizational knowledge and data','organizational-knowledge ready');
