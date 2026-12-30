@@ -42,14 +42,78 @@
     a.href = href;
     return a;
   }
-  function video(e) {
-    const a = link('ks-watch',null,e.url);
+  // The static links double as the no-script fallback on each homepage.
+  const youtube = new Map();
+  for (const a of list.querySelectorAll('a[data-short]')) {
+    const match = /^https:\/\/www\.youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})$/.exec(a.href);
+    if (match) youtube.set(a.dataset.short, match[1]);
+  }
+  const player = make('dialog','ks-player');
+  player.setAttribute('aria-labelledby','ks-playing');
+  const exit = button('ks-exit',t('닫기 ×','Close ×'),stopPlayer);
+  const heading = make('strong');
+  heading.id='ks-playing';
+  const top = make('div','ks-player-head');
+  top.append(heading,exit);
+  const slot = make('div','ks-screen');
+  const alternatives = make('div','ks-alternatives');
+  player.append(top,slot,alternatives);
+  // A mouse click returns to the rotating list. Keep keyboard focus for keyboard users.
+  let pointerPlayback=false;
+  function stopPlayer() {
+    slot.replaceChildren();
+    player.close();
+    if (pointerPlayback && list.contains(document.activeElement)) document.activeElement.blur();
+    schedule();
+  }
+  player.addEventListener('cancel',event=>{
+    event.preventDefault();
+    stopPlayer();
+  });
+  window.addEventListener('pagehide',()=>{ if (player.open) stopPlayer(); });
+  function external(cls,label,href) {
+    const a=link(cls,label,href);
     a.target='_blank';
     a.rel='noopener noreferrer';
     a.hreflang='ko';
-    a.setAttribute('aria-label',epLabel(e)+' · '+e.title[lang]+' · '+
-      t('Google Drive 새 탭에서 재생','Play in a new Google Drive tab')+
+    return a;
+  }
+  function play(e,id,href) {
+    const title=epLabel(e)+' · '+e.title[lang];
+    heading.textContent=title;
+    const frame=make('iframe');
+    frame.title=title+' · YouTube';
+    frame.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';
+    frame.allowFullscreen=true;
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.src='https://www.youtube-nocookie.com/embed/'+id+
+      '?autoplay=1&playsinline=1&controls=1&rel=0&hl='+(en?'en':'ko');
+    const direct=external('',t('YouTube에서 보기 ↗','YouTube ↗'),href);
+    const backup=external('',t('Drive로 보기 ↗','Google Drive ↗'),e.url);
+    for (const a of [direct,backup]) a.addEventListener('click',stopPlayer);
+    alternatives.replaceChildren(direct,backup);
+    player.showModal();
+    slot.replaceChildren(frame);
+    schedule();
+  }
+  function video(e) {
+    const id=youtube.get(e.no);
+    const a=external('ks-watch',null,id?'https://www.youtube.com/shorts/'+id:e.url);
+    const embedded=id && typeof player.showModal==='function';
+    const action=embedded ? t('여기서 YouTube 재생','Play YouTube video here')
+      : id ? t('YouTube 새 탭에서 재생','Play in a new YouTube tab')
+      : t('Google Drive 새 탭에서 재생','Play in a new Google Drive tab');
+    a.setAttribute('aria-label',epLabel(e)+' · '+e.title[lang]+' · '+action+
       (e.restricted?t(' · 권한 필요',' · Access required'):''));
+    if (embedded) {
+      a.setAttribute('aria-haspopup','dialog');
+      a.addEventListener('click',event=>{
+        if (event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        pointerPlayback=event.detail>0;
+        play(e,id,a.href);
+      });
+    }
     return a;
   }
   function select(label, entries) {
@@ -97,9 +161,9 @@
   const notice=make('p','ks-notice');
   const empty=make('p','ks-empty',t('검색 결과가 없습니다. 검색어나 필터를 변경해 주세요.','No matches. Try another search or reset the filters.'));
   empty.hidden=true;
-  intro.textContent=t('표지와 제목을 누르면 Google Drive에서 영상이 열립니다.','Videos open in Google Drive. Audio and captions are in Korean.');
+  intro.textContent=t('표지나 제목을 누르면 1~5편은 여기서 바로 재생되고 6~30편은 Google Drive에서 열립니다.','Select a cover or title. Episodes 1–5 play here and 6–30 open in Google Drive. Audio is in Korean.');
   list.before(bar,nav);
-  list.after(empty,notice,dialog);
+  list.after(empty,notice,dialog,player);
   section.classList.add('ks-ready');
   let page=0, hits=episodes, timer, paused=motion.matches;
   const pages=()=>Math.ceil(hits.length/size);
@@ -108,7 +172,7 @@
     title.id='ks-lesson';
     const path=make('div','ks-path',groups[e.group][lang]+' › '+e.concept[lang]+' · '+epLabel(e));
     const watch=video(e);
-    watch.textContent=t('영상 보기 ↗','Watch video ↗');
+    watch.textContent=youtube.has(e.no)?t('▶ 바로 재생','▶ Play here'):t('영상 보기 ↗','Watch video ↗');
     const practice=link('ks-practice',t('관련 실습 자료','Learning material'),e.practice[lang]);
     practice.addEventListener('click',()=>dialog.close());
     const actions=make('div','ks-actions');
@@ -179,7 +243,7 @@
     toggle.textContent=pages()<2?t('한 묶음','One set'):paused?t('▶ 자동 전환','▶ Auto'):t('Ⅱ 5초 전환','Ⅱ Every 5s');
     toggle.setAttribute('aria-label',paused?t('5초 자동 전환 시작','Start 5-second rotation'):t('자동 전환 일시정지','Pause rotation'));
     status.setAttribute('aria-live',stopped?'polite':'off');
-    if (stopped || document.hidden || dialog.open || list.contains(document.activeElement) || document.activeElement===query) return;
+    if (stopped || document.hidden || dialog.open || player.open || list.contains(document.activeElement) || document.activeElement===query) return;
     timer=setTimeout(()=>turn(1),period);
   }
   function turn(delta) {
