@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#112e49;background:#f4f8fb;font:17px/1.75 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}nav,main,footer{width:min(1150px,91%);margin:auto}nav,figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:16px 0}a{color:#00655d;text-underline-offset:4px}header{background:#092741;color:white;padding:36px max(4.5%,(100% - 1150px)/2)}header b{color:#69e5cf}h1,h2,h3{line-height:1.36;letter-spacing:-.04em}h1{font-size:clamp(29px,4vw,46px);margin:10px 0}main{display:grid;grid-template-columns:1fr 1fr;gap:4%;padding:36px 0;row-gap:24px}figure,h2{margin:0}img{display:block;width:100%;height:auto;border-radius:10px}h3,summary{color:#00655d}section+section,details,footer{border-top:1px solid #bdd0db;padding-top:18px;margin-top:18px}summary{cursor:pointer;font-weight:bold}li{margin:.6em 0}ol,ul{padding-left:1.5em}footer{padding-bottom:36px}aside{background:#def1f1;padding:16px;border-left:4px solid teal} @media(max-width:830px){main{grid-template-columns:1fr}nav,figcaption{font-size:15px}}
 </style></head><body>
-<nav><a href="../">KCLI 한국사이버리터러시연구원</a><a href="../#iso-19011-guide">ISO 19011 심사 실무</a></nav>
+<nav><a href="../">KCLI 한국사이버리터러시연구원</a><a href="../#iso-19011-guide">ISO 19011 심사 실무</a><a href="../manufacturing-ai/">제조 AI 대시보드 · 제조데이터 정책과 심사</a></nav>
 <header><b>제조 AI·피지컬 AI 시대</b><h1>ISO 인증심사와 내부심사가 필요한 이유</h1>AI가 불량을 놓치거나 로봇이 멈추지 않았을 때, 누가 어떤 기록으로 원인을 확인하고 재발을 막을 수 있을까요?</header>
 <main><figure><a href="KCLI_AI_Audit.png"><img width="1024" height="1536" src="KCLI_AI_Audit.png" alt="내부심사와 인증심사의 차이 및 제조 품질, 로봇 안전, 변경관리의 증거를 비교한 인포그래픽. 원본 보기"></a>
 <figcaption><a href="KCLI_AI_Audit.png">원본 크게 보기</a><a href="KCLI_AI_Audit.png" download>인포그래픽 PNG 다운로드</a></figcaption></figure>
@@ -16,9 +16,9 @@
 <p><b>제조 품질</b>　전체 정확도가 높아도 드문 중대 결함을 놓칠 수 있습니다. 결함 유형별 미검출 기록을 재검사 결과와 대조합니다.</p>
 <p><b>로봇 안전</b>　위험성평가에서 정한 상황과 안전정지 시험 조건을 비교하고, 이상 발생 시 작업자의 개입 절차와 훈련 기록을 확인합니다.</p>
 <p><b>변경관리</b>　생산 시점의 판정 로그를 모델 버전, 검증 결과, 배포 승인자와 연결해 추적합니다.</p></section>
-<section><h2>내부심사 실습</h2>
+<section id="checklist"><h2>내부심사 실습</h2>
 <p>위험과 합격기준을 정하고(Plan), 승인된 모델을 운영합니다(Do). 현장 결과를 점검하고(Check), 원인을 제거한 뒤 재검증 결과를 작업표준에 반영합니다(Act).</p>
-<details><summary>KCLI 현장 점검표 15개 항목 펼쳐보기</summary><p>현장 여건에 맞게 조정하는 교육용 예시입니다. 각 질문에 증거와 판정 근거를 기록하세요.</p><ol>
+<details open><summary>KCLI 현장 점검표 15개 항목 펼쳐보기</summary><p>현장 여건에 맞게 조정하는 교육용 예시입니다. 각 질문에 증거와 판정 근거를 기록하세요.</p><ol>
 <li>AI 관리 책임자와 중단 권한이 명확한가?</li>
 <li>작업자와 제품에 미치는 영향을 평가했는가?</li>
 <li>학습데이터가 실제 작업 조건을 반영하는가?</li>

@@ -284,3 +284,19 @@ if (copyEmail) {
     }
   });
 }
+
+/* Korean homepage: manufacturing AI dashboard */
+if (!isEnglish && document.querySelector('#ai-management #ai-concepts')) {
+  const panel = document.createElement('section');
+  panel.id = 'manufacturing-ai';
+  panel.setAttribute('aria-label', '제조 AI 대시보드');
+  panel.style.cssText = 'margin:20px 0;padding:20px;background:#edf8f8;color:#112c45;border-left:4px solid #00766e;border-radius:8px;scroll-margin-top:100px';
+  panel.innerHTML = `<h3>제조 AI 대시보드</h3>
+    <p>제조데이터 정책부터 피지컬 AI의 안전정지 시험까지, 심사에 필요한 증거를 확인하세요.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 24px">
+      <a class="auditor-inline-link" href="./manufacturing-ai/">제조데이터 정책과 ISO 심사 · 인포그래픽</a>
+      <a class="auditor-inline-link" href="./manufacturing-ai-audit/">인증심사와 내부심사 비교</a>
+      <a class="auditor-inline-link" href="./manufacturing-ai-audit/#checklist">현장 점검표 15항목</a>
+    </div>`;
+  document.getElementById('ai-concepts').before(panel);
+}
