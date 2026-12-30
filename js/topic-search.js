@@ -174,6 +174,7 @@
     add('iso-safety','./iso-at-work/#safety','안전관리자 ISO 교육 · 위험성평가와 개선 효과 확인','ISO training for safety managers',
       '산업안전관리자 안전 관리자 교육 안전보건관리자 아차사고 근로자 참여 위험요인 재점검 safety manager occupational health risk assessment','ISO 45001 ISO 19011');
     add('g-valley',en?'../g-valley/':'./g-valley/','G밸리의 역사와 산업 변화','G-Valley industrial history (Korean)','G밸리 지밸리 G-Valley G Valley 금천 가산디지털단지 구로공단 서울디지털산업단지 지식산업센터 산업관광 체험교육 인포그래픽');
+    add('agi-chronicles',en?'../ai-learning/agi-chronicles/':'./ai-learning/agi-chronicles/','『The AGI Chronicles』가 던지는 질문 · 2026년 인공지능의 현주소와 2027년 전망','The AGI Chronicles · AI in 2026 and outlook for 2027 (Korean)','케빈 루스 Kevin Roose AGI 범용인공지능 기술적 특이점 AI 의식 인포그래픽 에이전트 Morris Butlin','AI 연구 브리프');
     add('mgi-2026',en?'../mgi-2026/':'./mgi-2026/','맥킨지 글로벌 연구소(MGI) 2026 주요 연구 10선과 대한민국 대응전략','McKinsey Global Institute 2026 · Ten studies and Korea (Korean)','맥킨지 매킨지 MGI McKinsey 세계경제 경제전망 AI 반도체 무역 공급망 에너지 인포그래픽','경제정책과 트렌드');
     add('world-ahead-2027',en?'../world-ahead-2027/?v=png2':'./world-ahead-2027/?v=png2','이코노미스트 2027 세계경제 대전망과 대한민국 대응전략','The Economist · The World Ahead 2027 and Korea (Korean)','세계대전망 세계경제전망 이코노미스트 경제전망 10대 의제 한국 대응전략 IMF 한국은행 반도체 공급망 인포그래픽','경제정책과 트렌드');
     add('economy-2027','./economic-policy-2027/','2027년 경제정책방향 · 경제전망과 3대 성장동력','Korea’s 2027 economic policy and outlook',
@@ -429,7 +430,7 @@
     root('인공지능과 RSI','Artificial intelligence and RSI');
     group('history','AI 발전 연표 · 튜링 시험부터 피지컬 AI까지','AI history · From the Turing test to physical AI','ai ai-history turing-1950 ai-winter-1 ai-winter-2 agi-1997 physical-ai-2023 agi-2024 physical-ai-2025 agi-2026');
     group('learning','지도·비지도·강화학습','Machine learning','ml-dataset ml-clustering rl-taxonomy rl-rsi defense-ai');
-    group('models','생성형 AI와 피지컬 AI','Generative and physical AI','attention-paper rag ai-memory physical-ai');
+    group('models','생성형 AI와 피지컬 AI','Generative and physical AI','agi-chronicles attention-paper rag ai-memory physical-ai');
     group('rsi','재귀적 자기개선(RSI)','Recursive self-improvement','rsi rsi-architecture rsi-controls rsi-approval rsi-audit');
     group('trust','AI 안전성과 거버넌스','AI safety and governance','ai-governance ai-safety-map ai-pdca'+(en?'':' stanford-hai'));
     group('research','연구와 산업 동향','Research and industry','research report undercurrents'+(en?'':' science effort papers'));
