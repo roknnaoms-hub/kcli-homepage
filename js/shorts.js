@@ -240,8 +240,13 @@
   function schedule() {
     clearTimeout(timer);
     const stopped=paused || pages()<2;
-    toggle.textContent=pages()<2?t('한 묶음','One set'):paused?t('▶ 자동 전환','▶ Auto'):t('Ⅱ 5초 전환','Ⅱ Every 5s');
-    toggle.setAttribute('aria-label',paused?t('5초 자동 전환 시작','Start 5-second rotation'):t('자동 전환 일시정지','Pause rotation'));
+    if (pages()<2) {
+      toggle.textContent=t('한 묶음','One set');
+      toggle.removeAttribute('aria-label');
+    } else {
+      toggle.textContent=(paused?'▶ ':'Ⅱ ')+t('순환 전환','Auto-rotate');
+      toggle.setAttribute('aria-label',paused?t('순환 전환 시작','Start rotation'):t('순환 전환 일시정지','Pause rotation'));
+    }
     status.setAttribute('aria-live',stopped?'polite':'off');
     if (stopped || document.hidden || dialog.open || player.open || list.contains(document.activeElement) || document.activeElement===query) return;
     timer=setTimeout(()=>turn(1),period);

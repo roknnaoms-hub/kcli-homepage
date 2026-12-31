@@ -47,7 +47,8 @@
 .ks-status span,.ks-count {color:#47647b;font-size:.89rem;font-variant-numeric:tabular-nums}
 .ks-controls {gap:8px}
 .ks-count {min-width:40px;text-align:center}
-.ks-controls .ks-toggle {background:var(--navy);color:white;border-color:var(--navy);font-size:.88rem;font-weight:700;padding-inline:15px}
+.ks-controls .ks-toggle {background:#e8eff4;color:#40566b;font-size:.88rem;font-weight:700;padding-inline:15px}
+.ks-controls .ks-toggle:hover:not(:disabled) {background:#dbe7ef;color:#304b62}
 .ks-controls .ks-arrow {font:26px/1 Arial,sans-serif;min-width:42px}
 .ks-ready ol {gap:clamp(10px,1.25vw,18px)}
 .ks-ready .ks-card {display:flex;flex-direction:column;background:white;overflow:hidden;border-radius:12px;box-shadow:0 2px 5px #0b35640d;border:1px solid #d4e0e9}
