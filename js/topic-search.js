@@ -315,6 +315,7 @@
     add('military-pdca','./military-pdca/','장교·부사관의 PDCA 관리능력 함양','PDCA for military officers and NCOs',
       '현역 군인 군 간부 군인교육 장교 및 부사관 부대 교육관리 ISO 교육 필요성 관리능력 함양 지휘관 인수인계 사후검토 출석부 이수대장 non-commissioned officers noncommissioned officer NCO active duty service members',
       '교육훈련 보충교육 점검표 시정조치 재발 방지 ISO 9001 ISO 19011 training records handover after action review');
+    add('newsletter-2027-01', en ? '../newsletter/2027-01/' : './newsletter/2027-01/', 'KCLI 뉴스레터 2027-1호 · 1월호', 'KCLI Newsletter · January 2027 (Korean)', '뉴스레터 2027년 1월호 출하 승인 부적합 제조 AI 14분 newsletter shipment approval');
     if (shorts) {
       add('shorts', '#shorts', 'KCLI 지식 쇼츠', 'KCLI Knowledge Shorts', '쇼츠 지식쇼츠 쇼트 shorts 영상 short videos');
       for (const ep of shorts.episodes) {
@@ -496,6 +497,7 @@
       groups.get('fit').related.push('short-home');
     }
     root('연구원 소개','About KCLI');
+    group('newsletter','뉴스레터','Newsletter','newsletter-2027-01');
     group('institute','운영방침·목표·실적','Policies, goals and history','policies goals history faq');
     for (const pair of [
       'fit roles','classroom workshop','guide audit','quality improve','environment sdg','safety workshop',

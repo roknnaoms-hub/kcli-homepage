@@ -1,0 +1,9 @@
+#newsletter{box-sizing:border-box;margin:28px auto;max-width:1160px;width:92%;padding:clamp(20px,3vw,38px);border-top:5px solid #087972;background:#102e4f;color:white;line-height:1.55;word-break:keep-all;scroll-margin-top:96px}
+#newsletter p,#newsletter h2{margin:0;color:inherit;font-size:16px}
+#newsletter p:first-child{font-weight:700;color:#8de2ce}
+#newsletter h2{font-size:clamp(23px,3vw,33px);line-height:1.35;letter-spacing:-.035em;margin:10px 0}
+#newsletter .issue-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#newsletter .issue-links a{padding:10px 15px;background:none;border-radius:5px;border:1px solid #9bb3c8;color:white;text-decoration:none;font-weight:700;font-size:16px;line-height:1.5}
+#newsletter .issue-links a:first-child{background:white;color:#102e4f}
+#newsletter .issue-links a:hover,#newsletter .issue-links a:focus-visible{color:#102e4f;background:#8de2ce;text-decoration:underline}
+@media(max-width:500px){#newsletter .issue-links a{flex:auto;text-align:center}}
