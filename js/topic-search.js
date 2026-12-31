@@ -19,6 +19,11 @@
     27001:'2022', 27701:'2025', 42001:'2023', 53001:'2026'
   };
   const estimated = [19011, 9001, 14001, 45001, 27001, 27701, 42001];
+  // Published issues, newest first. Keep older issues searchable when adding a release.
+  const issues = [
+    {slug:'2027-01', ko:'2027-1호 · 출하와 승인 사이 14분', en:'2027-1 · The 14-minute approval gap',
+      terms:'2027년 1월호 January 2027 출하 승인 기록 부적합 제조 AI 권고 의무 불량 검출 정확도 99.9% shipment approval recommendation requirement manufacturing defects'}
+  ];
   function catalogue(en, links) {
     const docs = [];
     const version = number => number + ':' + edition[number];
@@ -315,7 +320,13 @@
     add('military-pdca','./military-pdca/','장교·부사관의 PDCA 관리능력 함양','PDCA for military officers and NCOs',
       '현역 군인 군 간부 군인교육 장교 및 부사관 부대 교육관리 ISO 교육 필요성 관리능력 함양 지휘관 인수인계 사후검토 출석부 이수대장 non-commissioned officers noncommissioned officer NCO active duty service members',
       '교육훈련 보충교육 점검표 시정조치 재발 방지 ISO 9001 ISO 19011 training records handover after action review');
-    add('newsletter-2027-01', en ? '../newsletter/2027-01/' : './newsletter/2027-01/', 'KCLI 뉴스레터 2027-1호 · 1월호', 'KCLI Newsletter · January 2027 (Korean)', '뉴스레터 2027년 1월호 출하 승인 부적합 제조 AI 14분 newsletter shipment approval');
+    const archive = en ? '../newsletter/' : './newsletter/';
+    issues.forEach(({slug,ko,en:title,terms},i) => {
+      add('newsletter-'+slug, archive+slug+'/', 'KCLI 뉴스레터 '+ko, 'KCLI Newsletter '+title+' (Korean)',
+        slug+' '+terms+(i === 0 ? ' 최신호 이번 호 주간 뉴스레터 latest issue weekly newsletter' : ''));
+    });
+    add('newsletter-archive', archive, '뉴스레터 모아보기', 'Newsletter archive (Korean)',
+      '전체 호 보기 지난호 지난 호 뉴스레터 목록 아카이브 전체보기 all issues past issues archives');
     if (shorts) {
       add('shorts', '#shorts', 'KCLI 지식 쇼츠', 'KCLI Knowledge Shorts', '쇼츠 지식쇼츠 쇼트 shorts 영상 short videos');
       for (const ep of shorts.episodes) {
@@ -381,6 +392,17 @@
     if (!query) return [];
     if (shorts && /^(?:kcli )?(?:지식 ?쇼츠|쇼츠|knowledge shorts|shorts)$/.test(query)) {
       return docs.filter(d=>d.id==='shorts').map(d=>({...d,score:1}));
+    }
+    // An explicit issue number should never resolve to a different issue.
+    const issue = /^(?:kcli )?(?:(?:뉴스 ?레터|newsletter|issue) ?)?(20\d{2})(?:년 ?| )(?:제 ?)?(\d{1,2})(?: ?호)?(?: 뉴스 ?레터| newsletter)?$/.exec(query);
+    if (issue) {
+      const id = 'newsletter-'+issue[1]+'-'+issue[2].padStart(2,'0');
+      return docs.filter(d=>d.id===id).map(d=>({...d,score:1}));
+    }
+    // Resolve the current issue and the archive independently of issue count and weights.
+    if (/^(?:kcli )?(?:뉴스 ?레터|newsletter|최신호|이번 호|latest issue)$/.test(query)) {
+      return ['newsletter-'+issues[0].slug, 'newsletter-archive'].map(id => docs.find(d=>d.id===id))
+        .filter(Boolean).map((d,i)=>({...d,score:2-i}));
     }
     const numbered = /^(?:kcli )?(?:지식 |knowledge )?(?:쇼츠|shorts?|episode|ep) ?(0?[1-9]|[12]\d|30)(?:편)?$/.exec(query);
     if (shorts && numbered) return docs.filter(d=>d.id==='short-'+numbered[1].padStart(2,'0')).map(d=>({...d,score:1}));
@@ -497,9 +519,10 @@
       groups.get('fit').related.push('short-home');
     }
     root('연구원 소개','About KCLI');
-    group('newsletter','뉴스레터','Newsletter','newsletter-2027-01');
+    group('newsletter','뉴스레터','Newsletter',['newsletter-archive', ...issues.map(item=>'newsletter-'+item.slug)].join(' '));
     group('institute','운영방침·목표·실적','Policies, goals and history','policies goals history faq');
     for (const pair of [
+      'newsletter audit','newsletter research','newsletter models',
       'fit roles','classroom workshop','guide audit','quality improve','environment sdg','safety workshop',
       'continuity security','security privacy','aims trust','principles guide','credentials roles','systems quality',
       'history research','learning rsi','models ontology','rsi trust','ontology data','planning strategy',

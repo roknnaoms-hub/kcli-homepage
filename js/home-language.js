@@ -17,6 +17,10 @@ const homeSections = {
   'job-safety': 'job-safety', 'policy-2027': 'policy-2027',
   'overseas-certification': 'overseas-certification', 'quality-goals': 'quality-goals', 'learning-hub': 'learning', contact: 'contact', education: 'course-options', approach: 'approach' };
 function matchHomepageLanguage() {
+  if (location.hash === '#newsletter') {
+    homeLanguageLink.href = document.documentElement.lang === 'en' ? '../#newsletter' : './en/#newsletter';
+    return;
+  }
   if (location.hash === '#shorts') {
     const path = document.documentElement.lang === 'en' ? '../' : './en/';
     const destination = new URL(path + '#shorts', location.href);

@@ -27,7 +27,7 @@
   <script src="../js/training-fit.js?v=862b5425cc" defer></script>
   <script src="../js/app.js?v=www-20261230" defer></script>
   <link rel="stylesheet" href="../css/audit-shorts.css?v=30.2">
-  <script src="../js/home-language.js?v=shorts-30" defer></script>
+  <script src="../js/home-language.js?v=weekly-01" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,11 +45,11 @@
   <link rel="stylesheet" href="../css/topic-search.css?v=tree1">
   <link rel="stylesheet" href="../css/overseas-certification.css">
   <script src="../js/shorts-data.js?v=shorts-30.1" defer></script>
-  <script src="../js/topic-search.js?v=2027-01-news" defer></script>
+  <script src="../js/topic-search.js?v=weekly-01" defer></script>
   <script src="../js/shorts.js?v=shorts-30.2" defer></script>
   <script src="../js/iso19011-schedule.js" defer></script>
   <link rel="stylesheet" href="../css/training-fit.css?v=fit1">
-  <link rel="stylesheet" href="../css/newsletter.css">
+  <link rel="stylesheet" href="../css/newsletter.css?v=weekly-01">
 </head>
 <body class="english-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -68,6 +68,7 @@
         <summary>Institute</summary>
         <div class="nav-group-links">
           <a href="./institute/">About KCLI and its director</a>
+          <a href="#newsletter">KCLI Newsletter</a>
           <a href="./institute/#policies">Training policies</a>
           <a href="./institute/#records">Training history</a>
           <a href="./director/#books">Auditor handbooks</a>
@@ -128,7 +129,13 @@
         <div class="hero-actions">
           <a class="button primary" href="#course-options">Explore ISO courses</a>
           <a class="button hero-secondary" href="#southeast-asia">Southeast Asia training</a>
-          <a class="shorts-jump" href="#shorts">KCLI Knowledge Shorts</a>
+          <div class="nl-media">
+            <a class="shorts-jump" href="#shorts">KCLI Knowledge Shorts</a>
+            <a class="nl-jump" href="#newsletter">
+              <svg aria-hidden="true" width="25" height="25" viewBox="0 0 28 28" fill="none"><circle fill="#f1c75b" cx="14" cy="14" r="14"/><g stroke="#071d38" stroke-linejoin="round" stroke-width="1.8"><rect x="6" y="8.5" width="16" height="11" rx="1.5"/><path d="m6 9 8 6 8-6"/></g></svg>
+              KCLI Newsletter
+            </a>
+          </div>
         </div>
         <p class="hero-theme" data-path-entry><a href="./paths/">Find training by goal →</a></p>
       </div>
@@ -222,14 +229,55 @@
     </div>
   </section>
 
-  <section id="newsletter" aria-labelledby="issue-heading">
-    <p>KCLI Newsletter · January 2027 · Issue 2027-1 (Korean)</p>
-    <h2 id="issue-heading">Why did a shipment with an approval record fail the audit?</h2>
-    <p>Look at the 14-minute gap between shipment and approval, then see how AI turned a recommendation into a requirement.</p>
-    <div class="issue-links">
-      <a href="../newsletter/2027-01/" hreflang="ko">Read in Korean</a>
-      <a href="../newsletter/2027-01/KCLI_2027_01.pdf" download>Download PDF</a>
-      <a href="../newsletter/">All issues</a>
+  <section id="newsletter" aria-labelledby="issue-heading" data-issue="2027-01">
+    <div class="nl-mast">
+      <div><img src="../assets/kcli-mark.svg" width="36" height="27" alt=""><strong>KCLI Newsletter</strong></div>
+      <a class="nl-archive" href="../newsletter/" hreflang="ko">All issues <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="nl-feature">
+      <div class="nl-lead">
+        <p class="nl-edition">Issue 2027-1　·　January 2027　·　Korean</p>
+        <h2 id="issue-heading"><a href="../newsletter/2027-01/" hreflang="ko">Why did a shipment with an approval record fail the audit?</a></h2>
+        <p class="nl-intro">This company requires approval before dispatch. Compare the times on the two records.</p>
+        <div class="issue-links">
+          <a href="../newsletter/2027-01/" hreflang="ko">Read in Korean <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <a href="../newsletter/2027-01/KCLI_2027_01.pdf" download>Download PDF</a>
+          <a href="../newsletter/2027-01/mobile.png" download>Mobile PNG</a>
+        </div>
+      </div>
+      <figure class="nl-figure">
+        <figcaption>Audit exercise <span>ISO 19011 · ISO 9001</span></figcaption>
+        <div class="nl-timeline">
+          <div><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" width="88" height="88">
+              <circle cx="50" cy="50" r="47" fill="white" stroke="#176e67" stroke-width="2.5"/>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#8aa6af" stroke-width="5" stroke-dasharray="0.085 0.915" pathLength="12" transform="rotate(-1.275 50 50)"/>
+              <path d="M50 50V27" stroke="#102d4e" stroke-width="5" stroke-linecap="round" transform="rotate(300 50 50)"/>
+              <path d="M50 50V17" stroke="#0c7368" stroke-width="3.5" stroke-linecap="round" transform="rotate(0 50 50)"/>
+              <circle cx="50" cy="50" r="4" fill="#102d4e"/>
+            </svg>
+            <time datetime="10:00">10:00</time>Dispatched
+          </div>
+          <span class="nl-elapsed">14 min later</span>
+          <div><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" width="88" height="88">
+              <circle cx="50" cy="50" r="47" fill="white" stroke="#176e67" stroke-width="2.5"/>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#8aa6af" stroke-width="5" stroke-dasharray="0.085 0.915" pathLength="12" transform="rotate(-1.275 50 50)"/>
+              <path d="M50 50V27" stroke="#102d4e" stroke-width="5" stroke-linecap="round" transform="rotate(307 50 50)"/>
+              <path d="M50 50V17" stroke="#0c7368" stroke-width="3.5" stroke-linecap="round" transform="rotate(84 50 50)"/>
+              <circle cx="50" cy="50" r="4" fill="#102d4e"/>
+            </svg>
+            <time datetime="10:14">10:14</time>Approved
+          </div>
+        </div>
+        <p>Illustrative case</p>
+      </figure>
+    </div>
+    <div class="nl-stories">
+      <a href="../newsletter/2027-01/#ai-brief" hreflang="ko">
+        <span><small>AI research brief</small>What if AI turns advice into a rule?</span><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </a>
+      <a href="../newsletter/2027-01/#defect-detection" hreflang="ko">
+        <span><small>Manufacturing AI in numbers</small>How 99.9% accuracy can hide 10 missed defects</span><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </a>
     </div>
   </section>
 
