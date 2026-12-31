@@ -180,6 +180,7 @@
       '정보시스템 감리원 감리 교육 과업 이행 추적표 시험 결과 시정조치 IT supervision IT supervisor requirements traceability retest','ISO 19011 ISO IEC 27001 보안');
     add('iso-safety','./iso-at-work/#safety','안전관리자 ISO 교육 · 위험성평가와 개선 효과 확인','ISO training for safety managers',
       '산업안전관리자 안전 관리자 교육 안전보건관리자 아차사고 근로자 참여 위험요인 재점검 safety manager occupational health risk assessment','ISO 45001 ISO 19011');
+    add('industrial-safety',en?'../industrial-safety/':'./industrial-safety/','산업단지 안전지원사업 20선','Industrial safety support (Korean)','산업단지 안전 지원 사업 산단 안전지원 안전지원사업 안전동행 안전장비 대여 위험성평가 스마트 안전장비 한국산업단지공단 안전보건공단 한국환경공단 한국가스안전공사 KICOX KOSHA SAFETI 산재예방시설 융자금 건강일터','ISO 45001 G밸리');
     add('g-valley',en?'../g-valley/':'./g-valley/','G밸리의 역사와 산업 변화','G-Valley industrial history (Korean)','G밸리 지밸리 G-Valley G Valley 금천 가산디지털단지 구로공단 서울디지털산업단지 지식산업센터 산업관광 체험교육 인포그래픽');
     add('agentic-ai-education',en?'../ai-learning/agentic-ai-education/':'./ai-learning/agentic-ai-education/',
       '에이전틱 AI 시대, 교육의 대전환','Education in the age of agentic AI (Korean)',
@@ -501,7 +502,7 @@
     root('품질개선과 경영전략','Quality improvement and strategy');
     group('improve','PDCA와 린 6시그마','PDCA and Lean Six Sigma','quality-pdca iso-lean-six-sigma lean-six-sigma-tools');
     group('strategy','경영전략 실습과 환경분석','Strategy exercises and analysis','strategy strategy-service strategy-case strategy-handover swot-analysis pestle-analysis');
-    group('policy','경제정책과 트렌드','Economy and trends','economy-2027 business-outlook-2027 world-ahead-2027 nia-2027 mgi-2026 g-valley growth-2027 trend-korea');
+    group('policy','경제정책과 트렌드','Economy and trends','economy-2027 business-outlook-2027 world-ahead-2027 nia-2027 mgi-2026 g-valley industrial-safety growth-2027 trend-korea');
     root('인문학 선택 읽기','Optional humanities');
     group('books','사고와 변화','Thinking and change','after-change think-like-the-greats classic-library');
     const series = (key,n) => Array.from({length:n},(_,i)=>key+'-'+String(i+1).padStart(2,'0')).join(' ');
