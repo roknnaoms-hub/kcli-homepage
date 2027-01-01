@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a111c"><title>2027 키워드 온톨로지 지식그래프 대시보드 | KCLI</title>
+<link rel="canonical" href="https://www.kcli.ai.kr/keyword-graph-2027/">
+<meta name="description" content="KCLI의 2027년 전망 자료 5건을 기반으로 핵심 개념 36개와 관계 67개를 탐색하고, 키워드의 의미·출처·빈도·문서 영향력과 트렌드 62개를 비교합니다.">
+<link rel="icon" href="../assets/kcli-mark.svg" type="image/svg+xml">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#090f19;--panel:#101a29;--line:#233146;--muted:#a3b4ca;--white:#f1f6ff;--a:#60e2ce;--soft:#162538;--c0:#53dcc9;--c1:#b69aff;--c2:#68b5ff;--c3:#f6bb65;--c4:#fa8b90;--round:17px}
+html{background:var(--bg);color:var(--white);font:14px/1.55 "Pretendard","Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;letter-spacing:-.025em}
+body,h1,h2,h3,p{margin:0}
+#app{max-width:1960px;margin:auto;padding:0 clamp(16px,2.15vw,42px) 22px}
+[hidden]{display:none!important}button,input,select{font:inherit;letter-spacing:inherit;color:inherit}button,a,select,input{touch-action:manipulation}
+button,a{cursor:pointer;text-decoration:none}button{background:transparent;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,a:hover{color:#fff}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,svg g:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+strong,b,h1,h2,h3{font-weight:700}svg{display:block;flex:none}em{font-style:normal}a{color:var(--a)}
+small{color:var(--muted);font-size:12px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+header,.brand,.tools,nav,.tabs,.find,.meta,.bar,.foot,.legend,.zoom,.sub,.modalhead,.inline,.rowtitle,.spaced,.crumb{display:flex;align-items:center}
+header{height:76px;border-bottom:1px solid var(--line)}
+.brand{gap:9px;margin-right:21px;font:700 25px/1 Arial,sans-serif;letter-spacing:-1px}
+h1{font-size:clamp(19px,1.5vw,26px);font-weight:650;letter-spacing:-.05em;padding-left:22px;border-left:1px solid #304055;line-height:1.17}
+.tools{margin-left:auto;gap:14px}
+.btn,.plain,select,.find{border:1px solid #2b3c52;border-radius:9px;min-height:37px;padding:0 13px;font-weight:600;font-size:13px;background:#142031;color:#d9e5f6}
+.plain{border-color:transparent;background:none;color:var(--muted);padding:0 7px}
+.plain:hover,.btn:hover,.zoom button:hover,.menu button:hover,select:hover{background:#1a2c43}
+.btn[aria-pressed=true],.btn[aria-expanded=true]{color:var(--a);background:#112e34;border-color:#2b625e}
+nav{min-height:72px;gap:4%}.tabs{gap:25px;align-self:stretch}.tabs button{position:relative;font-size:15px;font-weight:650;color:var(--muted);gap:9px}.tabs button:hover{color:#fff}.tabs button[aria-pressed=true]{color:var(--a)}
+.tabs button[aria-pressed=true]:after{content:"";height:2px;border-radius:10px;background:var(--a);position:absolute;bottom:10px;left:0;right:0}
+.tabs em{font-size:12px;background:#1b2a3e;padding:0 7px;border-radius:6px;margin-left:-3px}
+.find{margin-left:auto;position:relative;background:var(--panel);color:#95a9c4;width:clamp(216px,20vw,315px);padding:0 10px;gap:8px}
+input{min-width:0;flex:1;color:var(--white);background:none;border:0;font-weight:400;height:37px}
+input::placeholder{color:#90a3bc}input#query:focus{outline:none}.find:focus-within{border-color:var(--a)}
+kbd{border:1px solid #33455d;font-size:12px;padding:0 6px;border-radius:5px}
+.meta{gap:7px;font-size:13px;color:var(--muted)}.meta s{height:3px;width:3px;background:#445870;border-radius:50%;margin:0 5px}.meta strong{color:#dfeaf9;font:600 15px Arial}
+.menu{position:absolute;top:calc(100% + 6px);right:0;min-width:212px;z-index:5;background:#142132;border:1px solid #30445c;box-shadow:0 10px 32px #0007;border-radius:10px;padding:5px;max-height:52vh;overflow:auto}
+.menu button{width:100%;font-size:13px;min-height:41px;padding:8px 12px;justify-content:flex-start;border-radius:6px;text-align:left;color:#e7f0ff}
+.menu small{margin-left:auto;white-space:nowrap;font-weight:400}
+#matches{width:max(310px,100%)}.empty{padding:25px 12px;color:var(--muted);text-align:center}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,27.4vw,448px);height:max(656px,calc(100vh - 170px));height:max(656px,calc(100dvh - 170px));gap:17px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--round);overflow:hidden;min-width:0}
+.left,.view,aside{display:flex;flex-direction:column;min-height:0}
+.left{background:#0e1826}
+.view,#net,.scroll{flex:1;min-height:0}
+.bar,.foot,.sub{gap:10px;padding:14px 20px;font-size:13px}
+.bar{gap:clamp(5px,.8vw,16px);padding:14px 17px;border-bottom:1px solid #1c2b40;flex-wrap:wrap}
+.bar button{padding:6px 10px;font-weight:550;border-radius:8px;color:#c2d0e4;border:1px solid transparent}
+.dot{background:var(--c,var(--a));width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.bar button:hover{background:#1a293a}.bar button[aria-pressed=true]{background:color-mix(in srgb,var(--c,#8faacb) 13%,transparent);color:var(--c,#fff);border-color:color-mix(in srgb,var(--c,#8faacb) 35%,transparent)}
+#net{position:relative;overflow:hidden;background:radial-gradient(ellipse at 45% 48%,#19333961,transparent 65%),radial-gradient(#203047 0.85px,transparent 1px) center / 24px 24px,#0b1522}
+#graph{width:100%;height:100%;cursor:grab;touch-action:none;user-select:none}
+#graph.dragging{cursor:grabbing}
+.node{cursor:pointer;transition:opacity .16s}.node .circ{transition:fill .15s}.node:hover .circ,.node:focus .circ{fill:#fff}
+#graph .node:hover,#graph .node:focus{opacity:1}
+#graph text{pointer-events:none;letter-spacing:-.035em}
+#tip{position:absolute;z-index:3;pointer-events:none;max-width:268px;font-size:13px;background:#18263afa;box-shadow:0 6px 15px #0207146b;border:1px solid #32445d;padding:11px 14px;border-radius:10px;color:#dce6f5}
+#tip b{font-size:15px;color:var(--c,var(--a));display:block}#tip div{margin-top:5px;font-size:12px;color:#acc0d9}
+.foot{border-top:1px solid #1e2e42;padding:12px 19px;color:var(--muted);gap:18px;font-size:12px}
+.foot .btn{margin-left:auto;min-height:33px;font-size:12px}
+.legend{gap:8px}.legend svg:first-child{fill:#8394ae}.legend svg+svg{margin-left:10px}
+.zoom{gap:1px;overflow:hidden;border-radius:8px;border:1px solid #2a3a4f;background:#2a3a4f}.zoom button{width:34px;height:31px;background:#142031;color:#c5d4e8}
+.mobilehint{display:none}
+aside{--pad:clamp(18px,1.55vw,29px);overflow-y:auto}
+.section{padding:19px var(--pad);border-bottom:1px solid var(--line)}
+.spaced,.rowtitle,.modalhead,.sub{justify-content:space-between;gap:8px}
+.crumb{color:var(--c);font-size:13px;font-weight:600;gap:7px}
+.mini{gap:4px;color:var(--muted);font-size:12px;font-weight:500}.mini:hover{color:var(--a)}.mini svg{width:15px}
+#heading{font-size:clamp(29px,2.2vw,38px);line-height:1.2;letter-spacing:-.04em;margin:11px 0 8px;overflow-wrap:anywhere}
+.explain{color:#c0cde0;font-size:14px;line-height:1.73;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:14px 0 0;margin-top:6px}
+.stats>div{border-left:1px solid #29394e;padding-left:20%}.stats>div:first-child{padding:0;border-left:0}
+.stats span,.stats button{font-size:12px;display:flex;align-items:center;gap:4px;color:var(--muted);white-space:nowrap}.stats button:hover{color:var(--a)}
+.stats b{display:inline-block;font:600 clamp(23px,1.8vw,30px)/1.23 "Segoe UI",Arial,sans-serif;letter-spacing:-.04em;margin:3px 5px 0 0}.stats div:nth-child(2) b{color:var(--c)}
+.stats svg{width:13px}.stats small{font-size:13px}
+h3{font-size:15px;letter-spacing:-.04em}.rowtitle em{color:#9eb5d2;margin-left:6px;font-size:13px}
+.bars{margin-top:10px;display:grid;gap:1px}
+.docrow{display:grid;grid-template-columns:111px 1fr 26px;align-items:center;gap:9px;padding:5px 0;color:#cfdbec;font-size:13px}
+.docrow span:first-child{display:flex;align-items:center;gap:3px}
+.docrow svg{width:13px;height:13px;color:#7f94b2}.docrow:hover svg{color:var(--a)}
+.track{height:7px;border-radius:4px;background:#223247;overflow:hidden}
+.track i{display:block;height:100%;background:var(--c);border-radius:4px}
+.docrow b{text-align:right;font:600 14px "Segoe UI",Arial}.docrow.zero{color:#8295ae}
+.relations{padding:17px var(--pad) 8px;display:flex;flex-direction:column;flex:1;min-height:160px}
+.rels{margin-top:9px;overflow:auto;flex:1 0 110px;scrollbar-gutter:stable;padding-right:7px;margin-right:-12px}
+.rel{display:flex;align-items:center;gap:6px;border-top:1px solid #202e41;padding:10px 0}.rel:first-child{border:0}
+.rel .dest{font-size:14px;color:#e1ebfb;font-weight:600;gap:8px;min-height:24px}
+.rel .dest:hover{color:var(--c)}
+.rel .predicate{font-size:12px;color:#a6b9d1;margin-left:auto;gap:6px}
+.predicate svg{width:16px;color:var(--c)}
+.rel .proof{color:#8ea4c0;padding:4px 0 4px 7px}
+.rel .proof:hover,.predicate:hover{color:var(--a)}
+.topicnote{padding:13px;border-radius:9px;background:#19293e;margin-top:13px}.topicnote p{font-size:13px;margin:5px 0}.topicnote a{font-size:12px}
+*{scrollbar-width:thin;scrollbar-color:#334761 transparent}
+.scroll{overflow:auto}
+.sub{color:#b5c6db;font-size:13px;flex-wrap:wrap}
+select{font-size:13px;min-height:34px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;text-align:center;white-space:nowrap}
+th,td{padding:10px 6px;font-weight:500}th{position:sticky;z-index:1;top:0;background:#18273b;color:#b9c9df;font-size:12px}
+th:first-child,td:first-child{padding-left:22px;text-align:left}td{border-bottom:1px solid #1c2c40}
+td button{font-weight:600;gap:9px}td u{display:block;text-decoration:none;padding:4px 0;border-radius:5px;font-size:13px}
+tr[data-node]{cursor:pointer}tbody tr:hover,tbody tr.picked,.topic:hover,.topic.picked{background:#1b2d43}tr.picked td:first-child{box-shadow:inset 3px 0 var(--c)}
+td:first-child,th:first-child{position:sticky;left:0;background:#101c2b}th:first-child{z-index:2;background:#18273b}
+td:nth-last-child(2),td:last-child{font-size:15px;font-weight:600}td:last-child{color:var(--a)}
+.heat{justify-content:space-between}.heat b{display:inline-block;width:86px;height:9px;background:linear-gradient(90deg,#162535,#49c5b4);margin:0 5px;border-radius:2px}
+#topicbody{padding:0 19px 17px}
+.topic{padding:15px 12px;display:block;width:100%;text-align:left;border-bottom:1px solid var(--line);border-radius:6px}
+.topic strong{font-size:15px}.topic .path{font-size:12px;color:var(--c);display:inline-flex;align-items:center;gap:5px}.topic p{font-size:13px;color:#b7c7db;margin-top:4px}.topic small{display:block;margin-bottom:4px}
+dialog{padding:0;background:#121f30;color:var(--white);border-radius:17px;border:1px solid #354964;width:min(640px,94vw);box-shadow:0 25px 85px #0008;max-height:88dvh}
+dialog::backdrop{background:#020710b5;backdrop-filter:blur(4px)}
+.modalhead{padding:17px 24px;position:sticky;top:0;background:#142336;border-bottom:1px solid #31425a;z-index:1}
+.modalhead h2{font-size:19px}#mbody{padding:22px 26px 28px;line-height:1.76;color:#c6d5ea;overflow-wrap:anywhere}
+#mbody h3{font-size:16px;color:#edf4ff;margin:22px 0 6px}#mbody h3:first-child{margin-top:0}#mbody p{margin:7px 0 13px}
+#mbody a:hover{text-decoration:underline}#mbody a svg,.topicnote a svg{display:inline;vertical-align:middle;width:14px}
+details{border-top:1px solid #2b3e55;padding:10px 0}summary{cursor:pointer;color:#dfecfb}details a{display:block;font-size:13px;margin:4px 0}
+.formula,.forms{background:#192d40;border-radius:9px;padding:11px 15px;line-height:1.8;color:#dcf7f3}
+.forms{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:13px}.forms b{color:var(--a)}
+.citation{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;padding:6px 0;border-bottom:1px solid #26384e}
+.citation b{white-space:nowrap;color:#dae8fc}
+.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.flow button{font-weight:600;padding:8px 11px;background:#213449;border-radius:7px;color:var(--c)}.flow span{color:#afc5dd;font-size:13px}
+@media(min-width:1600px){.section{padding-block:24px}.bars{gap:5px}.explain{font-size:15px}.docrow{font-size:14px;grid-template-columns:125px 1fr 30px}}
+@media(max-width:1190px){.bar{gap:6px;padding:12px 11px;font-size:12px}.bar button{padding-inline:7px}.meta{display:none}.tabs{gap:20px}main{gap:12px}.legend{gap:5px}.foot{padding:11px 14px;gap:12px}.section{padding-block:16px}.stats>div{padding-left:14%}}
+@media(max-width:1000px){#app{padding-inline:16px}main{grid-template-columns:1fr;height:auto}.left{height:clamp(648px,80vh,850px)}aside{display:grid;grid-template-columns:1fr 1fr}aside .section:first-child{border-right:1px solid var(--line)}.relations{grid-column:1/-1}.rels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;max-height:290px}.docrow{padding:7px 0}}
+@media(max-width:740px){#app{padding:0 10px 15px}header{height:63px}.brand{margin-right:12px;gap:6px;font-size:20px}.brand svg{width:29px}h1{padding-left:12px;font-size:17px}.tools{gap:3px}.tools button>span,.tools button>svg:nth-child(3),kbd{display:none}.tools>button,#save{width:36px;padding:0}.tools button{min-height:37px}nav{flex-wrap:wrap;padding:10px 0 0;gap:0}.tabs{width:100%;height:55px;order:2;justify-content:space-around;gap:5px}.tabs button{font-size:13px;gap:5px}.tabs button[aria-pressed=true]:after{bottom:3px}.find{width:100%}#query{font-size:16px}#matches{width:100%}.left{height:650px}aside{display:flex}aside .section:first-child{border-right:0}.section{padding-block:18px}.stats>div{padding-left:18%}.rels{display:block;max-height:none;overflow:visible;flex:auto}.bar{gap:4px;justify-content:center;padding:9px 5px}.bar button{min-height:36px}.foot{gap:6px}.docrow{grid-template-columns:116px 1fr 25px}.topic .spaced{display:block}.topic .path{margin-left:7px}#topicbody{padding:0 7px 12px}.modalhead,#mbody{padding:15px 17px}.menu{max-width:calc(100vw - 25px)}}
+@media(max-width:580px){.left:has(#map:not([hidden])){height:auto}#net{height:416px;flex:none}#graph{touch-action:pan-y}.zoom,#local{display:none}.mobilehint{margin-left:auto;display:block;font-size:11px}.legend{font-size:11px}.foot{padding:11px 9px}.legend svg+svg{margin-left:3px}.bar{display:grid;grid-template-columns:repeat(3,1fr)}.bar button{padding-inline:0}.bar .dot{width:7px;height:7px}.tools button svg{width:18px}.heat b{width:48px}.heat{font-size:11px}.panel{border-radius:14px}.bar button,.topic,.docrow,.tabs button,.rel button{min-height:38px}.rel{padding:4px 0}.proof{min-width:32px}}
+@media(max-width:390px){.brand b{display:none}.tabs button>svg{display:none}h1{font-size:16px}.mobilehint{font-size:10px}.legend svg:first-child{width:21px}.foot{flex-wrap:wrap}.sub{padding:9px}.stats>div{padding-left:11%}.rel{gap:3px}.rel .predicate{font-size:11px}.bar{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tabs button{align-self:stretch}
+.legend #measure{background:#132135;border:1px solid #243751;font-size:12px;color:#d6e3f4;font-weight:500;min-height:31px;padding-inline:8px}
+.legend select+svg{margin-left:12px}
+#net{background:radial-gradient(ellipse at 48% 46%,#153c3f57,transparent 62%),radial-gradient(#1b2a3d .8px,transparent 1px) center / 23px 23px,#0b1522}
+.influence-pill{display:inline-flex;gap:7px;align-items:center}
+.topicnote .conceptlink{padding:5px 9px;background:#21354b;color:var(--c);font-size:12px;font-weight:600;border-radius:6px}
+.topicnote .spaced{margin-top:9px;flex-wrap:wrap}
+.edgetag{cursor:pointer}
+.edgetag:hover rect{stroke:var(--a)}
+@media(min-width:1001px) and (max-height:830px){
+ header{height:59px}nav{min-height:57px}main{height:max(580px,calc(100dvh - 129px))}#app{padding-bottom:13px}
+ .bar{padding-block:10px}.foot{padding-block:9px}aside .section{padding-block:14px}
+ .stats{padding-top:8px}.explain{font-size:13px;line-height:1.66}.bars{gap:0}.docrow{padding:4px 0}
+ #heading{margin:7px 0 6px;font-size:28px}.relations{padding-top:11px;min-height:150px}.rel{padding:7px 0}
+}
+@media(max-width:1200px){.legend{gap:6px}.legend select+svg{margin-left:3px}}
+@media(max-width:580px){.foot{justify-content:space-between}.legend{flex-wrap:wrap}.mobilehint{max-width:40%;text-align:right}.legend #measure{min-height:36px;font-size:12px;padding-inline:4px}.tabs button[aria-pressed=true]:after{bottom:6px}.legend select+svg{margin-left:2px}.legend{gap:4px}}
+@media(max-width:400px){.foot .mobilehint{display:none}.foot .legend{width:100%;justify-content:center;gap:9px}}
+
+a.brand{color:var(--white)}a.brand:hover{color:var(--a)}@media(max-width:620px){.brand b{display:none}.brand{margin-right:7px}h1{line-height:1.32;padding-left:9px;font-size:clamp(15px,3.8vw,17px);text-wrap:balance}header{gap:0}.tools{flex-shrink:0}}@media(max-width:365px){header{min-height:68px;height:auto}.brand{margin-right:4px}.tools button{max-width:32px}}
+</style></head>
+<body>
+<div id="app">
+<header>
+<a class="brand" href="../" aria-label="KCLI 홈페이지로 이동" title="KCLI 홈페이지"><svg xmlns="http://www.w3.org/2000/svg" width="38" height="30"
+     viewBox="15 3 120 90" role="img">
+  <title>KCLI 삼색 마크 · 15°</title>
+  <desc>Three straight-sided parallelograms in olive, medium blue and sky blue for the Army, Navy and Air Force. Each side edge leans 15 degrees to the right from vertical.</desc>
+  <g stroke="#142D4B" stroke-width="2.9" stroke-linejoin="miter">
+<polygon fill="#84A76B" points="19.94805771,88.5 29.59422863,52.5 51.99422863,52.5 42.34805771,88.5"/>
+<polygon fill="#4D85C6" points="52.94805771,88.5 69.15898385,28.0 91.55898385,28.0 75.34805771,88.5"/>
+<polygon fill="#7CBFE7" points="85.94805771,88.5 107.65194229,7.5 130.05194229,7.5 108.34805771,88.5"/>
+</g>
+</svg><b>KCLI</b></a>
+<h1>2027 키워드 온톨로지 지식그래프</h1>
+<div class="tools">
+<button class="plain" aria-label="분석 기준과 출처" id="method"><i data-i="info"></i><span>분석 기준</span></button>
+<div style="position:relative"><button class="btn" aria-label="데이터 저장" id="save" aria-expanded="false"><i data-i="save"></i><span>데이터 저장</span><i data-i="down"></i></button>
+<div class="menu" id="files" hidden><button data-export="csv">출처별 빈도표 <small>CSV</small></button><button data-export="edge">관계와 근거 <small>CSV</small></button><button data-export="ld">온톨로지 전체 <small>JSON-LD</small></button></div></div>
+</div>
+</header>
+<nav>
+<div class="tabs" role="group" aria-label="화면 선택">
+<button data-view="map" aria-pressed="true"><i data-i="graph"></i>지식그래프</button>
+<button data-view="matrix" aria-pressed="false"><i data-i="grid"></i>출처별 분포</button>
+<button data-view="atlas" aria-pressed="false"><i data-i="book"></i>트렌드 <em>62</em></button>
+</div>
+<div class="meta">개념 <strong>36</strong> <s></s> 관계 <strong>67</strong> <s></s> 출처 <strong>5</strong></div>
+<div class="find"><i data-i="search"></i><input id="query" type="search" placeholder="키워드 검색" aria-label="핵심 개념과 트렌드 검색" autocomplete="off" maxlength="60"><kbd>/</kbd><div id="matches" class="menu" hidden></div></div>
+</nav>
+<main>
+<section class="panel left" aria-label="개념 탐색">
+<div id="categories" class="bar"></div>
+<div id="map" class="view">
+<div id="net"><svg id="graph" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="개념과 관계. 원을 선택하면 설명과 출처가 표시됩니다."></svg>
+<div id="tip" hidden></div>
+</div>
+<div class="foot"><span class="legend"><svg width="29" height="17" aria-hidden="true"><circle cx="5" cy="10" r="3.3"/><circle cx="19" cy="7" r="6.4"/></svg><select id="measure" aria-label="원 크기 기준"><option value="total">언급 빈도</option><option value="score">문서 영향력</option><option value="spread">출처 수</option><option value="deg">직접 연결 수</option></select><i data-i="arrow"></i>관계 방향</span>
+<button id="local" class="btn" aria-pressed="false"><i data-i="focus"></i>직접 연결만</button>
+<div class="zoom"><button aria-label="축소" title="축소" data-zoom="out"><i data-i="minus"></i></button><button data-zoom="fit" aria-label="화면 맞춤" title="화면 맞춤"><i data-i="fit"></i></button><button aria-label="확대" title="확대" data-zoom="in"><i data-i="plus"></i></button></div>
+<span class="mobilehint">선택한 개념과 직접 연결된 항목</span>
+</div></div>
+<div id="matrix" class="view" hidden>
+<div class="sub"><span id="matrixnum"></span><select id="sort" aria-label="정렬 기준"><option value="total">빈도순</option><option value="score">영향력순</option><option value="spread">출처 수순</option><option value="name">가나다순</option></select></div>
+<div id="matrixbody" class="scroll"></div>
+<div class="foot heat"><span>진한 칸일수록 언급이 많습니다.</span><span>0회 <b></b> 40회</span></div>
+</div>
+<div id="atlas" class="view" hidden><div class="sub"><span id="topicnum"></span><select id="group" aria-label="트렌드 원출처"></select></div><div id="topicbody" class="scroll"></div></div>
+</section>
+<aside class="panel" id="detail" aria-label="개념 상세"></aside>
+</main>
+</div>
+<dialog id="modal" aria-labelledby="mtitle"><div class="modalhead"><h2 id="mtitle"></h2><button class="plain" id="close" aria-label="창 닫기"><i data-i="x"></i></button></div><div id="mbody"></div></dialog>
+<div id="ann" class="sr" aria-live="polite"></div>
+<script type="application/json" id="data">{"nodes":[{"id":"ai","name":"AI","c":0,"x":481,"y":273,"aliases":["AI","인공지능"],"meaning":"정보를 해석하고 작업을 수행하는 인공지능. 다섯 자료는 AI에 어떤 일을 맡길지, 투자 성과와 실행 결과를 어떻게 검증할지 다룬다.","counts":[40,11,4,8,6],"evidence":{"intro":1,"g4":1,"g5":1,"g6":1,"i1":1,"i2":1,"i3":1,"i4":1,"i5":1,"i8":2,"i10":1,"t3":1,"t5":1,"t6":1,"t10":1,"k6":1,"n1":2,"n2":1,"n4":2,"n5":1,"n7":1,"n8":2,"n10":1,"n11":1,"n12":1,"w5":2,"w6":2,"w7":3,"x1":1,"x5":2,"x6":1,"a1":2,"a2":1,"a4":1,"a5":1,"a6":2,"a7":2,"a8":1,"a13":1,"e0":1,"e4":2,"e12":1,"f0":1,"f1":4,"f2":3,"b1":1,"b3":4,"b4":1},"forms":{"AI":67,"인공지능":2},"deg":13,"total":69,"spread":5,"score":100},{"id":"agi","name":"AGI","c":0,"x":303,"y":81,"aliases":["AGI","범용인공지능"],"meaning":"서로 다른 분야의 과제를 폭넓게 수행하는 범용 인공지능. 한 과제의 높은 점수만으로 도달 여부를 가릴 수 없다.","counts":[2,5,0,0,0],"evidence":{"i3":1,"t9":1,"a1":3,"a3":1,"a6":1},"forms":{"AGI":6,"범용인공지능":1},"deg":2,"total":7,"spread":2,"score":28},{"id":"model","name":"모델","c":0,"x":317,"y":187,"aliases":["모델"],"meaning":"데이터에서 패턴을 배워 입력에 대한 예측이나 응답을 만드는 계산 체계.","counts":[10,2,0,0,0],"evidence":{"g1":2,"g2":1,"g3":1,"i4":2,"i10":1,"t1":1,"n5":1,"x3":1,"a4":1,"a6":1},"forms":{"모델":12},"deg":5,"total":12,"spread":2,"score":39},{"id":"agent","name":"에이전트","c":0,"x":500,"y":118,"aliases":["에이전트","에이전틱"],"meaning":"사용자 목표에 맞춰 여러 단계를 계획하고 도구를 호출해 업무를 이어 가는 AI.","counts":[16,1,0,1,0],"evidence":{"g4":1,"g5":2,"g6":2,"i1":1,"t2":3,"t4":1,"t6":1,"t7":1,"t8":1,"n2":1,"x1":1,"x4":1,"a10":1,"f1":1},"forms":{"에이전트":17,"에이전틱":1},"deg":7,"total":18,"spread":3,"score":57},{"id":"token","name":"토큰","c":0,"x":205,"y":89,"aliases":["토큰"],"meaning":"모델이 다루는 입력과 출력의 단위. 사용량에 따라 비용과 처리 효율이 달라진다.","counts":[6,0,0,0,0],"evidence":{"i5":1,"i6":1,"t1":1,"x2":3},"forms":{"토큰":6},"deg":2,"total":6,"spread":1,"score":18},{"id":"code","name":"코딩","c":0,"x":394,"y":35,"aliases":["코딩","코드"],"meaning":"프로그램을 작성하는 활동. AI가 작성한 코드의 검토·시험도 업무의 일부다.","counts":[3,2,0,0,0],"evidence":{"g5":2,"t7":1,"a3":1,"a4":1},"forms":{"코딩":3,"코드":2},"deg":3,"total":5,"spread":2,"score":32},{"id":"robot","name":"피지컬 AI","c":0,"x":174,"y":209,"aliases":["피지컬 AI","로봇","자율주행 농기계","자율주행 트랙터"],"meaning":"센서와 기계를 이용해 실제 환경에서 움직이는 AI. 환경이 바뀌었을 때의 안전성까지 살핀다.","counts":[12,3,0,0,0],"evidence":{"i2":2,"t5":3,"n7":3,"w8":1,"x3":1,"x6":2,"a8":1,"a11":2},"forms":{"피지컬 AI":4,"로봇":9,"자율주행 농기계":1,"자율주행 트랙터":1},"deg":4,"total":15,"spread":2,"score":35},{"id":"control","name":"권한","c":1,"x":632,"y":80,"aliases":["권한","결정권","지휘권"],"meaning":"데이터 열람이나 주문 확정처럼 누가 어떤 행동을 할 수 있는지 정한 범위.","counts":[7,2,0,3,0],"evidence":{"g6":3,"n2":1,"n3":1,"x5":2,"a1":1,"a8":1,"f2":3},"forms":{"권한":11,"결정권":1},"deg":4,"total":12,"spread":3,"score":45},{"id":"approval","name":"승인","c":1,"x":739,"y":168,"aliases":["승인"],"meaning":"담당자가 실행 여부를 확정하는 절차. 발주·결제부터 대체 부품의 채택까지 적용된다.","counts":[13,3,4,4,1],"evidence":{"intro":1,"g7":1,"i1":2,"t4":1,"t6":1,"n1":1,"n2":2,"n8":1,"x1":2,"x5":1,"a10":2,"a13":1,"e7":1,"e11":1,"e14":2,"f1":1,"f2":2,"f4":1,"b4":1},"forms":{"승인":25},"deg":4,"total":25,"spread":5,"score":65},{"id":"security","name":"보안","c":1,"x":768,"y":55,"aliases":["보안","취약점","사이버쉴드돔"],"meaning":"시스템과 정보가 허용 범위를 벗어나 사용되지 않도록 보호하는 조치.","counts":[6,0,0,0,0],"evidence":{"g7":3,"i9":1,"i10":1,"n4":1},"forms":{"보안":4,"취약점":1,"사이버쉴드돔":1},"deg":2,"total":6,"spread":1,"score":18},{"id":"check","name":"검증","c":1,"x":823,"y":282,"aliases":["검증","검토","검수"],"meaning":"판단이나 산출물을 원자료·시험 결과·기준과 비교해 적합성을 확인하는 과정.","counts":[18,5,3,3,2],"evidence":{"g5":3,"g7":1,"i6":2,"t1":1,"t7":2,"k6":1,"n1":1,"n4":1,"n7":1,"n10":1,"n12":1,"w7":1,"x2":2,"a6":1,"a7":1,"a11":1,"a13":2,"e5":1,"e8":1,"e13":1,"f1":2,"f3":1,"b4":2},"forms":{"검토":14,"검증":11,"검수":6},"deg":10,"total":31,"spread":5,"score":88},{"id":"origin","name":"출처","c":1,"x":938,"y":217,"aliases":["출처","원문","인용"],"meaning":"정보가 어디에서 나왔는지 가리키는 단서. 합성 자료가 반복 인용될 때 특히 중요하다.","counts":[5,7,0,0,0],"evidence":{"intro":1,"g4":1,"n3":2,"n9":1,"a10":1,"a12":5,"a13":1},"forms":{"출처":4,"인용":4,"원문":4},"deg":2,"total":12,"spread":2,"score":28},{"id":"error","name":"오류","c":1,"x":905,"y":109,"aliases":["오류","오작동","오차"],"meaning":"잘못된 판독이나 동작, 예측과 관측의 차이. 다음 작업에 전달되면 손실이 커질 수 있다.","counts":[5,4,1,0,1],"evidence":{"g1":1,"g3":1,"i7":1,"t2":1,"n12":1,"a3":1,"a10":2,"a11":1,"e9":1,"b4":1},"forms":{"오차":4,"오류":6,"오작동":1},"deg":4,"total":11,"spread":4,"score":55},{"id":"data","name":"데이터","c":1,"x":600,"y":177,"aliases":["데이터"],"meaning":"모델과 업무 판단에 사용하는 기록. 이용할 수 있는 범위와 품질을 함께 관리한다.","counts":[8,0,0,2,0],"evidence":{"g4":1,"g8":1,"i10":1,"t3":1,"t10":2,"n3":2,"f2":2},"forms":{"데이터":10},"deg":4,"total":10,"spread":2,"score":35},{"id":"chip","name":"반도체","c":2,"x":200,"y":348,"aliases":["반도체","칩"],"meaning":"AI 연산용 하드웨어의 기반이자 한국의 수출과 설비투자를 연결하는 품목.","counts":[3,0,4,0,0],"evidence":{"i4":2,"i10":1,"e0":1,"em":1,"e4":1,"e12":1},"forms":{"반도체":5,"칩":2},"deg":4,"total":7,"spread":2,"score":35},{"id":"dc","name":"데이터센터","c":2,"x":77,"y":277,"aliases":["데이터센터","데이터 센터"],"meaning":"AI 연산을 제공하는 설비. 전력 확보와 냉각 능력이 가동 조건에 영향을 준다.","counts":[3,0,0,0,0],"evidence":{"i5":1,"n6":2},"forms":{"데이터센터":3},"deg":2,"total":3,"spread":1,"score":18},{"id":"power","name":"전력","c":2,"x":79,"y":419,"aliases":["전력"],"meaning":"데이터센터와 산업 현장을 가동하기 위한 전기 에너지. 공급 여건이 설비 운영을 제약한다.","counts":[9,0,2,1,0],"evidence":{"i4":1,"i5":2,"i8":1,"n6":4,"n11":1,"e3":2,"f1":1},"forms":{"전력":12},"deg":3,"total":12,"spread":3,"score":42},{"id":"climate","name":"기후 위험","c":2,"x":81,"y":545,"aliases":["폭염","가뭄","이상고온","기후"],"meaning":"고온과 물 부족처럼 전력 수요와 생산 조건을 바꾸는 환경 변수.","counts":[1,0,4,0,0],"evidence":{"w6":1,"e3":4},"forms":{"기후":1,"이상고온":1,"가뭄":2,"폭염":1},"deg":1,"total":5,"spread":2,"score":24},{"id":"supply","name":"공급망","c":2,"x":697,"y":467,"aliases":["공급망","공급처","공급사","공급자","협력사","공급 중단","공급할"],"meaning":"원자재·부품·서비스를 확보하는 거래 관계. 대체 공급처의 승인 기간과 재고를 함께 본다.","counts":[4,0,6,4,0],"evidence":{"g8":1,"t10":2,"n5":1,"e2":1,"e11":2,"e12":1,"e14":2,"f4":4},"forms":{"공급자":5,"공급처":3,"공급 중단":2,"공급사":1,"협력사":2,"공급할":1},"deg":2,"total":14,"spread":3,"score":38},{"id":"part","name":"부품","c":2,"x":879,"y":511,"aliases":["부품","대체품","소재"],"meaning":"완제품 생산에 필요한 구성품과 소재. 대체품 시험이 늦어지면 납기에도 영향을 준다.","counts":[1,0,7,3,0],"evidence":{"i2":1,"e7":2,"e11":2,"e14":3,"f4":3},"forms":{"부품":6,"소재":2,"대체품":3},"deg":4,"total":11,"spread":3,"score":45},{"id":"deliver","name":"납기","c":2,"x":944,"y":435,"aliases":["납기","납품"],"meaning":"고객에게 물품을 전달하기로 한 기한과 이를 지킨 실적.","counts":[0,0,2,4,0],"evidence":{"e12":1,"e14":1,"f0":1,"f4":3},"forms":{"납기":5,"납품":1},"deg":3,"total":6,"spread":2,"score":32},{"id":"invest","name":"투자","c":3,"x":402,"y":432,"aliases":["투자","증설"],"meaning":"미래의 수요를 예상해 설비와 기술에 자원을 배분하는 결정. 수요가 늦어질 때의 부담도 고려한다.","counts":[1,0,6,2,3],"evidence":{"n1":1,"e0":2,"e4":3,"e5":1,"f3":2,"b1":1,"b2":2},"forms":{"투자":9,"증설":3},"deg":6,"total":12,"spread":4,"score":63},{"id":"export","name":"수출","c":3,"x":214,"y":461,"aliases":["수출"],"meaning":"해외 고객에게 판매한 실적과 전망. 국내에서는 반도체 수요 변화와 밀접하게 연결된다.","counts":[0,0,6,0,0],"evidence":{"e0":2,"em":1,"e1":1,"e6":1,"e13":1},"forms":{"수출":6},"deg":3,"total":6,"spread":1,"score":22},{"id":"growth","name":"성장","c":3,"x":193,"y":571,"aliases":["성장","GDP"],"meaning":"경제 활동의 규모가 늘어나는 변화. 자료 속 성장률은 기관의 전망치다.","counts":[0,0,6,0,0],"evidence":{"e0":1,"em":4,"e12":1},"forms":{"성장":5,"GDP":1},"deg":1,"total":6,"spread":1,"score":14},{"id":"price","name":"물가","c":3,"x":326,"y":570,"aliases":["물가","가격","생활비"],"meaning":"상품과 서비스의 가격 수준. 자재 구매력과 가계의 소비 선택에 영향을 준다.","counts":[4,0,1,3,0],"evidence":{"t1":1,"k2":1,"w1":1,"w9":1,"em":1,"f3":3},"forms":{"가격":4,"생활비":1,"물가":3},"deg":2,"total":8,"spread":3,"score":38},{"id":"interest","name":"금리","c":3,"x":450,"y":562,"aliases":["금리","이자","차입"],"meaning":"빌린 자금에 대해 치르는 비용과 그 조건. 설비투자의 현금 부담을 바꾼다.","counts":[0,0,5,4,0],"evidence":{"e6":4,"e13":1,"f3":4},"forms":{"금리":5,"차입":3,"이자":1},"deg":2,"total":9,"spread":2,"score":28},{"id":"cost","name":"비용","c":3,"x":325,"y":348,"aliases":["비용","원가","단가","처리비","운임"],"meaning":"기술·인력·자재를 쓰는 데 드는 자원. AI 활용 시 호출료와 재작업 비용을 함께 고려한다.","counts":[17,0,10,7,0],"evidence":{"g1":1,"g9":1,"i6":3,"t1":2,"t8":1,"n1":3,"x2":6,"e0":1,"e2":3,"e9":2,"e12":2,"e13":2,"f0":2,"f1":5},"forms":{"비용":25,"단가":3,"원가":3,"운임":2,"처리비":1},"deg":4,"total":34,"spread":3,"score":45},{"id":"consume","name":"소비","c":4,"x":585,"y":569,"aliases":["소비","재구매","고객"],"meaning":"제품이나 서비스를 선택하고 이용하는 고객의 행동과 재구매 결정.","counts":[12,0,5,0,0],"evidence":{"intro":1,"k2":2,"k7":1,"n8":1,"w1":1,"w2":1,"w10":1,"x4":4,"e8":5},"forms":{"소비":8,"재구매":4,"고객":5},"deg":3,"total":17,"spread":2,"score":32},{"id":"work","name":"업무","c":4,"x":640,"y":330,"aliases":["업무","과업"],"meaning":"조직이나 개인이 완수해야 할 작업. AI에 맡긴 부분과 사람이 최종 판단하는 부분을 나눌 수 있다.","counts":[17,6,0,1,3],"evidence":{"g4":1,"g9":1,"i1":1,"i6":2,"t1":1,"t3":1,"t4":1,"t7":1,"t8":2,"t9":1,"k6":1,"n1":1,"n2":1,"x1":1,"x2":1,"a2":1,"a6":2,"a8":1,"a13":2,"f1":1,"b3":2,"b4":1},"forms":{"업무":19,"과업":8},"deg":4,"total":27,"spread":4,"score":55},{"id":"order","name":"발주","c":4,"x":748,"y":385,"aliases":["발주","주문","견적"],"meaning":"견적을 검토하고 수량·가격을 확정해 공급자에게 주문을 보내는 과정.","counts":[6,8,6,5,0],"evidence":{"i1":2,"t2":2,"n2":1,"x1":1,"a1":2,"a2":1,"a6":1,"a10":3,"a13":1,"e0":1,"e4":2,"e13":2,"e14":1,"f0":1,"f1":3,"f4":1},"forms":{"견적":6,"주문":8,"발주":11},"deg":5,"total":25,"spread":4,"score":59},{"id":"pay","name":"결제","c":4,"x":688,"y":565,"aliases":["결제","대금"],"meaning":"거래 금액을 지불하거나 회수하는 단계. 실행 권한과 실제 지급 시점을 구분한다.","counts":[9,1,2,1,0],"evidence":{"n8":2,"w1":1,"w4":2,"x5":4,"a10":1,"e6":1,"e13":1,"f3":1},"forms":{"결제":11,"대금":2},"deg":5,"total":13,"spread":4,"score":59},{"id":"product","name":"생산성","c":4,"x":526,"y":382,"aliases":["생산성","처리량","업무량"],"meaning":"투입한 시간과 비용에 비해 유효한 산출물이 얼마나 늘었는지 보는 기준.","counts":[2,0,0,0,4],"evidence":{"i4":1,"t5":1,"b1":1,"b3":3},"forms":{"처리량":2,"생산성":3,"업무량":1},"deg":3,"total":6,"spread":2,"score":32},{"id":"quality","name":"품질","c":1,"x":937,"y":333,"aliases":["품질","불량","재검사"],"meaning":"산출물이나 부품이 기대한 기준을 충족하는 정도. 처리 속도와 함께 비교한다.","counts":[4,0,5,0,1],"evidence":{"i4":1,"i6":1,"n3":1,"n5":1,"e11":1,"e12":2,"e14":2,"b4":1},"forms":{"품질":7,"재검사":1,"불량":2},"deg":5,"total":10,"spread":3,"score":49},{"id":"hire","name":"채용","c":4,"x":540,"y":491,"aliases":["채용","일자리","숙련","인력"],"meaning":"필요한 인력을 확보하고 숙련도를 높이는 기업의 선택. 투자 확대와 별도로 살핀다.","counts":[3,0,0,0,3],"evidence":{"n12":3,"b1":1,"b2":2},"forms":{"일자리":1,"숙련":1,"인력":1,"채용":3},"deg":2,"total":6,"spread":2,"score":28},{"id":"choice","name":"개인화","c":4,"x":826,"y":590,"aliases":["개인화","취향","선호","추천"],"meaning":"개인의 취향과 상황을 반영해 상품·서비스·정보를 제안하는 방식.","counts":[9,0,0,0,0],"evidence":{"t6":1,"k10":2,"n8":1,"w5":1,"w10":3,"x5":1},"forms":{"선호":2,"추천":6,"개인화":1},"deg":2,"total":9,"spread":1,"score":18},{"id":"research","name":"연구개발","c":0,"x":70,"y":124,"aliases":["연구개발","연구자","실험","모의실험"],"meaning":"가설을 세우고 시험과 관측으로 결과를 검토하는 과정. AI의 연구 지원과 재현성 평가를 포함한다.","counts":[7,1,0,1,0],"evidence":{"g1":1,"k4":1,"n10":5,"a7":1,"f2":1},"forms":{"모의실험":2,"실험":4,"연구개발":1,"연구자":2},"deg":2,"total":9,"spread":3,"score":38}],"edges":[{"a":"ai","b":"agent","p":"구현 방식","u":"t4","reason":"에이전트가 여러 부서에 걸친 작업을 이어 가도록 업무 절차를 설계한다."},{"a":"ai","b":"agi","p":"발전 목표","u":"i3","reason":"낯선 과제와 장기 작업에서도 능력을 유지하는지가 범용성의 쟁점이다."},{"a":"ai","b":"model","p":"기반 기술","u":"g2","reason":"음성의 맥락과 의도를 해석해 응답하는 모델은 AI의 구현 예다."},{"a":"ai","b":"robot","p":"적용 분야","u":"n7","reason":"실제 공간에서 물체를 다루는 능력에는 현장 안전 시험이 필요하다."},{"a":"ai","b":"work","p":"수행 대상","u":"f1","reason":"견적 비교를 AI에 맡기고 발주 확정은 사람이 담당할 수 있다."},{"a":"ai","b":"invest","p":"투자 대상","u":"e4","reason":"AI 투자 자금의 확보 여부가 반도체 수요에도 영향을 줄 수 있다."},{"a":"ai","b":"product","p":"평가 기준","u":"b3","reason":"시간 절감이 실제 산출 증가로 이어졌는지 별도로 확인해야 한다."},{"a":"ai","b":"data","p":"활용 자원","u":"f2","reason":"외부 AI를 활용할 때 데이터 접근과 최종 의사결정의 통제 범위를 살핀다."},{"a":"ai","b":"cost","p":"평가 기준","u":"n1","reason":"도입 전후의 비용은 검수와 재작업에 든 자원까지 합산해 비교한다."},{"a":"ai","b":"chip","p":"기반 기술","u":"i4","reason":"추론 작업의 특성에 맞춰 가속기와 소프트웨어 조합을 조정한다."},{"a":"ai","b":"security","p":"관리 대상","u":"n4","reason":"AI가 허용된 범위 밖에서 행동하는지 감시하고 차단한다."},{"a":"ai","b":"check","p":"검증 필요","u":"a13","reason":"판단을 검증할 담당자와 작업을 중단할 조건을 미리 정한다."},{"a":"model","b":"token","p":"사용 단위","u":"t1","reason":"모델 사용량을 토큰 단위로 따져 예산과 가격에 반영한다."},{"a":"model","b":"research","p":"활용 분야","u":"g1","reason":"수치 모델의 예측과 기존 방식의 결과를 실험으로 비교한다."},{"a":"model","b":"robot","p":"기능 지원","u":"x3","reason":"모의 환경에서 행동 결과를 예측하고 실제 환경에서 성능을 시험한다."},{"a":"chip","b":"model","p":"연산 지원","u":"i4","reason":"모델 품질을 유지하면서 부하에 맞는 반도체 조합을 실험한다."},{"a":"token","b":"cost","p":"비용 요인","u":"x2","reason":"토큰 단가가 내려가도 검수 탈락과 재시도가 쌓이면 총비용은 줄지 않을 수 있다."},{"a":"agi","b":"code","p":"평가 사례","u":"a3","reason":"코딩 성적만으로 새로운 문제에 대응하는 범용성을 판정하기 어렵다."},{"a":"agent","b":"code","p":"수행 대상","u":"g5","reason":"에이전트가 만든 코드도 배포 전 시험과 검토가 필요하다."},{"a":"agent","b":"control","p":"권한 필요","u":"g6","reason":"에이전트에게 위임한 권한과 만료 시점, 실제 실행 내용을 연결해 기록한다."},{"a":"agent","b":"work","p":"수행 대상","u":"n2","reason":"여러 단계의 실행은 에이전트가 맡고 사람은 조정과 최종 판단을 맡는다."},{"a":"agent","b":"order","p":"대행 대상","u":"t2","reason":"상품 검색부터 비교와 주문까지 사용자를 대신할 수 있다."},{"a":"agent","b":"error","p":"위험 요인","u":"a10","reason":"단위를 잘못 읽으면 후속 거래의 수량도 틀릴 수 있다."},{"a":"agent","b":"consume","p":"선택 지원","u":"x4","reason":"비교하는 시간과 재구매를 이끄는 요인을 따로 관찰한다."},{"a":"code","b":"check","p":"검증 필요","u":"g5","reason":"생성된 프로그램을 사람이 시험하고 검토하는 단계를 둔다."},{"a":"research","b":"check","p":"검증 필요","u":"n10","reason":"실험 기록으로 다른 연구자가 같은 결과를 얻는지 확인한다."},{"a":"robot","b":"error","p":"위험 요인","u":"a11","reason":"작업대가 바뀐 상황에서 과거 경로를 따르면 충돌할 수 있다."},{"a":"robot","b":"check","p":"검증 필요","u":"a11","reason":"배치가 바뀌면 실제 작업 전에 정지 기능을 다시 시험한다."},{"a":"control","b":"approval","p":"권한 구분","u":"f2","reason":"정보 열람과 최종 결정을 서로 다른 권한으로 정한다."},{"a":"control","b":"pay","p":"권한 구분","u":"x5","reason":"상품을 추천할 권한과 계좌에서 돈을 지불할 권한을 구별한다."},{"a":"data","b":"control","p":"접근 조건","u":"n3","reason":"업무 기록을 누가 볼 수 있고 수정할 수 있는지 정한다."},{"a":"data","b":"origin","p":"관리 기준","u":"n3","reason":"지침마다 근거가 된 원본과 개정 책임자를 기록한다."},{"a":"data","b":"quality","p":"관리 기준","u":"n3","reason":"현장 지식을 기록할 때 출처와 품질을 함께 관리한다."},{"a":"security","b":"check","p":"검증 필요","u":"g7","reason":"보안 조치를 마친 뒤 정상 복구와 재발 여부를 확인한다."},{"a":"check","b":"origin","p":"대조 대상","u":"a12","reason":"문서번호와 개정일을 발행기관 원문에서 대조한다."},{"a":"check","b":"error","p":"탐지 대상","u":"b4","reason":"검토 시간이 늘면 반복되는 오류의 종류를 확인한다."},{"a":"check","b":"quality","p":"평가 대상","u":"e14","reason":"대체품을 시험 생산해 기존품과 불량률 및 납기를 비교한다."},{"a":"check","b":"cost","p":"비용 요인","u":"f1","reason":"검토와 재작업에 쓰인 자원도 처리 단가에 반영한다."},{"a":"approval","b":"order","p":"실행 조건","u":"f1","reason":"AI가 비교한 견적을 토대로 사람이 발주를 승인한다."},{"a":"approval","b":"part","p":"채택 조건","u":"f4","reason":"대체 부품의 시험과 승인을 재고가 남아 있을 때 끝내야 한다."},{"a":"error","b":"order","p":"위험 요인","u":"a10","reason":"상자 수를 낱개 수로 해석하면 발주 수량이 달라진다."},{"a":"order","b":"pay","p":"후속 단계","u":"a10","reason":"주문 오류가 결제로 넘어가기 전에 금액 한도와 단위를 확인한다."},{"a":"order","b":"invest","p":"판단 근거","u":"e4","reason":"취소할 수 없는 확정 주문과 장기 예상 수요를 구분해 증설을 결정한다."},{"a":"supply","b":"part","p":"조달 대상","u":"f4","reason":"협력사가 핵심 부품을 공급할 수 있는지 월별로 점검한다."},{"a":"supply","b":"deliver","p":"제약 조건","u":"f4","reason":"조립 능력이 충분해도 협력사의 공급이 늦으면 납기를 지키기 어렵다."},{"a":"part","b":"deliver","p":"제약 조건","u":"e7","reason":"운송 지연 시 가용 재고와 대체품 승인 시간을 함께 점검한다."},{"a":"part","b":"quality","p":"평가 기준","u":"e14","reason":"대체 부품을 채택하기 전 시험 생산의 불량률을 확인한다."},{"a":"quality","b":"deliver","p":"공동 평가","u":"e14","reason":"기존품과 대체품의 품질과 납기 준수 여부를 함께 비교한다."},{"a":"climate","b":"power","p":"수요 요인","u":"e3","reason":"폭염으로 냉방 전력 수요가 증가할 수 있다."},{"a":"power","b":"dc","p":"가동 조건","u":"i5","reason":"전력 인입과 냉각 준비가 센터 가동 일정을 좌우한다."},{"a":"dc","b":"ai","p":"연산 지원","u":"i5","reason":"AI 데이터센터는 연산 성능과 가동 후 효율을 함께 평가한다."},{"a":"power","b":"cost","p":"비용 요인","u":"f1","reason":"다단계 AI 서비스를 운영할 때 전력과 연산 부담이 경쟁력에 영향을 준다."},{"a":"invest","b":"chip","p":"수요 요인","u":"e4","reason":"AI 투자 자금이 부족해지면 국내 반도체 주문도 영향을 받는다."},{"a":"chip","b":"export","p":"수출 품목","u":"e0","reason":"한국 수출의 주요 품목인 반도체는 글로벌 AI 투자 흐름에 민감하다."},{"a":"export","b":"growth","p":"성장 요인","u":"e0","reason":"반도체 수출이 한국의 성장 전망을 높인 요인으로 제시된다."},{"a":"export","b":"pay","p":"회수 조건","u":"e13","reason":"해외 고객의 발주 지연을 가정한 뒤 결제 조건 조정을 검토한다."},{"a":"price","b":"invest","p":"비용 요인","u":"f3","reason":"자재 가격이 오르면 같은 투자액으로 구입할 수 있는 물량이 줄어든다."},{"a":"interest","b":"invest","p":"비용 요인","u":"f3","reason":"과거의 낮은 금리를 그대로 적용하면 증설에 필요한 자금을 적게 잡을 수 있다."},{"a":"interest","b":"pay","p":"자금 부담","u":"f3","reason":"차입 금리 변화와 매출 회수일을 함께 고려해 월별 자금 부족을 점검한다."},{"a":"price","b":"consume","p":"선택 요인","u":"w1","reason":"생활비 부담은 소액 결제나 짧은 여가에 대한 수요를 바꿀 수 있다."},{"a":"consume","b":"choice","p":"선택 지원","u":"n8","reason":"구매 대행에서는 맞춤 추천의 근거와 소비자의 선택권이 중요하다."},{"a":"choice","b":"pay","p":"권한 구분","u":"x5","reason":"상품 추천 기록과 실제 결제에 동의한 시점을 따로 확인한다."},{"a":"work","b":"product","p":"평가 대상","u":"b3","reason":"처리 시간 감소와 같은 시간 내 업무량의 변화를 구별한다."},{"a":"work","b":"approval","p":"성과 측정","u":"b4","reason":"단순 작성 시간과 함께 주간 승인 건수를 비교한다."},{"a":"product","b":"quality","p":"공동 평가","u":"b4","reason":"작성 시간이 줄었어도 수정 요청이나 검토 시간이 늘었는지 살핀다."},{"a":"invest","b":"hire","p":"공동 비교","u":"b2","reason":"기업이 투자와 채용을 늘리려는 비율은 각각 따로 집계한다."},{"a":"hire","b":"check","p":"숙련 수단","u":"n12","reason":"신입 직원이 AI 결과의 오류를 검토하며 실무 경험을 쌓을 수 있다."}],"units":{"intro":{"doc":0,"label":"아틀라스 도입문","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#overview"},"g1":{"doc":0,"label":"가트너 01 · 대규모 정량 모델","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#g1"},"g2":{"doc":0,"label":"가트너 02 · 음성 추론 모델","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#g2"},"g3":{"doc":0,"label":"가트너 03 · 월드 모델","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#g3"},"g4":{"doc":0,"label":"가트너 04 · AI 맥락 플랫폼","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#g4"},"g5":{"doc":0,"label":"가트너 05 · AI 코딩 에이전트 하네스","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#g5"},"g6":{"doc":0,"label":"가트너 06 · AI 에이전트 신원","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#g6"},"g7":{"doc":0,"label":"가트너 07 · 보안 취약점 자동 조치","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#g7"},"g8":{"doc":0,"label":"가트너 08 · 주권형 기술","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#g8"},"g9":{"doc":0,"label":"가트너 09 · 목적 한정형 앱","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#g9"},"g10":{"doc":0,"label":"가트너 10 · 서비스형 웨트웨어","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#g10"},"i1":{"doc":0,"label":"IITP 01 · 에이전틱 이코노미","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#i1"},"i2":{"doc":0,"label":"IITP 02 · 피지컬 AI 범용화 도전","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#i2"},"i3":{"doc":0,"label":"IITP 03 · AGI 경쟁의 분수령","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#i3"},"i4":{"doc":0,"label":"IITP 04 · AI 반도체 최적화","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#i4"},"i5":{"doc":0,"label":"IITP 05 · AI 데이터센터 속도·성능 경쟁","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#i5"},"i6":{"doc":0,"label":"IITP 06 · 토큰 효율성 극대화","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#i6"},"i7":{"doc":0,"label":"IITP 07 · 공간컴퓨팅 진화","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#i7"},"i8":{"doc":0,"label":"IITP 08 · AI 네이티브 6G","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#i8"},"i9":{"doc":0,"label":"IITP 09 · 사이버쉴드돔","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#i9"},"i10":{"doc":0,"label":"IITP 10 · 풀스택 소버린 AI","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#i10"},"t1":{"doc":0,"label":"IT 트렌드 01 · 토큰 이코노미","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#t1"},"t2":{"doc":0,"label":"IT 트렌드 02 · 에이전트 이코노미","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#t2"},"t3":{"doc":0,"label":"IT 트렌드 03 · 온디바이스·하이브리드 AI","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#t3"},"t4":{"doc":0,"label":"IT 트렌드 04 · AX 2.0","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#t4"},"t5":{"doc":0,"label":"IT 트렌드 05 · 피지컬 AI와 RX","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#t5"},"t6":{"doc":0,"label":"IT 트렌드 06 · 개인 AI 에이전트","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#t6"},"t7":{"doc":0,"label":"IT 트렌드 07 · 바이브 코딩과 에이전트","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#t7"},"t8":{"doc":0,"label":"IT 트렌드 08 · SaaS·SI 사업 재편","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#t8"},"t9":{"doc":0,"label":"IT 트렌드 09 · AGI의 문턱","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#t9"},"t10":{"doc":0,"label":"IT 트렌드 10 · 소버린 AI와 인프라 경쟁","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#t10"},"k1":{"doc":0,"label":"트렌드 코리아 01 · 권태사회","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#k1"},"k2":{"doc":0,"label":"트렌드 코리아 02 · 라이프 ROI","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#k2"},"k3":{"doc":0,"label":"트렌드 코리아 03 · 폼팩터 시프트","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#k3"},"k4":{"doc":0,"label":"트렌드 코리아 04 · 해봄경제","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#k4"},"k5":{"doc":0,"label":"트렌드 코리아 05 · 저장인류","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#k5"},"k6":{"doc":0,"label":"트렌드 코리아 06 · 바이브 워킹","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#k6"},"k7":{"doc":0,"label":"트렌드 코리아 07 · 리:텐션 전략","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#k7"},"k8":{"doc":0,"label":"트렌드 코리아 08 · 휴먼엣지","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#k8"},"k9":{"doc":0,"label":"트렌드 코리아 09 · 하프시그널","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#k9"},"k10":{"doc":0,"label":"트렌드 코리아 10 · 안목자본","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#k10"},"n1":{"doc":0,"label":"NIA 01 · AI 투자 성과","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#n1"},"n2":{"doc":0,"label":"NIA 02 · AI와의 협업","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#n2"},"n3":{"doc":0,"label":"NIA 03 · 데이터 활용체계","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#n3"},"n4":{"doc":0,"label":"NIA 04 · AI 안전과 보안","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#n4"},"n5":{"doc":0,"label":"NIA 05 · AI 주권","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#n5"},"n6":{"doc":0,"label":"NIA 06 · 데이터센터와 전력","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#n6"},"n7":{"doc":0,"label":"NIA 07 · 피지컬 AI","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#n7"},"n8":{"doc":0,"label":"NIA 08 · AI 구매 대행","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#n8"},"n9":{"doc":0,"label":"NIA 09 · 콘텐츠 신뢰성","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#n9"},"n10":{"doc":0,"label":"NIA 10 · 자율형 연구개발","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#n10"},"n11":{"doc":0,"label":"NIA 11 · 엣지·착용형 AI","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#n11"},"n12":{"doc":0,"label":"NIA 12 · 일자리와 숙련","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#n12"},"w1":{"doc":0,"label":"KOTRA 01 · 저전력 모드 세대","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#w1"},"w2":{"doc":0,"label":"KOTRA 02 · 슬리밍 이코노미","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#w2"},"w3":{"doc":0,"label":"KOTRA 03 · 무한 여행","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#w3"},"w4":{"doc":0,"label":"KOTRA 04 · 미테노믹스","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#w4"},"w5":{"doc":0,"label":"KOTRA 05 · AI의 개인화","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#w5"},"w6":{"doc":0,"label":"KOTRA 06 · AI 안전 시스템","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#w6"},"w7":{"doc":0,"label":"KOTRA 07 · AI를 잡는 AI","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#w7"},"w8":{"doc":0,"label":"KOTRA 08 · 인간과 노동의 재정의","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#w8"},"w9":{"doc":0,"label":"KOTRA 09 · 순환과 재생","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#w9"},"w10":{"doc":0,"label":"KOTRA 10 · 커스텀 라이프","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#w10"},"x1":{"doc":0,"label":"교차 분석 · AI가 실행하면 누가 승인할까","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#overview"},"x2":{"doc":0,"label":"교차 분석 · 토큰이 싸져도 업무 비용은 줄까","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#overview"},"x3":{"doc":0,"label":"교차 분석 · 가상에서 익힌 행동이 현장에서도 통할까","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#overview"},"x4":{"doc":0,"label":"교차 분석 · 고객은 무엇을 보고 다시 선택할까","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#overview"},"x5":{"doc":0,"label":"교차 분석 · AI가 고른 상품을 누가 결제할까","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#overview"},"x6":{"doc":0,"label":"교차 분석 · 농기계가 멈추면 누가 작업을 이어받을까","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/#overview"},"a1":{"doc":1,"label":"발주와 실행 권한","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/"},"a2":{"doc":1,"label":"과제 성공률과 벤치마크","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/"},"a3":{"doc":1,"label":"AGI에 도달했는가","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/"},"a4":{"doc":1,"label":"기술적 특이점","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/"},"a5":{"doc":1,"label":"의식에 관한 질문","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/"},"a6":{"doc":1,"label":"연구 근거 · 업무 개입","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/#papers"},"a7":{"doc":1,"label":"연구 근거 · 의식","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/#papers"},"a8":{"doc":1,"label":"실행 권한과 위험","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/"},"a10":{"doc":1,"label":"에이전트의 연쇄 오류","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/"},"a11":{"doc":1,"label":"로봇의 오작동","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/"},"a12":{"doc":1,"label":"합성 정보와 인용","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/"},"a13":{"doc":1,"label":"검증과 중단 기준","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/"},"e0":{"doc":2,"label":"한국 성장과 반도체 수출","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2"},"em":{"doc":2,"label":"세계와 한국의 성장 전망","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2"},"e1":{"doc":2,"label":"01　미국의 차기 권력 경쟁","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2"},"e2":{"doc":2,"label":"02　이란 전쟁의 여파","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2"},"e3":{"doc":2,"label":"03　이상고온과 가뭄","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2"},"e4":{"doc":2,"label":"04　AI 투자에 대한 반발","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2"},"e5":{"doc":2,"label":"05　프랑스 대선과 유럽의 정책 변화","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2"},"e6":{"doc":2,"label":"06　국채시장 압력","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2"},"e7":{"doc":2,"label":"07　대만해협의 긴장","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2"},"e8":{"doc":2,"label":"08　비만 치료제와 소비 변화","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2"},"e9":{"doc":2,"label":"09　우주 발사 비용 하락","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2"},"e10":{"doc":2,"label":"10　할리우드의 흥행 전략 변화","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2"},"e11":{"doc":2,"label":"정부·공공기관　공급 중단에 대비한 공동 시험","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2#strategy"},"e12":{"doc":2,"label":"산업계　반도체 성장의 효과를 다른 업종으로 확산","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2#strategy"},"e13":{"doc":2,"label":"수출기업　수요 둔화와 비용 상승을 함께 시험","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2#strategy"},"e14":{"doc":2,"label":"실무 예시　부품 공급 중단에 대비하는 PDCA","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2#strategy"},"f0":{"doc":3,"label":"대한민국 대응 전략","url":"https://www.kcli.ai.kr/turning-points-2027/#headline"},"f1":{"doc":3,"label":"인공지능 · 전망과 제안","url":"https://www.kcli.ai.kr/turning-points-2027/#ai"},"f2":{"doc":3,"label":"국방·안보 · 전망과 제안","url":"https://www.kcli.ai.kr/turning-points-2027/#defense"},"f3":{"doc":3,"label":"거시경제 · 전망과 제안","url":"https://www.kcli.ai.kr/turning-points-2027/#economy"},"f4":{"doc":3,"label":"방산·조선 · 전망과 제안","url":"https://www.kcli.ai.kr/turning-points-2027/#industry"},"b1":{"doc":4,"label":"경영 방향과 투자 계획","url":"https://www.kcli.ai.kr/business-outlook-2027/"},"b2":{"doc":4,"label":"기업 규모별 투자와 채용","url":"https://www.kcli.ai.kr/business-outlook-2027/"},"b3":{"doc":4,"label":"AI 활용과 생산성 체감","url":"https://www.kcli.ai.kr/business-outlook-2027/"},"b4":{"doc":4,"label":"작성 시간과 품질 측정","url":"https://www.kcli.ai.kr/business-outlook-2027/"}},"docs":[{"name":"트렌드 아틀라스","url":"https://www.kcli.ai.kr/ai-learning/trends-2027/","ref":"가트너·IITP·김지현·김난도 외·NIA·KOTRA 등 6개 자료의 전망을 비교한 KCLI 해설","links":[]},{"name":"AGI 연대기","url":"https://www.kcli.ai.kr/ai-learning/agi-chronicles/","ref":"케빈 루스의 저서, Stanford AI Index 2026과 AGI·의식에 관한 연구 논문 두 편","links":[["출판사 도서 소개","https://us.macmillan.com/books/9780374618759/theagichronicles/"],["AI Index 2026 · 그림 2.6.2","https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf#page=113"],["논문 원문 PDF","https://arxiv.org/pdf/2311.02462v5"],["초록·개정 이력","https://arxiv.org/abs/2311.02462v5"],["출판사 원문","https://www.sciencedirect.com/science/article/pii/S1364661325002864"],["PubMed 초록","https://pubmed.ncbi.nlm.nih.gov/41219038/"]]},{"name":"세계경제 대전망","url":"https://www.kcli.ai.kr/world-ahead-2027/?v=png2","ref":"이코노미스트의 10대 의제와 IMF·한국은행의 경제전망을 바탕으로 한 한국 대응 전략","links":[["The Economist Group · The World Ahead 2027 공개 10대 의제","https://www.economistgroup.com/press-centre/strategy-and-insight/the-economist-launches-the-world-ahead-2027-heralding-the-post-trump-era-amid-upheaval-from-bond-markets-and-ai"],["IMF · 세계경제전망 (2026년 10월)","https://www.imf.org/en/Publications/WEO/Issues/2026/10/13/world-economic-outlook-october-2026"],["한국은행 · 경제전망 (2026년 11월)","https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=200690&nttId=11067101"]]},{"name":"세계의 변곡점","url":"https://www.kcli.ai.kr/turning-points-2027/","ref":"지식인사이드 200회 특집 대담의 4개 분야 전망과 KCLI의 실무 제안","links":[["영상 02:54 · 데이터센터 투자","https://www.youtube.com/watch?v=jw2Hi1_n6xM&t=174s"],["영상 44:22 · AI와 지휘권","https://www.youtube.com/watch?v=jw2Hi1_n6xM&t=2662s"],["영상 50:53 · 투자 환경의 변화","https://www.youtube.com/watch?v=jw2Hi1_n6xM&t=3053s"],["영상 1:17:43 · K방산","https://www.youtube.com/watch?v=jw2Hi1_n6xM&t=4663s"],["영상 1:21:03 · 조선업","https://www.youtube.com/watch?v=jw2Hi1_n6xM&t=4863s"],["지식인사이드 · 지식인초대석 200회 특집 전체 영상","https://www.youtube.com/watch?v=jw2Hi1_n6xM"]]},{"name":"기업 경영전망","url":"https://www.kcli.ai.kr/business-outlook-2027/","ref":"한국경영자총협회·서던포스트의 2026년 12월 조사. 30인 이상 기업 203개사의 경영진 응답으로, 생산성 수치는 체감 응답 비율이다.","links":[]}],"groups":[{"short":"가트너","author":"Gartner","title":"2027년 10대 전략기술","date":"2026.10.20","links":[["발표 내용 · Gartner · 2027년 10대 전략기술 발표","https://gcom.pdo.aws.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027"],["분류·해설 · Gartner · 세 가지 전략 방향","https://www.gartner.com/en/articles/top-technology-trends-2027"]]},{"short":"IITP","author":"정보통신기획평가원","title":"2027 AI·ICT 10대 이슈","date":"2026.11.11 발표 · 11.12 발행","links":[["브리프 서지 · IITP · AI·ICT Brief 2026-39호","https://www.itfind.or.kr/technology/sectorDetail.do?id=02-001-261112-000003"],["선정 목록·해설 · 정보통신신문 · IITP 발표 도표 및 해설","https://www.koit.co.kr/news/articleView.html?idxno=209984"],["행사 근거 · 과기정통부 · KDI 경제정책자료","https://eiec.kdi.re.kr/policy/materialView.do?num=289359&pg=&pp=20&topic=O"]]},{"short":"IT 트렌드","author":"김지현 · 크레타","title":"IT 트렌드 2027","date":"2026.10.23","links":[["서지·목차 · 국가 지식정보 플랫폼 디지털집현전 · 1부","https://k-knowledge.kr/srch/read.jsp?id=295470345"],["출판사 제공 도서정보 · 예스24 · 『IT 트렌드 2027』","https://www.yes24.com/Product/Goods/197780287"]]},{"short":"트렌드 코리아","author":"김난도 외 · 미래의창","title":"트렌드 코리아 2027","date":"2026.09.30","links":[["서지·목차 · 예스24 · 『트렌드 코리아 2027』 2부","https://m.yes24.com/goods/detail/195842609"],["저자 발표 해설 · 뉴시스 · 김난도 교수의 키워드 설명","https://files.newsis.com/view/NISX20261002_0003812135"],["출간 간담회 · 한국경제 · 제품 형태와 고객 유지 전략","https://www.hankyung.com/article/202609304006g"]]},{"short":"NIA","author":"한국지능정보사회진흥원","title":"NIA가 전망한 2027년 AI·디지털 트렌드","date":"2026.12.31","links":[["KCLI 해설 · NIA 12대 전망과 모의심사","https://www.kcli.ai.kr/ai-learning/nia-2027/"],["발간 목록 · NIA · 2026년 12월 31일 발간 자료","https://nia.or.kr/site/nia_kor/ex/bbs/ListBusiness.do?pageIndex=1"]]},{"short":"KOTRA","author":"대한무역투자진흥공사(KOTRA) · 페이지2북스","title":"코트라 월드 트렌드 2027","date":"2026.09.16","links":[["도서 목차 · 예스24 · 코트라 월드 트렌드 2027","https://www.yes24.com/product/goods/196486254"]]}],"topics":[{"id":"g1","name":"대규모 정량 모델","group":0,"axis":"연산·운영비","parent":"model","meaning":"수치 자료에서 규칙을 학습해 예측이나 모의실험에 쓰는 모델."},{"id":"g2","name":"음성 추론 모델","group":0,"axis":"업무 위임","parent":"model","meaning":"목소리의 맥락을 해석해 알맞은 답변과 다음 행동을 정하는 모델."},{"id":"g3","name":"월드 모델","group":0,"axis":"공간·실물","parent":"robot","meaning":"가상의 공간에서 행동의 결과를 예측해 실제 작업을 준비하는 기술."},{"id":"g4","name":"AI 맥락 플랫폼","group":0,"axis":"통제·신뢰","parent":"data","meaning":"규칙과 최신 정보를 AI가 필요할 때 참조하도록 정리하는 기반."},{"id":"g5","name":"AI 코딩 에이전트 하네스","group":0,"axis":"통제·신뢰","parent":"code","meaning":"AI가 만든 코드를 실행하기 전에 시험과 검토를 거치게 하는 구조."},{"id":"g6","name":"AI 에이전트 신원","group":0,"axis":"통제·신뢰","parent":"control","meaning":"작업 주체와 위임한 사람을 구별하고 허용된 행동을 추적하는 수단."},{"id":"g7","name":"보안 취약점 자동 조치","group":0,"axis":"통제·신뢰","parent":"security","meaning":"취약한 지점을 분류하고 보완 조치와 후속 확인을 이어서 수행하는 방식."},{"id":"g8","name":"주권형 기술","group":0,"axis":"통제·신뢰","parent":"control","meaning":"특정 공급자에 대한 의존을 낮춰 기술 전환의 선택권을 확보하는 전략."},{"id":"g9","name":"목적 한정형 앱","group":0,"axis":"업무 위임","parent":"work","meaning":"한 가지 문제를 풀고 나면 더 유지할 필요가 없는 단기형 프로그램."},{"id":"g10","name":"서비스형 웨트웨어","group":0,"axis":"연산·운영비","parent":"research","meaning":"생물학적 연산 자원을 외부 서비스로 제공하려는 초기 구상."},{"id":"i1","name":"에이전틱 이코노미","group":1,"axis":"업무 위임","parent":"agent","meaning":"AI가 다른 서비스와 협의하고 거래까지 수행하는 경제 구조."},{"id":"i2","name":"피지컬 AI 범용화 도전","group":1,"axis":"공간·실물","parent":"robot","meaning":"새로운 작업장에서도 로봇이 동작하도록 적용 범위를 넓히는 과제."},{"id":"i3","name":"AGI 경쟁의 분수령","group":1,"axis":"업무 위임","parent":"agi","meaning":"여러 분야의 문제를 풀고 연구에 참여할 수 있는 AI를 둘러싼 경쟁."},{"id":"i4","name":"AI 반도체 최적화","group":1,"axis":"연산·운영비","parent":"chip","meaning":"추론 작업에 맞추어 칩과 소프트웨어를 함께 설계하는 전략."},{"id":"i5","name":"AI 데이터센터 속도·성능 경쟁","group":1,"axis":"연산·운영비","parent":"dc","meaning":"센터를 언제 가동할 수 있으며 같은 전력으로 얼마나 처리할지를 따지는 경쟁."},{"id":"i6","name":"토큰 효율성 극대화","group":1,"axis":"연산·운영비","parent":"token","meaning":"답변 품질을 유지하면서 모델의 불필요한 계산을 줄이는 노력."},{"id":"i7","name":"공간컴퓨팅 진화","group":1,"axis":"공간·실물","parent":"work","meaning":"주변 공간에 디지털 정보를 포개는 단말과 사용 경험의 발전."},{"id":"i8","name":"AI 네이티브 6G","group":1,"axis":"연산·운영비","parent":"ai","meaning":"AI 작업을 지원하고 통신망 자체도 AI로 관리하는 차세대 네트워크 연구."},{"id":"i9","name":"사이버쉴드돔","group":1,"axis":"통제·신뢰","parent":"security","meaning":"여러 조직의 위협 정보를 묶어 위험에 공동 대응하려는 보안 구상."},{"id":"i10","name":"풀스택 소버린 AI","group":1,"axis":"통제·신뢰","parent":"control","meaning":"반도체부터 데이터까지 AI 운영 전반에서 선택권을 확보하는 방식."},{"id":"t1","name":"토큰 이코노미","group":2,"axis":"연산·운영비","parent":"token","meaning":"모델 사용 단위를 상품 가격과 운영 예산에 반영하는 방식."},{"id":"t2","name":"에이전트 이코노미","group":2,"axis":"업무 위임","parent":"agent","meaning":"개인 대신 탐색부터 주문까지 이어서 처리하는 서비스 구조."},{"id":"t3","name":"온디바이스·하이브리드 AI","group":2,"axis":"연산·운영비","parent":"model","meaning":"작업 조건에 따라 기기와 클라우드가 계산을 분담하는 방식."},{"id":"t4","name":"AX 2.0","group":2,"axis":"업무 위임","parent":"work","meaning":"개별 작업의 자동화를 넘어 부서 사이의 인계 절차를 다시 설계하는 변화."},{"id":"t5","name":"피지컬 AI와 RX","group":2,"axis":"공간·실물","parent":"robot","meaning":"로봇을 생산·물류 과정에 포함해 현장의 작업 흐름을 바꾸는 시도."},{"id":"t6","name":"개인 AI 에이전트","group":2,"axis":"업무 위임","parent":"agent","meaning":"사용자의 일정과 선호를 바탕으로 여러 도구에서 일을 처리하는 비서."},{"id":"t7","name":"바이브 코딩과 에이전트","group":2,"axis":"업무 위임","parent":"code","meaning":"자연어로 기능을 요청하고 결과를 반복해서 점검하는 개발 방식."},{"id":"t8","name":"SaaS·SI 사업 재편","group":2,"axis":"연산·운영비","parent":"work","meaning":"업무 에이전트 등장으로 소프트웨어 구매·구축·이용 조건이 변하는 흐름."},{"id":"t9","name":"AGI의 문턱","group":2,"axis":"업무 위임","parent":"agi","meaning":"복수 단계를 계획하고 끝까지 수행하는 능력을 범용성의 기준으로 살피는 관점."},{"id":"t10","name":"소버린 AI와 인프라 경쟁","group":2,"axis":"통제·신뢰","parent":"control","meaning":"필요한 연산 자원과 데이터를 안정적으로 통제할 기반을 확보하려는 경쟁."},{"id":"k1","name":"권태사회","group":3,"axis":"생활·취향","parent":"consume","meaning":"잦은 자극과 과도한 선택지가 오히려 피로와 무관심으로 이어지는 현상."},{"id":"k2","name":"라이프 ROI","group":3,"axis":"생활·취향","parent":"consume","meaning":"지출뿐 아니라 시간과 수고까지 감안해 생활 속 선택의 가치를 따지는 태도."},{"id":"k3","name":"폼팩터 시프트","group":3,"axis":"공간·실물","parent":"consume","meaning":"제품의 구조나 재질이 달라지면서 사용 경험과 쓰임이 변하는 현상."},{"id":"k4","name":"해봄경제","group":3,"axis":"생활·취향","parent":"consume","meaning":"개인이 아이디어를 시험하고 직접 상품이나 콘텐츠로 만들어 보는 경제 활동."},{"id":"k5","name":"저장인류","group":3,"axis":"생활·취향","parent":"data","meaning":"구체적 쓰임을 정하기 전에 자신의 경험과 자료를 축적하는 생활 방식."},{"id":"k6","name":"바이브 워킹","group":3,"axis":"업무 위임","parent":"work","meaning":"개인의 AI 사용 습관을 조직 차원의 협업 절차로 확장하는 방식."},{"id":"k7","name":"리:텐션 전략","group":3,"axis":"생활·취향","parent":"consume","meaning":"새 고객 유치와 별개로 다시 이용할 이유를 설계하는 전략."},{"id":"k8","name":"휴먼엣지","group":3,"axis":"생활·취향","parent":"choice","meaning":"사람의 노력과 과정이 드러나는 상품과 경험을 높이 평가하는 경향."},{"id":"k9","name":"하프시그널","group":3,"axis":"생활·취향","parent":"consume","meaning":"중년의 신체적 변화를 공개적으로 이야기하며 관련 생활 수요가 드러나는 흐름."},{"id":"k10","name":"안목자본","group":3,"axis":"생활·취향","parent":"choice","meaning":"많은 후보 중 상황에 맞는 것을 고르고 선택의 근거를 설명하는 능력."},{"id":"n1","name":"AI 투자 성과","group":4,"axis":"연산·운영비","parent":"invest","meaning":"AI 도입에 들어간 모든 비용을 시간 절감과 결과의 정확성에 비춰 보는 관점."},{"id":"n2","name":"AI와의 협업","group":4,"axis":"업무 위임","parent":"work","meaning":"AI가 실무 단계를 처리하고 사람이 조정과 판단을 맡는 역할 분담."},{"id":"n3","name":"데이터 활용체계","group":4,"axis":"통제·신뢰","parent":"data","meaning":"현장 경험을 기록하고 출처·품질·이용 권한을 함께 관리하는 체계."},{"id":"n4","name":"AI 안전과 보안","group":4,"axis":"통제·신뢰","parent":"security","meaning":"AI의 허용 동작을 정하고 예상 밖의 실행을 찾아 피해를 제한하는 방식."},{"id":"n5","name":"AI 주권","group":4,"axis":"통제·신뢰","parent":"control","meaning":"기술 제공자를 바꾸거나 서로 다른 기술을 함께 사용할 수 있는 역량."},{"id":"n6","name":"데이터센터와 전력","group":4,"axis":"연산·운영비","parent":"power","meaning":"연산 설비의 전력 수요를 냉각·저장 방식으로 관리하는 과제."},{"id":"n7","name":"피지컬 AI","group":4,"axis":"공간·실물","parent":"robot","meaning":"현실에서 움직이는 지능형 기계의 적응 능력과 안전성을 검토하는 분야."},{"id":"n8","name":"AI 구매 대행","group":4,"axis":"업무 위임","parent":"order","meaning":"AI가 상품을 고르거나 구매할 때 소비자의 결정권을 지키는 서비스."},{"id":"n9","name":"콘텐츠 신뢰성","group":4,"axis":"통제·신뢰","parent":"origin","meaning":"누가 무엇을 만들고 수정했는지 확인해 자료를 신뢰할 수 있는지 판단하는 기준."},{"id":"n10","name":"자율형 연구개발","group":4,"axis":"업무 위임","parent":"research","meaning":"AI와 실험 장비를 연결하고 사람이 결과의 재현 여부를 평가하는 연구 환경."},{"id":"n11","name":"엣지·착용형 AI","group":4,"axis":"공간·실물","parent":"power","meaning":"사용자의 주변 환경을 즉시 해석하는 기기와 전력·정보 보호 과제."},{"id":"n12","name":"일자리와 숙련","group":4,"axis":"업무 위임","parent":"hire","meaning":"초급자도 숙련을 쌓을 수 있도록 역할과 교육 기회를 다시 설계하는 과제."},{"id":"w1","name":"저전력 모드 세대","group":5,"axis":"생활·취향","parent":"consume","meaning":"생활비 부담 속에서 적은 비용과 짧은 시간으로 여가를 누리려는 소비층."},{"id":"w2","name":"슬리밍 이코노미","group":5,"axis":"생활·취향","parent":"consume","meaning":"체중 관리 수요가 식품 선택과 관련 시장을 바꾸는 현상."},{"id":"w3","name":"무한 여행","group":5,"axis":"생활·취향","parent":"consume","meaning":"새로운 환경이나 과거 문화를 체험하려는 여행 수요의 확장."},{"id":"w4","name":"미테노믹스","group":5,"axis":"통제·신뢰","parent":"pay","meaning":"신체 특징으로 신원을 확인하면서 지불까지 마치는 결제 방식."},{"id":"w5","name":"AI의 개인화","group":5,"axis":"생활·취향","parent":"choice","meaning":"일상 맥락과 개별 요구에 맞추어 돌봄이나 동반 서비스를 제공하는 AI."},{"id":"w6","name":"AI 안전 시스템","group":5,"axis":"공간·실물","parent":"climate","meaning":"재난이나 응급 상황의 조기 파악과 대응에 AI를 활용하는 체계."},{"id":"w7","name":"AI를 잡는 AI","group":5,"axis":"통제·신뢰","parent":"check","meaning":"합성된 문서와 판단 결과의 신뢰도를 다른 AI로 점검하는 활용법."},{"id":"w8","name":"인간과 노동의 재정의","group":5,"axis":"업무 위임","parent":"robot","meaning":"농기계와 드론이 현장 작업을 맡을 때 사람의 역할을 재조정하는 변화."},{"id":"w9","name":"순환과 재생","group":5,"axis":"공간·실물","parent":"supply","meaning":"남는 재료와 유통기한 정보를 활용해 폐기물을 줄이는 공급 방식."},{"id":"w10","name":"커스텀 라이프","group":5,"axis":"생활·취향","parent":"choice","meaning":"개인의 특성과 취향에 맞추는 미용·건강 서비스의 확산."}],"max":13,"classes":["AI·기술","신뢰·통제","산업·인프라","경제·경영","일·소비"]}</script>
+<script>'use strict';
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const D=JSON.parse($('#data').textContent),{nodes,edges,docs,groups,units,topics,classes}=D,N=Object.fromEntries(nodes.map(n=>[n.id,n])),T=Object.fromEntries(topics.map(n=>[n.id,n]));
+const icons={info:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 11v5M12 7.5v.3',save:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',down:'m6 9 6 6 6-6',graph:'M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M7 15l4-7m2 0 4 7M8 18h8',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',search:'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5',arrow:'M2 12h19m-6-6 6 6-6 6',back:'M22 12H3m6-6-6 6 6 6',focus:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v4M12 18v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0',plus:'M4 12h16M12 4v16',minus:'M4 12h16',fit:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',x:'m5 5 14 14M19 5 5 19',ext:'M8 16 20 4M10 4h10v10M5 6H3v15h15v-2',next:'m9 5 7 7-7 7',list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1'};
+const icon=(k,s=17)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
+all('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i));
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(url,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(t)+' '+icon('ext',14)+'</a>';
+const dot='<i class="dot"></i>',clr=c=>'var(--c'+c+')',sty=c=>'style="--c:'+clr(c)+'"',num=i=>('0'+i).slice(-2);
+const state={id:'ai',view:'map',category:-1,topic:null,local:false,z:1,dx:0,dy:0},g=$('#graph'),net=$('#net'),tip=$('#tip'),q=$('#query'),list=$('#matches');
+const adj=id=>edges.map((e,i)=>({...e,i,other:e.a===id?e.b:e.a})).filter(e=>e.a===id||e.b===id).sort((a,b)=>N[b.other].total-N[a.other].total);
+const focusId=()=>N[state.id],inside=n=>state.category<0||n.c===state.category;
+$('#group').innerHTML='<option value="-1">전체 출처</option>'+groups.map((o,i)=>'<option value="'+i+'">'+o.short+'</option>').join('');
+$('#categories').innerHTML=['전체',...classes].map((c,j)=>'<button data-cat="'+(j-1)+'" '+(j?sty(j-1):'')+'>'+(j?dot:'')+c+'</button>').join('');
+function inspect(){
+const n=focusId(),t=T[state.topic],A=adj(n.id),lim=Math.max(...n.counts),relTopics=topics.filter(x=>x.parent===n.id);
+const topic=t?'<div class="topicnote"><small>'+groups[t.group].short+' · '+t.axis+'</small><h3>'+t.name+'</h3><p>'+t.meaning+'</p>'+'<div class="spaced">'+link(units[t.id].url,'아틀라스 원문')+'<button class="conceptlink" data-jump="'+n.id+'">'+icon('graph',14)+' 그래프에서 보기</button></div></div>':'';
+const stats='<div class="stats"><div><span>언급 빈도</span><b>'+n.total+'</b><small>회</small></div><div><button data-method>문서 영향력 '+icon('info',14)+'</button><b>'+n.score+'</b><small>/ 100</small></div><div><span>출처 수</span><b>'+n.spread+'</b><small>/ 5</small></div></div>';
+const bars=docs.map((d,j)=>'<a class="docrow '+(!n.counts[j]?'zero':'')+'" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer" title="'+d.name+' 원문 열기"><span>'+d.name+icon('ext')+'</span><span class="track"><i style="width:'+(100*n.counts[j]/lim)+'%"></i></span><b>'+n.counts[j]+'</b></a>').join('');
+const rel=A.map(e=>{const m=N[e.other],desc=N[e.a].name+' → '+e.p+' → '+N[e.b].name;return '<div class="rel"><button class="dest" data-jump="'+m.id+'" '+sty(m.c)+'>'+dot+m.name+'</button><button class="predicate" data-rel="'+e.i+'" title="'+desc+'" aria-label="'+desc+' 근거 보기">'+icon(n.id===e.a?'arrow':'back')+e.p+'</button><button class="proof" data-rel="'+e.i+'" aria-label="'+desc+' 상세 보기">'+icon('next',16)+'</button></div>'}).join('');
+let box=$('#detail');box.style.setProperty('--c',clr(n.c));box.innerHTML='<div class="section"><div class="spaced"><span class="crumb">'+dot+classes[n.c]+'</span><button class="mini" data-evidence>'+icon('list')+'집계 근거</button></div><h2 id="heading">'+n.name+'</h2><p class="explain">'+n.meaning+'</p>'+topic+stats+'</div><div class="section"><div class="rowtitle"><h3>출처별 언급 빈도</h3><small>단위 · 회</small></div><div class="bars">'+bars+'</div></div><div class="relations"><div class="rowtitle"><h3>직접 연결 <em>'+n.deg+'</em></h3>'+(relTopics.length?'<button class="mini" data-topics>관련 트렌드 '+relTopics.length+icon('next')+'</button>':'<small>관계를 누르면 근거가 열립니다</small>')+'</div><div class="rels">'+rel+'</div></div>';
+box.scrollTop=0;$('#ann').textContent=n.name+' 선택, 언급 '+n.total+'회, 영향력 '+n.score+'점';
+}
+function matrix(){
+let by=$('#sort').value,arr=nodes.filter(inside).sort((a,b)=>by==='name'?a.name.localeCompare(b.name,'ko'):b[by]-a[by]||b.total-a.total);
+$('#matrixnum').textContent='핵심 개념 '+arr.length+'개 · 출처별 언급 횟수';
+let head=['핵심 개념','아틀라스','AGI 연대기','세계경제','변곡점','경영전망','합계','영향력'];
+$('#matrixbody').innerHTML='<table aria-label="문서별 개념 언급 횟수와 문서 영향력"><thead><tr>'+head.map((t,j)=>'<th scope="col" title="'+(docs[j-1]?.name||t)+'">'+t+'</th>').join('')+'</tr></thead><tbody>'+arr.map(n=>'<tr data-node="'+n.id+'" '+sty(n.c)+' class="'+(state.id===n.id?'picked':'')+'"><td><button data-node="'+n.id+'">'+dot+n.name+'</button></td>'+n.counts.map((v,i)=>'<td><u title="'+docs[i].name+' · '+v+'회" style="background:rgba(85,225,199,'+(v?0.07+0.8*Math.sqrt(v/40):0)+');color:'+(v>=14?'#0a1c21':v?'#e3f6ff':'#677e99')+'">'+v+'</u></td>').join('')+'<td>'+n.total+'</td><td>'+n.score+'</td></tr>').join('')+'</tbody></table>';
+}
+function atlas(){
+let ix=+$('#group').value,rows=topics.filter(t=>inside(N[t.parent])&&(ix<0||t.group===ix));
+$('#topicnum').textContent='세부 항목 '+rows.length+' / 62 · 핵심 개념과 연결';
+$('#topicbody').innerHTML=rows.map(t=>'<button data-topic="'+t.id+'" class="topic '+(t.id===state.topic?'picked':'')+'" '+sty(N[t.parent].c)+'><small>'+groups[t.group].short+' '+num(t.id.slice(1))+'　·　'+t.axis+'</small><div class="spaced"><strong>'+esc(t.name)+'</strong><span class="path">'+icon('arrow',15)+N[t.parent].name+'</span></div><p>'+t.meaning+'</p></button>').join('')||'<div class="empty">이 분야와 출처를 함께 만족하는 항목이 없습니다.</div>';
+}
+function paint(){
+all('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',state.category===+b.dataset.cat));
+all('[data-view]').forEach(b=>{let v=b.dataset.view;b.setAttribute('aria-pressed',state.view===v);$('#'+v).hidden=v!==state.view});
+$('#local').setAttribute('aria-pressed',state.local);
+if(state.view==='map')graph();else if(state.view==='matrix')matrix();else atlas();
+inspect();
+}
+function pick(id,changeView,topic=null,go=false){
+let prev=state.id;state.id=id;state.topic=topic;
+if(changeView)state.view=changeView;
+if(!inside(N[id]))state.category=-1;
+if(prev!==id&&state.z!==1)reset();
+paint();if(go&&innerWidth<=1000)$('#detail').scrollIntoView({block:'start'});
+}
+function modal(title,body){
+$('#mtitle').textContent=title;$('#mbody').innerHTML=body;if(!$('#modal').open)$('#modal').showModal();$('#modal').scrollTop=0;
+}
+function relation(i){
+let e=edges[i],u=units[e.u],d=docs[u.doc],btn=id=>'<button data-jump="'+id+'" '+sty(N[id].c)+'>'+N[id].name+'</button>';
+modal('관계의 의미와 근거','<div class="flow">'+btn(e.a)+'<span>→　'+e.p+'　→</span>'+btn(e.b)+'</div><p>'+e.reason+'</p><h3>근거가 된 문단</h3>'+link(u.url,d.name+' · '+u.label)+'<p><small>방향은 왼쪽 개념에서 오른쪽 개념을 설명하는 순서입니다. 두 개념의 인과관계나 영향의 크기를 입증하지는 않습니다.</small></p>');
+}
+function evidence(){
+let n=focusId();
+modal(n.name+' · 집계 근거','<h3>실제 집계 표현 · '+n.total+'회</h3><div class="forms">'+Object.entries(n.forms).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<span>'+k+' <b>'+v+'</b></span>').join('')+'</div><p><small>같은 표현이 한 문단에 여러 번 등장하면 각각 셉니다. 문단명은 해당 자료 또는 세부 항목으로 연결됩니다.</small></p>'+docs.map((d,j)=>n.counts[j]?'<h3>'+d.name+' · '+n.counts[j]+'회</h3>'+Object.entries(n.evidence).filter(([u])=>units[u].doc===j).map(([u,v])=>'<div class="citation">'+link(units[u].url,units[u].label)+'<b>'+v+'회</b></div>').join(''):'').join('')+'<h3>집계 대상 표현</h3><p>'+n.aliases.join(' · ')+'</p><button class="btn" data-method>전체 분석 기준</button>');
+}
+function related(){
+let n=focusId(),a=topics.filter(t=>t.parent===n.id);
+modal(n.name+' · 관련 트렌드',a.map(t=>'<h3>'+esc(t.name)+'</h3><p>'+t.meaning+'</p>'+link(units[t.id].url,groups[t.group].short+' · '+t.axis)).join(''));
+}
+function method(){
+let links=arr=>arr.map(([t,l])=>link(l,t)).join('');
+modal('분석 기준과 출처','<h3>무엇을 연결했나요?</h3><p>KCLI의 2027년 전망 자료 5건에서 분야를 가로질러 비교할 핵심 개념 36개를 골랐습니다. 각 개념을 5개 분야 중 하나에 배정하고, 문맥을 읽어 방향과 의미가 있는 관계 67개를 정리했습니다. 분야는 대표 분류이며 위치와 거리는 읽기 편하게 배치했습니다.</p><p>아틀라스 6개 자료의 세부 항목 62개는 각각 가장 관련 있는 핵심 개념 하나에 연결했습니다. 관계 수와 영향력 산정에서는 이 연결을 제외했습니다.</p><h3>언급 빈도와 출처 수</h3><p>제목과 설명, 제안 등 분석 단위 '+Object.keys(units).length+'개에서 표현별 출현을 셌습니다. 아틀라스는 도입부, 62개 항목의 한글 표제·의미·적용·관찰 지표, 교차 분석 6건을 한 번씩 반영했습니다. 나머지 자료는 주요 표제와 본문, 비교표, 대응 제안을 반영했습니다. 메뉴·이미지 속 글자·참고문헌·중복 목록은 제외했습니다.</p><p>개념별 관련 표현을 묶고 긴 표현부터 대조했습니다. AI와 AGI는 영문자 경계로 구별합니다. 데이터센터는 데이터에서, 저전력 모드 세대는 전력에서 제외했습니다. 소비는 전력 소비·소비자물가·기업 간 거래의 고객 등을, 개인화와 채용은 AGI 평가의 단순 추천·숙련 표현을 제외했습니다.</p><p>한 문구가 여러 개념에 해당할 수 있습니다. 예를 들어 피지컬 AI는 AI와 피지컬 AI 양쪽에 포함됩니다. 출처 수는 한 번 이상 등장한 KCLI 페이지 수입니다. 문서별 분량 차이를 보정하지 않았습니다. 막대는 선택 개념의 최댓값, 분포표는 전체 최댓값을 기준으로 합니다.</p><h3>문서 영향력 · 0~100점</h3><div class="formula">50 × (출처 수 ÷ 5) + 50 × (직접 연결 개념 수 ÷ '+D.max+')</div><p>자료 전반에 퍼진 정도와 지식그래프에서의 연결 정도에 같은 가중치를 주고 반올림했습니다. 방향과 무관하게 서로 다른 이웃을 한 번씩 셌습니다. 연결 수의 최댓값은 '+D.max+'개입니다. 분야를 골라도 점수와 빈도는 전체 자료 기준으로 유지됩니다.</p><p>문헌 안에서의 상대적 중요도를 살펴보기 위한 해석 지표입니다. 개념 선정과 관계 해석에 따라 값이 달라지며 현실의 파급력, 전망의 실현 확률을 측정하지 않습니다.</p><h3>읽는 법</h3><p>원 크기는 기본적으로 언급 횟수의 제곱근에 따라 커집니다. 그래프 아래에서 문서 영향력·출처 수·직접 연결 수도 선택할 수 있습니다. 색은 분야를 나타냅니다. 선택한 원의 밝은 연결선과 화살표는 관련 개념 및 설명 방향을 표시합니다. 상세 영역에서 관계 이름이나 화살표를 누르면 문맥과 근거를 볼 수 있습니다. 화면이 좁을 때는 직접 연결한 개념을 중심으로 표시합니다.</p><h3>KCLI 분석 자료 5건</h3><p><small>2027년은 전망 대상 연도입니다. 아래 서지 정보와 외부 링크는 각 KCLI 페이지의 표기를 따랐습니다.</small></p>'+docs.map((d,j)=>'<details><summary>'+num(j+1)+'　'+d.name+'</summary><p>'+d.ref+'</p>'+link(d.url,'KCLI 본문 열기')+links(d.links)+(j===0?groups.map(u=>'<p><b>'+u.title+'</b><br>'+u.author+' · '+u.date+'</p>'+links(u.links)).join(''):'')+'</details>').join(''));
+}
+const compact=()=>innerWidth<=580;
+let coords={},drag=null,block=false;
+function reset(){state.z=1;state.dx=state.dy=0}
+function transform(){
+let canvas=$('#canvas');if(!canvas)return;
+let w=net.clientWidth,h=net.clientHeight;
+state.dx=Math.min(w*state.z*.69,Math.max(-w*state.z*.69,state.dx));state.dy=Math.min(h*state.z*.69,Math.max(-h*state.z*.69,state.dy));
+canvas.setAttribute('transform','translate('+(state.dx+w/2)+' '+(state.dy+h/2)+') scale('+state.z+') translate('+(-w/2)+' '+(-h/2)+')');
+}
+function graph(){
+const w=net.clientWidth,h=net.clientHeight;if(w===0||h===0)return;
+tip.hidden=true;
+let sel=focusId(),a=adj(sel.id),set=new Set(a.map(e=>e.other)),mini=compact(),radial=state.local||mini,scale=Math.min(1.34,Math.max(.72,Math.min(w/935,h/570))),f=Math.max(11.5,Math.min(16,14.3*scale));
+const measure=$('#measure').value,topval=Math.max(...nodes.map(n=>n[measure]));
+let arr=radial?[sel,...a.map(e=>N[e.other])]:nodes,defs='',rays='',labels='',circs='';
+let px=v=>Math.round(v*10)/10;
+const chosen=clr(sel.c),color=(n)=>clr(n.c);
+coords={};
+arr.forEach((n,i)=>{
+let focus=n===sel,ai=n.id==='ai',x=(n.x/1000)*(w-30)+15,y=(n.y/620)*(h-40)+9,r=(5+Math.sqrt(n.total)*3.25)*Math.pow(scale,.66);
+let proportion=Math.sqrt(n[measure]/topval);
+if(measure!=='total')r=(4+proportion*22)*Math.pow(scale,.73);
+if(radial){
+let ang=2*Math.PI*(i-1)/a.length-Math.PI/2;
+x=w/2+(focus?0:Math.cos(ang)*Math.min(w*.5-(mini?47:75),h*.67));
+y=h*.48+(focus?0:Math.sin(ang)*Math.min(h*.5-55,w*.57));
+if(mini){f=12;r=focus?10+proportion*19:5+proportion*11.5}
+}
+coords[n.id]={x:px(x),y:px(y),r:px(r),ai};
+});
+let circle=(x,y,r,fill,more='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+more+'/>';
+const txt=(x,y,v,sz,col,weight,edge=false)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+col+'" font-weight="'+weight+'" '+(edge?'stroke="#0c1724" stroke-width="4" stroke-linejoin="round" paint-order="stroke"':'')+'>'+esc(v)+'</text>';
+const marker='<defs><marker id="to" markerWidth="8" markerHeight="8" viewBox="0 0 10 10" refX="9.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10 2.8 5Z" fill="'+chosen+'"/></marker></defs>';
+edges.map((e,i)=>({...e,i,active:e.a===sel.id||e.b===sel.id})).sort((a,b)=>a.active-b.active).forEach(e=>{
+if(!coords[e.a]||!coords[e.b]||(!e.active&&radial))return;
+let u=coords[e.a],v=coords[e.b],dx=v.x-u.x,dy=v.y-u.y,len=Math.hypot(dx,dy),bend=(e.i%2?1:-1)*Math.min(len*.075,31);
+if(radial)bend=0;
+let mx=(u.x+v.x)/2-dy/len*bend,my=(u.y+v.y)/2+dx/len*bend;
+let point=(p,t)=>{let d=Math.hypot(mx-p.x,my-p.y);return px(p.x+(p.r+t)*(mx-p.x)/d)+' '+px(p.y+(p.r+t)*(my-p.y)/d)};
+function gap(p,id,end){
+const dx=mx-p.x,dy=my-p.y,theta=dy/Math.hypot(dx,dy),foc=id===sel.id,base=(foc?7:0)+(end?4:1);
+if(id!=='ai'&&theta>.46&&Math.abs(dx/dy)*(p.r+(foc?15:10))<f*(N[id].name.length*(id==='agi'?.38:.49)+.25)){
+return Math.max(base,Math.min(Math.hypot(dx,dy)-p.r-2,(p.r+base+f+6)/theta-p.r))
+}
+return base
+}
+let path='M'+point(u,gap(u,e.a,false))+' Q'+px(mx)+' '+px(my)+' '+point(v,gap(v,e.b,true));
+let op=e.active?.78:(state.category===-1?.36:(inside(N[e.a])||inside(N[e.b])?.47:.1));
+rays+='<path d="'+path+'" stroke="'+(e.active?chosen:'#6b829f')+'" stroke-width="'+(e.active?1.6:1.06)+'" fill="none" opacity="'+op+'" '+(e.active?'marker-end="url(#to)"':'')+'/>';
+if(radial&&!mini){
+let bw=Math.min(69,Math.max(56,.094*w)),ratio=w<670?.6:.54,x=px((e.a===sel.id?u.x:v.x)*(1-ratio)+(e.a===sel.id?v.x:u.x)*ratio),y=px((e.a===sel.id?u.y:v.y)*(1-ratio)+(e.a===sel.id?v.y:u.y)*ratio);
+labels+='<g class="edgetag" data-rel="'+e.i+'"><rect x="'+(x-bw/2)+'" y="'+(y-12)+'" width="'+bw+'" height="24" rx="6" fill="#162a39" stroke="#365262"/>'+txt(x,y+4,e.p,w<670?10.5:11.5,'#e7f6ff',500)+'</g>';
+}
+rays+='<path class="line" data-rel="'+e.i+'" d="'+path+'" fill="none" stroke="transparent" stroke-width="10" style="cursor:pointer"/>';
+});
+arr.slice().sort((a,b)=>(a===sel)-(b===sel)).forEach(n=>{
+let {x,y,r,ai}=coords[n.id],c=color(n),focus=n===sel,strong=set.has(n.id),dim=!inside(n)&&!focus&&!(radial&&strong),op=dim?.23:1;
+let labelSize=focus?f+2:strong?f+1:f;
+let tag='<g class="node" data-key="'+n.id+'" role="button" aria-pressed="'+focus+'" aria-label="'+n.name+' '+n.total+'회, 영향력 '+n.score+'점" tabindex="0" opacity="'+op+'">';
+let mark=focus?circle(x,y,r+14,c,'opacity=".065"')+circle(x,y,r+7,'none','stroke="'+c+'" stroke-width="1.7"'):'';
+mark+=circle(x,y,r+3,c,'opacity="'+(focus?.28:strong?.16:.09)+'"')+circle(x,y,r,c,'class="circ" opacity="'+(strong||focus?1:.88)+'"');
+if(ai)mark+=txt(x,y+r*.29,'AI',r*.86,'#082627',800);
+if(!ai){
+let ty=px(y+r+(focus?10:5)+labelSize*.88);
+let size=n.name.length*labelSize+10;
+mark+='<rect x="'+(x-size/2)+'" y="'+(ty-labelSize)+'" width="'+size+'" height="'+(labelSize+5)+'" fill="transparent"/>';
+mark+=txt(x,ty,n.name,labelSize,focus?c:strong?'#f3f8ff':'#c5d2e5',focus?700:strong?650:550,true)
+}
+circs+=tag+circle(x,y,Math.max(19,r+3),'transparent')+mark+'</g>';
+});
+g.innerHTML=marker+'<g id="canvas">'+rays+labels+circs+'</g>';transform();
+}
+function tooltip(ev){
+if(drag||ev.pointerType==='touch'){tip.hidden=true;return}
+const kg=ev.target.closest('[data-key]'),l=ev.target.closest('[data-rel]');
+if(!kg&&!l){tip.hidden=true;return}
+if(kg){
+let n=N[kg.dataset.key],e=adj(state.id).find(e=>e.other===n.id);
+tip.style.setProperty('--c',clr(n.c));tip.innerHTML='<b>'+n.name+'</b>'+n.total+'회 · 영향력 '+n.score+'점 · '+n.spread+'개 출처 · 연결 '+n.deg+'개'+(e?'<div>'+N[e.a].name+' → '+e.p+' → '+N[e.b].name+'</div>':'');
+}else{
+let e=edges[l.dataset.rel];tip.style.setProperty('--c',clr(N[e.a].c));tip.innerHTML='<b>'+N[e.a].name+' → '+e.p+' → '+N[e.b].name+'</b><div>'+e.reason+'</div>';
+}
+let rect=net.getBoundingClientRect();tip.hidden=false;let x=ev.clientX-rect.left,y=ev.clientY-rect.top;
+tip.style.left=Math.max(5,Math.min(x+15,rect.width-tip.offsetWidth-8))+'px';tip.style.top=(y+tip.offsetHeight+24>rect.height?Math.max(6,y-tip.offsetHeight-10):y+15)+'px'
+}
+function zoom(z,x=net.clientWidth/2,y=net.clientHeight/2){
+if(compact())return;
+let nz=Math.min(3.4,Math.max(.7,z)),scale=nz/state.z;
+state.dx=state.dx*scale+(1-scale)*(x-net.clientWidth/2);state.dy=state.dy*scale+(1-scale)*(y-net.clientHeight/2);state.z=nz;transform();tip.hidden=true;
+}
+g.addEventListener('wheel',e=>{if(compact()||e.ctrlKey||e.metaKey)return;e.preventDefault();let b=net.getBoundingClientRect();zoom(state.z*Math.exp(-e.deltaY*.0016),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+g.addEventListener('pointerdown',e=>{block=false;if(!compact()&&e.button===0)drag={x:e.clientX,y:e.clientY,dx:state.dx,dy:state.dy};});
+g.addEventListener('pointermove',e=>{
+if(drag){
+let dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+if(block||Math.hypot(dx,dy)>4){block=true;g.setPointerCapture(e.pointerId);g.classList.add('dragging');state.dx=drag.dx+dx;state.dy=drag.dy+dy;transform()}
+}tooltip(e)
+});
+g.addEventListener('pointerleave',()=>tip.hidden=true);
+for(let evt of ['pointerup','pointercancel'])window.addEventListener(evt,()=>{drag=null;g.classList.remove('dragging')});
+g.addEventListener('keydown',e=>{
+let key=e.target.closest('[data-key]')?.dataset.key;if(key&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(key);g.querySelector('[data-key="'+key+'"]').focus()}
+});
+new ResizeObserver(()=>{if(state.view==='map'){reset();graph()}}).observe(net);
+function matches(){
+let val=q.value.trim().toLowerCase();list.hidden=!val;if(!val)return;
+const hit=a=>a.toLowerCase().includes(val);
+let m=nodes.filter(n=>[n.name,...n.aliases].some(hit)).sort((a,b)=>b.total-a.total),t=topics.filter(t=>hit(t.name)||hit(groups[t.group].short));
+list.innerHTML=m.map(n=>'<button data-search="'+n.id+'" '+sty(n.c)+'>'+dot+n.name+'<small>'+n.total+'회</small></button>').join('')+t.map(t=>'<button data-findtopic="'+t.id+'">'+esc(t.name)+'<small>'+groups[t.group].short+'</small></button>').join('')||'<div class="empty">일치하는 개념이나 트렌드가 없습니다.</div>';list.scrollTop=0
+}
+function closeSearch(){list.hidden=true;q.value='';q.blur()}
+function closeFiles(){$('#files').hidden=true;$('#save').setAttribute('aria-expanded',false)}
+q.addEventListener('input',matches);q.addEventListener('focus',matches);
+document.addEventListener('keydown',e=>{
+if($('#modal').open)return;
+if(e.key==='/'&&document.activeElement!==q&& !e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();q.focus()}
+if(e.key==='Escape'){closeSearch();closeFiles()}
+let b=all('#matches button');if(!list.hidden&&b.length){
+if(e.key==='Enter'&&document.activeElement===q&&!e.isComposing){e.preventDefault();b[0].click()}
+if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();let i=b.indexOf(document.activeElement);b[i===-1?0:(i+(e.key==='ArrowDown'?1:-1)+b.length)%b.length].focus()}
+}
+});
+$('#measure').onchange=()=>{reset();graph();$('#ann').textContent='원 크기 기준 '+$('#measure').selectedOptions[0].textContent};
+$('#sort').onchange=()=>{matrix();$('#matrixbody').scrollTop=0};
+$('#group').onchange=()=>{state.topic=null;atlas();inspect();$('#topicbody').scrollTop=0};
+$('#modal').addEventListener('click',e=>{if(e.target===$('#modal')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+document.addEventListener('click',e=>{
+const target=e.target,b=target.closest('button,[data-node],[data-key],[data-rel]');
+if(!target.closest('.find'))list.hidden=true;
+if(!target.closest('#save'))closeFiles();
+if(!b)return;
+let d=b.dataset;
+if(b.id==='close'){$('#modal').close();return}
+if(b.id==='method'||'method' in d){method();return}
+if(b.id==='save'){$('#files').hidden=!$('#files').hidden;b.setAttribute('aria-expanded',!$('#files').hidden);return}
+if(d.export){download(d.export);return}
+if(d.view){
+state.view=d.view;state.topic=null;reset();paint();return;
+}
+if('cat' in d){state.category=+d.cat===state.category?-1:+d.cat;
+if(!inside(focusId()))state.id=nodes.filter(inside).sort((a,b)=>b.total-a.total)[0].id;
+state.topic=null;reset();paint();$('.scroll').scrollTop=0;$('#topicbody').scrollTop=0;return}
+if(b.id==='local'){state.local=!state.local;reset();paint();return}
+if(d.zoom){if(d.zoom==='fit'){reset();transform()}else zoom(state.z*(d.zoom==='in'?1.25:.8));return}
+if(d.search){closeSearch();pick(d.search,'map');return}
+if(d.findtopic){closeSearch();$('#group').value=-1;state.category=-1;pick(T[d.findtopic].parent,'atlas',d.findtopic);$('.topic.picked').scrollIntoView({block:'nearest'});return}
+if(d.key){if(!block)pick(d.key);return}
+if(d.topic){pick(T[d.topic].parent,'atlas',d.topic,true);return}
+if(d.node){pick(d.node,'matrix',null,true);return}
+if(d.jump){$('#modal').close();pick(d.jump,'map');if(innerWidth<=1000)$('#map').scrollIntoView({block:'nearest'});return}
+if('rel' in d){if(!block||!target.closest('svg#graph'))relation(+d.rel);return}
+if('evidence' in d)evidence();if('topics' in d)related();
+});
+function ontology(){
+const context={k:'urn:kcli:2027:',skos:'http://www.w3.org/2004/02/skos/core#',rdf:'http://www.w3.org/1999/02/22-rdf-syntax-ns#',rdfs:'http://www.w3.org/2000/01/rdf-schema#',dct:'http://purl.org/dc/terms/',prov:'http://www.w3.org/ns/prov#',label:'rdfs:label',definition:'skos:definition',broader:{'@id':'skos:broader','@type':'@id'},source:{'@id':'dct:source','@type':'@id'},observedIn:{'@id':'prov:wasDerivedFrom','@type':'@id'},subject:{'@id':'rdf:subject','@type':'@id'},predicate:{'@id':'rdf:predicate','@type':'@id'},object:{'@id':'rdf:object','@type':'@id'},'@language':'ko'};
+const resource=(id,type,label,more={})=>({'@id':'k:'+id,'@type':type,label,...more});
+let predicates=Array.from(new Set(edges.map(e=>e.p))),key=e=>'k:relation_'+(predicates.indexOf(e.p)+1),items=[
+resource('scheme','skos:ConceptScheme','KCLI 2027 키워드 지식그래프',{definition:'KCLI 5개 문서의 개념별 관련 표현 출현 빈도. 문서 영향력 = round(50 × 출처 수 / 5 + 50 × 이웃 수 / '+D.max+'). 세부 항목 연결 제외.'}),
+...docs.map((d,i)=>resource('doc'+i,'prov:Entity',d.name,{source:d.url,definition:d.ref})),
+...groups.map((g,i)=>resource('group'+i,'prov:Entity',g.title,{'dct:creator':g.author,'dct:date':g.date,source:g.links.map(x=>x[1])})),
+...Object.entries(units).map(([id,u])=>resource('unit_'+id,'prov:Entity',u.label,{'dct:isPartOf':{'@id':'k:doc'+u.doc},source:u.url})),
+...classes.map((c,i)=>resource('class'+i,'skos:Concept',c,{'skos:inScheme':{'@id':'k:scheme'}})),
+...predicates.map((v,i)=>resource('relation_'+(i+1),'rdf:Property',v,{'rdfs:domain':{'@id':'skos:Concept'},'rdfs:range':{'@id':'skos:Concept'}})),
+...nodes.map(n=>{let r=resource(n.id,'skos:Concept',n.name,{definition:n.meaning,broader:'k:class'+n.c,'skos:inScheme':{'@id':'k:scheme'},'k:matchTerm':n.aliases,'k:mentions':n.total,'k:documentCount':n.spread,'k:degree':n.deg,'k:influence':n.score,'k:evidence':Object.entries(n.evidence).map(([u,v])=>({observedIn:'k:unit_'+u,'k:mentions':v}))});edges.filter(e=>e.a===n.id).forEach(e=>(r[key(e)]??=[]).push({'@id':'k:'+e.b}));return r}),
+...edges.map((e,i)=>resource('assertion_'+(i+1),'rdf:Statement',e.p,{subject:'k:'+e.a,predicate:key(e),object:'k:'+e.b,observedIn:'k:unit_'+e.u,'rdfs:comment':e.reason})),
+...topics.map(t=>resource('topic_'+t.id,'skos:Concept',t.name,{definition:t.meaning,'skos:related':{'@id':'k:'+t.parent},'k:axis':t.axis,observedIn:['k:unit_'+t.id,'k:group'+t.group],source:units[t.id].url}))
+];
+return {'@context':context,'@graph':items}
+}
+function download(kind){
+let out,ext='csv',name,mime='text/csv;charset=utf-8';
+if(kind==='ld'){out=JSON.stringify(ontology(),null,2);ext='jsonld';name='ontology';mime='application/ld+json'}
+else{
+let rows;if(kind==='csv'){name='keywords';rows=[['키워드','분야','의미','집계 대상 표현','언급 빈도','출처 수','직접 연결 수','문서 영향력',...docs.map(d=>d.name),...docs.map(d=>d.name+' URL')],...nodes.slice().sort((a,b)=>b.total-a.total).map(n=>[n.name,classes[n.c],n.meaning,n.aliases.join(' | '),n.total,n.spread,n.deg,n.score,...n.counts,...docs.map(d=>d.url)])]}
+else{name='relations';rows=[['주체','관계','대상','해석','출처','근거 문단','URL'],...edges.map(e=>[N[e.a].name,e.p,N[e.b].name,e.reason,docs[units[e.u].doc].name,units[e.u].label,units[e.u].url])]}
+out='\ufeff'+rows.map(row=>row.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n')
+}
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:mime}));a.download='KCLI-2027-'+name+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+paint();</script>
+</body></html>
