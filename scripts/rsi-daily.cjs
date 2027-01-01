@@ -215,7 +215,11 @@ function build(full) {
       assert(en || !href.startsWith('../'),href);
       const [part,hash]=href.split('#');
       const path=require('node:path').posix.join(dir,part.split('?')[0]).replace(/^\.$/,'');
-      if(part) assert(map.includes('/kcli-homepage/'+path+'</loc>'),path+' missing from sitemap');
+      if(part) {
+        // Published entries use the custom domain or the original Pages URL.
+        const origins = ['https://www.kcli.ai.kr/', 'https://roknnaoms-hub.github.io/kcli-homepage/'];
+        assert(origins.some(base => map.includes('<loc>'+base+path+'</loc>')),path+' missing from sitemap');
+      }
       if(!part || full) {
         const target=part ? read(path+'index.html') : html;
         assert(target.includes('<title>'));
