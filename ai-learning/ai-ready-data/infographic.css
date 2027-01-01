@@ -1,0 +1,16 @@
+
+#infographic{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,42%);gap:clamp(20px,5vw,64px);align-items:center;background:#edf6f6;border:1px solid #cde0e2;border-radius:18px;margin:32px 0;padding:clamp(18px,4vw,44px);scroll-margin-top:90px;color:#102e43}
+#infographic h2{margin:10px 0 14px;font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.35;word-break:keep-all}
+#infographic p{margin:0 0 16px;line-height:1.75;word-break:keep-all}
+#infographic strong{color:#006b64;font-size:.95rem}
+#infographic img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 6px 20px #082c441a}
+.ready-links{display:flex;gap:10px;flex-wrap:wrap}
+#infographic .ready-links a{padding:11px 15px;border-radius:7px;background:#0a334f;color:white;text-decoration:none;font-weight:700;font-size:.96rem}
+#infographic .ready-links a[download]{background:#006c62}
+#infographic .ready-links a:hover{text-decoration:underline}
+@media(max-width:720px){#infographic{grid-template-columns:1fr}.ready-links a{flex:auto;text-align:center}}
+@media print{#infographic{break-inside:avoid}.ready-links{display:none}}
+
+.hero a[href="#infographic"]{margin-right:12px}
+#infographic>a{display:block;min-width:0}
+#infographic{box-sizing:border-box;max-width:100%}
