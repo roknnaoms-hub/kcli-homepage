@@ -181,6 +181,10 @@
     add('iso-safety','./iso-at-work/#safety','안전관리자 ISO 교육 · 위험성평가와 개선 효과 확인','ISO training for safety managers',
       '산업안전관리자 안전 관리자 교육 안전보건관리자 아차사고 근로자 참여 위험요인 재점검 safety manager occupational health risk assessment','ISO 45001 ISO 19011');
     add('g-valley',en?'../g-valley/':'./g-valley/','G밸리의 역사와 산업 변화','G-Valley industrial history (Korean)','G밸리 지밸리 G-Valley G Valley 금천 가산디지털단지 구로공단 서울디지털산업단지 지식산업센터 산업관광 체험교육 인포그래픽');
+    add('math-proofs',en?'../ai-learning/math-proofs/':'./ai-learning/math-proofs/',
+      '수학난제 10건 증명논문 분석','Ten mathematical proof papers and the role of AI (Korean)',
+      '수학 난제 논문 증명 반증 반례 형식 검증 Lean 가케야 힐베르트 제6문제 탈라그랑 에르되시 단위 거리 야코비안 KLS 나비에 스토크스 리만 가설 VP VNP abc 추측',
+      'AI 연구 브리프 재현 경계값 실습 2027년 전망 mathematics conjectures proofs counterexamples formal verification Kakeya Hilbert Talagrand Erdos unit distances Jacobian Navier Stokes Riemann Hypothesis');
     add('agentic-ai-education',en?'../ai-learning/agentic-ai-education/':'./ai-learning/agentic-ai-education/',
       '에이전틱 AI 시대, 교육의 대전환','Education in the age of agentic AI (Korean)',
       '에이전틱AI 글로벌인재포럼 2026 라파엘 레이프 라이프 김성근 MIT 포스텍 인지적 항복 학습의 착각 협력학습 agentic AI education Rafael Reif',
@@ -493,7 +497,7 @@
     group('models','생성형 AI와 피지컬 AI','Generative and physical AI','agi-chronicles attention-paper rag ai-memory physical-ai manufacturing-ai manufacturing-ai-audit');
     group('rsi','재귀적 자기개선(RSI)','Recursive self-improvement','rsi rsi-architecture rsi-controls rsi-approval rsi-audit');
     group('trust','AI 안전성과 거버넌스','AI safety and governance','ai-governance ai-safety-map ai-pdca'+(en?'':' stanford-hai'));
-    group('research','연구와 산업 동향','Research and industry','research agentic-ai-education report undercurrents'+(en?'':' science effort papers'));
+    group('research','연구와 산업 동향','Research and industry','research math-proofs agentic-ai-education report undercurrents'+(en?'':' science effort papers'));
     root('온톨로지와 지식관리','Ontology and knowledge management');
     group('ontology','지식표현과 지식그래프','Knowledge representation','graph open-world'+(en?'':' ontology-basics ontology hanbit-vibration'));
     group('data','조직 지식과 데이터 준비','Organizational knowledge and data','organizational-knowledge ready');
@@ -649,7 +653,7 @@
       comparison.before(link);
     }
   }
-  for (const id of ['science', 'undercurrents']) {
+  for (const id of ['science', 'undercurrents', 'math-proofs']) {
     const topic = docs.find(doc => doc.id === id);
     if (!topic) continue;
     for (const menu of menus) {
@@ -660,6 +664,7 @@
     if (['fit-career','fit-auditor','fit-public'].includes(topic.id)) {
       link.href = '?topic=' + topic.id.slice(4) + '#iso-fit';
     }
+      if (id === 'math-proofs' && en) link.hreflang = 'ko';
       link.className = briefs.className;
       link.textContent = topic.title;
       briefs.after(link);

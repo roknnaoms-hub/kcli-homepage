@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>수학난제 10건 증명논문 분석 | KCLI AI 연구 브리프</title>
+  <meta name="description" content="3차원 가케야 추측부터 abc 추측까지 논문 10편의 증명과 반례, AI 기여와 검증 범위를 비교합니다. 논문 원문, 경계값 실습과 2027년 연구 전망을 제공합니다.">
+  <link rel="canonical" href="https://www.kcli.ai.kr/ai-learning/math-proofs/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/kcli-mark.svg">
+  <link rel="stylesheet" href="./brief.css">
+  <script defer src="./brief.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#papers">논문 목록으로 건너뛰기</a>
+  <header class="wrap mast">
+    <a class="brand" href="../../" aria-label="KCLI 홈페이지"><img src="../../assets/kcli-mark.svg" alt="" width="40" height="30"><b>KCLI</b><span>한국사이버리터러시연구원</span></a>
+    <a class="back" href="../#ai-research"><span aria-hidden="true">←</span> AI 연구 브리프</a>
+  </header>
+  <main>
+    <div class="cover">
+      <div class="wrap intro">
+        <div>
+          <div class="kicker">수학 연구 동향 <span></span> <time datetime="2026-12-31">2026. 12. 31.</time></div>
+          <h1>수학난제 10건<br>증명논문 분석</h1>
+          <p>AI가 찾은 반례 하나로 어디까지 결론을 내릴 수 있을까요? 논문 10편에서 연구진이 증명한 내용과 추가 검증이 필요한 부분을 살펴봅니다.</p>
+          <div class="actions">
+            <a href="#papers">논문 해설과 원문 보기 <span aria-hidden="true">↓</span></a>
+            <a href="#practice">경계값 검증 실습 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure>
+          <svg viewBox="-3.35 -2.91 7.85 5.82" role="img" aria-label="길이가 같은 선분을 평면에서 여러 각도로 돌린 모습. 노란 선이 선택한 방향입니다.">
+          <defs>
+            <linearGradient id="fan" x1="0" y1="0" x2="1" y2=".85">
+              <stop stop-color="#8effda"/><stop offset=".46" stop-color="#61c9fc"/><stop offset="1" stop-color="#6be6bf"/>
+            </linearGradient>
+          </defs>
+          <g fill="none">
+            <g stroke="#6f9ac0" stroke-width=".011" opacity=".46">
+              <circle r="1" stroke-dasharray=".05 .07"/><circle r="2" stroke-dasharray=".025 .085"/><circle r="3" stroke-dasharray=".055 .105"/>
+              <path d="M-3.25 0H4.1M0 -2.85V2.85M-1.62 -2.806L1.62 2.806M-1.62 2.806L1.62 -2.806"/>
+            </g>
+            <path d="M-1.0000,0.0000L3.0000,0.0000M-1.0012,0.1396L2.9963,-0.0000M-1.0049,0.2787L2.9854,-0.0003M-1.0109,0.4170L2.9672,-0.0011M-1.0193,0.5540L2.9418,-0.0027M-1.0299,0.6893L2.9093,-0.0053M-1.0427,0.8226L2.8698,-0.0091M-1.0576,0.9533L2.8235,-0.0144M-1.0745,1.0812L2.7706,-0.0214M-1.0931,1.2058L2.7111,-0.0302M-1.1133,1.3268L2.6454,-0.0413M-1.1350,1.4439L2.5737,-0.0546M-1.1580,1.5566L2.4962,-0.0703M-1.1819,1.6648L2.4132,-0.0887M-1.2067,1.7680L2.3251,-0.1099M-1.2321,1.8660L2.2321,-0.1340M-1.2577,1.9586L2.1345,-0.1610M-1.2835,2.0456L2.0327,-0.1912M-1.3090,2.1266L1.9271,-0.2245M-1.3341,2.2016L1.8179,-0.2610M-1.3584,2.2704L1.7057,-0.3008M-1.3818,2.3328L1.5908,-0.3437M-1.4038,2.3887L1.4736,-0.3899M-1.4242,2.4381L1.3544,-0.4393M-1.4428,2.4808L1.2337,-0.4918M-1.4592,2.5169L1.1119,-0.5473M-1.4732,2.5463L0.9894,-0.6057M-1.4846,2.5691L0.8666,-0.6670M-1.4930,2.5853L0.7438,-0.7309M-1.4982,2.5949L0.6215,-0.7973M-1.5000,2.5981L0.5000,-0.8660M-1.4981,2.5949L0.3798,-0.9369M-1.4924,2.5856L0.2611,-1.0096M-1.4826,2.5702L0.1443,-1.0839M-1.4686,2.5490L0.0299,-1.1597M-1.4501,2.5222L-0.0820,-1.2366M-1.4271,2.4899L-0.1910,-1.3143M-1.3993,2.4524L-0.2968,-1.3926M-1.3668,2.4101L-0.3991,-1.4711M-1.3294,2.3630L-0.4977,-1.5496M-1.2870,2.3116L-0.5924,-1.6276M-1.2396,2.2562L-0.6829,-1.7049M-1.1872,2.1970L-0.7691,-1.7811M-1.1298,2.1343L-0.8508,-1.8560M-1.0674,2.0685L-0.9278,-1.9290M-1.0000,2.0000L-1.0000,-2.0000M-0.9278,1.9290L-1.0674,-2.0685M-0.8508,1.8560L-1.1298,-2.1343M-0.7691,1.7811L-1.1872,-2.1970M-0.6829,1.7049L-1.2396,-2.2562M-0.5924,1.6276L-1.2870,-2.3116M-0.4977,1.5496L-1.3294,-2.3630M-0.3991,1.4711L-1.3668,-2.4101M-0.2968,1.3926L-1.3993,-2.4524M-0.1910,1.3143L-1.4271,-2.4899M-0.0820,1.2366L-1.4501,-2.5222M0.0299,1.1597L-1.4686,-2.5490M0.1443,1.0839L-1.4826,-2.5702M0.2611,1.0096L-1.4924,-2.5856M0.3798,0.9369L-1.4981,-2.5949M0.5000,0.8660L-1.5000,-2.5981M0.6215,0.7973L-1.4982,-2.5949M0.7438,0.7309L-1.4930,-2.5853M0.8666,0.6670L-1.4846,-2.5691M0.9894,0.6057L-1.4732,-2.5463M1.1119,0.5473L-1.4592,-2.5169M1.2337,0.4918L-1.4428,-2.4808M1.3544,0.4393L-1.4242,-2.4381M1.4736,0.3899L-1.4038,-2.3887M1.5908,0.3437L-1.3818,-2.3328M1.7057,0.3008L-1.3584,-2.2704M1.8179,0.2610L-1.3341,-2.2016M1.9271,0.2245L-1.3090,-2.1266M2.0327,0.1912L-1.2835,-2.0456M2.1345,0.1610L-1.2577,-1.9586M2.2321,0.1340L-1.2321,-1.8660M2.3251,0.1099L-1.2067,-1.7680M2.4132,0.0887L-1.1819,-1.6648M2.4962,0.0703L-1.1580,-1.5566M2.5737,0.0546L-1.1350,-1.4439M2.6454,0.0413L-1.1133,-1.3268M2.7111,0.0302L-1.0931,-1.2058M2.7706,0.0214L-1.0745,-1.0812M2.8235,0.0144L-1.0576,-0.9533M2.8698,0.0091L-1.0427,-0.8226M2.9093,0.0053L-1.0299,-0.6893M2.9418,0.0027L-1.0193,-0.5540M2.9672,0.0011L-1.0109,-0.4170M2.9854,0.0003L-1.0049,-0.2787M2.9963,0.0000L-1.0012,-0.1396" stroke="url(#fan)" stroke-width=".014" opacity=".8"/>
+            <g id="needle" fill="#ffda77" stroke="#ffda77">
+              <line x1="-1.3090169943749475" y1="2.1266270208801" x2="1.9270509831248424" y2="-0.22451398828979274" stroke-width=".049"/>
+              <circle cx="-1.3090169943749475" cy="2.1266270208801" r=".079" stroke-width="0"/>
+              <circle cx="1.9270509831248424" cy="-0.22451398828979274" r=".079" stroke-width="0"/>
+            </g>
+          </g>
+        </svg>
+          <figcaption>가케야 추측의 평면 예시 <span>·</span> 길이가 같은 선분의 회전</figcaption>
+          <div class="angle" hidden><label for="turn">방향</label><input type="range" id="turn" min="0" max="180" step="1" value="36"><output for="turn" id="angle">36°</output></div>
+        </figure>
+      </div>
+    </div>
+    <div class="tabs">
+      <nav class="wrap" aria-label="본문 목차"><a href="#papers">논문 10편</a><a href="#practice">검증 실습</a><a href="#outlook">2027년 전망</a></nav>
+    </div>
+    <section class="wrap segment" id="papers" aria-labelledby="papers-title">
+      <div class="eyebrow">01 / 논문 읽기</div>
+      <h2 id="papers-title">어디까지 증명했을까요?</h2>
+      <p class="lead">논문이나 증명을 처음 공개한 순서입니다. 각 항목을 열면 핵심 아이디어, 검증 범위와 원문 링크를 볼 수 있습니다.</p>
+      <div id="filters" hidden>
+        <div class="filter" role="group" aria-label="논문 분류">
+          <button type="button" data-view="all" aria-pressed="true">전체</button>
+          <button type="button" data-view="proof" aria-pressed="false">증명과 조건</button>
+          <button type="button" data-view="counter" aria-pressed="false">반례</button>
+          <button type="button" data-view="verify" aria-pressed="false">계산·형식 검증</button>
+        </div>
+        <span id="count" role="status">총 10편</span>
+      </div>
+      <ol class="list">
+      <li data-kind="proof">
+        <details>
+          <summary>
+            <span class="number">01</span>
+            <span class="entry"><strong>3차원 가케야 추측</strong><span>모든 방향의 단위 선분을 품은 집합은 얼마나 작을 수 있을까요?</span></span>
+            <span class="tag">차원 증명</span>
+            <time datetime="2025-02-24">2025.02.24</time>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="explain">
+            <p class="author">Hong Wang · Joshua Zahl</p>
+            <dl><dt>핵심 아이디어</dt><dd>선분을 가느다란 관으로 바꿉니다. 여러 배율에서 관이 얼마나 겹치는지 살펴보고, 관 전체가 차지하는 부피를 추정합니다.</dd>
+            <dt>검증 범위</dt><dd>3차원에서 하우스도르프 차원과 민코프스키 차원이 모두 3이라는 결론입니다. 이 결과만으로 집합의 부피가 양수라고 할 수는 없습니다.</dd></dl>
+            <div class="citation"><a href="https://arxiv.org/pdf/2502.17655" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="3차원 가케야 추측 논문 원문 PDF 새 창">논문 원문 PDF <span aria-hidden="true">↗</span></a><small>arXiv 2502.17655 · 정리 1.1–1.2</small></div>
+          </div>
+        </details>
+      </li>
+      <li data-kind="proof">
+        <details>
+          <summary>
+            <span class="number">02</span>
+            <span class="entry"><strong>힐베르트 제6문제</strong><span>충돌하는 입자들의 운동에서 유체 방정식을 어떻게 얻을까요?</span></span>
+            <span class="tag">부분 해결</span>
+            <time datetime="2025-03-03">2025.03.03</time>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="explain">
+            <p class="author">Yu Deng · Zaher Hani · Xiao Ma</p>
+            <dl><dt>핵심 아이디어</dt><dd>단단한 구들이 충돌하는 모형에서 입자의 위치와 속도 분포를 다루는 볼츠만 방정식을 거쳐 유체 방정식을 이끌어 냅니다.</dd>
+            <dt>검증 범위</dt><dd>2·3차원 주기 영역에서 매끄러운 해가 존재하는 구간 등 조건이 붙습니다. 07번이 다루는 해의 매끄러움이 깨지는 시점과 구분해야 합니다.</dd></dl>
+            <div class="citation"><a href="https://arxiv.org/pdf/2503.01800" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="힐베르트 제6문제 논문 원문 PDF 새 창">논문 원문 PDF <span aria-hidden="true">↗</span></a><small>arXiv 2503.01800 · 정리 1–3</small></div>
+          </div>
+        </details>
+      </li>
+      <li data-kind="proof">
+        <details>
+          <summary>
+            <span class="number">03</span>
+            <span class="entry"><strong>탈라그랑 볼록성 추측</strong><span>AI가 제안한 해법과 저자들이 채택한 증명은 어떻게 다를까요?</span></span>
+            <span class="tag">증명과 대안</span>
+            <time datetime="2026-05-11">2026.05.11</time>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="explain">
+            <p class="author">Dongming Hua · Antoine Song · Stefan Tudose</p>
+            <dl><dt>핵심 아이디어</dt><dd>일정한 조건을 만족하는 확률벡터를 표준 가우스 벡터 세 개의 합으로 표현해 불규칙한 집합의 합에서 볼록성을 찾습니다.</dd>
+            <dt>검증 범위</dt><dd>저자들은 AI가 제안한 대안을 부록 B에 실었습니다. 본문에서는 더 일반적인 경우를 다루는 투도세의 방법을 택했습니다.</dd></dl>
+            <div class="citation"><a href="https://arxiv.org/pdf/2605.10908" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="탈라그랑 볼록성 추측 논문 원문 PDF 새 창">논문 원문 PDF <span aria-hidden="true">↗</span></a><small>arXiv 2605.10908 · 정리 1.1, 부록 B</small></div>
+          </div>
+        </details>
+      </li>
+      <li data-kind="counter">
+        <details>
+          <summary>
+            <span class="number">04</span>
+            <span class="entry"><strong>에르되시 단위 거리 추측</strong><span>점의 수가 계속 늘어날 때도 예상보다 많은 단위 거리 쌍을 만들 수 있을까요?</span></span>
+            <span class="tag">예상 상한 반증</span>
+            <time datetime="2026-05-20">2026.05.20</time>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="explain">
+            <p class="author">OpenAI</p>
+            <dl><dt>핵심 아이디어</dt><dd>수체와 격자의 구조를 이용해 평면에 점을 배치합니다. 거리가 1인 두 점의 쌍이 예상한 상한보다 빠르게 늘어나는 구성을 무한히 많은 크기에서 제시합니다.</dd>
+            <dt>검증 범위</dt><dd>이 사례에서 AI는 반례를 구성했습니다. 기존 예측을 기각한 뒤에도 최대 쌍 개수의 정확한 증가율을 밝히는 문제는 남습니다.</dd></dl>
+            <div class="citation"><a href="https://cdn.openai.com/pdf/74c24085-19b0-4534-9c90-465b8e29ad73/unit-distance-proof.pdf" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="에르되시 단위 거리 추측 논문 원문 PDF 새 창">논문 원문 PDF <span aria-hidden="true">↗</span></a><small>Planar Point Sets with Many Unit Distances · 정리 1.1</small></div>
+          </div>
+        </details>
+      </li>
+      <li data-kind="counter">
+        <details>
+          <summary>
+            <span class="number">05</span>
+            <span class="entry"><strong>야코비안 추측</strong><span>3차원 반례가 있으면 평면에서도 같은 결론을 내릴 수 있을까요?</span></span>
+            <span class="tag">고차원 반례</span>
+            <time datetime="2026-07-31">2026.07.31</time>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="explain">
+            <p class="author">Shuhong Gao</p>
+            <dl><dt>핵심 아이디어</dt><dd>앞서 발표된 3차원 반례를 바탕으로 곡선의 접선이 공간을 쓸고 지나가는 구성을 더 높은 차원으로 확장합니다.</dd>
+            <dt>검증 범위</dt><dd>이 구성이 다루는 범위는 3차원 이상입니다. 2차원에 적용하려면 별도의 논증이 필요합니다. 저자는 AI가 증명 작성과 계산 대조를 지원한 과정을 밝혔습니다.</dd></dl>
+            <div class="citation"><a href="https://arxiv.org/pdf/2608.00222" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="야코비안 추측 논문 원문 PDF 새 창">논문 원문 PDF <span aria-hidden="true">↗</span></a><small>arXiv 2608.00222 · 초록, §3–4</small></div>
+          </div>
+        </details>
+      </li>
+      <li data-kind="proof">
+        <details>
+          <summary>
+            <span class="number">06</span>
+            <span class="entry"><strong>KLS 추측</strong><span>차원이 커져도 같은 상수로 분포의 성질을 설명할 수 있을까요?</span></span>
+            <span class="tag">상계 증명</span>
+            <time datetime="2026-10-04">2026.10.04</time>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="explain">
+            <p class="author">Pierre Bizeul · Boaz Klartag · Joseph Lehec</p>
+            <dl><dt>핵심 아이디어</dt><dd>모든 방향의 분산을 1로 맞춘 로그오목 분포에서 푸앵카레 상수를 차원에 관계없이 일정한 값 아래로 제한하는 증명을 제시합니다.</dd>
+            <dt>검증 범위</dt><dd>저자들은 AI가 찾은 아이디어와 연구진이 고안한 핵심 기법을 구분해 기록했습니다. 초판과 개정판을 비교하면 논증을 단순화한 과정도 볼 수 있습니다.</dd></dl>
+            <div class="citation"><a href="https://arxiv.org/pdf/2610.05474" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="KLS 추측 논문 원문 PDF 새 창">논문 원문 PDF <span aria-hidden="true">↗</span></a><small>arXiv 2610.05474 · 정리 1.1</small></div>
+          </div>
+        </details>
+      </li>
+      <li data-kind="verify">
+        <details>
+          <summary>
+            <span class="number">07</span>
+            <span class="entry"><strong>나비에–스토크스 방정식</strong><span>조건에서 결론을 도출하는 논리와 실제 계산은 각각 어디까지 검증됐을까요?</span></span>
+            <span class="tag">수치 재현 과제</span>
+            <time datetime="2026-11-20">2026.11.20</time>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="explain">
+            <p class="author">Levent Alpöge · Tristan Buckmaster</p>
+            <dl><dt>핵심 아이디어</dt><dd>저자들은 외력이 없는 3차원 유체에서 특정 해가 유한한 시간 안에 매끄러움을 잃는다고 주장합니다. 근사해의 오차를 평가하는 계산이 핵심입니다.</dd>
+            <dt>검증 범위</dt><dd>정해진 조건에서 결론을 얻는 Lean 증명과 근사해가 그 조건을 만족하는지 판정하는 수치 계산을 따로 봐야 합니다. 2026년 12월 말에는 공개 자료만으로 계산 전체의 재현을 확인하기 어려웠습니다.</dd></dl>
+            <div class="citation"><a href="https://github.com/tristanbuckmaster/navier-stokes/blob/main/paper/finite-time-blow-up-navier-stokes.pdf" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="나비에–스토크스 방정식 논문 원문 PDF · GitHub 새 창">논문 원문 PDF · GitHub <span aria-hidden="true">↗</span></a><small>Finite-time blow-up for the Navier–Stokes equations · §1.5–1.6, 부록 B</small></div>
+          </div>
+        </details>
+      </li>
+      <li data-kind="verify">
+        <details>
+          <summary>
+            <span class="number">08</span>
+            <span class="entry"><strong>리만 가설</strong><span>증명 코드가 짧아져도 같은 정리를 증명하는지 어떻게 확인할까요?</span></span>
+            <span class="tag">형식 검증 기록</span>
+            <time datetime="2026-11-20">2026.11.20</time>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="explain">
+            <p class="author">Levent Alpöge · Claude  /  후속 논문 Baiying Liu</p>
+            <dl><dt>핵심 아이디어</dt><dd>원본과 두 후속 판본을 다시 검사한 기록에서 명제와 공리를 대조할 수 있습니다. 줄 수를 비교하기 전에 세 판본이 같은 다섯 정리를 다루는지 확인합니다.</dd>
+            <dt>검증 범위</dt><dd>아래 논문은 바이잉 류가 디리클레 L함수의 일반화 리만 가설을 다룬 후속 서술형 논문입니다. 최초 공개일은 Lean 증명을 공개한 날입니다.</dd></dl>
+            <div class="citation"><a href="https://arxiv.org/pdf/2611.38136" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="리만 가설 후속 논문 PDF 새 창">후속 논문 PDF <span aria-hidden="true">↗</span></a><small>arXiv 2611.38136 · 후속 서술형 논문</small></div>
+          </div>
+        </details>
+      </li>
+      <li data-kind="verify">
+        <details>
+          <summary>
+            <span class="number">09</span>
+            <span class="entry"><strong>VP ≠ VNP</strong><span>산술 회로에서 얻은 결과로 P 대 NP 문제에도 답할 수 있을까요?</span></span>
+            <span class="tag">형식화</span>
+            <time datetime="2026-11-23">2026.11.23</time>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="explain">
+            <p class="author">Anthropic</p>
+            <dl><dt>핵심 아이디어</dt><dd>논문은 덧셈과 곱셈을 사용하는 산술 회로에서 두 복잡도 부류 VP와 VNP를 구분하는 결과와 Lean 형식 증명을 제시합니다.</dd>
+            <dt>검증 범위</dt><dd>허용하는 연산과 입력이 다르므로 이 결과에서 일반적인 P 대 NP의 결론을 이끌어 낼 수 없습니다. 연구진은 최초 공개 당시 수학자의 검토를 거치지 않았다고 밝혔습니다.</dd></dl>
+            <div class="citation"><a href="https://github.com/anthropics/formal-math/blob/main/vp-vnp/paper.pdf" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="VP ≠ VNP 논문 원문 PDF · GitHub 새 창">논문 원문 PDF · GitHub <span aria-hidden="true">↗</span></a><small>VP ≠ VNP over every field · 초록, §3</small></div>
+          </div>
+        </details>
+      </li>
+      <li data-kind="verify">
+        <details>
+          <summary>
+            <span class="number">10</span>
+            <span class="entry"><strong>abc 추측</strong><span>논문의 수식과 검증기에 입력한 명제가 일치하는지 어떻게 확인할까요?</span></span>
+            <span class="tag">형식 검증 기록</span>
+            <time datetime="2026-12-11">2026.12.11</time>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="explain">
+            <p class="author">OpenAI</p>
+            <dl><dt>핵심 아이디어</dt><dd>서로소인 양의 정수 a, b, c가 a + b = c를 만족할 때, abc의 서로 다른 소인수를 한 번씩 곱한 값으로 c의 크기를 제한하는 문제입니다.</dd>
+            <dt>검증 범위</dt><dd>공개된 검증 기록에는 원고의 정리와 형식화한 명제를 대조하고, 보조 정의의 차이를 수정한 뒤 다시 검사한 과정이 담겨 있습니다. 정의가 바뀌면 같은 문장도 다른 대상을 가리킬 수 있습니다.</dd></dl>
+            <div class="citation"><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="abc 추측 논문 원문 PDF · GitHub 새 창">논문 원문 PDF · GitHub <span aria-hidden="true">↗</span></a><small>The abc conjecture · 정리 A, §1.5</small></div>
+          </div>
+        </details>
+      </li>
+      </ol>
+      <p class="note">논문에 실린 주장과 검증 기록을 2026년 12월 31일 기준으로 정리했습니다. 동료심사나 수상 여부를 뜻하지 않습니다. KCLI는 전체 증명을 다시 작성하거나 Lean 코드와 수치 계산을 직접 실행하지 않았습니다.</p>
+    </section>
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="wrap segment lab">
+        <div>
+          <div class="eyebrow">02 / 검증 실습</div>
+          <h2 id="practice-title">‘이하’가 ‘미만’으로 바뀐다면?</h2>
+          <p>함정 설계 기준을 검토하는 가상 사례입니다. AI가 원문을 요약하면서 두 글자를 바꿨습니다. 두 문장의 판정이 달라지는 측정값을 찾아보세요.</p>
+          <p class="note">재귀적 자기개선(RSI)의 효과를 비교할 때도 같은 기준과 시험값을 사용해야 합니다. 판정 오류와 검토 시간을 각각 기록해 보세요.</p>
+        </div>
+        <div class="test">
+          <p><b>원문</b>허용 길이는 10 mm <strong>이하</strong>이다.</p>
+          <p><b>AI 요약</b>허용 길이는 10 mm <strong>미만</strong>이다.</p>
+          <div class="choices" role="group" aria-label="측정값 선택" hidden>
+            <button type="button" aria-pressed="false" value="9">9 mm</button>
+            <button type="button" aria-pressed="false" value="10">10 mm</button>
+            <button type="button" aria-pressed="false" value="11">11 mm</button>
+          </div>
+          <div class="answer" role="status">측정값이 10 mm일 때 원문은 허용하고 AI 요약은 허용하지 않습니다. 경계값 하나로 두 조건이 다르다는 것을 확인할 수 있습니다.</div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap segment" id="outlook" aria-labelledby="outlook-title">
+      <div class="eyebrow">03 / 2027년 연구 전망</div>
+      <h2 id="outlook-title">다음 연구에서 확인할 세 가지</h2>
+      <p class="lead">올해는 세 가지 변화를 눈여겨볼 만합니다. 새 논문이 나오면 이전 연구의 조건과 비교해 실제로 달라진 점을 확인해 보세요.</p>
+      <dl class="forecast">
+        <dt>단위 거리의 상한과 하한</dt><dd>같은 조건에서 예전보다 좁은 범위를 제시했는지 비교합니다. 새로운 점 배치가 나오면 어떤 크기까지 적용되는지도 살펴봅니다.</dd>
+        <dt>대형 형식 증명의 단순화</dt><dd>짧아진 증명이 같은 가정으로 같은 결론에 이르는지 확인합니다. 다른 연구자가 보조정리를 다시 사용했는지도 기록합니다.</dd>
+        <dt>유체 방정식의 계산 재현</dt><dd>무외력 조건에서 계산 자료와 검사 코드를 확보한 제3자가 같은 결과를 얻는지 확인합니다.</dd>
+      </dl>
+      <div class="related"><span>이어서 읽기</span><a href="../ai-in-science/">과학 연구의 AI 활용과 검증 →</a><a href="../rsi/">재귀적 자기개선과 거버넌스 →</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="../../">KCLI <span>한국사이버리터러시연구원</span></a><a href="#top">맨 위로 ↑</a></div></footer>
+</body>
+</html>
