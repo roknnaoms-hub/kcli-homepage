@@ -320,6 +320,11 @@
     add('path-evidence','./paths/evidence/',"서명이 빠진 점검표","An unsigned inspection sheet","심사 증거를 판단하고 싶습니다 Assess audit evidence 서명 없는 서명 누락 미서명 점검표 미실시 missing inspection signature incomplete checklist");
     add('path-repeat-claims','./paths/repeat-claims/',"같은 불만이 다시 들어온 이유","When a case reopens","반복되는 고객 불만을 줄이고 싶습니다 Reduce repeat complaints 불만 반복 재접수 재문의 고객 불만 반복 민원 complaint handling recurring repeat repeated customer customers complaints");
     add('path-ai-review','./paths/ai-review/',"AI 초안의 근거 확인","Checking a claim in an AI draft","AI가 작성한 보고서를 검토하고 싶습니다 Review reports drafted by AI 보고서 검토 신뢰성 오류 근거 확인 믿어도 검증 승인 hallucination check AI reports trust source verification");
+    add('ndc-2030','./ndc-2030/',
+      '대한민국 2030년 국가 온실가스 감축목표(NDC)와 이산화탄소 배출량 분석',
+      'Korea’s 2030 NDC and carbon dioxide emissions',
+      '2030 NDC 국가온실가스감축목표 온실가스 배출량 탄소중립 탄소 배출 감축률 기후행동 CO2 CO2eq CO₂eq greenhouse gas emissions climate action nationally determined contribution',
+      'ISO 14001 ISO/UNDP 53001 SDG 13 40% 436.6 기후변화 환경성과');
     add('path-energy','./paths/energy/',"전력 사용량이 줄어든 달","Lower energy use","환경 개선 효과를 확인하고 싶습니다 Evaluate environmental performance 에너지 절감 효과 생산량 전력 소비량 energy savings electricity use per unit");
     add('path-near-miss','./paths/near-miss/',"다시 보고된 아차사고","A recurring near miss","현장의 안전 개선을 확인하고 싶습니다 Check workplace safety improvements 아차사고 재발 안전 조치 효과 현장 위험 recurring near misses safety follow up");
     add('path-continuity','./paths/continuity/',"서버 복구와 업무 재개","When service actually resumes","업무 중단에 대비하고 싶습니다 Prepare for business disruption ISO 22301:2019 BIA MTPD RTO RPO 업무영향분석 사업영향분석 최대허용중단기간 목표복구시간 목표복구시점 복구목표시간 복구목표시점 업무연속성 재난대응 복구 가이드 인포그래픽 모의훈련 business impact analysis maximum tolerable period of disruption recovery time objective recovery point objective disaster recovery guide 업무 재개 기준 장애 서비스 중단 복구 service recovery criteria");
@@ -490,7 +495,7 @@
     root('ISO 표준과 적용 사례','ISO standards and cases');
     group('guide','표준 조항과 심사 지침','Clauses and guidance','clauses s19011 iso-19011-guide iso-19011-visuals path-evidence');
     group('quality','9001 품질경영','9001 Quality','c9001 s9001 iso-9001-visuals turtle-diagram iso-9001-competence iso-9001-concession iso-9001-performance path-repeat-claims');
-    group('environment','14001 환경경영','14001 Environment','c14001 s14001 path-energy');
+    group('environment','14001 환경경영','14001 Environment','c14001 s14001 path-energy ndc-2030');
     group('safety','45001 안전보건','45001 Health and safety','c45001 s45001 case path-near-miss');
     group('continuity','22301 업무연속성','22301 Continuity','c22301 s22301 path-continuity');
     group('security','27001 정보보호','27001 Information security','c27001 s27001 path-access-review');
