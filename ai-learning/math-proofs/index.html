@@ -3,15 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>수학난제 10건 증명논문 분석 | KCLI AI 연구 브리프</title>
-  <meta name="description" content="3차원 가케야 추측부터 abc 추측까지 논문 10편의 증명과 반례, AI 기여와 검증 범위를 비교합니다. 논문 원문, 경계값 실습과 2027년 연구 전망을 제공합니다.">
+  <title>수학난제 증명논문 67편 통합 분석 | KCLI AI 연구 브리프</title>
+  <meta name="description" content="수학난제 증명논문 67편에서 증명과 반례, AI의 기여, 형식 검증의 범위를 살펴봅니다. 통합 보고서 첫 페이지와 논문 67편의 원문을 볼 수 있습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="수학난제 증명논문 67편 통합 분석 | KCLI">
+  <meta property="og:description" content="기존 10건과 OpenAI가 2026년 12월 31일 추가 공개한 논문 57편의 핵심 결과와 검증 범위를 비교합니다.">
+  <meta property="og:url" content="https://www.kcli.ai.kr/ai-learning/math-proofs/">
+  <meta property="og:image" content="https://www.kcli.ai.kr/ai-learning/math-proofs/kcli-math-67-p1-20270102.png">
+  <meta property="og:image:alt" content="수학난제 증명논문 67편 통합 분석 보고서 1쪽">
+  <meta property="og:image:width" content="1489">
+  <meta property="og:image:height" content="2105">
   <link rel="canonical" href="https://www.kcli.ai.kr/ai-learning/math-proofs/">
   <link rel="icon" type="image/svg+xml" href="../../assets/kcli-mark.svg">
-  <link rel="stylesheet" href="./brief.css">
+  <link rel="stylesheet" href="./brief.css?v=67-20270102">
   <script defer src="./brief.js"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#papers">논문 목록으로 건너뛰기</a>
+  <a class="skip" href="#additional">논문 목록으로 건너뛰기</a>
   <header class="wrap mast">
     <a class="brand" href="../../" aria-label="KCLI 홈페이지"><img src="../../assets/kcli-mark.svg" alt="" width="40" height="30"><b>KCLI</b><span>한국사이버리터러시연구원</span></a>
     <a class="back" href="../#ai-research"><span aria-hidden="true">←</span> AI 연구 브리프</a>
@@ -20,45 +28,153 @@
     <div class="cover">
       <div class="wrap intro">
         <div>
-          <div class="kicker">수학 연구 동향 <span></span> <time datetime="2026-12-31">2026. 12. 31.</time></div>
-          <h1>수학난제 10건<br>증명논문 분석</h1>
-          <p>AI가 찾은 반례 하나로 어디까지 결론을 내릴 수 있을까요? 논문 10편에서 연구진이 증명한 내용과 추가 검증이 필요한 부분을 살펴봅니다.</p>
+          <div class="kicker">수학 연구 동향 <span></span> <time datetime="2027-01-02">2027. 01. 02. 개정</time></div>
+          <h1>수학난제 증명논문 <br><em>67편</em> 통합 분석</h1>
+          <p>AI가 제안한 증명은 어디까지 확인됐을까요? 기존 10건과 OpenAI가 12월 31일 추가 공개한 논문 57편을 함께 읽고, 논문의 주장과 독립 검증 기록을 비교합니다.</p>
           <div class="actions">
-            <a href="#papers">논문 해설과 원문 보기 <span aria-hidden="true">↓</span></a>
-            <a href="#practice">경계값 검증 실습 <span aria-hidden="true">↓</span></a>
+            <a href="#additional">논문 해설과 원문 보기 <span aria-hidden="true">↓</span></a>
+            <a href="./kcli-math-67-p1-20270102.png" download="수학난제_증명논문_67편_통합_분석_1쪽.png">1쪽 이미지 저장 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure>
-          <svg viewBox="-3.35 -2.91 7.85 5.82" role="img" aria-label="길이가 같은 선분을 평면에서 여러 각도로 돌린 모습. 노란 선이 선택한 방향입니다.">
-          <defs>
-            <linearGradient id="fan" x1="0" y1="0" x2="1" y2=".85">
-              <stop stop-color="#8effda"/><stop offset=".46" stop-color="#61c9fc"/><stop offset="1" stop-color="#6be6bf"/>
-            </linearGradient>
-          </defs>
-          <g fill="none">
-            <g stroke="#6f9ac0" stroke-width=".011" opacity=".46">
-              <circle r="1" stroke-dasharray=".05 .07"/><circle r="2" stroke-dasharray=".025 .085"/><circle r="3" stroke-dasharray=".055 .105"/>
-              <path d="M-3.25 0H4.1M0 -2.85V2.85M-1.62 -2.806L1.62 2.806M-1.62 2.806L1.62 -2.806"/>
-            </g>
-            <path d="M-1.0000,0.0000L3.0000,0.0000M-1.0012,0.1396L2.9963,-0.0000M-1.0049,0.2787L2.9854,-0.0003M-1.0109,0.4170L2.9672,-0.0011M-1.0193,0.5540L2.9418,-0.0027M-1.0299,0.6893L2.9093,-0.0053M-1.0427,0.8226L2.8698,-0.0091M-1.0576,0.9533L2.8235,-0.0144M-1.0745,1.0812L2.7706,-0.0214M-1.0931,1.2058L2.7111,-0.0302M-1.1133,1.3268L2.6454,-0.0413M-1.1350,1.4439L2.5737,-0.0546M-1.1580,1.5566L2.4962,-0.0703M-1.1819,1.6648L2.4132,-0.0887M-1.2067,1.7680L2.3251,-0.1099M-1.2321,1.8660L2.2321,-0.1340M-1.2577,1.9586L2.1345,-0.1610M-1.2835,2.0456L2.0327,-0.1912M-1.3090,2.1266L1.9271,-0.2245M-1.3341,2.2016L1.8179,-0.2610M-1.3584,2.2704L1.7057,-0.3008M-1.3818,2.3328L1.5908,-0.3437M-1.4038,2.3887L1.4736,-0.3899M-1.4242,2.4381L1.3544,-0.4393M-1.4428,2.4808L1.2337,-0.4918M-1.4592,2.5169L1.1119,-0.5473M-1.4732,2.5463L0.9894,-0.6057M-1.4846,2.5691L0.8666,-0.6670M-1.4930,2.5853L0.7438,-0.7309M-1.4982,2.5949L0.6215,-0.7973M-1.5000,2.5981L0.5000,-0.8660M-1.4981,2.5949L0.3798,-0.9369M-1.4924,2.5856L0.2611,-1.0096M-1.4826,2.5702L0.1443,-1.0839M-1.4686,2.5490L0.0299,-1.1597M-1.4501,2.5222L-0.0820,-1.2366M-1.4271,2.4899L-0.1910,-1.3143M-1.3993,2.4524L-0.2968,-1.3926M-1.3668,2.4101L-0.3991,-1.4711M-1.3294,2.3630L-0.4977,-1.5496M-1.2870,2.3116L-0.5924,-1.6276M-1.2396,2.2562L-0.6829,-1.7049M-1.1872,2.1970L-0.7691,-1.7811M-1.1298,2.1343L-0.8508,-1.8560M-1.0674,2.0685L-0.9278,-1.9290M-1.0000,2.0000L-1.0000,-2.0000M-0.9278,1.9290L-1.0674,-2.0685M-0.8508,1.8560L-1.1298,-2.1343M-0.7691,1.7811L-1.1872,-2.1970M-0.6829,1.7049L-1.2396,-2.2562M-0.5924,1.6276L-1.2870,-2.3116M-0.4977,1.5496L-1.3294,-2.3630M-0.3991,1.4711L-1.3668,-2.4101M-0.2968,1.3926L-1.3993,-2.4524M-0.1910,1.3143L-1.4271,-2.4899M-0.0820,1.2366L-1.4501,-2.5222M0.0299,1.1597L-1.4686,-2.5490M0.1443,1.0839L-1.4826,-2.5702M0.2611,1.0096L-1.4924,-2.5856M0.3798,0.9369L-1.4981,-2.5949M0.5000,0.8660L-1.5000,-2.5981M0.6215,0.7973L-1.4982,-2.5949M0.7438,0.7309L-1.4930,-2.5853M0.8666,0.6670L-1.4846,-2.5691M0.9894,0.6057L-1.4732,-2.5463M1.1119,0.5473L-1.4592,-2.5169M1.2337,0.4918L-1.4428,-2.4808M1.3544,0.4393L-1.4242,-2.4381M1.4736,0.3899L-1.4038,-2.3887M1.5908,0.3437L-1.3818,-2.3328M1.7057,0.3008L-1.3584,-2.2704M1.8179,0.2610L-1.3341,-2.2016M1.9271,0.2245L-1.3090,-2.1266M2.0327,0.1912L-1.2835,-2.0456M2.1345,0.1610L-1.2577,-1.9586M2.2321,0.1340L-1.2321,-1.8660M2.3251,0.1099L-1.2067,-1.7680M2.4132,0.0887L-1.1819,-1.6648M2.4962,0.0703L-1.1580,-1.5566M2.5737,0.0546L-1.1350,-1.4439M2.6454,0.0413L-1.1133,-1.3268M2.7111,0.0302L-1.0931,-1.2058M2.7706,0.0214L-1.0745,-1.0812M2.8235,0.0144L-1.0576,-0.9533M2.8698,0.0091L-1.0427,-0.8226M2.9093,0.0053L-1.0299,-0.6893M2.9418,0.0027L-1.0193,-0.5540M2.9672,0.0011L-1.0109,-0.4170M2.9854,0.0003L-1.0049,-0.2787M2.9963,0.0000L-1.0012,-0.1396" stroke="url(#fan)" stroke-width=".014" opacity=".8"/>
-            <g id="needle" fill="#ffda77" stroke="#ffda77">
-              <line x1="-1.3090169943749475" y1="2.1266270208801" x2="1.9270509831248424" y2="-0.22451398828979274" stroke-width=".049"/>
-              <circle cx="-1.3090169943749475" cy="2.1266270208801" r=".079" stroke-width="0"/>
-              <circle cx="1.9270509831248424" cy="-0.22451398828979274" r=".079" stroke-width="0"/>
-            </g>
-          </g>
-        </svg>
-          <figcaption>가케야 추측의 평면 예시 <span>·</span> 길이가 같은 선분의 회전</figcaption>
-          <div class="angle" hidden><label for="turn">방향</label><input type="range" id="turn" min="0" max="180" step="1" value="36"><output for="turn" id="angle">36°</output></div>
+        <figure class="report-preview">
+          <a href="./kcli-math-67-p1-20270102.png" target="_blank" rel="noopener" aria-label="보고서 1쪽 이미지 확대 보기 (새 창)">
+            <img src="./kcli-math-67-p1-20270102.png" width="1489" height="2105" fetchpriority="high" alt="수학난제 증명논문 67편 통합 분석 1쪽. 추가 논문 57편의 주제별 구성과 검증 범위">
+            <span>보고서 1쪽 확대 보기 <span aria-hidden="true">↗</span></span>
+          </a>
         </figure>
       </div>
     </div>
     <div class="tabs">
-      <nav class="wrap" aria-label="본문 목차"><a href="#papers">논문 10편</a><a href="#practice">검증 실습</a><a href="#outlook">2027년 전망</a></nav>
+      <nav class="wrap" aria-label="본문 목차"><a href="#additional">추가 57편</a><a href="#papers">기존 10건</a><a href="#practice">검증 실습</a><a href="#outlook">2027년 전망</a></nav>
     </div>
+    <section class="wrap segment" id="additional" aria-labelledby="additional-title">
+      <div class="eyebrow">01 / OpenAI 추가 공개 논문 57편</div>
+      <h2 id="additional-title">다섯 연구 주제에서 달라진 점</h2>
+      <p class="lead">2026년 12월 31일 공개분에 포함된 연구논문 57편을 주제별로 묶었습니다. 항목을 열면 연구 결과와 적용 조건, 논문별 원문 PDF를 볼 수 있습니다.</p>
+      <div class="series">
+        <details id="family-388">
+          <summary>
+            <span class="entry"><strong>무외력 나비에–스토크스 방정식</strong><span>초기 속도를 조금 바꿔도 특이점이 생길까요?</span></span>
+            <span class="tag">5편</span><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="series-body">
+            <p>제IV편은 어떤 양의 점성을 택하더라도 특정 초기 속도 주변에서 유한 시간에 한 곳에서 처음으로 특이점이 생긴다고 주장합니다. 이 결과가 모든 초기 속도에 적용되는 것은 아닙니다. 기존 07번의 수치 계산과는 별도의 증명 경로입니다.</p>
+            <p class="series-meta"><span>1,701쪽 · Lean 목록 등재 5편</span></p>
+            <ol class="originals" aria-label="무외력 나비에–스토크스 방정식 원문 PDF">
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-I-Vorticity-preparation-by-potential-flows-December-28-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Robust blowup in unforced 3D Navier–Stokes I: Vorticity preparation by potential flows <span aria-hidden="true">↗</span></a><small>450쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-II-Harmonic-fields-generated-by-vortex-layers-December-28-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Robust blowup in unforced 3D Navier–Stokes II: Harmonic fields generated by vortex layers <span aria-hidden="true">↗</span></a><small>483쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-III-Pressure-feedback-in-a-viscous-shear-flow-December-28-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Robust blowup in unforced 3D Navier–Stokes III: Pressure feedback in a viscous shear flow <span aria-hidden="true">↗</span></a><small>408쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Robust blowup in unforced 3D Navier–Stokes IV: Stability of a self-sustaining cascade <span aria-hidden="true">↗</span></a><small>265쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities <span aria-hidden="true">↗</span></a><small>95쪽 · Lean 등재</small></li>
+            </ol>
+          </div>
+        </details>
+        <details id="family-389">
+          <summary>
+            <span class="entry"><strong>산술 텐서 곡선과 리만 가설</strong><span>영점이 놓이는 위치와 겹치는 횟수를 어떻게 설명할까요?</span></span>
+            <span class="tag">39편</span><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="series-body">
+            <p>연작은 L함수의 영점을 연산자의 고윳값과 연결합니다. MIT의 앤드루 서덜랜드는 형식 명제 11개가 총 88개 검사를 통과했다고 보고했습니다. 각 명제가 원고의 서술과 일치하는지는 별도로 검토해야 합니다.</p>
+            <p class="series-meta"><span>19,125쪽 · Lean 목록 등재 11편</span></p>
+            <ol class="originals" aria-label="산술 텐서 곡선과 리만 가설 원문 PDF">
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">I. The arithmetic tensor curve and the zeros of Euler products <span aria-hidden="true">↗</span></a><small>410쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">II. Harmonic forms and Hilbert–Pólya operators for Hecke L-functions <span aria-hidden="true">↗</span></a><small>291쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/III/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">III. Local Weil groups and ramification on the arithmetic tensor curve <span aria-hidden="true">↗</span></a><small>207쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">IV. Spectral determinants and the zeros of completed L-functions <span aria-hidden="true">↗</span></a><small>159쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/V/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">V. Weight–monodromy and Frobenius semisimplicity from one coefficient prime <span aria-hidden="true">↗</span></a><small>522쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VI/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">VI. Geometric Galois representations and their companions on the arithmetic tensor curve <span aria-hidden="true">↗</span></a><small>850쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">VII.A. Lattice modifications and spaces of sections on the arithmetic tensor curve <span aria-hidden="true">↗</span></a><small>434쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">VII.B. Specialization of section maps on the arithmetic tensor curve <span aria-hidden="true">↗</span></a><small>542쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">VII. The grand Riemann hypothesis and the generalized Ramanujan conjecture <span aria-hidden="true">↗</span></a><small>218쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">VIII. Langlands reciprocity and functoriality for general linear groups over number fields <span aria-hidden="true">↗</span></a><small>74쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/IX/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">IX. Higgs bundles, logarithmic connections, and orders of vanishing <span aria-hidden="true">↗</span></a><small>57쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/X.A/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">X.A. Simple connectivity of the Weil kernel of the arithmetic tensor curve <span aria-hidden="true">↗</span></a><small>244쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/X/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">X. The canonical Langlands group and its local maps <span aria-hidden="true">↗</span></a><small>56쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XI/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XI. Selmer groups and the multiplicity of a central zero <span aria-hidden="true">↗</span></a><small>436쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XII/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XII. Central orders and Bloch–Kato Selmer groups <span aria-hidden="true">↗</span></a><small>330쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XIII. Mixed reciprocity and the Bloch–Kato conjecture <span aria-hidden="true">↗</span></a><small>456쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XIV. Selmer heights as cup products on the arithmetic tensor curve <span aria-hidden="true">↗</span></a><small>294쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XV/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XV. Leading terms and arithmetic volumes for abelian varieties <span aria-hidden="true">↗</span></a><small>65쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XV.A/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XV.A. Signed special values of Artin L-functions <span aria-hidden="true">↗</span></a><small>651쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XV.B/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XV.B. Periods and signed leading terms of algebraic Hecke L-functions <span aria-hidden="true">↗</span></a><small>382쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XVI. Abel–Jacobi images and the support of Selmer classes <span aria-hidden="true">↗</span></a><small>217쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.A/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XVI.A. The least higher Chow degree of an extension <span aria-hidden="true">↗</span></a><small>80쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.B/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XVI.B. Galois density at one prime and extensions by positive twists <span aria-hidden="true">↗</span></a><small>148쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.C/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XVI.C. Surjectivity of the higher regulator on products of elliptic curves over the rationals <span aria-hidden="true">↗</span></a><small>198쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.D/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XVI.D. Geometric origin of iterated elliptic extensions <span aria-hidden="true">↗</span></a><small>39쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XVII. The Fontaine–Mazur conjecture in Hodge–Tate weights zero and one <span aria-hidden="true">↗</span></a><small>267쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XVIII. Arithmetic spectral flow and the heights of rational points <span aria-hidden="true">↗</span></a><small>66쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIX/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XIX. Nonlinear Poisson summation and transfer on automorphic forms <span aria-hidden="true">↗</span></a><small>386쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XX. All cuspidal L-functions of bounded rank in one quartic point count <span aria-hidden="true">↗</span></a><small>92쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XXI. Ramanujan for reductive groups <span aria-hidden="true">↗</span></a><small>1,197쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XXII. Strict transfer and the arithmetic multiplicity formula <span aria-hidden="true">↗</span></a><small>1,780쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIII/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XXIII. Universal cuspidal transfer and sharp base change <span aria-hidden="true">↗</span></a><small>354쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XXIV. Strict transfer reduced to two tests for split E₈ <span aria-hidden="true">↗</span></a><small>34쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXV/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XXV. Integral packets in the p-adic local Langlands correspondence <span aria-hidden="true">↗</span></a><small>1,473쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XXVI. Integral Hecke actions and reciprocity over number fields <span aria-hidden="true">↗</span></a><small>2,888쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XXVI.A. Multiplicity weights for exceptional groups and transfer to split F₄ <span aria-hidden="true">↗</span></a><small>976쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVII/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XXVII. Local packets and the dimensions of ordered eigenvarieties <span aria-hidden="true">↗</span></a><small>117쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVIII/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XXVIII. Hecke actions on Shimura towers and their integral cohomology <span aria-hidden="true">↗</span></a><small>1,285쪽</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">XXIX. Periods, special values, and the choice of arithmetic tensor curve <span aria-hidden="true">↗</span></a><small>850쪽</small></li>
+            </ol>
+          </div>
+        </details>
+        <details id="family-390">
+          <summary>
+            <span class="entry"><strong>진공 중력 붕괴와 우주 검열 가설</strong><span>블랙홀이 생기면 특이점도 곧바로 가려질까요?</span></span>
+            <span class="tag">6편</span><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="series-body">
+            <p>제I편은 곡률이 한없이 커지는 영역에서 보낸 빛이 멀리까지 도달하고, 같은 초기 자료에서 서로 다른 미래가 가능한 시공간을 구성합니다. 제VI편은 블랙홀의 형성과 특이점이 가려지는 시점의 차이를 다룹니다.</p>
+            <p class="series-meta"><span>3,521쪽 · Lean 목록 등재 6편</span></p>
+            <ol class="originals" aria-label="진공 중력 붕괴와 우주 검열 가설 원문 PDF">
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum <span aria-hidden="true">↗</span></a><small>732쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Vacuum gravitational collapse II: Gravitational radiation and the endpoints of null infinity <span aria-hidden="true">↗</span></a><small>146쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Vacuum gravitational collapse III: Vacuum waves and the focusing of light <span aria-hidden="true">↗</span></a><small>287쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Vacuum gravitational collapse IV: Stabilization by focused gravitational waves <span aria-hidden="true">↗</span></a><small>544쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Vacuum gravitational collapse V: Stable attractors and curvature growth in vacuum collapse <span aria-hidden="true">↗</span></a><small>788쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Vacuum gravitational collapse VI: Black hole formation and the concealment of vacuum singularities <span aria-hidden="true">↗</span></a><small>1,024쪽 · Lean 등재</small></li>
+            </ol>
+          </div>
+        </details>
+        <details id="family-391">
+          <summary>
+            <span class="entry"><strong>뉴턴 다체 문제</strong><span>물체가 다섯 개일 때와 여섯 개일 때 무엇이 달라질까요?</span></span>
+            <span class="tag">5편</span><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="series-body">
+            <p>다섯 물체부터는 무한한 시간 동안 거리가 선형보다 빠르게 늘어나는 운동이, 여섯 물체부터는 유한한 시간에 충돌 없이 거리가 무한대로 커지는 운동이 양의 위상 부피를 갖습니다. 즉 이런 현상을 만드는 초기 상태가 얼마나 많은지를 묻는 연구입니다.</p>
+            <p class="series-meta"><span>894쪽 · Lean 목록 등재 5편</span></p>
+            <ol class="originals" aria-label="뉴턴 다체 문제 원문 PDF">
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Sharp-phase-volume-thresholds-for-Newtonian-explosion-and-superhyperbolic-escape-December-29-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Sharp phase-volume thresholds for Newtonian explosion and superhyperbolic escape <span aria-hidden="true">↗</span></a><small>225쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Symplectic-approximation-and-scattering-in-the-Newtonian-three-body-problem-December-29-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Symplectic approximation and scattering in the Newtonian three-body problem <span aria-hidden="true">↗</span></a><small>280쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Tidal observation and steering in the Newtonian N-body problem <span aria-hidden="true">↗</span></a><small>183쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Universal computation and algorithmic randomness in Newtonian gravity <span aria-hidden="true">↗</span></a><small>114쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Newtonian explosions and superlinear escape in the semiclassical limit <span aria-hidden="true">↗</span></a><small>92쪽 · Lean 등재</small></li>
+            </ol>
+          </div>
+        </details>
+        <details id="family-158">
+          <summary>
+            <span class="entry"><strong>평면 색칠과 단위 거리</strong><span>거리가 1인 두 점을 서로 다르게 칠하려면 몇 색이 필요할까요?</span></span>
+            <span class="tag">2편</span><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="series-body">
+            <p>기존 04번은 거리가 1인 점 쌍의 수를 묻습니다. 새 연구는 평면 전체를 칠하는 데 필요한 색의 수를 다룹니다. 7색을 쓰는 방법이 이미 알려진 상황에서, 첫 원고는 6색으로는 불가능하다는 논증을 제시합니다. 두 번째 원고의 밀도 정리는 형식화 대상에서 제외됐습니다.</p>
+            <p class="series-meta"><span>335쪽 · Lean 목록 등재 1편</span></p>
+            <ol class="originals" aria-label="평면 색칠과 단위 거리 원문 PDF">
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-chromatic-number-of-the-Euclidean-plane-is-seven-December-9-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">The chromatic number of the Euclidean plane is seven <span aria-hidden="true">↗</span></a><small>248쪽 · Lean 등재</small></li>
+              <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Finite-tests-for-Euclidean-distance-colorings-December-9-2026/paper.pdf" lang="en" target="_blank" rel="noopener noreferrer">Finite tests for Euclidean distance colorings <span aria-hidden="true">↗</span></a><small>87쪽</small></li>
+            </ol>
+          </div>
+        </details>
+      </div>
+      <p class="note">추가 논문은 총 25,576쪽입니다. 별도 안내서 1편은 집계에서 제외했습니다. ‘Lean 등재’는 OpenAI의 형식 증명 목록에 연결된 원고 28편을 표시합니다. 이 표시는 논문 전체의 독립 검증이나 동료심사 완료를 뜻하지 않습니다.</p>
+    </section>
     <section class="wrap segment" id="papers" aria-labelledby="papers-title">
-      <div class="eyebrow">01 / 논문 읽기</div>
-      <h2 id="papers-title">어디까지 증명했을까요?</h2>
+      <div class="eyebrow">02 / 기존 10건</div>
+      <h2 id="papers-title">기존 10건의 증명과 반례</h2>
       <p class="lead">논문이나 증명을 처음 공개한 순서입니다. 각 항목을 열면 핵심 아이디어, 검증 범위와 원문 링크를 볼 수 있습니다.</p>
       <div id="filters" hidden>
         <div class="filter" role="group" aria-label="논문 분류">
@@ -83,6 +199,29 @@
             <p class="author">Hong Wang · Joshua Zahl</p>
             <dl><dt>핵심 아이디어</dt><dd>선분을 가느다란 관으로 바꿉니다. 여러 배율에서 관이 얼마나 겹치는지 살펴보고, 관 전체가 차지하는 부피를 추정합니다.</dd>
             <dt>검증 범위</dt><dd>3차원에서 하우스도르프 차원과 민코프스키 차원이 모두 3이라는 결론입니다. 이 결과만으로 집합의 부피가 양수라고 할 수는 없습니다.</dd></dl>
+            <figure class="kakeya">
+          <svg viewBox="-3.35 -2.91 7.85 5.82" role="img" aria-label="길이가 같은 선분을 평면에서 여러 각도로 돌린 모습. 노란 선이 선택한 방향입니다.">
+          <defs>
+            <linearGradient id="fan" x1="0" y1="0" x2="1" y2=".85">
+              <stop stop-color="#8effda"/><stop offset=".46" stop-color="#61c9fc"/><stop offset="1" stop-color="#6be6bf"/>
+            </linearGradient>
+          </defs>
+          <g fill="none">
+            <g stroke="#6f9ac0" stroke-width=".011" opacity=".46">
+              <circle r="1" stroke-dasharray=".05 .07"/><circle r="2" stroke-dasharray=".025 .085"/><circle r="3" stroke-dasharray=".055 .105"/>
+              <path d="M-3.25 0H4.1M0 -2.85V2.85M-1.62 -2.806L1.62 2.806M-1.62 2.806L1.62 -2.806"/>
+            </g>
+            <path d="M-1.0000,0.0000L3.0000,0.0000M-1.0012,0.1396L2.9963,-0.0000M-1.0049,0.2787L2.9854,-0.0003M-1.0109,0.4170L2.9672,-0.0011M-1.0193,0.5540L2.9418,-0.0027M-1.0299,0.6893L2.9093,-0.0053M-1.0427,0.8226L2.8698,-0.0091M-1.0576,0.9533L2.8235,-0.0144M-1.0745,1.0812L2.7706,-0.0214M-1.0931,1.2058L2.7111,-0.0302M-1.1133,1.3268L2.6454,-0.0413M-1.1350,1.4439L2.5737,-0.0546M-1.1580,1.5566L2.4962,-0.0703M-1.1819,1.6648L2.4132,-0.0887M-1.2067,1.7680L2.3251,-0.1099M-1.2321,1.8660L2.2321,-0.1340M-1.2577,1.9586L2.1345,-0.1610M-1.2835,2.0456L2.0327,-0.1912M-1.3090,2.1266L1.9271,-0.2245M-1.3341,2.2016L1.8179,-0.2610M-1.3584,2.2704L1.7057,-0.3008M-1.3818,2.3328L1.5908,-0.3437M-1.4038,2.3887L1.4736,-0.3899M-1.4242,2.4381L1.3544,-0.4393M-1.4428,2.4808L1.2337,-0.4918M-1.4592,2.5169L1.1119,-0.5473M-1.4732,2.5463L0.9894,-0.6057M-1.4846,2.5691L0.8666,-0.6670M-1.4930,2.5853L0.7438,-0.7309M-1.4982,2.5949L0.6215,-0.7973M-1.5000,2.5981L0.5000,-0.8660M-1.4981,2.5949L0.3798,-0.9369M-1.4924,2.5856L0.2611,-1.0096M-1.4826,2.5702L0.1443,-1.0839M-1.4686,2.5490L0.0299,-1.1597M-1.4501,2.5222L-0.0820,-1.2366M-1.4271,2.4899L-0.1910,-1.3143M-1.3993,2.4524L-0.2968,-1.3926M-1.3668,2.4101L-0.3991,-1.4711M-1.3294,2.3630L-0.4977,-1.5496M-1.2870,2.3116L-0.5924,-1.6276M-1.2396,2.2562L-0.6829,-1.7049M-1.1872,2.1970L-0.7691,-1.7811M-1.1298,2.1343L-0.8508,-1.8560M-1.0674,2.0685L-0.9278,-1.9290M-1.0000,2.0000L-1.0000,-2.0000M-0.9278,1.9290L-1.0674,-2.0685M-0.8508,1.8560L-1.1298,-2.1343M-0.7691,1.7811L-1.1872,-2.1970M-0.6829,1.7049L-1.2396,-2.2562M-0.5924,1.6276L-1.2870,-2.3116M-0.4977,1.5496L-1.3294,-2.3630M-0.3991,1.4711L-1.3668,-2.4101M-0.2968,1.3926L-1.3993,-2.4524M-0.1910,1.3143L-1.4271,-2.4899M-0.0820,1.2366L-1.4501,-2.5222M0.0299,1.1597L-1.4686,-2.5490M0.1443,1.0839L-1.4826,-2.5702M0.2611,1.0096L-1.4924,-2.5856M0.3798,0.9369L-1.4981,-2.5949M0.5000,0.8660L-1.5000,-2.5981M0.6215,0.7973L-1.4982,-2.5949M0.7438,0.7309L-1.4930,-2.5853M0.8666,0.6670L-1.4846,-2.5691M0.9894,0.6057L-1.4732,-2.5463M1.1119,0.5473L-1.4592,-2.5169M1.2337,0.4918L-1.4428,-2.4808M1.3544,0.4393L-1.4242,-2.4381M1.4736,0.3899L-1.4038,-2.3887M1.5908,0.3437L-1.3818,-2.3328M1.7057,0.3008L-1.3584,-2.2704M1.8179,0.2610L-1.3341,-2.2016M1.9271,0.2245L-1.3090,-2.1266M2.0327,0.1912L-1.2835,-2.0456M2.1345,0.1610L-1.2577,-1.9586M2.2321,0.1340L-1.2321,-1.8660M2.3251,0.1099L-1.2067,-1.7680M2.4132,0.0887L-1.1819,-1.6648M2.4962,0.0703L-1.1580,-1.5566M2.5737,0.0546L-1.1350,-1.4439M2.6454,0.0413L-1.1133,-1.3268M2.7111,0.0302L-1.0931,-1.2058M2.7706,0.0214L-1.0745,-1.0812M2.8235,0.0144L-1.0576,-0.9533M2.8698,0.0091L-1.0427,-0.8226M2.9093,0.0053L-1.0299,-0.6893M2.9418,0.0027L-1.0193,-0.5540M2.9672,0.0011L-1.0109,-0.4170M2.9854,0.0003L-1.0049,-0.2787M2.9963,0.0000L-1.0012,-0.1396" stroke="url(#fan)" stroke-width=".014" opacity=".8"/>
+            <g id="needle" fill="#ffda77" stroke="#ffda77">
+              <line x1="-1.3090169943749475" y1="2.1266270208801" x2="1.9270509831248424" y2="-0.22451398828979274" stroke-width=".049"/>
+              <circle cx="-1.3090169943749475" cy="2.1266270208801" r=".079" stroke-width="0"/>
+              <circle cx="1.9270509831248424" cy="-0.22451398828979274" r=".079" stroke-width="0"/>
+            </g>
+          </g>
+        </svg>
+          <figcaption>가케야 추측의 평면 예시 <span>·</span> 길이가 같은 선분의 회전</figcaption>
+          <div class="angle" hidden><label for="turn">방향</label><input type="range" id="turn" min="0" max="180" step="1" value="36"><output for="turn" id="angle">36°</output></div>
+        </figure>
             <div class="citation"><a href="https://arxiv.org/pdf/2502.17655" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="3차원 가케야 추측 논문 원문 PDF 새 창">논문 원문 PDF <span aria-hidden="true">↗</span></a><small>arXiv 2502.17655 · 정리 1.1–1.2</small></div>
           </div>
         </details>
@@ -184,7 +323,7 @@
           <div class="explain">
             <p class="author">Levent Alpöge · Tristan Buckmaster</p>
             <dl><dt>핵심 아이디어</dt><dd>저자들은 외력이 없는 3차원 유체에서 특정 해가 유한한 시간 안에 매끄러움을 잃는다고 주장합니다. 근사해의 오차를 평가하는 계산이 핵심입니다.</dd>
-            <dt>검증 범위</dt><dd>정해진 조건에서 결론을 얻는 Lean 증명과 근사해가 그 조건을 만족하는지 판정하는 수치 계산을 따로 봐야 합니다. 2026년 12월 말에는 공개 자료만으로 계산 전체의 재현을 확인하기 어려웠습니다.</dd></dl>
+            <dt>검증 범위</dt><dd>정해진 조건에서 결론을 얻는 Lean 증명과 근사해가 그 조건을 만족하는지 판정하는 수치 계산을 따로 봐야 합니다. 저자는 검사 프로그램 nsorbit과 약 1.4TB의 계산 자료를 공개했습니다. 저자의 실행 결과와 제3자의 독립 재현은 구분해야 합니다.</dd></dl>
             <div class="citation"><a href="https://github.com/tristanbuckmaster/navier-stokes/blob/main/paper/finite-time-blow-up-navier-stokes.pdf" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="나비에–스토크스 방정식 논문 원문 PDF · GitHub 새 창">논문 원문 PDF · GitHub <span aria-hidden="true">↗</span></a><small>Finite-time blow-up for the Navier–Stokes equations · §1.5–1.6, 부록 B</small></div>
           </div>
         </details>
@@ -235,18 +374,18 @@
           <div class="explain">
             <p class="author">OpenAI</p>
             <dl><dt>핵심 아이디어</dt><dd>서로소인 양의 정수 a, b, c가 a + b = c를 만족할 때, abc의 서로 다른 소인수를 한 번씩 곱한 값으로 c의 크기를 제한하는 문제입니다.</dd>
-            <dt>검증 범위</dt><dd>공개된 검증 기록에는 원고의 정리와 형식화한 명제를 대조하고, 보조 정의의 차이를 수정한 뒤 다시 검사한 과정이 담겨 있습니다. 정의가 바뀌면 같은 문장도 다른 대상을 가리킬 수 있습니다.</dd></dl>
+            <dt>검증 범위</dt><dd>공개된 검증 기록에는 과제 파일과 해법의 보조 정의에서 차이를 발견하고 이를 수정한 뒤 다시 검사한 과정이 담겨 있습니다. 정의가 바뀌면 같은 문장도 다른 대상을 가리킬 수 있습니다.</dd></dl>
             <div class="citation"><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf" target="_blank" rel="noopener noreferrer" hreflang="en" aria-label="abc 추측 논문 원문 PDF · GitHub 새 창">논문 원문 PDF · GitHub <span aria-hidden="true">↗</span></a><small>The abc conjecture · 정리 A, §1.5</small></div>
           </div>
         </details>
       </li>
       </ol>
-      <p class="note">논문에 실린 주장과 검증 기록을 2026년 12월 31일 기준으로 정리했습니다. 동료심사나 수상 여부를 뜻하지 않습니다. KCLI는 전체 증명을 다시 작성하거나 Lean 코드와 수치 계산을 직접 실행하지 않았습니다.</p>
+      <p class="note">논문에 실린 주장과 검증 기록을 2027년 1월 2일 기준으로 정리했습니다. 동료심사나 수상 여부를 뜻하지 않습니다. KCLI는 전체 증명을 다시 작성하거나 Lean 코드와 수치 계산을 직접 실행하지 않았습니다.</p>
     </section>
     <section class="practice" id="practice" aria-labelledby="practice-title">
       <div class="wrap segment lab">
         <div>
-          <div class="eyebrow">02 / 검증 실습</div>
+          <div class="eyebrow">03 / 검증 실습</div>
           <h2 id="practice-title">‘이하’가 ‘미만’으로 바뀐다면?</h2>
           <p>함정 설계 기준을 검토하는 가상 사례입니다. AI가 원문을 요약하면서 두 글자를 바꿨습니다. 두 문장의 판정이 달라지는 측정값을 찾아보세요.</p>
           <p class="note">재귀적 자기개선(RSI)의 효과를 비교할 때도 같은 기준과 시험값을 사용해야 합니다. 판정 오류와 검토 시간을 각각 기록해 보세요.</p>
@@ -264,7 +403,7 @@
       </div>
     </section>
     <section class="wrap segment" id="outlook" aria-labelledby="outlook-title">
-      <div class="eyebrow">03 / 2027년 연구 전망</div>
+      <div class="eyebrow">04 / 2027년 연구 전망</div>
       <h2 id="outlook-title">다음 연구에서 확인할 세 가지</h2>
       <p class="lead">올해는 세 가지 변화를 눈여겨볼 만합니다. 새 논문이 나오면 이전 연구의 조건과 비교해 실제로 달라진 점을 확인해 보세요.</p>
       <dl class="forecast">

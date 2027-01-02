@@ -49,6 +49,10 @@
     @media (max-width: 850px) {
       :is(#administrative-agent-iso, #ai-papers-2026) { grid-template-columns: minmax(0, 1fr); }
     }
+    #math-proofs{display:grid;grid-column:1/-1;grid-row:auto;grid-template-columns:minmax(0,1fr) minmax(150px,20%);grid-template-rows:auto;gap:24px;align-items:center;scroll-margin-top:5rem}
+    #math-proofs h3{margin:7px 0 12px}
+    #math-proofs img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+    @media(max-width:650px){#math-proofs{grid-template-columns:minmax(0,1fr);gap:14px}#math-proofs>a{width:min(74%,200px);margin:auto}}
   </style>
 </head>
 <body>
@@ -80,6 +84,7 @@
         <a class="auditor-inline-link" href="./ai-planning/#esg">ESG·지속가능성</a>
         <a class="auditor-inline-link" href="#ai-history">인공지능 발전 연표</a>
         <a class="auditor-inline-link" href="#ai-research">AI 연구 브리프</a>
+        <a class="auditor-inline-link" href="./math-proofs/">수학난제 증명논문 67편 통합 분석</a>
         <a class="auditor-inline-link" href="./attention-is-all-you-need/">트랜스포머 논문 해설 · Attention Is All You Need</a>
         <a class="auditor-inline-link" href="./physical-ai/">피지컬 AI 통합 아키텍처 · Berkeley Humanoid Lite</a><a class="auditor-inline-link" href="./ai-memory/">AI 메모리 공간과 J-스페이스</a>
         <a class="auditor-inline-link" href="./ai-governance/">AI 거버넌스와 내부감사 · IIA</a>
@@ -211,9 +216,21 @@
       <section id="ai-research" aria-labelledby="ai-research-title">
         <div class="briefs-heading">
           <h2 id="ai-research-title">AI 연구 브리프</h2>
-          <time datetime="2026-12-30">2026년 12월 30일</time>
+          <time datetime="2027-01-02">2027년 1월 2일</time>
         </div>
         <div class="ml-card-grid brief-grid">
+          <article id="math-proofs" aria-labelledby="math-proofs-title">
+            <div>
+              <p class="brief-series">수학 연구 동향 · <time datetime="2027-01-02">2027. 1. 2. 개정</time></p>
+              <h3 id="math-proofs-title">수학난제 증명논문 67편 통합 분석</h3>
+              <p>나비에–스토크스 방정식과 리만 가설의 추가 연구는 어디까지 검증됐을까요? 기존 10건과 OpenAI의 추가 논문 57편을 함께 살펴보고, 형식 증명과 독립 검증의 차이를 짚어봅니다.</p>
+              <div class="brief-links">
+                <a class="ml-download" href="./math-proofs/">해설과 논문 원문 보기 <span aria-hidden="true">→</span></a>
+                <a class="auditor-inline-link" href="./math-proofs/kcli-math-67-p1-20270102.png" target="_blank" rel="noopener">보고서 1쪽 확대 보기 ↗</a>
+              </div>
+            </div>
+            <a href="./math-proofs/kcli-math-67-p1-20270102.png" target="_blank" rel="noopener"><img loading="lazy" src="./math-proofs/kcli-math-67-p1-20270102.png" width="1489" height="2105" alt="수학난제 증명논문 67편 통합 분석 보고서 1쪽 확대 보기"></a>
+          </article>
           <article id="agentic-ai-education" aria-labelledby="agentic-education-title" style="grid-column:1/-1;grid-row:auto;display:block;scroll-margin-top:5rem">
             <p class="brief-series">글로벌인재포럼 2026 · 특별대담 2</p>
             <h3 id="agentic-education-title">에이전틱 AI 시대, 교육의 대전환</h3>

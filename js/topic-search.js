@@ -182,8 +182,8 @@
       '산업안전관리자 안전 관리자 교육 안전보건관리자 아차사고 근로자 참여 위험요인 재점검 safety manager occupational health risk assessment','ISO 45001 ISO 19011');
     add('g-valley',en?'../g-valley/':'./g-valley/','G밸리의 역사와 산업 변화','G-Valley industrial history (Korean)','G밸리 지밸리 G-Valley G Valley 금천 가산디지털단지 구로공단 서울디지털산업단지 지식산업센터 산업관광 체험교육 인포그래픽');
     add('math-proofs',en?'../ai-learning/math-proofs/':'./ai-learning/math-proofs/',
-      '수학난제 10건 증명논문 분석','Ten mathematical proof papers and the role of AI (Korean)',
-      '수학 난제 논문 증명 반증 반례 형식 검증 Lean 가케야 힐베르트 제6문제 탈라그랑 에르되시 단위 거리 야코비안 KLS 나비에 스토크스 리만 가설 VP VNP abc 추측',
+      '수학난제 증명논문 67편 통합 분석','67 mathematical proof papers and the role of AI (Korean)',
+      '수학 난제 논문 증명 반증 반례 형식 검증 Lean 가케야 힐베르트 제6문제 탈라그랑 에르되시 단위 거리 야코비안 KLS 나비에 스토크스 리만 가설 VP VNP abc 추측 산술 텐서 곡선 우주 검열 뉴턴 다체 문제 중력 붕괴 평면 색칠 OpenAI 57편 67편 통합 분석',
       'AI 연구 브리프 재현 경계값 실습 2027년 전망 mathematics conjectures proofs counterexamples formal verification Kakeya Hilbert Talagrand Erdos unit distances Jacobian Navier Stokes Riemann Hypothesis');
     add('agentic-ai-education',en?'../ai-learning/agentic-ai-education/':'./ai-learning/agentic-ai-education/',
       '에이전틱 AI 시대, 교육의 대전환','Education in the age of agentic AI (Korean)',

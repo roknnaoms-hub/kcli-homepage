@@ -154,6 +154,43 @@ footer span{margin-left:8px;font-weight:500}
   .test p{font-size:14px}
   .tabs nav{gap:16px}
 }
+/* Integrated report and its original-paper index */
+h1 em{font-style:normal;color:var(--mint)}
+.intro{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:5%;padding-block:38px}
+.intro h1{font-size:clamp(36px,4.85vw,62px)}
+.report-preview{width:min(100%,310px);justify-self:center;text-align:center}
+.report-preview a{display:block;color:#deeff8;font-size:14px}
+.report-preview img{display:block;width:100%;height:auto;margin-bottom:11px;box-shadow:0 9px 26px #00112755}
+.tabs nav{flex-wrap:wrap;row-gap:0}
+.series{margin-top:26px;border-top:2px solid var(--navy)}
+.series>details{border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.series summary{grid-template-columns:minmax(0,1fr) 58px 21px}
+.series summary .entry,.series summary .toggle,.series summary .tag{grid-area:auto}
+.series summary .tag{justify-self:end}
+.series details[open]>summary{background:#f1f8f8}
+.series-body{padding:20px 18px 22px}
+.series-body>p{max-width:53em}
+.series-meta{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;color:var(--faint);font-size:15px;margin:14px 0 18px}
+.series-meta a{text-decoration:underline}
+.originals{margin:0;border-top:1px solid var(--line);padding-inline-start:1.8em;font-size:16px;word-break:normal}
+.originals li{padding:10px 0 10px 4px}
+.originals li+li{border-top:1px solid #e2e9ed}
+.originals li::marker,.originals small{color:var(--faint);font-variant-numeric:tabular-nums}
+.originals small{display:inline-block;margin-left:12px;font-size:14px}
+.kakeya{background:var(--deep);border-radius:8px;padding:16px;margin:20px 0 12px}
+#papers{border-top:1px solid var(--line)}
+@media(max-width:720px){
+  .intro{padding-block:30px 23px}
+  .intro h1{font-size:clamp(32px,9.7vw,48px)}
+  .report-preview{width:min(100%,272px);margin:23px auto 0}
+  .tabs nav{justify-content:space-between;gap:0 8px}
+  .tabs a{font-size:clamp(12px,3.6vw,15px);white-space:nowrap}
+  .series summary{grid-template-columns:minmax(0,1fr) 50px 16px;gap:5px}
+  .series summary .entry>span{font-size:14px}
+  .series-body{padding:14px 4px 16px}
+  .originals{font-size:15px}
+  .originals small{display:block;margin-left:0}
+}
 @media print{
   .mast,.tabs,.actions,figure,#filters,.choices,.answer,.related,footer,.toggle{display:none!important}
   .cover,.practice{background:white}
