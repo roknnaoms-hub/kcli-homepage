@@ -5,7 +5,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {checkLayout,searchFailures}=require('./check-home-policy.cjs');
-const {defaults,rank}=require('../js/topic-search.js');
+const {defaults,rank,ontology}=require('../js/topic-search.js');
 const {build}=require('./rsi-daily.cjs');
 const {corpus}=build(true);
 const read=p=>fs.readFileSync(p,'utf8');
@@ -51,3 +51,27 @@ test('Training enquiries and named readings keep distinct destinations',()=>{
     ['ko','병법36계','stratagems'],['en','Stratagem 36','stratagem-36']
   ]) assert.equal(rank(corpus[lang],q,defaults)[0]?.id,id,q);
 });
+
+for (const [lang,home,title] of [['ko',ko,'트렌드 분석'],['en',en,'Trend analysis']]) {
+  test(lang+' trend links are separate from the AI curriculum and searchable',()=>{
+    const trends=home.match(/<section id="trend-analysis"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    const ai=home.match(/<section aria-labelledby="ai-path-title">([\s\S]*?)<\/section>/)?.[1];
+    assert(trends && ai);
+    assert(home.split('</header>')[0].includes('href="#trend-analysis"'));
+    const branch=ontology(lang==='en').roots.find(root=>root.title===title);
+    const ids=new Set(branch.children.flatMap(group=>group.ids));
+    const docs=corpus[lang];
+    for (const group of branch.children) assert(trends.includes('<h4>'+group.title+'</h4>'));
+    const hrefs=[...trends.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(new Set(hrefs).size,hrefs.length);
+    for (const href of hrefs) {
+      assert(ids.has(docs.find(d=>d.href===href)?.id),href);
+      assert(!ai.includes('href="'+href+'"'),href);
+    }
+    for (const id of ['papers','mgi-2026','nia-2027','agi-chronicles','business-outlook-2027',
+      'trends-2027','keyword-graph-2027','turning-points-2027','world-ahead-2027','trend-korea','report']) {
+      assert(hrefs.includes(docs.find(d=>d.id===id)?.href),id);
+    }
+    assert.equal(rank(docs,title,defaults)[0]?.href,'#trend-analysis');
+  });
+}

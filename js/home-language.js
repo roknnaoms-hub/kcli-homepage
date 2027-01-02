@@ -13,7 +13,7 @@ const topicPages = {
   'iso-clauses': 'clauses', 'auditor-registration': 'iqcs-auditor-registration'
 };
 const homeSections = {
-  'job-agent': 'job-agent', 'job-supervisor': 'job-supervisor',
+  'trend-analysis': 'trend-analysis', 'job-agent': 'job-agent', 'job-supervisor': 'job-supervisor',
   'job-safety': 'job-safety', 'policy-2027': 'policy-2027',
   'overseas-certification': 'overseas-certification', 'quality-goals': 'quality-goals', 'learning-hub': 'learning', contact: 'contact', education: 'course-options', approach: 'approach' };
 function matchHomepageLanguage() {
@@ -52,7 +52,7 @@ function matchHomepageLanguage() {
   }
   if (document.documentElement.lang === 'en') {
     const korean = new URL('../', location.href);
-    if (['#quality-goals', '#overseas-certification', '#job-agent', '#job-supervisor', '#job-safety', '#policy-2027'].includes(location.hash)) korean.hash = location.hash;
+    if (['#quality-goals', '#overseas-certification', '#job-agent', '#job-supervisor', '#job-safety', '#policy-2027', '#trend-analysis'].includes(location.hash)) korean.hash = location.hash;
     homeLanguageLink.href = korean.href;
     return;
   }

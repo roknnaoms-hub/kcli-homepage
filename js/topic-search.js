@@ -196,6 +196,11 @@
       '에이전틱 AI 시대, 교육의 대전환','Education in the age of agentic AI (Korean)',
       '에이전틱AI 글로벌인재포럼 2026 라파엘 레이프 라이프 김성근 MIT 포스텍 인지적 항복 학습의 착각 협력학습 agentic AI education Rafael Reif',
       'AI 연구 브리프 직관력 창의력 판단력 근거 검증 인포그래픽');
+    add('trend-analysis','#trend-analysis','트렌드 분석','Trend analysis',
+      '2026 2027 기술 트렌드 분석 기술 전망 디지털 경제 경영 동향 technology trends outlook forecasts','연도별 산업별');
+    add('papers',en?'../ai-learning/#ai-papers-2026':'./ai-learning/#ai-papers-2026','2026 AI 논문 102편 종합분석','2026 review of 102 AI papers (Korean)','102편 논문분석','연구 브리프');
+    add('glossary-2026',en?'../ai-learning/glossary-2026/':'./ai-learning/glossary-2026/','NIA AI 핵심용어 2026','NIA AI Glossary 2026 (Korean)','NIA 2026 인공지능 용어집 핵심 용어 사전 120개 AI terms glossary');
+    add('trends-2027',en?'../ai-learning/trends-2027/':'./ai-learning/trends-2027/','2027 주제별 트렌드 대시보드','2027 Trends Dashboard (Korean)','2027 주제별 트렌드 아틀라스 대시보드 trends atlas dashboard');
     add('agi-chronicles',en?'../ai-learning/agi-chronicles/':'./ai-learning/agi-chronicles/','『The AGI Chronicles』가 던지는 질문 · 2026년 인공지능의 현주소와 2027년 전망','The AGI Chronicles · AI in 2026 and outlook for 2027 (Korean)','케빈 루스 Kevin Roose AGI 범용인공지능 기술적 특이점 AI 의식 인포그래픽 에이전트 Morris Butlin','AI 연구 브리프');
     add('nia-2027',en?'../ai-learning/nia-2027/':'./ai-learning/nia-2027/','NIA가 전망한 2027년 12대 AI·디지털 트렌드','NIA 2027 · 12 AI and Digital Trends (Korean)','한국지능정보사회진흥원 NIA AI 디지털 트렌드 인포그래픽 피지컬 AI 주권 에이전트 자율 실험실 착용형 AI 데이터센터 투자 성과 2027 전망','경제정책과 트렌드');
     add('mgi-2026',en?'../mgi-2026/':'./mgi-2026/','맥킨지 글로벌 연구소(MGI) 2026 주요 연구 10선과 대한민국 대응전략','McKinsey Global Institute 2026 · Ten studies and Korea (Korean)','맥킨지 매킨지 MGI McKinsey 세계경제 경제전망 AI 반도체 무역 공급망 에너지 인포그래픽','경제정책과 트렌드');
@@ -298,7 +303,6 @@
       add('stanford-hai','./ai-learning/stanford-hai/','Stanford HAI 워크숍 · AI 안전성 평가와 감사','Building Credible AI Safety Evaluation and Auditing','스탠퍼드 스탠포드 스탠퍼드대 HAI 워크숍 워크샵 보고서 인포그래픽 AI 신뢰성 표준 독립 평가 조사 실증 인증 인정 신뢰도 PACT AI trustworthiness reliability workshop','ISO/IEC 42001 42005 42006 17025 24028 25059 23894 42119-2 AIMS 심사 증거');
       add('science','./ai-learning/ai-in-science/','과학 연구의 AI 활용과 검증','AI in Science Early Insights','과학 연구 과학자 생산성 검증 부담 병목 순절감 가설 실험 Gemini 구글 딥마인드 Google DeepMind MIT FutureTech','진동 시험 함정 설계 국방 M&S 모의실험 연구 브리프 6.9시간');
       add('effort','./ai-learning/ai-and-effort/','AI 시대, 어떤 수고를 남길 것인가?','AI and effort','이지영 송길영 솔로몬 수고인류 AI 리터러시 칼럼 판단력','심사 실습 명단 대조 성인 재교육');
-      add('papers','./ai-learning/#ai-papers-2026','2026 AI 논문 102편 종합분석','2026 AI papers','102편 논문분석','연구 브리프');
       add('agent','./ai-learning/#administrative-agent-iso','행정사의 ISO 심사원 자격 활용','Administrative agents','행정사 자격 이점','인증심사원');
       add('ontology-basics','./ai-learning/ontology/','온톨로지, 국방 M&S 그리고 인공지능','Ontology, defense M&S and AI','온톨로지 개념 기초 온토로지 RDF RDFS OWL OWL2 SPARQL SHACL TTL Turtle RDF/XML 셰이프 데이터 검증 보고 분류 지식표현 시맨틱 웹 국방 모델링 시뮬레이션','함정 선박 탐지 중복 집계 지식그래프 오명섭 W3C 모의실험');
       add('hanbit-vibration','./ai-learning/ontology/#hanbit','한빛호 추진축 진동 분석 · 국방 M&S와 AI','Hanbit shaft vibration analysis','정상 데이터 비정상 데이터 베어링 진동센서 잔차 오경보 미탐지 RMS 한빛호 인포그래픽','온톨로지 RDF SPARQL SHACL 진동 속도 입력 벡터');
@@ -510,10 +514,10 @@
     root('인공지능과 RSI','Artificial intelligence and RSI');
     group('history','AI 발전 연표 · 튜링 시험부터 피지컬 AI까지','AI history · From the Turing test to physical AI','ai ai-history turing-1950 ai-winter-1 ai-winter-2 agi-1997 physical-ai-2023 agi-2024 physical-ai-2025 agi-2026');
     group('learning','지도·비지도·강화학습','Machine learning','ml-dataset ml-digits ml-clustering rl-taxonomy rl-rsi defense-ai');
-    group('models','생성형 AI와 피지컬 AI','Generative and physical AI','agi-chronicles attention-paper rag ai-memory physical-ai manufacturing-ai manufacturing-ai-audit');
+    group('models','생성형 AI와 피지컬 AI','Generative and physical AI','attention-paper rag ai-memory physical-ai manufacturing-ai manufacturing-ai-audit');
     group('rsi','재귀적 자기개선(RSI)','Recursive self-improvement','rsi rsi-architecture rsi-controls rsi-approval rsi-audit');
-    group('trust','AI 안전성과 거버넌스','AI safety and governance','ai-governance ai-safety-map ai-pdca'+(en?'':' stanford-hai'));
-    group('research','연구와 산업 동향','Research and industry','research math-proofs agentic-ai-education report undercurrents'+(en?'':' science effort papers'));
+    group('trust','AI 안전성과 거버넌스','AI safety and governance','ai-governance ai-pdca'+(en?'':' stanford-hai'));
+    group('research','AI 연구와 교육','AI research and education','research math-proofs agentic-ai-education'+(en?'':' science effort'));
     root('온톨로지와 지식관리','Ontology and knowledge management');
     group('ontology','지식표현과 지식그래프','Knowledge representation','graph open-world'+(en?'':' ontology-basics ontology hanbit-vibration'));
     group('data','조직 지식과 데이터 준비','Organizational knowledge and data','organizational-knowledge ready');
@@ -521,7 +525,11 @@
     root('품질개선과 경영전략','Quality improvement and strategy');
     group('improve','PDCA와 린 6시그마','PDCA and Lean Six Sigma','quality-pdca iso-lean-six-sigma lean-six-sigma-tools');
     group('strategy','경영전략 실습과 환경분석','Strategy exercises and analysis','strategy strategy-service strategy-case strategy-handover swot-analysis pestle-analysis');
-    group('policy','경제정책과 트렌드','Economy and trends','economy-2027 business-outlook-2027 world-ahead-2027 turning-points-2027 keyword-graph-2027 nia-2027 mgi-2026 g-valley growth-2027 trend-korea');
+    root('트렌드 분석','Trend analysis');
+    group('trend-research','2026 연구·기술 동향','2026 research and technology','papers ai-safety-map mgi-2026 glossary-2026');
+    group('trend-tech','2027 AI·디지털 전망','2027 AI and digital trends','nia-2027 agi-chronicles trends-2027 keyword-graph-2027');
+    group('policy','2027 경제·경영 전망','2027 business and economic outlook','business-outlook-2027 world-ahead-2027 turning-points-2027 economy-2027 growth-2027');
+    group('trend-industry','연도별·산업별 변화','Trends over time and across industries','trend-analysis report trend-korea undercurrents g-valley');
     root('인문학 선택 읽기','Optional humanities');
     group('books','사고와 변화','Thinking and change','after-change nietzsche think-like-the-greats classic-library');
     const series = (key,n) => Array.from({length:n},(_,i)=>key+'-'+String(i+1).padStart(2,'0')).join(' ');
@@ -547,6 +555,7 @@
       'fit roles','classroom workshop','guide audit','quality improve','environment sdg','safety workshop',
       'continuity security','security privacy','aims trust','principles guide','credentials roles','systems quality',
       'history research','learning rsi','models ontology','rsi trust','ontology data','planning strategy',
+      'trend-research research','trend-research trend-tech','trend-tech policy','trend-industry trend-research','trend-industry policy',
       'policy research','books strategy','sun tactics','institute improve','data planning','audit rsi'
     ]) {
       const [a,b]=pair.split(' ');
@@ -681,7 +690,7 @@
       comparison.before(link);
     }
   }
-  for (const id of ['science', 'undercurrents', 'math-proofs']) {
+  for (const id of ['science', 'math-proofs']) {
     const topic = docs.find(doc => doc.id === id);
     if (!topic) continue;
     for (const menu of menus) {
