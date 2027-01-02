@@ -7,6 +7,7 @@
   const topics = tablist ? Array.from(tablist.querySelectorAll('a')) : [];
   const cases = topics.map(a => document.getElementById(a.hash.slice(1)));
   const library = document.getElementById('classic-library');
+  if (library && document.documentElement.lang.startsWith('ko')) library.open = true;
   function showCase(index, setFragment = false) {
     topics.forEach((a,i) => {
       a.setAttribute('aria-selected', String(i === index));
