@@ -63,6 +63,7 @@
     add('after-change','./reading/after-change/','애프터 체인지 · 변화에 대처하는 7가지 방법','The Other Side of Change · Seven ways to adapt',
       '애프터체인지 무너진 뒤에 강해지는 힘 마야 샹카르 Maya Shankar 이상미 21세기북스 9791176610032 회복탄력성 회복 탄력성 변화 대응력 resilience adapting to change',
       '인문학 독서 정체성 가능한 자기 반추 심리적 거리두기 메타인지 자기연민 심사보고서 가상 사례 humanities identity metacognition self compassion audit report');
+    add('nietzsche','./reading/nietzsche/','AI 시대, 니체의 위버멘쉬를 위하여','Nietzsche and the Übermensch in the AI era (Korean)','인문학 철학 초인 위버멘슈 자기극복 심사증거 낙타 사자 아이 차라투스트라 Nietzsche');
     add('think-like-the-greats','./reading/think-like-the-greats/','거인처럼 생각하라 · 위대한 성취를 이룬 거인들의 10가지 생각법','Think Like the Greats · Ten ways of thinking',
       '피터 홀린스 Peter Hollins 서애경 비즈니스북스 9791162544891 인문학 독서 사고법 humanities 마르쿠스 아우렐리우스 아르키메데스 미켈란젤로 히포크라테스 레오나르도 다빈치 아리스토텔레스 마리 퀴리 헤로도토스 윌리엄 셰익스피어 모차르트',
       'Marcus Aurelius Archimedes Michelangelo Hippocrates Leonardo da Vinci Aristotle Marie Curie Herodotus William Shakespeare Mozart AI 보충교육 비판적 사고');
@@ -511,7 +512,7 @@
     group('strategy','경영전략 실습과 환경분석','Strategy exercises and analysis','strategy strategy-service strategy-case strategy-handover swot-analysis pestle-analysis');
     group('policy','경제정책과 트렌드','Economy and trends','economy-2027 business-outlook-2027 world-ahead-2027 turning-points-2027 keyword-graph-2027 nia-2027 mgi-2026 g-valley growth-2027 trend-korea');
     root('인문학 선택 읽기','Optional humanities');
-    group('books','사고와 변화','Thinking and change','after-change think-like-the-greats classic-library');
+    group('books','사고와 변화','Thinking and change','after-change nietzsche think-like-the-greats classic-library');
     const series = (key,n) => Array.from({length:n},(_,i)=>key+'-'+String(i+1).padStart(2,'0')).join(' ');
     group('sun','손자병법 13편','The Art of War','suntzu book-suntzu '+series('chapter',13));
     group('tactics','병법36계','Thirty-Six Stratagems','stratagems '+series('stratagem',36));
@@ -596,6 +597,18 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = { valid, defaults, catalogue, labels, rank, ontology };
     return;
+  }
+  const readingLayout = document.querySelector('#humanities .humanities-layout');
+  if (readingLayout && !document.getElementById('nietzsche') && document.documentElement.lang.startsWith('ko')) {
+    readingLayout.insertAdjacentHTML('afterend', `    <div class="container" style="margin-top:28px">
+      <article class="featured-book" id="nietzsche" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));scroll-margin-top:100px">
+        <a href="./reading/nietzsche/"><img style="max-width:260px;margin:auto" src="./reading/nietzsche/KCLI_Nietzsche.png" width="1122" height="1402" loading="lazy" alt="니체의 세 가지 변신과 심사 실무 인포그래픽 보기"></a>
+        <div><p class="book-byline">인문학 · ISO 인증심사원 연수 자료</p>
+        <h3><a href="./reading/nietzsche/">AI 시대, 니체의 위버멘쉬를 위하여</a></h3>
+        <p>AI가 전원 이수로 요약한 교육 기록에서 심사원은 무엇을 더 확인해야 할까요? 낙타와 사자, 아이의 비유를 따라 판단의 근거를 다시 살펴봅니다.</p>
+        <a class="auditor-inline-link" href="./reading/nietzsche/">인포그래픽과 실습 보기</a></div>
+      </article></div>`);
+    document.querySelector('[aria-labelledby="humanities-path-title"] .path-links')?.insertAdjacentHTML('beforeend','<a href="./reading/nietzsche/">AI 시대, 니체의 위버멘쉬를 위하여</a>');
   }
   const box = document.getElementById('topic-search');
   if (!box) return;
