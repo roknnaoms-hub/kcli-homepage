@@ -50,7 +50,7 @@
     add('organizational-knowledge','./organizational-knowledge/', '암묵지와 형식지 · 조직의 지식과 업무 인수인계', 'Tacit and explicit knowledge at work',
       '암묵지 형식지 암묵적 지식 명시적 지식 조직지식 지식경영 지식관리 현장 노하우 전수 업무 인수인계 조직 학습 지식 전수 조직 프로세스 표준화 공동화 표출화 연결화 내면화 SECI 인지과업분석 CTA 사후검토 AAR',
       'organizational knowledge organisational knowledge knowledge transfer knowledge management tacit knowledge explicit knowledge cognitive task analysis mentoring after action review SOP ISO 9001 7.1.6 ' + version(9001));
-    add('graph','./iso-knowledge-graph/', 'ISO 품질경영 용어 지식그래프', 'ISO terminology graph', '온톨로지 품질 용어 지식 그래프 knowledge graph ontology vocabulary', '품질경영 자료 quality');
+    add('graph','./iso-knowledge-graph/', 'ISO 품질경영 용어 지식그래프', 'Knowledge graph of ISO terminology', '온톨로지 품질 용어 지식 그래프 knowledge graph ontology vocabulary', '품질경영 자료 quality');
     add('dqms','./dqms/', '국방품질경영체제 인증', 'Defense quality management', 'DQMS 국방품질 군수 방산 defence quality certification', 'ISO 9001 심사');
     add('overseas-certification', '#overseas-certification', '해외인증제도 · KnowTBT', 'Overseas product certification · KnowTBT',
       '해외인증 기술규제 정보포털 국가별 인증제도 품목별 인증제도 해외 시행 예고 규제 수출 인증 의무 인증 강제 인증 자율 인증 제품인증 적합성평가 CE 표시 CE 마킹 HS 코드 WTO TBT Know TBT',
@@ -63,7 +63,7 @@
     add('after-change','./reading/after-change/','애프터 체인지 · 변화에 대처하는 7가지 방법','The Other Side of Change · Seven ways to adapt',
       '애프터체인지 무너진 뒤에 강해지는 힘 마야 샹카르 Maya Shankar 이상미 21세기북스 9791176610032 회복탄력성 회복 탄력성 변화 대응력 resilience adapting to change',
       '인문학 독서 정체성 가능한 자기 반추 심리적 거리두기 메타인지 자기연민 심사보고서 가상 사례 humanities identity metacognition self compassion audit report');
-    add('nietzsche','./reading/nietzsche/','AI 시대, 니체의 위버멘쉬를 위하여','Nietzsche and the Übermensch in the AI era (Korean)','인문학 철학 초인 위버멘슈 자기극복 심사증거 낙타 사자 아이 차라투스트라 Nietzsche');
+    add('nietzsche',en?'../reading/nietzsche/':'./reading/nietzsche/','AI 시대, 니체의 위버멘쉬를 위하여','Nietzsche and the Übermensch in the AI era (Korean)','인문학 철학 초인 위버멘슈 자기극복 심사증거 낙타 사자 아이 차라투스트라 Nietzsche');
     add('think-like-the-greats','./reading/think-like-the-greats/','거인처럼 생각하라 · 위대한 성취를 이룬 거인들의 10가지 생각법','Think Like the Greats · Ten ways of thinking',
       '피터 홀린스 Peter Hollins 서애경 비즈니스북스 9791162544891 인문학 독서 사고법 humanities 마르쿠스 아우렐리우스 아르키메데스 미켈란젤로 히포크라테스 레오나르도 다빈치 아리스토텔레스 마리 퀴리 헤로도토스 윌리엄 셰익스피어 모차르트',
       'Marcus Aurelius Archimedes Michelangelo Hippocrates Leonardo da Vinci Aristotle Marie Curie Herodotus William Shakespeare Mozart AI 보충교육 비판적 사고');
@@ -71,7 +71,7 @@
     add('strategy-service',readings+'#strategy-service','고객 응대와 재문의 분석','Customer service and repeat contacts','고객 응대 재문의율 답변 기한 상담팀 응답시간 서비스 품질 customer support repeat enquiries response time');
     add('strategy-case',readings+'#strategy-case','추가 주문과 납기 관리','Delivery planning','납품 사례 분할 납품 납기 관리 주문 검토 납기일 납기관리 배송 일정 delivery dates split shipment repeat order delivery planning Allgot');
     add('strategy-handover',readings+'#strategy-handover','업무 인수인계 점검','Staff handovers','후임자 업무 공백 담당자 휴가 업무 인계 확인 인수인계 점검 staff absence handover check backup colleague');
-    add('classic-library',readings+'#classic-library','인문학 선택 읽기 · 동양 고전','Optional reading in East Asian classics','인문학 선택자료 동양고전 고전 읽기 classical literature optional reading');
+    add('classic-library',readings+'#classic-library','인문학 선택 읽기 · 동양 고전','Optional reading in East Asian classics','인문학 선택자료 동양고전 고전 읽기 동양 고전으로 살펴보는 의사결정 decision making in East Asian classics classical literature optional reading');
     add('suntzu', readings+'#suntzu', '손자병법 13편', 'Sun Tzu · 13 chapters', '손자 병법 13편 손자병법 Sunzi Sun Tzu The Art of War', '동양 고전 지피지기');
     add('book-suntzu','./director/#book-suntzu','21세기 인공지능시대 관리자를 위한 손자병법','Sun Tzu’s The Art of War for Managers in the 21st-Century AI Era','오명섭 손자병법 전자책 교보문고 교보eBook 저서 도서 21세기 인공지능 시대 관리자 AI 9791198532251 Oh Myeongseop Sun Tzu Kyobo ebook','한국사이버리터러시연구원 리더십 출판 KCLI book');
     add('stratagems', readings+'#stratagems', '병법36계 6계열', '36 Stratagems · 6 groups', '병법 36계 삼십육계 36계 thirty six stratagems 36 tactics', '동양 고전 승전계 적전계 공전계 혼전계 병전계 패전계');
@@ -136,6 +136,12 @@
       const koLabel = '제' + number + (kind === 'chapter' ? '편' : '계');
       const enLabel = kind + ' ' + number;
       const aliases = [name, hanja, topic, title, koLabel, enLabel, koLabel + ' ' + name, enLabel + ' ' + topic];
+      if (kind === 'chapter') {
+        aliases.push('손자병법 '+koLabel, '손자병법 '+name, 'Sun Tzu '+enLabel, 'Sun Tzu '+number);
+        if (number !== 13) aliases.push('손자병법 '+number+'편');
+      } else {
+        aliases.push('병법36계 '+koLabel, '병법36계 '+name, '36계 '+koLabel, '36 Stratagems '+enLabel);
+      }
       docs.push({id, title, href: readings+'#'+id, names: aliases.map(readingKey)});
     }
     add('clauses',clauses+'#iso-clauses','ISO 표준 조항 목록','Browse ISO clauses','규격 조항 요구사항 조문 standards clauses requirements','ISO 교육');

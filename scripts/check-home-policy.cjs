@@ -84,7 +84,9 @@ function checkLayout(lang,home,reading,docs) {
     }
   }
   const shelf=block(humanities,'details','classic-library');
-  assert.doesNotMatch(shelf.split('>')[0],/\s(?:open|hidden)\b/i,lang+' · optional reading must start closed and be available');
+  const opening=shelf.split('>')[0];
+  assert.match(opening,/\sopen(?:\s|=|$)/i,lang+' · optional reading must start open');
+  assert.doesNotMatch(opening,/\shidden(?:\s|=|$)/i,lang+' · optional reading must remain visible');
   assert.match(shelf,en?/<summary>[^<]*optional/i:/<summary>[^<]*선택/,lang+' · mark reading as optional');
   for(const [book,kind,n] of [['suntzu','chapter',13],['stratagems','stratagem',36]]) {
     const collection=block(shelf,'div',book);

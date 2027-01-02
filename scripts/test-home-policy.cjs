@@ -21,7 +21,10 @@ function reject(name,source,from,to,reason) {
 }
 reject('Do not promote classics in the main menu',ko,'#management-strategy">','#management-strategy">손자병법 ',/featured classics/);
 reject('Do not lead English strategy with a book',en,'>Management strategy<','>Sun Tzu<',/featured classics/);
-reject('An open attribute, even open="false", expands the shelf',reading,'id="classic-library"','id="classic-library" open="false"',/start closed/);
+for (const [lang,page] of [['ko',ko],['en',reading]]) {
+  reject(lang+' reading starts expanded',page,'class="classic-library" open','class="classic-library"',/start open/);
+  reject(lang+' reading stays visible',page,'id="classic-library"','id="classic-library" hidden',/remain visible/);
+}
 reject('Retain the optional label',ko,'<summary>선택 읽기','<summary>필수 읽기',/mark reading as optional/);
 reject('A duplicate chapter cannot replace a missing chapter',ko,'id="chapter-13"','id="chapter-12"',/suntzu/);
 reject('Retain the last stratagem',reading,'id="stratagem-36"','id="missing"',/stratagems/);
